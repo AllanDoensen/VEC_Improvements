@@ -181,3 +181,21 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Push it.
 
 **Claude:** Committed the setup script, its readme, the fix and the log updates, and pushed to GitHub `main`.
+
+---
+
+**Allan:** Make a small project so I can run the VEC code, and make it generate positions for counts of 3 to 15.
+
+**Claude:** Added a .NET 10 project in `BallotDraw/Code/VEC_2022/` (`VEC_2022.csproj` and `Program.cs`) that runs the unchanged `BallotDrawHelper.cs` for 3 to 15 candidates. Tested it with `dotnet run`. Added a `.gitignore` for build output and documented how to run it in `Code/ReadMe.md`. Not pushed.
+
+---
+
+**Allan:** Put a readme in the VEC_2022 directory explaining what this code is and how to use it, and remove some of that information from the higher readme. I probably won't do any more on this directory; just leave it for historical reference.
+
+**Claude:** Wrote `BallotDraw/Code/VEC_2022/ReadMe.md`, covering where the code came from, what it does, why it matters, how to use it, its files and copyright, and marking it as kept for historical reference. Cut `Code/ReadMe.md` down to a short index of subdirectories. Not pushed.
+
+---
+
+**Allan:** Push it.
+
+**Claude:** Committed the VEC_2022 project and readmes, and pushed to GitHub `main`.

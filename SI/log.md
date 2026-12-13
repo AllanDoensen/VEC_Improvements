@@ -28,3 +28,6 @@
 - Added `Setup/install-dotnet.sh` and `Setup/ReadMe.md`; listed `Setup/` in the top-level readme.
 - Verified the .NET install; fixed the "already installed" check in `Setup/install-dotnet.sh` (variable clash with /etc/os-release); added .NET to `environment.md`.
 - Committed and pushed `Setup/` and log updates.
+- Added a runnable .NET project for the VEC code in `BallotDraw/Code/VEC_2022/` (counts 3 to 15).
+- Added `BallotDraw/Code/VEC_2022/ReadMe.md`; reduced `Code/ReadMe.md` to an index.
+- Committed and pushed the VEC_2022 project, readmes and log updates.

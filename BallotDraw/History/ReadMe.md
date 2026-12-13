@@ -8,7 +8,7 @@ Copies of published documents about the VEC's ballot draw, kept here as a record
 
 File: [`2022-07-18_BMM_Ballot_Draw_Review_VEC.1009.01.pdf`](2022-07-18_BMM_Ballot_Draw_Review_VEC.1009.01.pdf)
 
-An independent audit of the VEC's computerised ballot draw software, prepared by BMM Australia for the VEC. It reviewed the random number generator and the shuffle algorithm, ran statistical tests on the output (Knuth's empirical tests, Diehard and NIST SP 800-22), and includes the draw source code (`BallotDrawHelper.cs`). A transcribed copy of that code is in [`../Code/VEC_2022/`](../Code/VEC_2022/). It concluded that the software produces uniformly distributed random draws fit for purpose.
+An independent audit of the VEC's computerised ballot draw software, prepared by BMM Australia for the VEC. It reviewed the random number generator and the shuffle algorithm, ran statistical tests on the output (Knuth's empirical tests, Diehard and NIST SP 800-22), and includes the draw source code (`BallotDrawHelper.cs`). A transcribed, runnable copy of that code is in [`../Code/VEC_2022/`](../Code/VEC_2022/). It concluded that the software produces uniformly distributed random draws fit for purpose.
 
 Points relevant to this project:
 
