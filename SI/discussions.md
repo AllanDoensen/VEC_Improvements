@@ -79,3 +79,69 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Push the log update.
 
 **Claude:** Committed and pushed the log updates to GitHub `main`.
+
+---
+
+**Allan:** For git, only push when I tell you to. Never push automatically.
+
+**Claude:** Saved this as a standing rule. Will commit and edit locally, report what's waiting, and push only on an explicit instruction.
+
+---
+
+**Allan:** This project is about improvements I would like to make to the VEC's processes and to legislation. It comes from my personal experience working on the 2026 Victorian election and my discussions with many other people who have worked with the VEC. I would like to expand that into the top-level readme.
+
+**Claude:** Rewrote the top-level `ReadMe.md` with the project's purpose, background, goals, scope, repository layout, status and licence. Not pushed.
+
+---
+
+**Allan:** There are a number of issues with the ballot draw: it isn't provably fair, and it's costly compared with other methods. I would like a subdirectory to deal with that issue. Make a subdirectory, name it, and put up a readme and so on.
+
+**Claude:** Created `BallotDraw/` with a `ReadMe.md` setting out the issue (not provably fair, costly), what the directory will cover, and its status. Added it to the top-level readme. Not pushed.
+
+---
+
+**Allan:** Did you verify what you wrote, or did you just take my word for it?
+
+**Claude:** Didn't verify any of it. The two concerns came from Allan; the background (how the draw works, the ballot position effect, the Electoral Act 2002) came from Claude's general knowledge, unchecked. Offered to check it against sources.
+
+---
+
+**Allan:** Yes, verify it.
+
+**Claude:** Checked everything against the VEC's candidate page, the Electoral Act 2002 (s 74), the VEC's 2022 audit of its draw software, and King and Leigh's 2009 study on ballot order. All the background was right. One sentence was too strong: the draw is public and the software is audited, so "can't check" became "can't reproduce or check a particular draw", because no seed is published. Rewrote `BallotDraw/ReadMe.md` with numbered sources, and linked the Act from the top-level readme. The cost concern is still unsourced. Not pushed.
+
+---
+
+**Allan:** My position on cost: there are 96 seats in total. This requires 96 VEC employees with 96 laptops to run the software at the same time. Instead, we could make a program that takes the set of candidates and draws a seed from a random source at a specific time (for example, block X on the Bitcoin blockchain). Anyone could then run the software (all the parties could run it), they would all get the same result, and the result would be provably fair. That's a cost reduction, because there'd be no need for a public draw in 96 places at the same time.
+
+**Claude:** Added the cost position and the proposal to `BallotDraw/ReadMe.md`. Wrote "96 draws" (88 districts plus 8 regions) rather than "96 seats", since there are 128 seats. Added open questions: the seed source (miners could in theory withhold Bitcoin blocks; NIST Beacon and drand are alternatives), timing under s 74(1), and whether s 74(1) already allows this method without a law change. Not pushed.
+
+---
+
+**Allan:** Make a nice list of random seed sources. Bitcoin is one choice, but having many choices is useful.
+
+**Claude:** Wrote `BallotDraw/SeedSources.md`, covering nine sources: Bitcoin, drand, NIST, Random UChile, Inmetro, Ethereum RANDAO, lottery results, commit-reveal by the parties, and a single public physical draw. Each has its strengths and weaknesses, with a summary table, notes on combining sources, and references. Linked it from the ballot draw readme. Not pushed.
+
+---
+
+**Allan:** There is a document of the VEC's audit of the software. Can you pull it into this repo as an item of history?
+
+**Claude:** Copied the 2022 BMM audit PDF, unchanged, into `BallotDraw/History/`. Added a readme giving its source, download date, size, SHA-256 fingerprint and a short summary, and noting that the document's copyright isn't covered by the repo's MIT licence. Linked it from the ballot draw readme. Not pushed.
+
+---
+
+**Allan:** The readme mentions Bitcoin. It's probably better to just reference the list of sources.
+
+**Claude:** Removed both Bitcoin mentions from `BallotDraw/ReadMe.md` (in the proposal steps and the open questions) and pointed them to `SeedSources.md` instead. Not pushed.
+
+---
+
+**Allan:** Can you make a code directory and pull out the C# code in the history file?
+
+**Claude:** Created `BallotDraw/Code/` and transcribed the C# from the audit's Appendix A into `Code/VEC_2022/BallotDrawHelper.cs`. Checked it matches the report word for word, with only the indentation tidied. Added a readme on where it came from, what it does, and why it matters (no seed, only part of the system). Linked it from the History readme. Not pushed.
+
+---
+
+**Allan:** Push this.
+
+**Claude:** Checked for personal details, then committed everything and pushed to GitHub `main`.

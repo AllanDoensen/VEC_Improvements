@@ -1,0 +1,34 @@
+# VEC Improvements
+
+Proposed improvements to the processes of the Victorian Electoral Commission (VEC) and to the legislation that governs Victorian elections.
+
+## Background
+
+These ideas come from my own experience working on the 2026 Victorian state election, and from discussions with many other people who have worked with the VEC. This project is a place to collect what we saw and turn it into practical, constructive proposals.
+
+## Goals
+
+- Record problems and gaps that came up in practice, with enough detail that each can be understood and checked.
+- Propose specific improvements, both to how the VEC runs elections and to the law it works under (mainly the [*Electoral Act 2002* (Vic)](https://www.legislation.vic.gov.au/in-force/acts/electoral-act-2002)).
+- Present the proposals clearly enough to share with the VEC, members of Parliament and anyone else who can act on them.
+
+## Scope
+
+- **Process:** how the VEC plans and runs elections, and how it works with the people involved in them.
+- **Legislation:** changes to Victorian electoral law that would support those improvements or fix problems found in practice.
+
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| `ReadMe.md` | This overview. |
+| `BallotDraw/` | The ballot draw that sets candidate order on ballot papers: why it isn't provably fair, what it costs, and better alternatives. |
+| `SI/` | Records kept by Claude, the AI assistant helping with this project. See `SI/ReadMe.md`. |
+
+## Status
+
+Early days. The proposals are still being gathered and written up.
+
+## Licence
+
+MIT. See `LICENSE`.

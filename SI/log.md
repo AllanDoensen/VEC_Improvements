@@ -13,3 +13,13 @@
 - Committed `SI/ReadMe.md`, `SI/log.md` and `SI/discussions.md` as `d13d23f` and pushed to `origin/main`.
 - Removed a mention of a personal file from `discussions.md` (repo is public).
 - Set git user.email to the GitHub noreply address, rewrote VM commits to use it, removed the personal-file line from history, and force-pushed.
+- Rule from Allan: push only when told, never automatically.
+- Wrote the top-level `ReadMe.md` describing the project.
+- Created `BallotDraw/` with a readme, and listed it in the top-level `ReadMe.md`.
+- Verified the ballot draw readme against sources; rewrote it with citations. Linked the Electoral Act from the top-level readme.
+- Added the cost position and the verifiable-draw proposal to `BallotDraw/ReadMe.md`.
+- Wrote `BallotDraw/SeedSources.md` (random seed sources compared).
+- Added the 2022 BMM audit PDF to `BallotDraw/History/` with a provenance readme.
+- Replaced Bitcoin mentions in `BallotDraw/ReadMe.md` with links to `SeedSources.md`.
+- Transcribed the VEC draw code from the audit into `BallotDraw/Code/VEC_2022/BallotDrawHelper.cs`, with a readme.
+- Committed and pushed the project readme, BallotDraw (readme, seed sources, History, Code) and SI logs.
