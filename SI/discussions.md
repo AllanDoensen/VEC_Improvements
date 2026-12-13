@@ -223,3 +223,39 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Push it.
 
 **Claude:** Made two commits, first the unchanged copy of the VEC code and then the seed change, so git shows the difference from the original. Pushed both to GitHub `main`.
+
+---
+
+**Allan:** Is C#'s `Random` always guaranteed to produce the same random sequence for any given seed? Is that documented as a hard rule in C#?
+
+**Claude:** No. Microsoft's documentation says the `System.Random` algorithm isn't guaranteed to stay the same across major .NET versions, so the same seed may give a different sequence. In practice seeded `Random` has kept its old algorithm for compatibility, but that's not a promise. The verifiable draw doesn't use `Random`: it uses SHA-256, a fixed published standard, so its results don't depend on the .NET version or the language.
+
+---
+
+**Allan:** Yes, add that note to the readme.
+
+**Claude:** Added a "Why not use C#'s built-in `System.Random`?" section to the VerifiableDraw readme, with Microsoft's documentation as the source. Not pushed.
+
+---
+
+**Allan:** The code uses SHA? I don't see that in the code yet.
+
+**Claude:** It's in the `SeededRandom` class further down `BallotDrawHelper.cs` (line 89, `SHA256.HashData`), not in `GenerateRandomPositions` itself. Offered to move `SeededRandom` into its own file.
+
+---
+
+**Allan:** So `SeededRandom` has SHA behind it?
+
+**Claude:** Yes. Explained how `SeededRandom` turns the seed into numbers with SHA-256.
+
+---
+
+**Allan:** And this function isn't going to be changed?
+
+**Claude:** SHA-256 itself won't change: it's a fixed standard, and every correct implementation must give the same output. Our own code around it could change, so the method used for an election must be fixed and published in advance, and old versions kept. Suggested adding test vectors (known seeds with expected results) to catch any accidental change.
+
+---
+
+**Allan:** No, just push it.
+
+**Claude:** Committed the readme note and log updates, and pushed to GitHub `main`. No test vectors added.
