@@ -5,7 +5,7 @@
 - Reviewed the repo: MIT LICENSE, empty `ReadMe.md` and `SI/ReadMe.md`, two commits.
 - Set git's global editor to vim (`git config --global core.editor vim`).
 - Added `export EDITOR=vim` and `export VISUAL=vim` to `~/.bashrc`.
-- Removed a stray `.wq` from the second commit message and force-pushed to `origin/main` (now `8e3198f`).
+- Removed a stray `.wq` from the second commit message and force-pushed to `origin/main` (now `8e3198f`, later rewritten as `56a177b`).
 - Spell and grammar check of user-written text on the VM: nothing wrong except shorthand in that commit message ("ci to c"), which the user chose to keep.
 - User reserved `SI/` for Claude's state and logs.
 - Started `SI/discussions.md`, a cleaned-up log of our conversations.
