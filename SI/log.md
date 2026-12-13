@@ -39,3 +39,7 @@
 - Committed and pushed the System.Random readme note and log updates.
 - Built `Data/Candidates/` (2018, 2022, 2026 candidate CSVs and build script); no contact details included.
 - Committed and pushed `Data/` and log updates.
+- Data/Candidates: added YAML output (main format), sorted candidates alphabetically, renamed position to ballot_position.
+- Data/Candidates YAML: no party field for candidates without a party (was null).
+- Data/Candidates: YAML is now draw input (no ballot_position); CSV keeps the actual ballot order as the record.
+- Committed and pushed the YAML candidate files and log updates.

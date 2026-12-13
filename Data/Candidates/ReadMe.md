@@ -1,26 +1,55 @@
 # Candidates
 
-Every candidate at the 2018, 2022 and 2026 Victorian state elections, by electorate, in ballot paper order, built from the VEC's published data.
+Every candidate at the 2018, 2022 and 2026 Victorian state elections, by electorate, built from the VEC's published data.
 
 ## Files
 
-| File | Candidates | Assembly (districts) | Council (regions) |
-| --- | --- | --- | --- |
-| `candidates_2018.csv` | 887 | 507 in 88 districts | 380 in 8 regions |
-| `candidates_2022.csv` | 1,196 | 742 in 88 districts | 454 in 8 regions |
-| `candidates_2026.csv` | 1,037 | 734 in 88 districts | 303 in 8 regions |
-| `build_candidates.py` | The script that builds the CSV files from the VEC's data. | | |
+There are two kinds of file for each year:
 
-## Columns
+- **YAML: input for a ballot draw.** The candidates for each seat, as they'd be known when nominations close, in a fixed alphabetical order. They don't include the ballot order, because that's what a draw produces.
+- **CSV: the historical record.** The same candidates, plus the ballot position each one actually got. This is useful for checking a new draw method, or for analysing past elections.
 
-| Column | Meaning |
+| Year | YAML (draw input) | CSV (record, with ballot order) | Candidates | Assembly (districts) | Council (regions) |
+| --- | --- | --- | --- | --- | --- |
+| 2018 | `candidates_2018.yaml` | `candidates_2018.csv` | 887 | 507 in 88 districts | 380 in 8 regions |
+| 2022 | `candidates_2022.yaml` | `candidates_2022.csv` | 1,196 | 742 in 88 districts | 454 in 8 regions |
+| 2026 | `candidates_2026.yaml` | `candidates_2026.csv` | 1,037 | 734 in 88 districts | 303 in 8 regions |
+
+`build_candidates.py` builds both from the VEC's data, so they always list the same candidates. Don't edit the data files by hand: change the script and rebuild.
+
+In both, seats are in alphabetical order, and **candidates are in alphabetical order within each seat** (ignoring case and accents). For a draw input, a fixed order like this matters: a draw program numbers the candidates in the order it reads them, so everyone must start from the same list to get the same result.
+
+## YAML structure
+
+```yaml
+year: 2022
+source: "VEC 2022 results pages, ..."
+assembly:                          # Legislative Assembly (lower house)
+  "Albert Park District":
+    candidates:
+      - name: "ANTUNOVIC, Elizabeth"
+        party: "Freedom Party of Victoria"
+      - name: "DRAGWIDGE, Georgie"   # independent: no party field
+council:                           # Legislative Council (upper house)
+  "Eastern Victoria Region":
+    candidates:
+      ...
+```
+
+| Field | Meaning |
 | --- | --- |
 | `year` | Election year. |
-| `house` | `Assembly` (Legislative Assembly, lower house) or `Council` (Legislative Council, upper house). |
-| `electorate` | District or region name, as the VEC writes it, for example `Albert Park District` or `Eastern Victoria Region`. |
-| `position` | The candidate's place in the VEC's list for that electorate, starting at 1. This is the ballot paper order: see "How reliable is the order?" below. |
-| `candidate` | Name as the VEC writes it: `SURNAME, Given names`. |
-| `party` | Party as the VEC's source writes it. Blank for independents and candidates with no party. |
+| `source` | Where the data came from. |
+| `assembly`, `council` | The two houses. Each maps electorate names (as the VEC writes them, e.g. `Albert Park District`) to that seat's details. |
+| `note` | Present only where something about a seat needs explaining (Narracan, 2022). |
+| `name` | Name as the VEC writes it: `SURNAME, Given names`. |
+| `party` | Party as the VEC's source writes it. Left out for independents and candidates with no party. |
+
+Every text value is in double quotes, so YAML can't misread a value such as `NO` as anything but text.
+
+## CSV columns
+
+`year`, `house` (`Assembly` or `Council`), `electorate`, `candidate`, `party` (blank for no party), and `ballot_position`: the place on the ballot paper the candidate actually got, 1 = top. See "How reliable is the order?" below.
 
 ## Sources
 
@@ -45,7 +74,7 @@ The 2026 spreadsheet also lists each candidate's contact person, with phone numb
 - **Narracan, 2022.** The 2022 election in Narracan District failed after a candidate died, and a supplementary election was held on 28 January 2023. The 2022 file has the candidates from that supplementary election. That's why its Assembly count (742) differs from the 740 the VEC reports for the November 2022 election.
 ## Rebuilding the files
 
-The script downloads the VEC's pages and files and rebuilds the three CSVs. It checks that the 2022 order matches the VEC's ballot order, and that each 2026 seat has the number of candidates the VEC's file states.
+The script downloads the VEC's pages and files and rebuilds the YAML and CSV files. It checks that the 2022 order matches the VEC's ballot order, and that each 2026 seat has the number of candidates the VEC's file states.
 
 ```bash
 python3 -m venv ~/vec-venv

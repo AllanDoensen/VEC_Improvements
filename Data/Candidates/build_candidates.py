@@ -9,6 +9,7 @@ outside this repository: the VEC's 2026 candidate file includes contact
 details (phone numbers, email addresses), which must not be committed.
 This script reads only the electorate, candidate name and party from it.
 
+Writes candidates_YEAR.yaml and candidates_YEAR.csv for each year.
 Needs the Python packages xlrd and openpyxl. See ReadMe.md.
 """
 
@@ -17,7 +18,9 @@ import html
 import os
 import re
 import sys
+import json
 import time
+import unicodedata
 import urllib.request
 from html.parser import HTMLParser
 
@@ -31,7 +34,22 @@ FILE_2022_DISTRICTS = VEC + "/-/media/c4665365795d431e811d0ce818e373d4.xlsx"
 FILE_2026_CANDIDATES = VEC + "/-/media/f487c2abe7274ed4b5bb60daa2b001ad.xls"
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIELDS = ["year", "house", "electorate", "position", "candidate", "party"]
+FIELDS = ["year", "house", "electorate", "candidate", "party", "ballot_position"]
+
+SOURCES = {
+    2018: "VEC archived 2018 results pages, one per district and region "
+          "(first preference tables)",
+    2022: "VEC 2022 results pages, one per district and region "
+          "(first preference tables); order checked against the VEC's 2022 "
+          "district results spreadsheet",
+    2026: "VEC candidate information spreadsheet, 9 November 2026, 7:58 pm "
+          "(after the ballot draw)",
+}
+NOTES = {
+    2022: {"Narracan District":
+           "The 2022 election failed after a candidate died. These are the "
+           "candidates at the supplementary election on 28 January 2023."},
+}
 
 
 # ---------------------------------------------------------------- download
@@ -222,6 +240,46 @@ def year_2026(cache):
 
 # ------------------------------------------------------------------ main
 
+def sort_key(row):
+    """Alphabetical by name, ignoring case and accents: "McLEAN" sorts as
+    "mclean", and "DOLEJŠÍ" as "dolejsi"."""
+    name = unicodedata.normalize("NFKD", row[4])
+    return "".join(c for c in name if not unicodedata.combining(c)).lower()
+
+
+def q(value):
+    """A YAML string in double quotes. JSON's string format is valid YAML,
+    and quoting every string stops YAML reading values like "NO" or "1e3"
+    as anything but text."""
+    return json.dumps(value, ensure_ascii=False)
+
+
+def write_yaml(path, year, rows):
+    lines = [
+        f"# Candidates at the {year} Victorian state election.",
+        "# Input for a ballot draw: within each seat, candidates are in",
+        "# alphabetical order. The actual ballot order is in the CSV file.",
+        "# party is left out for independents and candidates with no party.",
+        "# Built by build_candidates.py: edit that, not this file.",
+        f"year: {year}",
+        f"source: {q(SOURCES[year])}",
+    ]
+    for house, key in (("Assembly", "assembly"), ("Council", "council")):
+        lines.append(f"{key}:")
+        for seat in sorted({r[2] for r in rows if r[1] == house}):
+            lines.append(f"  {q(seat)}:")
+            note = NOTES.get(year, {}).get(seat)
+            if note:
+                lines.append(f"    note: {q(note)}")
+            lines.append("    candidates:")
+            for r in sorted((r for r in rows if r[2] == seat), key=sort_key):
+                lines.append(f"      - name: {q(r[4])}")
+                if r[5]:  # no party field for independents
+                    lines.append(f"        party: {q(r[5])}")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -230,15 +288,19 @@ def main():
         sys.exit("Use a cache directory outside this repository.")
     for year, build in ((2018, year_2018), (2022, year_2022), (2026, year_2026)):
         rows = build(cache)
-        out = os.path.join(OUT_DIR, f"candidates_{year}.csv")
-        with open(out, "w", newline="", encoding="utf-8") as f:
+        write_yaml(os.path.join(OUT_DIR, f"candidates_{year}.yaml"), year, rows)
+        # The CSV has the same candidates in the same order, plus the
+        # actual ballot position: a record of what happened.
+        rows.sort(key=lambda r: (r[1], r[2], sort_key(r)))
+        with open(os.path.join(OUT_DIR, f"candidates_{year}.csv"), "w",
+                  newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(FIELDS)
-            w.writerows(rows)
+            w.writerows([r[0], r[1], r[2], r[4], r[5], r[3]] for r in rows)
         seats = {r[2] for r in rows}
         print(f"{year}: {len(rows)} candidates in "
               f"{sum(s.endswith('District') for s in seats)} districts and "
-              f"{sum(s.endswith('Region') for s in seats)} regions -> {out}")
+              f"{sum(s.endswith('Region') for s in seats)} regions")
 
 
 if __name__ == "__main__":

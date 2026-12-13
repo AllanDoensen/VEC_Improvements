@@ -271,3 +271,33 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Awesome. Push it.
 
 **Claude:** Checked for contact details and personal information, then committed the candidate data and pushed to GitHub `main`.
+
+---
+
+**Allan:** I generally use a more structured file for human-readable data of this type. Any suggestions for a structure other than CSV?
+
+**Claude:** Recommended YAML, nested as election, house, electorate, candidates in ballot order, with an example. Mentioned JSON and TOML as alternatives, and the option to generate both YAML and CSV from the same script.
+
+---
+
+**Allan:** Yes, I've used YAML in the past, so let's go with that. Also, the candidates should be ordered alphabetically in each seat.
+
+**Claude:** The build script now writes `candidates_YEAR.yaml` (election, house, seat, candidates) as the main format, and still writes the CSVs from the same data. Candidates are sorted alphabetically within each seat, ignoring case and accents, with ballot order kept in a `ballot_position` field. All strings are quoted to avoid YAML misreadings, and the Narracan 2022 note is included in the file. Checked with a YAML parser that each file matches its CSV exactly and has complete ballot positions. Updated the readme. Not pushed.
+
+---
+
+**Allan:** If the party is blank, don't put null. Leave it blank, or optionally leave the field out.
+
+**Claude:** Left the `party` field out for candidates with no party (111 in 2018, 131 in 2022, 112 in 2026). Rebuilt, re-checked that YAML matches CSV, and updated the file header comment and readme. Not pushed.
+
+---
+
+**Allan:** I guess I'm creating an input file to feed into the ballot draw. So why ballot position? Even though it's known now, it doesn't belong in an input file.
+
+**Claude:** Agreed. Removed `ballot_position` from the YAML files, which are now the draw input (candidates in a fixed alphabetical order). Kept the actual ballot positions in the CSVs as the historical record, and documented the two roles in the readme. Not pushed.
+
+---
+
+**Allan:** Push it.
+
+**Claude:** Checked for contact details and personal information, then committed the YAML draw inputs and pushed to GitHub `main`.
