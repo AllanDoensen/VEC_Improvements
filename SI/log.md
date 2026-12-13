@@ -31,3 +31,7 @@
 - Added a runnable .NET project for the VEC code in `BallotDraw/Code/VEC_2022/` (counts 3 to 15).
 - Added `BallotDraw/Code/VEC_2022/ReadMe.md`; reduced `Code/ReadMe.md` to an index.
 - Committed and pushed the VEC_2022 project, readmes and log updates.
+- Created `BallotDraw/Code/VerifiableDraw/` with a readme.
+- Copied the VEC_2022 code into `BallotDraw/Code/VerifiableDraw/` as a starting point.
+- VerifiableDraw: `GenerateRandomPositions` now takes a seed (SHA-256 counter stream, rejection sampling). Tested and documented.
+- Committed VerifiableDraw as two commits (unchanged VEC copy, then seed change) and pushed.

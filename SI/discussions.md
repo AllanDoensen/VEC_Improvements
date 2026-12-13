@@ -199,3 +199,27 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Push it.
 
 **Claude:** Committed the VEC_2022 project and readmes, and pushed to GitHub `main`.
+
+---
+
+**Allan:** Make a new code directory for the verifiable draw.
+
+**Claude:** Created `BallotDraw/Code/VerifiableDraw/` with a readme stating its purpose, status and what the program must do. Listed it in `Code/ReadMe.md`. Not pushed.
+
+---
+
+**Allan:** Can you duplicate the code from VEC_2022? I would like to use it as a base and make changes to it step by step.
+
+**Claude:** Copied `BallotDrawHelper.cs`, `Program.cs` and `.gitignore` into `VerifiableDraw/` unchanged, with the project file renamed to `VerifiableDraw.csproj`. Confirmed it builds and runs. Updated the readmes with status, usage, files and copyright. Not pushed.
+
+---
+
+**Allan:** First, let's modify `GenerateRandomPositions()` to take a count and a seed.
+
+**Claude:** Changed it to `GenerateRandomPositions(int count, byte[] seed)`. Random numbers now come from SHA-256(seed + counter), with rejection sampling to avoid bias, and the shuffle is unchanged. `Program.cs` takes the seed text as an argument (default "example seed"). Tested: the same seed gives the same output, and a different seed gives a different one. An independent Python version matched exactly, and 60,000 seeds gave an even spread of orders. Documented the method in the readme. Not pushed.
+
+---
+
+**Allan:** Push it.
+
+**Claude:** Made two commits, first the unchanged copy of the VEC code and then the seed change, so git shows the difference from the original. Pushed both to GitHub `main`.
