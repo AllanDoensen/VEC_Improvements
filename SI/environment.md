@@ -13,7 +13,8 @@ The machine this work was done on, recorded so results can be reproduced. When a
 | pdftotext, pdfinfo (Poppler) | 24.02.0 |
 | sha256sum (GNU coreutils) | 9.4 |
 | .NET SDK | 10.0.116 (runtime 10.0.16), from Ubuntu's `dotnet-sdk-10.0` package via `Setup/install-dotnet.sh` |
-| Python packages (in a separate virtual environment) | xlrd 2.0.2, openpyxl 3.1.5 |
+| Python packages (in a separate virtual environment) | xlrd 2.0.2, openpyxl 3.1.5, PyYAML (for checking) |
+| NuGet package | YamlDotNet 18.1.1 (used by `VerifiableDraw`) |
 | LibreOffice | installed, not used |
 | Vim | 9.1 |
 | Claude Code | 2.1.346, model Claude Opus 5.5 (`claude-opus-5-5`) |

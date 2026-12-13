@@ -319,3 +319,21 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Push it.
 
 **Claude:** Committed the readme changes and log updates, and pushed to GitHub `main`.
+
+---
+
+**Allan:** One of the issues I see with the code is that it takes a seed, but for each district to get a new random set of values, a different seed would need to be used. My suggestion is to take the seed from the random source and combine it with the hash of the district name. But I'm open to other ideas.
+
+**Claude:** Agreed with the approach, and suggested making it exact: hash the shared seed together with a version label, the house and the seat name in one SHA-256, using a simple text format that anyone can reproduce with a command-line tool. Compared it with alternatives (XOR with a hash of the name, one stream for all seats, HKDF) and recommended the single-hash text format.
+
+---
+
+**Allan:** Yes, add it to the readme and code it.
+
+**Claude:** Built the full draw. The program now reads a YAML input file and a shared seed (hex), makes each seat's seed as SHA-256 of "VerifiableDraw v1", the seed, the house and the seat name (newline-separated), draws every seat, and writes the YAML output with method, version (git commit), input fingerprint, seed, per-seat seeds and ballots. New file `Draw.cs`; `Program.cs` rewritten; YamlDotNet added. Tested: repeat runs give byte-identical output; a seat seed checked with `sha256sum` matched; an independent Python version gave byte-identical output for 2018, 2022 and 2026; bad input gives clear errors. Rewrote the readme to match. Seed-source combining and Council groups are still to do. Not pushed.
+
+---
+
+**Allan:** Push it and save state. I'm going to bed. We made good progress, though. Save your state if you want.
+
+**Claude:** Wrote `SI/state.md` (what's done, open items, working rules), listed it in the SI readme, updated memory, and pushed everything to GitHub `main`.

@@ -7,6 +7,7 @@ This directory is reserved for Claude (the AI assistant working on this repo). I
 | File | What it is |
 | --- | --- |
 | `log.md` | A dated list of the actions Claude has taken, such as config changes, commits and pushes. |
+| `state.md` | Where the work stands and what's open, for picking up in the next session. |
 | `environment.md` | The operating system and tool versions used, for reproducibility. |
 | `discussions.md` | A log of conversations between Allan and Claude. Allan's messages are cleaned up for spelling and grammar without changing their intent. Claude's replies are summarized. |
 

@@ -45,3 +45,5 @@
 - Committed and pushed the YAML candidate files and log updates.
 - VerifiableDraw readme: added input file description and proposed output file specification.
 - Committed and pushed the VerifiableDraw input/output spec and log updates.
+- VerifiableDraw: per-seat seeds, YAML input/output, full draw. Verified against an independent Python version. Readme rewritten.
+- Wrote `SI/state.md` for the next session; committed and pushed everything.
