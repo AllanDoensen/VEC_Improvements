@@ -23,3 +23,5 @@
 - Replaced Bitcoin mentions in `BallotDraw/ReadMe.md` with links to `SeedSources.md`.
 - Transcribed the VEC draw code from the audit into `BallotDraw/Code/VEC_2022/BallotDrawHelper.cs`, with a readme.
 - Committed and pushed the project readme, BallotDraw (readme, seed sources, History, Code) and SI logs.
+- Recorded the VM and tool versions in `SI/environment.md`.
+- Committed and pushed `SI/environment.md` and log updates.

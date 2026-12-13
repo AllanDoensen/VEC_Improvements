@@ -145,3 +145,15 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Push this.
 
 **Claude:** Checked for personal details, then committed everything and pushed to GitHub `main`.
+
+---
+
+**Allan:** This is an Ubuntu VM. Can you log the version for reproducibility?
+
+**Claude:** Created `SI/environment.md`, recording Ubuntu 24.04.5 LTS, the kernel, and the versions of the tools used so far (Git, Python, Poppler, coreutils, Vim, Claude Code), with what each was used for. Added it to the SI readme. Not pushed.
+
+---
+
+**Allan:** Awesome. Push it.
+
+**Claude:** Committed the environment record and log updates, and pushed to GitHub `main`.
