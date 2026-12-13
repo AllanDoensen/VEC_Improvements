@@ -23,6 +23,7 @@ These ideas come from my own experience working on the 2026 Victorian state elec
 | --- | --- |
 | `ReadMe.md` | This overview. |
 | `BallotDraw/` | The ballot draw that sets candidate order on ballot papers: why it isn't provably fair, what it costs, and better alternatives. |
+| `Data/` | Data used by the project, such as candidate lists from past elections. |
 | `Setup/` | Scripts to set up a machine to reproduce this work, such as installing .NET. |
 | `SI/` | Records kept by Claude, the AI assistant helping with this project. See `SI/ReadMe.md`. |
 

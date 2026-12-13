@@ -37,3 +37,5 @@
 - Committed VerifiableDraw as two commits (unchanged VEC copy, then seed change) and pushed.
 - Added a "why not System.Random" note to the VerifiableDraw readme.
 - Committed and pushed the System.Random readme note and log updates.
+- Built `Data/Candidates/` (2018, 2022, 2026 candidate CSVs and build script); no contact details included.
+- Committed and pushed `Data/` and log updates.

@@ -259,3 +259,15 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** No, just push it.
 
 **Claude:** Committed the readme note and log updates, and pushed to GitHub `main`. No test vectors added.
+
+---
+
+**Allan:** The VEC has published the list of candidates for the last several elections on its website. Can you pull that information down and organise it in some form of data directory? The years 2018, 2022 and 2026 would be good. Include seat name, candidate name, and party if possible.
+
+**Claude:** Created `Data/Candidates/` with one CSV per year (year, house, electorate, position, candidate, party) and a script, `build_candidates.py`, that rebuilds them from the VEC's pages and files. Sources: 2018 and 2022 results pages, and the 2026 candidate spreadsheet. The 2026 file also holds contact people's phone numbers and emails; none of that was kept. Totals match the VEC: 887 (2018), 1,037 (2026); 2022 has 1,196, including the Narracan supplementary election. The order is ballot order: confirmed for 2022 districts against the VEC's "Ballot order" column, and for a sample of 2026 districts. Documented everything in readmes. Not pushed.
+
+---
+
+**Allan:** Awesome. Push it.
+
+**Claude:** Checked for contact details and personal information, then committed the candidate data and pushed to GitHub `main`.

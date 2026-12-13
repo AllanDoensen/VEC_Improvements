@@ -1,0 +1,888 @@
+year,house,electorate,position,candidate,party
+2018,Assembly,Albert Park District,1,"RAMSAY, Tamasin",ANIMAL JUSTICE PARTY
+2018,Assembly,Albert Park District,2,"BOND, Andrew",LIBERAL
+2018,Assembly,Albert Park District,3,"BARTLE, Jarryd",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Albert Park District,4,"ARMSTRONG, Steven",SUSTAINABLE AUSTRALIA
+2018,Assembly,Albert Park District,5,"TOSCANO, Joseph",
+2018,Assembly,Albert Park District,6,"SIMIC, Ogy",AUSTRALIAN GREENS
+2018,Assembly,Albert Park District,7,"FOLEY, Martin",AUSTRALIAN LABOR PARTY
+2018,Assembly,Altona District,1,"MARTINU, Christian",LIBERAL
+2018,Assembly,Altona District,2,"HOOPER, Tony",
+2018,Assembly,Altona District,3,"AYLWARD, Maria",
+2018,Assembly,Altona District,4,"BYRNE, Emma-Jane",AUSTRALIAN GREENS
+2018,Assembly,Altona District,5,"HENNESSY, Jill",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bass District,1,"PAYNTER, Brian",LIBERAL
+2018,Assembly,Bass District,2,"LE SERVE, Clare",
+2018,Assembly,Bass District,3,"CRUGNALE, Jordan",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bass District,4,"McPHEE, Ross",LABOUR DLP
+2018,Assembly,Bass District,5,"BAUER, Ron",
+2018,Assembly,Bass District,6,"LEMPRIERE, Kate",
+2018,Assembly,Bass District,7,"RIPA, Frank","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Assembly,Bass District,8,"ARNAULT, David",AUSTRALIAN GREENS
+2018,Assembly,Bayswater District,1,"VICTORIA, Heidi",LIBERAL
+2018,Assembly,Bayswater District,2,"TAYLOR, Jackson",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bayswater District,3,"COOKSON, Asher",AUSTRALIAN GREENS
+2018,Assembly,Bayswater District,4,"SCHRAM, Nathan",ANIMAL JUSTICE PARTY
+2018,Assembly,Bellarine District,1,"ADAMS, Naomi",ANIMAL JUSTICE PARTY
+2018,Assembly,Bellarine District,2,"NEVILLE, Lisa",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bellarine District,3,"SEMMENS, Rachel",AUSTRALIAN GREENS
+2018,Assembly,Bellarine District,4,"McKITERICK, Brian",LIBERAL
+2018,Assembly,Bellarine District,5,"KRIZ, Jackie",VICTORIAN SOCIALISTS
+2018,Assembly,Benambra District,1,"HAWKINS, Jacqui",
+2018,Assembly,Benambra District,2,"TAIT, Mark",AUSTRALIAN LABOR PARTY
+2018,Assembly,Benambra District,3,"TILLEY, Bill",LIBERAL
+2018,Assembly,Benambra District,4,"O'CONNOR, Jenny",
+2018,Assembly,Benambra District,5,"KNIGHT, Josh","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Assembly,Benambra District,6,"BARDSLEY, John",AUSTRALIAN GREENS
+2018,Assembly,Bendigo East District,1,"BELARDINELLI, Michael",
+2018,Assembly,Bendigo East District,2,"ELLIS, Ian",LIBERAL
+2018,Assembly,Bendigo East District,3,"LEACH, Helen",LABOUR DLP
+2018,Assembly,Bendigo East District,4,"ALLAN, Jacinta",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bendigo East District,5,"THOMSON, Nakita",AUSTRALIAN GREENS
+2018,Assembly,Bendigo East District,6,"BROAD, Gaelle",THE NATIONALS
+2018,Assembly,Bendigo West District,1,"NUSKE, Marilyn",ANIMAL JUSTICE PARTY
+2018,Assembly,Bendigo West District,2,"FINN, Kevin",LIBERAL
+2018,Assembly,Bendigo West District,3,"EDWARDS, Maree",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bendigo West District,4,"WHELAN, Laurie",AUSTRALIAN GREENS
+2018,Assembly,Bentleigh District,1,"LOBO, Oscar",
+2018,Assembly,Bentleigh District,2,"JUDAH, Asher",LIBERAL
+2018,Assembly,Bentleigh District,3,"STAIKOS, Nick",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bentleigh District,4,"DEKIERE, Sarah",AUSTRALIAN GREENS
+2018,Assembly,Bentleigh District,5,"STOTT, Dave",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Bentleigh District,6,"VERZIJL, Hans",SUSTAINABLE AUSTRALIA
+2018,Assembly,Bentleigh District,7,"CHELLAPPAH, Naren",ANIMAL JUSTICE PARTY
+2018,Assembly,Bentleigh District,8,"FRASER, Fi",LABOUR DLP
+2018,Assembly,Bentleigh District,9,"SULLIVAN, Ellie Jean",DERRYN HINCH'S JUSTICE PARTY
+2018,Assembly,Bentleigh District,10,"MAVROYENI, George",
+2018,Assembly,Box Hill District,1,"CLARK, Robert",LIBERAL
+2018,Assembly,Box Hill District,2,"HAMER, Paul",AUSTRALIAN LABOR PARTY
+2018,Assembly,Box Hill District,3,"SUN, Sophia",AUSTRALIAN GREENS
+2018,Assembly,Brighton District,1,"TAYLOR, Cathy",ANIMAL JUSTICE PARTY
+2018,Assembly,Brighton District,2,"MARTIN, Declan",AUSTRALIAN LABOR PARTY
+2018,Assembly,Brighton District,3,"NEWBURY, James",LIBERAL
+2018,Assembly,Brighton District,4,"CASLEY, John Tiger",
+2018,Assembly,Brighton District,5,"COPSEY, Katherine",AUSTRALIAN GREENS
+2018,Assembly,Brighton District,6,"PRIDHAM, Alison",SUSTAINABLE AUSTRALIA
+2018,Assembly,Broadmeadows District,1,"MCGUIRE, Frank",AUSTRALIAN LABOR PARTY
+2018,Assembly,Broadmeadows District,2,"SMALL, Jerome",VICTORIAN SOCIALISTS
+2018,Assembly,Broadmeadows District,3,"TATE, Sheriden",AUSTRALIAN GREENS
+2018,Assembly,Broadmeadows District,4,"DOW, Jenny",LIBERAL
+2018,Assembly,Brunswick District,1,"GEORGIOU, George",
+2018,Assembly,Brunswick District,2,"DEVENY, Catherine",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Brunswick District,3,"COLLINS, Noel",LIBERAL DEMOCRATS
+2018,Assembly,Brunswick District,4,"O'CONNOR, Cindy",AUSTRALIAN LABOR PARTY
+2018,Assembly,Brunswick District,5,"SOURASIS, Kerry",
+2018,Assembly,Brunswick District,6,"WOJTONIS, Adam",LIBERAL
+2018,Assembly,Brunswick District,7,"READ, Tim",AUSTRALIAN GREENS
+2018,Assembly,Brunswick District,8,"ANDERSON, Christopher",
+2018,Assembly,Brunswick District,9,"MILES, Christopher",ANIMAL JUSTICE PARTY
+2018,Assembly,Bulleen District,1,"KEARNEY, Chris",AUSTRALIAN GREENS
+2018,Assembly,Bulleen District,2,"GUY, Matthew",LIBERAL
+2018,Assembly,Bulleen District,3,"MACKENZIE, Fiona",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bundoora District,1,"STANYON, Clement",AUSTRALIAN GREENS
+2018,Assembly,Bundoora District,2,"MULHOLLAND, Jenny",LIBERAL
+2018,Assembly,Bundoora District,3,"BROOKS, Colin",AUSTRALIAN LABOR PARTY
+2018,Assembly,Bundoora District,4,"BAKER, Bryce",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Bundoora District,5,"ANDREWARTHA, Jacob",VICTORIAN SOCIALISTS
+2018,Assembly,Bundoora District,6,"WHITFIELD, Rodney",ANIMAL JUSTICE PARTY
+2018,Assembly,Buninyong District,1,"SETTLE, Michaela",AUSTRALIAN LABOR PARTY
+2018,Assembly,Buninyong District,2,"ZIBELL, Linda",AUSTRALIAN GREENS
+2018,Assembly,Buninyong District,3,"KILMARTIN, Andrew",LIBERAL
+2018,Assembly,Buninyong District,4,"WATTERS, Lindsay",
+2018,Assembly,Buninyong District,5,"McKENDRICK, Jane",VICTORIAN SOCIALISTS
+2018,Assembly,Buninyong District,6,"COLBERT, Dianne",
+2018,Assembly,Buninyong District,7,"MORRISON, Wendy",ANIMAL JUSTICE PARTY
+2018,Assembly,Buninyong District,8,"ECKEL, Brendan",
+2018,Assembly,Burwood District,1,"WILLIAMS, Andrew",SUSTAINABLE AUSTRALIA
+2018,Assembly,Burwood District,2,"FOWLES, Will",AUSTRALIAN LABOR PARTY
+2018,Assembly,Burwood District,3,"BEATTIE, Amanda",ANIMAL JUSTICE PARTY
+2018,Assembly,Burwood District,4,"ROSS, Graham",AUSTRALIAN GREENS
+2018,Assembly,Burwood District,5,"WATT, Graham",LIBERAL
+2018,Assembly,Carrum District,1,"YADAV, Santosh Kumar",TRANSPORT MATTERS
+2018,Assembly,Carrum District,2,"BAUER, Donna",LIBERAL
+2018,Assembly,Carrum District,3,"PHILPOTT-SMART, Simone",DERRYN HINCH'S JUSTICE PARTY
+2018,Assembly,Carrum District,4,"THOMPSON, Braeden",AUSTRALIAN GREENS
+2018,Assembly,Carrum District,5,"TELLESSON, Michael",
+2018,Assembly,Carrum District,6,"KILKENNY, Sonya",AUSTRALIAN LABOR PARTY
+2018,Assembly,Carrum District,7,"BOWDEN, Jennifer",LABOUR DLP
+2018,Assembly,Caulfield District,1,"SOUTHWICK, David",LIBERAL
+2018,Assembly,Caulfield District,2,"GRASSO, Sorina",AUSTRALIAN LABOR PARTY
+2018,Assembly,Caulfield District,3,"EVANS, Troy",ANIMAL JUSTICE PARTY
+2018,Assembly,Caulfield District,4,"BAVATI, Aviya",SUSTAINABLE AUSTRALIA
+2018,Assembly,Caulfield District,5,"MATHEW, Dinesh",AUSTRALIAN GREENS
+2018,Assembly,Clarinda District,1,"ZHUANG, Zhi Gang",TRANSPORT MATTERS
+2018,Assembly,Clarinda District,2,"FERGEUS, Josh",AUSTRALIAN GREENS
+2018,Assembly,Clarinda District,3,"BEVINAKOPPA, Gandhi",LIBERAL
+2018,Assembly,Clarinda District,4,"GARDNER, Michael James",
+2018,Assembly,Clarinda District,5,"TAK, Meng Heang",AUSTRALIAN LABOR PARTY
+2018,Assembly,Cranbourne District,1,"JAKOBI, Susan",
+2018,Assembly,Cranbourne District,2,"FOSBERRY, Norman",
+2018,Assembly,Cranbourne District,3,"RICHARDS, Pauline",AUSTRALIAN LABOR PARTY
+2018,Assembly,Cranbourne District,4,"SINGH, Tarlochan",TRANSPORT MATTERS
+2018,Assembly,Cranbourne District,5,"SOULTANIDIS, Jason",DERRYN HINCH'S JUSTICE PARTY
+2018,Assembly,Cranbourne District,6,"SOK, Edward",LABOUR DLP
+2018,Assembly,Cranbourne District,7,"RAGUPATHY, Ravi",
+2018,Assembly,Cranbourne District,8,"HERMANS, Ann-Marie",LIBERAL
+2018,Assembly,Cranbourne District,9,"TILTON, Jake",AUSTRALIAN GREENS
+2018,Assembly,Croydon District,1,"CUSACK, Josh",AUSTRALIAN LABOR PARTY
+2018,Assembly,Croydon District,2,"HODGETT, David",LIBERAL
+2018,Assembly,Croydon District,3,"COSTANTINO, Vinita",ANIMAL JUSTICE PARTY
+2018,Assembly,Croydon District,4,"O'FLYNN, Caleb",AUSTRALIAN GREENS
+2018,Assembly,Dandenong District,1,"WILLIAMS, Gabrielle",AUSTRALIAN LABOR PARTY
+2018,Assembly,Dandenong District,2,"GARAD, Rhonda",AUSTRALIAN GREENS
+2018,Assembly,Dandenong District,3,"PERERA, Virosh",LIBERAL
+2018,Assembly,Dandenong District,4,"AHMED, Afroz",TRANSPORT MATTERS
+2018,Council,Eastern Metropolitan Region,1,"FORD, Brenton",LIBERAL DEMOCRATS
+2018,Council,Eastern Metropolitan Region,2,"FERNANDES, Marcos",LIBERAL DEMOCRATS
+2018,Council,Eastern Metropolitan Region,3,"BIVIECA AQUINO, Indhira",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Eastern Metropolitan Region,4,"WILDING, Royston",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Eastern Metropolitan Region,5,"ERIKOZU, Mel",AUSTRALIAN COUNTRY PARTY
+2018,Council,Eastern Metropolitan Region,6,"PROUD, Russel",AUSTRALIAN COUNTRY PARTY
+2018,Council,Eastern Metropolitan Region,7,"RUNDLE, Norrian",VICTORIAN SOCIALISTS
+2018,Council,Eastern Metropolitan Region,8,"WARD, Liam",VICTORIAN SOCIALISTS
+2018,Council,Eastern Metropolitan Region,9,"BARTON, Rodney Brian",TRANSPORT MATTERS
+2018,Council,Eastern Metropolitan Region,10,"PETERS, Toni Frances",TRANSPORT MATTERS
+2018,Council,Eastern Metropolitan Region,11,"WOOLDRIDGE, Mary",LIBERAL
+2018,Council,Eastern Metropolitan Region,12,"ATKINSON, Bruce",LIBERAL
+2018,Council,Eastern Metropolitan Region,13,"CICCHIELLO, Emanuele",LIBERAL
+2018,Council,Eastern Metropolitan Region,14,"ROY, Grace",LIBERAL
+2018,Council,Eastern Metropolitan Region,15,"HEGDE, Shilpa",LIBERAL
+2018,Council,Eastern Metropolitan Region,16,"LEANE, Shaun",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Metropolitan Region,17,"TERPSTRA, Sonja",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Metropolitan Region,18,"GADANI, Nildhara",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Metropolitan Region,19,ABHIMANYU KUMAR,AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Metropolitan Region,20,"TERZIC, Barry",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Metropolitan Region,21,"ORCHARD, Jeremy",LABOUR DLP
+2018,Council,Eastern Metropolitan Region,22,"CRONSHAW, Benjamin",LABOUR DLP
+2018,Council,Eastern Metropolitan Region,23,"LAVIN, Rosemary",ANIMAL JUSTICE PARTY
+2018,Council,Eastern Metropolitan Region,24,"WEYMOUTH, Theresa",ANIMAL JUSTICE PARTY
+2018,Council,Eastern Metropolitan Region,25,"DE RANGO, Linda",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Eastern Metropolitan Region,26,"LAVELL, Kathryn",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Eastern Metropolitan Region,27,"RUYTER, Monique","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Eastern Metropolitan Region,28,"POULTON, Grant","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Eastern Metropolitan Region,29,"RYAN, Dermot E.",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Eastern Metropolitan Region,30,"NIPE, Tara A.",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Eastern Metropolitan Region,31,"SALOUMI, Lynnette",SUSTAINABLE AUSTRALIA
+2018,Council,Eastern Metropolitan Region,32,"WILKINS, Perrin",SUSTAINABLE AUSTRALIA
+2018,Council,Eastern Metropolitan Region,33,"LARSON, Bryce",AUSSIE BATTLER PARTY
+2018,Council,Eastern Metropolitan Region,34,"STERRY, Clyde",AUSSIE BATTLER PARTY
+2018,Council,Eastern Metropolitan Region,35,"Van LUENEN, Shelley",HUDSON 4 NV
+2018,Council,Eastern Metropolitan Region,36,"BAILEY, Deidre",HUDSON 4 NV
+2018,Council,Eastern Metropolitan Region,37,"LEITCH, Douglas",FIONA PATTEN'S REASON PARTY
+2018,Council,Eastern Metropolitan Region,38,"LYNCH, Glenn",FIONA PATTEN'S REASON PARTY
+2018,Council,Eastern Metropolitan Region,39,"DUNN, Samantha",AUSTRALIAN GREENS
+2018,Council,Eastern Metropolitan Region,40,"HARRIS, Helen",AUSTRALIAN GREENS
+2018,Council,Eastern Metropolitan Region,41,"SHNOOKAL, Liezl",AUSTRALIAN GREENS
+2018,Council,Eastern Metropolitan Region,42,"EDWARDS, Monique",AUSTRALIAN GREENS
+2018,Council,Eastern Metropolitan Region,43,"TYMMS, Daniela",AUSTRALIAN GREENS
+2018,Council,Eastern Metropolitan Region,44,"HICKS, Andrew",HEALTH AUSTRALIA PARTY
+2018,Council,Eastern Metropolitan Region,45,"BRODIE, Gabrielle",HEALTH AUSTRALIA PARTY
+2018,Council,Eastern Victoria Region,1,"FOLLONI, Leah",ANIMAL JUSTICE PARTY
+2018,Council,Eastern Victoria Region,2,"McADAM, Jennifer",ANIMAL JUSTICE PARTY
+2018,Council,Eastern Victoria Region,3,"SALMON, Trevor Leslie",TRANSPORT MATTERS
+2018,Council,Eastern Victoria Region,4,"ROPERTO, Joshua",TRANSPORT MATTERS
+2018,Council,Eastern Victoria Region,5,"BUCKLEY, Ben",LIBERAL DEMOCRATS
+2018,Council,Eastern Victoria Region,6,"McCATHIE, Rob",LIBERAL DEMOCRATS
+2018,Council,Eastern Victoria Region,7,"HAIN, Michelle Annette",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Eastern Victoria Region,8,"BARNES, Martin",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Eastern Victoria Region,9,"PAIN, Geoff",HEALTH AUSTRALIA PARTY
+2018,Council,Eastern Victoria Region,10,"HOLMES, Katherine",HEALTH AUSTRALIA PARTY
+2018,Council,Eastern Victoria Region,11,"BROWN, Mark",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Eastern Victoria Region,12,"JONES, Daniel",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Eastern Victoria Region,13,"CUMMINGS, Tom",AUSTRALIAN GREENS
+2018,Council,Eastern Victoria Region,14,"MACKENZIE, Lachlan",AUSTRALIAN GREENS
+2018,Council,Eastern Victoria Region,15,"ADAMS, Neale",AUSTRALIAN GREENS
+2018,Council,Eastern Victoria Region,16,"GENTLE, David",AUSTRALIAN GREENS
+2018,Council,Eastern Victoria Region,17,"STOKES, Donald",AUSTRALIAN GREENS
+2018,Council,Eastern Victoria Region,18,"BOURMAN, Jeff","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Eastern Victoria Region,19,"MUIR, Kerrie-Anne","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Eastern Victoria Region,20,"CROOKS, Rhonda Elizabeth",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Eastern Victoria Region,21,"SEABROOK, Philip Richard",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Eastern Victoria Region,22,"GARRETT, Jane Furneaux",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Victoria Region,23,"SHING, Harriet",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Victoria Region,24,"KELLY, Patrick",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Victoria Region,25,"CLARKE, Linda Jane",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Victoria Region,26,"VAN DEN EYNDE, Onno",AUSTRALIAN LABOR PARTY
+2018,Council,Eastern Victoria Region,27,"WHITTAKER, Megan",HUDSON 4 NV
+2018,Council,Eastern Victoria Region,28,"HUDSON, Kristy",HUDSON 4 NV
+2018,Council,Eastern Victoria Region,29,"SMITH, Reade",SUSTAINABLE AUSTRALIA
+2018,Council,Eastern Victoria Region,30,"HANNAFORD, Donna",SUSTAINABLE AUSTRALIA
+2018,Council,Eastern Victoria Region,31,"DANIELI, Rob",AUSTRALIAN COUNTRY PARTY
+2018,Council,Eastern Victoria Region,32,"GEITENBEEK, Tony",AUSTRALIAN COUNTRY PARTY
+2018,Council,Eastern Victoria Region,33,"CRUSE, Lainie",VICTORIAN SOCIALISTS
+2018,Council,Eastern Victoria Region,34,"FORDEN, Russell",VICTORIAN SOCIALISTS
+2018,Council,Eastern Victoria Region,35,"HUGHES, Vern",AUSSIE BATTLER PARTY
+2018,Council,Eastern Victoria Region,36,"MATTSON, Paula",AUSSIE BATTLER PARTY
+2018,Council,Eastern Victoria Region,37,"O'DONOHUE, Edward",LIBERAL
+2018,Council,Eastern Victoria Region,38,"BATH, Melina",THE NATIONALS
+2018,Council,Eastern Victoria Region,39,"EDWARDS, Meg",LIBERAL
+2018,Council,Eastern Victoria Region,40,"CHIPPERFIELD, Karen",LIBERAL
+2018,Council,Eastern Victoria Region,41,"HOWE, Darren",THE NATIONALS
+2018,Council,Eastern Victoria Region,42,"O'HEA, Padraig",LABOUR DLP
+2018,Council,Eastern Victoria Region,43,"NORMAN, Larry",LABOUR DLP
+2018,Council,Eastern Victoria Region,44,"CLOSE, Carmel",FIONA PATTEN'S REASON PARTY
+2018,Council,Eastern Victoria Region,45,"BELL, Gregory",FIONA PATTEN'S REASON PARTY
+2018,Council,Eastern Victoria Region,46,"FOZARD, Michael Stewart",
+2018,Assembly,Eildon District,1,"BRENNAN, Sally",AUSTRALIAN LABOR PARTY
+2018,Assembly,Eildon District,2,"DUNSCOMBE, Michelle",
+2018,Assembly,Eildon District,3,"DEACON, Ken",AUSTRALIAN GREENS
+2018,Assembly,Eildon District,4,"McLEISH, Cindy",LIBERAL
+2018,Assembly,Eltham District,1,"McGOWAN, Nick",LIBERAL
+2018,Assembly,Eltham District,2,"WARD, Vicki",AUSTRALIAN LABOR PARTY
+2018,Assembly,Eltham District,3,"GOODMAN, Matthew",AUSTRALIAN GREENS
+2018,Assembly,Eltham District,4,"O'BRIEN, Peter",LABOUR DLP
+2018,Assembly,Essendon District,1,"BAKER, Kate",
+2018,Assembly,Essendon District,2,"WILLIAMS, James",AUSTRALIAN GREENS
+2018,Assembly,Essendon District,3,"CONNORS, Dermot",LABOUR DLP
+2018,Assembly,Essendon District,4,"LAWRENCE, Richard",
+2018,Assembly,Essendon District,5,"PEARSON, Danny",AUSTRALIAN LABOR PARTY
+2018,Assembly,Essendon District,6,"POTENZA, Gino",LIBERAL
+2018,Assembly,Euroa District,1,"RYAN, Steph",THE NATIONALS
+2018,Assembly,Euroa District,2,"DEPPELER-MORTON, Fionna",AUSTRALIAN LABOR PARTY
+2018,Assembly,Euroa District,3,"FIRTH, Don",
+2018,Assembly,Euroa District,4,"CASSIDY, Keppel",AUSTRALIAN GREENS
+2018,Assembly,Evelyn District,1,"EVERIST, Brodie",AUSTRALIAN GREENS
+2018,Assembly,Evelyn District,2,"VALLENCE, Bridget",LIBERAL
+2018,Assembly,Evelyn District,3,"RITCHIE, Gail",AUSTRALIAN LABOR PARTY
+2018,Assembly,Ferntree Gully District,1,"BUXTON, Julie",AUSTRALIAN LABOR PARTY
+2018,Assembly,Ferntree Gully District,2,"RAYMOND, Steve",AUSTRALIAN GREENS
+2018,Assembly,Ferntree Gully District,3,"WAKELING, Nick",LIBERAL
+2018,Assembly,Footscray District,1,"SUN, Shan",ANIMAL JUSTICE PARTY
+2018,Assembly,Footscray District,2,"McALPINE, Angus",AUSTRALIAN GREENS
+2018,Assembly,Footscray District,3,"HALL, Katie",AUSTRALIAN LABOR PARTY
+2018,Assembly,Footscray District,4,"JOESIKA, Emete",LIBERAL
+2018,Assembly,Forest Hill District,1,"KUMAR, Manoj",AUSTRALIAN LABOR PARTY
+2018,Assembly,Forest Hill District,2,"BAI, Claude",
+2018,Assembly,Forest Hill District,3,"BHALLA, Naresh",AUSTRALIAN GREENS
+2018,Assembly,Forest Hill District,4,"ANGUS, Neil",LIBERAL
+2018,Assembly,Frankston District,1,"KELSALL, Henry",
+2018,Assembly,Frankston District,2,"O'CONNELL, Lachlan",DERRYN HINCH'S JUSTICE PARTY
+2018,Assembly,Frankston District,3,"LANE, Colin",AUSTRALIAN GREENS
+2018,Assembly,Frankston District,4,"LONG, Michael",LABOUR DLP
+2018,Assembly,Frankston District,5,"LAMB, Michael",LIBERAL
+2018,Assembly,Frankston District,6,"PERSSON, James",ANIMAL JUSTICE PARTY
+2018,Assembly,Frankston District,7,"RUDRA, Jyothi",TRANSPORT MATTERS
+2018,Assembly,Frankston District,8,"EDBROOKE, Paul",AUSTRALIAN LABOR PARTY
+2018,Assembly,Geelong District,1,"FIDGE, Freya",LIBERAL
+2018,Assembly,Geelong District,2,"JACKA, Jacki",ANIMAL JUSTICE PARTY
+2018,Assembly,Geelong District,3,"WOLF, Gottfried",
+2018,Assembly,Geelong District,4,"JUHASZ, Stephen",
+2018,Assembly,Geelong District,5,"HATHWAY, Sarah",VICTORIAN SOCIALISTS
+2018,Assembly,Geelong District,6,"NEWMAN, Lois",AUSTRALIAN GREENS
+2018,Assembly,Geelong District,7,"COUZENS, Christine",AUSTRALIAN LABOR PARTY
+2018,Assembly,Geelong District,8,"LYONS, Darryn",
+2018,Assembly,Gembrook District,1,"GREGOROVICH, Amy",AUSTRALIAN GREENS
+2018,Assembly,Gembrook District,2,"GALEA, Michael",AUSTRALIAN LABOR PARTY
+2018,Assembly,Gembrook District,3,"BATTIN, Brad",LIBERAL
+2018,Assembly,Gippsland East District,1,"BUCKLEY, Sonia",LIBERAL DEMOCRATS
+2018,Assembly,Gippsland East District,2,"STEPHENSON, Matt",
+2018,Assembly,Gippsland East District,3,"FOSKEY, Deb",AUSTRALIAN GREENS
+2018,Assembly,Gippsland East District,4,"REEVES, Mark",AUSTRALIAN LABOR PARTY
+2018,Assembly,Gippsland East District,5,"BULL, Tim",THE NATIONALS
+2018,Assembly,Gippsland East District,6,"GARRETT, Benjamin",
+2018,Assembly,Gippsland East District,7,"NEOPHYTOU, George",
+2018,Assembly,Gippsland South District,1,"O'BRIEN, Danny",THE NATIONALS
+2018,Assembly,Gippsland South District,2,"ONLEY, Ian",AUSTRALIAN GREENS
+2018,Assembly,Gippsland South District,3,"RYAN, Denise",AUSTRALIAN LABOR PARTY
+2018,Assembly,Hastings District,1,"LESSLIE, Nathan",AUSTRALIAN GREENS
+2018,Assembly,Hastings District,2,"MEYER, Simon",AUSTRALIAN LABOR PARTY
+2018,Assembly,Hastings District,3,"BURGESS, Neale",LIBERAL
+2018,Assembly,Hastings District,4,"KNIGHT, Georgia",ANIMAL JUSTICE PARTY
+2018,Assembly,Hawthorn District,1,"BIEBER, Nicholas",AUSTRALIAN GREENS
+2018,Assembly,Hawthorn District,2,"PESUTTO, John",LIBERAL
+2018,Assembly,Hawthorn District,3,"GRUMMET, Richard",
+2018,Assembly,Hawthorn District,4,"WRIGHT, Catherine",ANIMAL JUSTICE PARTY
+2018,Assembly,Hawthorn District,5,"KENNEDY, John Ormond",AUSTRALIAN LABOR PARTY
+2018,Assembly,Hawthorn District,6,"PATERSON, Sophie",SUSTAINABLE AUSTRALIA
+2018,Assembly,Ivanhoe District,1,"CARBINES, Anthony",AUSTRALIAN LABOR PARTY
+2018,Assembly,Ivanhoe District,2,"LANGDON, Craig",
+2018,Assembly,Ivanhoe District,3,"CONLEY, Andrew",AUSTRALIAN GREENS
+2018,Assembly,Ivanhoe District,4,"CLARK, Monica",LIBERAL
+2018,Assembly,Ivanhoe District,5,"JENKINS, Philip",LABOUR DLP
+2018,Assembly,Kew District,1,"MARKS, Alex",AUSTRALIAN GREENS
+2018,Assembly,Kew District,2,"SMITH, Tim",LIBERAL
+2018,Assembly,Kew District,3,"D'ARCY, Marg",AUSTRALIAN LABOR PARTY
+2018,Assembly,Kew District,4,"SCATURCHIO, Paul",SUSTAINABLE AUSTRALIA
+2018,Assembly,Kew District,5,"GARDINER, Bronwyn",ANIMAL JUSTICE PARTY
+2018,Assembly,Keysborough District,1,"TAYLOR, Darrel",LIBERAL
+2018,Assembly,Keysborough District,2,"VO, Hung",
+2018,Assembly,Keysborough District,3,"AFZAL, Usman Mohammed",TRANSPORT MATTERS
+2018,Assembly,Keysborough District,4,"PAKULA, Martin",AUSTRALIAN LABOR PARTY
+2018,Assembly,Keysborough District,5,"McALPINE, Ken",AUSTRALIAN GREENS
+2018,Assembly,Keysborough District,6,"JEGES, Helen",ANIMAL JUSTICE PARTY
+2018,Assembly,Kororoit District,1,"DIVITA, Katherine",ANIMAL JUSTICE PARTY
+2018,Assembly,Kororoit District,2,"WARING, Rohan",AUSTRALIAN GREENS
+2018,Assembly,Kororoit District,3,"KAIROUZ, Marlene",AUSTRALIAN LABOR PARTY
+2018,Assembly,Kororoit District,4,"HAQUE, Golam",LIBERAL
+2018,Assembly,Lara District,1,"CARDIGAN, Dean",VICTORIAN SOCIALISTS
+2018,Assembly,Lara District,2,"BAKER, Bronwen",ANIMAL JUSTICE PARTY
+2018,Assembly,Lara District,3,"Di PASQUALE, Melissa",LIBERAL
+2018,Assembly,Lara District,4,"FORBES, Amber",AUSTRALIAN GREENS
+2018,Assembly,Lara District,5,"EREN, John",AUSTRALIAN LABOR PARTY
+2018,Assembly,Lowan District,1,"KEALY, Emma",THE NATIONALS
+2018,Assembly,Lowan District,2,"SHEA, Barry",
+2018,Assembly,Lowan District,3,"BILLI, Maurice",AUSTRALIAN LABOR PARTY
+2018,Assembly,Lowan District,4,"GRENFELL, Trevor",VICTORIAN SOCIALISTS
+2018,Assembly,Lowan District,5,"LANE, Richard",AUSTRALIAN GREENS
+2018,Assembly,Macedon District,1,"O'BRIEN, Tony",LABOUR DLP
+2018,Assembly,Macedon District,2,"BAKES, Rob",
+2018,Assembly,Macedon District,3,"THOMAS, Mary-Anne",AUSTRALIAN LABOR PARTY
+2018,Assembly,Macedon District,4,"PARRAMORE, Ruth",ANIMAL JUSTICE PARTY
+2018,Assembly,Macedon District,5,"MILLAR, Amanda",LIBERAL
+2018,Assembly,Macedon District,6,"THESING, Ralf",AUSTRALIAN GREENS
+2018,Assembly,Malvern District,1,"MORAN, Michaela",SUSTAINABLE AUSTRALIA
+2018,Assembly,Malvern District,2,"FEILD, Candace",ANIMAL JUSTICE PARTY
+2018,Assembly,Malvern District,3,"SQUIRES, Oliver",AUSTRALIAN LABOR PARTY
+2018,Assembly,Malvern District,4,"O'BRIEN, Michael",LIBERAL
+2018,Assembly,Malvern District,5,"MORGAN, Polly",AUSTRALIAN GREENS
+2018,Assembly,Melbourne District,1,"SANDELL, Ellen",AUSTRALIAN GREENS
+2018,Assembly,Melbourne District,2,"SCHADE, Darin",LIBERAL
+2018,Assembly,Melbourne District,3,"HANLON, Peter",
+2018,Assembly,Melbourne District,4,"ROOKES, Benjamin",LIBERAL DEMOCRATS
+2018,Assembly,Melbourne District,5,"FUHRMANN, Kim",AUSSIE BATTLER PARTY
+2018,Assembly,Melbourne District,6,"KANIS, Jennifer",AUSTRALIAN LABOR PARTY
+2018,Assembly,Melbourne District,7,"POPE, Lawrence",ANIMAL JUSTICE PARTY
+2018,Assembly,Melbourne District,8,"CLOSE, Leo",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Melton District,1,"TURNER, Bob",
+2018,Assembly,Melton District,2,"FARROW, Ryan",LIBERAL
+2018,Assembly,Melton District,3,"STIRLING, Grant",
+2018,Assembly,Melton District,4,"BINGHAM, Jarrod",
+2018,Assembly,Melton District,5,"SINGH, Harkirat",AUSTRALIAN GREENS
+2018,Assembly,Melton District,6,"RAMSEY, Sophie",
+2018,Assembly,Melton District,7,"BENNETT, Victor",LABOUR DLP
+2018,Assembly,Melton District,8,"GUY, Ron",VICTORIAN SOCIALISTS
+2018,Assembly,Melton District,9,"MILTON, Tania",ANIMAL JUSTICE PARTY
+2018,Assembly,Melton District,10,"BIRCHALL, Ian",
+2018,Assembly,Melton District,11,"MCGHIE, Stephen John",AUSTRALIAN LABOR PARTY
+2018,Assembly,Melton District,12,"LANG, Daryl",
+2018,Assembly,Mildura District,1,"ALESSI, Tony",AUSTRALIAN LABOR PARTY
+2018,Assembly,Mildura District,2,"MILNE, Cathryn",AUSTRALIAN GREENS
+2018,Assembly,Mildura District,3,"CRISP, Peter",THE NATIONALS
+2018,Assembly,Mildura District,4,"TIMMIS, Steven John",
+2018,Assembly,Mildura District,5,"CUPPER, Ali",
+2018,Assembly,Mill Park District,1,"SIMONS, Marcia",ANIMAL JUSTICE PARTY
+2018,Assembly,Mill Park District,2,"D'AMBROSIO, Lily",AUSTRALIAN LABOR PARTY
+2018,Assembly,Mill Park District,3,"REICH, Nicholas",VICTORIAN SOCIALISTS
+2018,Assembly,Mill Park District,4,"SINGH, Lakhwinder",LIBERAL
+2018,Assembly,Mill Park District,5,"EDWARDS, Alexander",AUSTRALIAN GREENS
+2018,Assembly,Monbulk District,1,"NORMAN, Joshua James",LABOUR DLP
+2018,Assembly,Monbulk District,2,"SCHURINK, John",LIBERAL
+2018,Assembly,Monbulk District,3,"CROOK, Jordan",
+2018,Assembly,Monbulk District,4,"MERLINO, James",AUSTRALIAN LABOR PARTY
+2018,Assembly,Monbulk District,5,"HICKS, Liz",AUSTRALIAN GREENS
+2018,Assembly,Mordialloc District,1,"NOLAN, Robyn",
+2018,Assembly,Mordialloc District,2,"RICHARDSON, Tim",AUSTRALIAN LABOR PARTY
+2018,Assembly,Mordialloc District,3,"SULLIVAN, Peter",DERRYN HINCH'S JUSTICE PARTY
+2018,Assembly,Mordialloc District,4,"REID, Phil",
+2018,Assembly,Mordialloc District,5,"TAYLOR, Hamish",AUSTRALIAN GREENS
+2018,Assembly,Mordialloc District,6,"WATSON, Stephen",
+2018,Assembly,Mordialloc District,7,"CURRIE, Bronwyn",ANIMAL JUSTICE PARTY
+2018,Assembly,Mordialloc District,8,"VERMA, Amit",TRANSPORT MATTERS
+2018,Assembly,Mordialloc District,9,"GLEDHILL, Geoff",LIBERAL
+2018,Assembly,Mordialloc District,10,"PHILLIPS, Peter",LABOUR DLP
+2018,Assembly,Mornington District,1,"MORRIS, David",LIBERAL
+2018,Assembly,Mornington District,2,"JACK, Tyson",ANIMAL JUSTICE PARTY
+2018,Assembly,Mornington District,3,"SINCLAIR, David",AUSTRALIAN GREENS
+2018,Assembly,Mornington District,4,"WHITE, Ryan",AUSTRALIAN LABOR PARTY
+2018,Assembly,Morwell District,1,"DIGGINS, Reece",AUSSIE BATTLER PARTY
+2018,Assembly,Morwell District,2,"BOND, Sheridan",THE NATIONALS
+2018,Assembly,Morwell District,3,"LUND, Tracie",
+2018,Assembly,Morwell District,4,"RICHARDS, Mark",AUSTRALIAN LABOR PARTY
+2018,Assembly,Morwell District,5,"MUIR, Ricky","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Assembly,Morwell District,6,"BURGESS, Ray",
+2018,Assembly,Morwell District,7,"CAFFREY, Daniel",AUSTRALIAN GREENS
+2018,Assembly,Morwell District,8,"HARRIMAN, Dale",LIBERAL
+2018,Assembly,Morwell District,9,"NORTHE, Russell",
+2018,Assembly,Morwell District,10,"KEEN, Nathan",LABOUR DLP
+2018,Assembly,Morwell District,11,"SINDT, Christine",
+2018,Assembly,Mount Waverley District,1,"FREGON, Matt",AUSTRALIAN LABOR PARTY
+2018,Assembly,Mount Waverley District,2,"GIDLEY, Michael",LIBERAL
+2018,Assembly,Mount Waverley District,3,"McCARTHY, Justin",AUSTRALIAN GREENS
+2018,Assembly,Mulgrave District,1,"RAJASINGHE, Ovi",AUSTRALIAN GREENS
+2018,Assembly,Mulgrave District,2,"DAVENPORT, Maree",LIBERAL
+2018,Assembly,Mulgrave District,3,"ANDREWS, Daniel",AUSTRALIAN LABOR PARTY
+2018,Assembly,Mulgrave District,4,"MALIK, Nadeem",TRANSPORT MATTERS
+2018,Assembly,Mulgrave District,5,"KELLY, Des",LABOUR DLP
+2018,Assembly,Murray Plains District,1,"STRAUB, Daniel Allan","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Assembly,Murray Plains District,2,"CHRISTOE, Ian",AUSTRALIAN GREENS
+2018,Assembly,Murray Plains District,3,"WALSH, Peter",THE NATIONALS
+2018,Assembly,Murray Plains District,4,"WILLIAMS, Peter",AUSTRALIAN LABOR PARTY
+2018,Assembly,Narracan District,1,"LAMBDEN, Guss",
+2018,Assembly,Narracan District,2,"BLACKWOOD, Gary",LIBERAL
+2018,Assembly,Narracan District,3,"HORNSTRA, William",AUSTRALIAN GREENS
+2018,Assembly,Narracan District,4,"IERFONE, Carlo",
+2018,Assembly,Narracan District,5,"MAXFIELD, Christine",AUSTRALIAN LABOR PARTY
+2018,Assembly,Narre Warren North District,1,"GREISS, Sami",LABOUR DLP
+2018,Assembly,Narre Warren North District,2,"MAHMOOD, Zeeshan",TRANSPORT MATTERS
+2018,Assembly,Narre Warren North District,3,"DONNELLAN, Luke",AUSTRALIAN LABOR PARTY
+2018,Assembly,Narre Warren North District,4,"FITZGERALD, Vikki",LIBERAL
+2018,Assembly,Narre Warren North District,5,"BAUER, Stefanie",AUSTRALIAN GREENS
+2018,Assembly,Narre Warren South District,1,"SINGH, Gagandeep",TRANSPORT MATTERS
+2018,Assembly,Narre Warren South District,2,"SEREY, Susan",LIBERAL
+2018,Assembly,Narre Warren South District,3,"BUTLER, Michael",AUSTRALIAN GREENS
+2018,Assembly,Narre Warren South District,4,"MAAS, Gary",AUSTRALIAN LABOR PARTY
+2018,Assembly,Nepean District,1,"MULVANY, Simon",
+2018,Assembly,Nepean District,2,"GULLY, Rodger",
+2018,Assembly,Nepean District,3,"BRAYNE, Chris",AUSTRALIAN LABOR PARTY
+2018,Assembly,Nepean District,4,"JOSEPH, Russell",LIBERAL
+2018,Assembly,Nepean District,5,"SAUNDERS, Paul",AUSTRALIAN GREENS
+2018,Assembly,Niddrie District,1,"REESON, Ben",LIBERAL
+2018,Assembly,Niddrie District,2,"PRIMMER, Rebbecca",ANIMAL JUSTICE PARTY
+2018,Assembly,Niddrie District,3,"DESMARAIS, Jean-Luke",AUSTRALIAN GREENS
+2018,Assembly,Niddrie District,4,"CARROLL, Ben",AUSTRALIAN LABOR PARTY
+2018,Assembly,Northcote District,1,"THORPE, Lidia",AUSTRALIAN GREENS
+2018,Assembly,Northcote District,2,"EDWARDS, Bryony",
+2018,Assembly,Northcote District,3,"MacISAAC, John",LIBERAL
+2018,Assembly,Northcote District,4,"FINK, Samuel",LIBERAL DEMOCRATS
+2018,Assembly,Northcote District,5,"THEOPHANOUS, Kat",AUSTRALIAN LABOR PARTY
+2018,Assembly,Northcote District,6,"BRAMANTE, David",ANIMAL JUSTICE PARTY
+2018,Assembly,Northcote District,7,"SMARRELLI, Franca",FIONA PATTEN'S REASON PARTY
+2018,Council,Northern Metropolitan Region,1,"PURCELL, Nathan",VOTE 1 LOCAL JOBS
+2018,Council,Northern Metropolitan Region,2,"PURCELL, Aaron",VOTE 1 LOCAL JOBS
+2018,Council,Northern Metropolitan Region,3,"MIKAC, Walter",AUSSIE BATTLER PARTY
+2018,Council,Northern Metropolitan Region,4,"GRAHAM, David",AUSSIE BATTLER PARTY
+2018,Council,Northern Metropolitan Region,5,"McDONALD, Mark",SUSTAINABLE AUSTRALIA
+2018,Council,Northern Metropolitan Region,6,"CLOW, William",SUSTAINABLE AUSTRALIA
+2018,Council,Northern Metropolitan Region,7,"STODDART, Cameron",AUSTRALIAN COUNTRY PARTY
+2018,Council,Northern Metropolitan Region,8,"GRECO, Domenic",AUSTRALIAN COUNTRY PARTY
+2018,Council,Northern Metropolitan Region,9,"PATTEN, Fiona",FIONA PATTEN'S REASON PARTY
+2018,Council,Northern Metropolitan Region,10,"MELTON, Helena",FIONA PATTEN'S REASON PARTY
+2018,Council,Northern Metropolitan Region,11,"HOPKINS, Ange",FIONA PATTEN'S REASON PARTY
+2018,Council,Northern Metropolitan Region,12,"PAYNE, Rachel",FIONA PATTEN'S REASON PARTY
+2018,Council,Northern Metropolitan Region,13,"MUSICO, Dominique",FIONA PATTEN'S REASON PARTY
+2018,Council,Northern Metropolitan Region,14,"McCARTHY, Sandra M.",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Northern Metropolitan Region,15,"NOTT, Stefan",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Northern Metropolitan Region,16,"HITCHCOCK, Louise",LIBERAL DEMOCRATS
+2018,Council,Northern Metropolitan Region,17,"WRIGHT, Richard",LIBERAL DEMOCRATS
+2018,Council,Northern Metropolitan Region,18,"CAMPBELL, Pippa",HEALTH AUSTRALIA PARTY
+2018,Council,Northern Metropolitan Region,19,"OLDMEADOW, Emily",HEALTH AUSTRALIA PARTY
+2018,Council,Northern Metropolitan Region,20,"ONDARCHIE, Craig",LIBERAL
+2018,Council,Northern Metropolitan Region,21,"MULHOLLAND, Evan",LIBERAL
+2018,Council,Northern Metropolitan Region,22,"RAI, Neelam",LIBERAL
+2018,Council,Northern Metropolitan Region,23,"DRAKE, Kate",LIBERAL
+2018,Council,Northern Metropolitan Region,24,"POLISTENA, Mark",LIBERAL
+2018,Council,Northern Metropolitan Region,25,"RATNAM, Samantha",AUSTRALIAN GREENS
+2018,Council,Northern Metropolitan Region,26,"ZIGOURAS, Christina",AUSTRALIAN GREENS
+2018,Council,Northern Metropolitan Region,27,"CROSSLAND, Edward",AUSTRALIAN GREENS
+2018,Council,Northern Metropolitan Region,28,"RAFALOWICZ, Josef",AUSTRALIAN GREENS
+2018,Council,Northern Metropolitan Region,29,"GOME, Campbell",AUSTRALIAN GREENS
+2018,Council,Northern Metropolitan Region,30,"VISA, Moti Ram",TRANSPORT MATTERS
+2018,Council,Northern Metropolitan Region,31,"MIAN, Afshan",TRANSPORT MATTERS
+2018,Council,Northern Metropolitan Region,32,"JOLLY, Stephen",VICTORIAN SOCIALISTS
+2018,Council,Northern Metropolitan Region,33,"BOLTON, Sue",VICTORIAN SOCIALISTS
+2018,Council,Northern Metropolitan Region,34,"BOLGER, Colleen",VICTORIAN SOCIALISTS
+2018,Council,Northern Metropolitan Region,35,"McBRIDE, John",LABOUR DLP
+2018,Council,Northern Metropolitan Region,36,"GWYNNE, Jackie",LABOUR DLP
+2018,Council,Northern Metropolitan Region,37,"GOMEZ, Russell",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Northern Metropolitan Region,38,"REISNER, John",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Northern Metropolitan Region,39,"MIKAKOS, Jenny",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Metropolitan Region,40,"ELASMAR, Nazih",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Metropolitan Region,41,"YIGIT, Burhan",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Metropolitan Region,42,"VERMA, Ash",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Metropolitan Region,43,"DOUGLAS, Karen",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Metropolitan Region,44,"DAGIANDIS, Carmela",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Northern Metropolitan Region,45,"MERCIECA, Prudence",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Northern Metropolitan Region,46,"POON, Bruce",ANIMAL JUSTICE PARTY
+2018,Council,Northern Metropolitan Region,47,"SMITH, Miranda",ANIMAL JUSTICE PARTY
+2018,Council,Northern Metropolitan Region,48,"DELFORCE, Chris",ANIMAL JUSTICE PARTY
+2018,Council,Northern Metropolitan Region,49,"CONSTANTINOU, Ethan","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Northern Metropolitan Region,50,"TZELEPIS, Chris","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Northern Metropolitan Region,51,"WRIGHT, Madison",HUDSON 4 NV
+2018,Council,Northern Metropolitan Region,52,"MENEGHINI, Marylynn",HUDSON 4 NV
+2018,Council,Northern Victoria Region,1,"JONES, Miranda",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Northern Victoria Region,2,"HILL, Craig",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Northern Victoria Region,3,"MAXWELL, Tania Maree",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Northern Victoria Region,4,"AYRES, Jodi Carolyn",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Northern Victoria Region,5,"MCDONALD, Ewan",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Northern Victoria Region,6,"WYLIE, James",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Northern Victoria Region,7,"GOLDEN, Isaac",HEALTH AUSTRALIA PARTY
+2018,Council,Northern Victoria Region,8,"SASH, Anne",HEALTH AUSTRALIA PARTY
+2018,Council,Northern Victoria Region,9,"WEARNE, Madeleine",SUSTAINABLE AUSTRALIA
+2018,Council,Northern Victoria Region,10,"CHIVERS, Ian",SUSTAINABLE AUSTRALIA
+2018,Council,Northern Victoria Region,11,"JARRETT, Glynn",ANIMAL JUSTICE PARTY
+2018,Council,Northern Victoria Region,12,"MASIH, Robin",ANIMAL JUSTICE PARTY
+2018,Council,Northern Victoria Region,13,"ROWAN, Nicole",AUSTRALIAN GREENS
+2018,Council,Northern Victoria Region,14,"STEVENS-TODD, Damien",AUSTRALIAN GREENS
+2018,Council,Northern Victoria Region,15,"MATCHETT, Elizabeth",AUSTRALIAN GREENS
+2018,Council,Northern Victoria Region,16,"RIVENDELL, Julie",AUSTRALIAN GREENS
+2018,Council,Northern Victoria Region,17,"THOMAS, Matthew",AUSTRALIAN GREENS
+2018,Council,Northern Victoria Region,18,"YOUNG, Daniel","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Northern Victoria Region,19,"PODGER, Ben","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Northern Victoria Region,20,"GEPP, Mark",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Victoria Region,21,"SYMES, Jaclyn",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Victoria Region,22,"SINGH, Sukhraj",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Victoria Region,23,"MORGIEWICZ, Jan Edward",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Victoria Region,24,"MATTHEWS, Glenn David",AUSTRALIAN LABOR PARTY
+2018,Council,Northern Victoria Region,25,"QUILTY, Tim",LIBERAL DEMOCRATS
+2018,Council,Northern Victoria Region,26,"KING, Iain",LIBERAL DEMOCRATS
+2018,Council,Northern Victoria Region,27,"LARKIN, Phil",AUSTRALIAN COUNTRY PARTY
+2018,Council,Northern Victoria Region,28,"COUSTON, David",AUSTRALIAN COUNTRY PARTY
+2018,Council,Northern Victoria Region,29,"HUDSON, Josh",HUDSON 4 NV
+2018,Council,Northern Victoria Region,30,"O'SULLIVAN, Shane",HUDSON 4 NV
+2018,Council,Northern Victoria Region,31,"MACDONALD, Moira",VICTORIAN SOCIALISTS
+2018,Council,Northern Victoria Region,32,"McKENNA, Michael",VICTORIAN SOCIALISTS
+2018,Council,Northern Victoria Region,33,"LEAHY, Martin",FIONA PATTEN'S REASON PARTY
+2018,Council,Northern Victoria Region,34,"CHAPMAN, Callum",FIONA PATTEN'S REASON PARTY
+2018,Council,Northern Victoria Region,35,"LOVELL, Wendy",LIBERAL
+2018,Council,Northern Victoria Region,36,"O'SULLIVAN, Luke",THE NATIONALS
+2018,Council,Northern Victoria Region,37,"HEARN, Brad",LIBERAL
+2018,Council,Northern Victoria Region,38,"WILLIAMSON, Emma",THE NATIONALS
+2018,Council,Northern Victoria Region,39,"HEAD, Robyne",LIBERAL
+2018,Council,Northern Victoria Region,40,"LACEY, Dennis",AUSSIE BATTLER PARTY
+2018,Council,Northern Victoria Region,41,"BRUHN, Erin",AUSSIE BATTLER PARTY
+2018,Council,Northern Victoria Region,42,"COWIE, Scott James",TRANSPORT MATTERS
+2018,Council,Northern Victoria Region,43,"FITZ, Eleanore Leonie",TRANSPORT MATTERS
+2018,Council,Northern Victoria Region,44,"McCORMACK, Chris",LABOUR DLP
+2018,Council,Northern Victoria Region,45,"VEHLEN, Jarred",LABOUR DLP
+2018,Assembly,Oakleigh District,1,"EDMONDS, Andrew",LIBERAL
+2018,Assembly,Oakleigh District,2,"MORGAN, Peter",AUSTRALIAN GREENS
+2018,Assembly,Oakleigh District,3,"KIOUPELIS, Parashos",
+2018,Assembly,Oakleigh District,4,"DIMOPOULOS, Steve",AUSTRALIAN LABOR PARTY
+2018,Assembly,Oakleigh District,5,"HOULT, Brandon",SUSTAINABLE AUSTRALIA
+2018,Assembly,Oakleigh District,6,"PARKER, Suzanne",ANIMAL JUSTICE PARTY
+2018,Assembly,Ovens Valley District,1,"DYER, Ray",
+2018,Assembly,Ovens Valley District,2,"FIDGE, Julian",AUSTRALIAN COUNTRY PARTY
+2018,Assembly,Ovens Valley District,3,"McCURDY, Tim",THE NATIONALS
+2018,Assembly,Ovens Valley District,4,"BERRY, Vicki",AUSTRALIAN GREENS
+2018,Assembly,Ovens Valley District,5,"ATKINS, Tammy",
+2018,Assembly,Ovens Valley District,6,"DOYLE, Kate",AUSTRALIAN LABOR PARTY
+2018,Assembly,Pascoe Vale District,1,"TIMPANO, Francesco",
+2018,Assembly,Pascoe Vale District,2,"HAMILTON, Genevieve",LIBERAL
+2018,Assembly,Pascoe Vale District,3,"BLANDTHORN, Lizzie",AUSTRALIAN LABOR PARTY
+2018,Assembly,Pascoe Vale District,4,"JACKSON, Phil",AUSTRALIAN GREENS
+2018,Assembly,Pascoe Vale District,5,"YILDIZ, Oscar",
+2018,Assembly,Pascoe Vale District,6,"LINSELL, Graeme",ANIMAL JUSTICE PARTY
+2018,Assembly,Pascoe Vale District,7,"BEATON, Gerry",VICTORIAN SOCIALISTS
+2018,Assembly,Pascoe Vale District,8,"KAVANAGH, John",
+2018,Assembly,Polwarth District,1,"JOHNSTON, Douglas",AUSTRALIAN LABOR PARTY
+2018,Assembly,Polwarth District,2,"MURPHY, Brendan",VICTORIAN SOCIALISTS
+2018,Assembly,Polwarth District,3,"PITTS, Damien",ANIMAL JUSTICE PARTY
+2018,Assembly,Polwarth District,4,"GARDNER, Courtney",AUSTRALIAN GREENS
+2018,Assembly,Polwarth District,5,"RIORDAN, Richard",LIBERAL
+2018,Assembly,Prahran District,1,"KOFMANSKY, Leon",LABOUR DLP
+2018,Assembly,Prahran District,2,"ALLEN, Katie",LIBERAL
+2018,Assembly,Prahran District,3,"PHARAOH, Neil",AUSTRALIAN LABOR PARTY
+2018,Assembly,Prahran District,4,"HIBBINS, Sam",AUSTRALIAN GREENS
+2018,Assembly,Prahran District,5,"BILIC, Dennis",SUSTAINABLE AUSTRALIA
+2018,Assembly,Prahran District,6,"TOMLIN, Tom",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Prahran District,7,"LONG, Jennifer",ANIMAL JUSTICE PARTY
+2018,Assembly,Prahran District,8,"PATTERSON, Wendy",AUSSIE BATTLER PARTY
+2018,Assembly,Prahran District,9,"MENADUE, Alan",
+2018,Assembly,Preston District,1,"LILIO, Guido",LIBERAL
+2018,Assembly,Preston District,2,"GRECO, Gaetano",
+2018,Assembly,Preston District,3,"SCOTT, Robin",AUSTRALIAN LABOR PARTY
+2018,Assembly,Preston District,4,"PRICE, Stephanie",VICTORIAN SOCIALISTS
+2018,Assembly,Preston District,5,"NEWTON, Susanne",AUSTRALIAN GREENS
+2018,Assembly,Preston District,6,"RICHINGS, Nadine",ANIMAL JUSTICE PARTY
+2018,Assembly,Preston District,7,"GLOVER, Margee",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Richmond District,1,"LANDES, Herschel",
+2018,Assembly,Richmond District,2,"MANNING, Emma",
+2018,Assembly,Richmond District,3,"MALTZAHN, Kathleen",AUSTRALIAN GREENS
+2018,Assembly,Richmond District,4,"WHITEHEAD, Adrian",
+2018,Assembly,Richmond District,5,"KEALY, Craig",ANIMAL JUSTICE PARTY
+2018,Assembly,Richmond District,6,"TRAN, Kevin Quoc",
+2018,Assembly,Richmond District,7,"RYAN, Judy",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Richmond District,8,"WYNNE, Richard",AUSTRALIAN LABOR PARTY
+2018,Assembly,Ringwood District,1,"HALSE, Dustin",AUSTRALIAN LABOR PARTY
+2018,Assembly,Ringwood District,2,"HUMPHREYS, Robert",AUSTRALIAN GREENS
+2018,Assembly,Ringwood District,3,"RYALL, Dee",LIBERAL
+2018,Assembly,Ripon District,1,"GIBBS, Sandra",DERRYN HINCH'S JUSTICE PARTY
+2018,Assembly,Ripon District,2,"TRUSCOTT, Jeff",
+2018,Assembly,Ripon District,3,"JENNINGS, Bronwyn",VICTORIAN SOCIALISTS
+2018,Assembly,Ripon District,4,"HILLS, Anna",ANIMAL JUSTICE PARTY
+2018,Assembly,Ripon District,5,"MULCAHY, Peter",LABOUR DLP
+2018,Assembly,Ripon District,6,"STALEY, Louise",LIBERAL
+2018,Assembly,Ripon District,7,"DE SANTIS, Sarah",AUSTRALIAN LABOR PARTY
+2018,Assembly,Ripon District,8,"FAVA, Peter","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Assembly,Ripon District,9,"SIMIC, Serge",AUSTRALIAN GREENS
+2018,Assembly,Ripon District,10,"MAYER, Maria",
+2018,Assembly,Rowville District,1,"SHARMA, Natasha",AUSTRALIAN GREENS
+2018,Assembly,Rowville District,2,"SHAHBAZ, Muhammad",AUSTRALIAN LABOR PARTY
+2018,Assembly,Rowville District,3,"WELLS, Kim",LIBERAL
+2018,Assembly,Rowville District,4,"COSSARI, Joe",
+2018,Assembly,Sandringham District,1,"ROWSWELL, Brad",LIBERAL
+2018,Assembly,Sandringham District,2,"FREEMAN, Liz",LABOUR DLP
+2018,Assembly,Sandringham District,3,"REDFORD, Snezana",ANIMAL JUSTICE PARTY
+2018,Assembly,Sandringham District,4,"MARTIN, Clarke",
+2018,Assembly,Sandringham District,5,"HORVATH, Anita",AUSTRALIAN LABOR PARTY
+2018,Assembly,Sandringham District,6,"PHILLIPS, Dominic",AUSTRALIAN GREENS
+2018,Assembly,Sandringham District,7,"KING, Creighton",SUSTAINABLE AUSTRALIA
+2018,Assembly,Shepparton District,1,"SHEED, Suzanna",
+2018,Assembly,Shepparton District,2,"SCHWARZ, Peter",THE NATIONALS
+2018,Assembly,Shepparton District,3,"WILLATON, Murray","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Assembly,Shepparton District,4,"HEATH, Bill",AUSTRALIAN LABOR PARTY
+2018,Assembly,Shepparton District,5,"FREEMAN, Nickee",AUSTRALIAN GREENS
+2018,Assembly,Shepparton District,6,"HAMMER, Cheryl",LIBERAL
+2018,Council,South-Eastern Metropolitan Region,1,"JENNINGS, Gavin Wayne",AUSTRALIAN LABOR PARTY
+2018,Council,South-Eastern Metropolitan Region,2,"SOMYUREK, Adem",AUSTRALIAN LABOR PARTY
+2018,Council,South-Eastern Metropolitan Region,3,"KIEU, Tien Dung",AUSTRALIAN LABOR PARTY
+2018,Council,South-Eastern Metropolitan Region,4,"SAYAR, Nessie",AUSTRALIAN LABOR PARTY
+2018,Council,South-Eastern Metropolitan Region,5,"SPENCER, Ian",AUSTRALIAN LABOR PARTY
+2018,Council,South-Eastern Metropolitan Region,6,"KHAN, Ali",TRANSPORT MATTERS
+2018,Council,South-Eastern Metropolitan Region,7,"SHARMA, Chetan",TRANSPORT MATTERS
+2018,Council,South-Eastern Metropolitan Region,8,"FAZAL, Roona",TRANSPORT MATTERS
+2018,Council,South-Eastern Metropolitan Region,9,"SINGH, Inderpal",TRANSPORT MATTERS
+2018,Council,South-Eastern Metropolitan Region,10,"KAUR, Deepakbir",TRANSPORT MATTERS
+2018,Council,South-Eastern Metropolitan Region,11,"KING, Tamsin",HEALTH AUSTRALIA PARTY
+2018,Council,South-Eastern Metropolitan Region,12,"MEADEN, Carly",HEALTH AUSTRALIA PARTY
+2018,Council,South-Eastern Metropolitan Region,13,"CHAWLA, Tarang",
+2018,Council,South-Eastern Metropolitan Region,14,"LEE, Nicole",
+2018,Council,South-Eastern Metropolitan Region,15,"RICH-PHILLIPS, Gordon",LIBERAL
+2018,Council,South-Eastern Metropolitan Region,16,"PEULICH, Inga",LIBERAL
+2018,Council,South-Eastern Metropolitan Region,17,"HUA, George",LIBERAL
+2018,Council,South-Eastern Metropolitan Region,18,"KAUR, Kuldeep",LIBERAL
+2018,Council,South-Eastern Metropolitan Region,19,"HICKS, Robert",LIBERAL
+2018,Council,South-Eastern Metropolitan Region,20,"LIMBRICK, David",LIBERAL DEMOCRATS
+2018,Council,South-Eastern Metropolitan Region,21,"FORD, Matt",LIBERAL DEMOCRATS
+2018,Council,South-Eastern Metropolitan Region,22,"HALL, Kassandra J.",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,South-Eastern Metropolitan Region,23,"HILL, Mardi",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,South-Eastern Metropolitan Region,24,"CHIPP, Laura",FIONA PATTEN'S REASON PARTY
+2018,Council,South-Eastern Metropolitan Region,25,"KAGAN, Brett J.",FIONA PATTEN'S REASON PARTY
+2018,Council,South-Eastern Metropolitan Region,26,"SPRINGLE, Nina",AUSTRALIAN GREENS
+2018,Council,South-Eastern Metropolitan Region,27,"KIRWAN, Matthew",AUSTRALIAN GREENS
+2018,Council,South-Eastern Metropolitan Region,28,"MITCHELL, Jacqueline",AUSTRALIAN GREENS
+2018,Council,South-Eastern Metropolitan Region,29,"VOS, Jake",AUSTRALIAN GREENS
+2018,Council,South-Eastern Metropolitan Region,30,"MINIFIE, Tasma",AUSTRALIAN GREENS
+2018,Council,South-Eastern Metropolitan Region,31,"SINCLAIR, Janette",HUDSON 4 NV
+2018,Council,South-Eastern Metropolitan Region,32,"MADILL, Holly",HUDSON 4 NV
+2018,Council,South-Eastern Metropolitan Region,33,"HEPNER, Andrew",AUSTRALIAN COUNTRY PARTY
+2018,Council,South-Eastern Metropolitan Region,34,"DANIELI, Marilyn",AUSTRALIAN COUNTRY PARTY
+2018,Council,South-Eastern Metropolitan Region,35,"MYLVAGANAM, Aran",VICTORIAN SOCIALISTS
+2018,Council,South-Eastern Metropolitan Region,36,"REID, Ben",VICTORIAN SOCIALISTS
+2018,Council,South-Eastern Metropolitan Region,37,"BANHIDY, Chris","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,South-Eastern Metropolitan Region,38,"LEONE, Vincent","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,South-Eastern Metropolitan Region,39,"ARMSTRONG, David",AUSSIE BATTLER PARTY
+2018,Council,South-Eastern Metropolitan Region,40,"CHAMBERLAIN, Michael",AUSSIE BATTLER PARTY
+2018,Council,South-Eastern Metropolitan Region,41,"STEVENS, Peter",LABOUR DLP
+2018,Council,South-Eastern Metropolitan Region,42,"PALMA, Michael Joseph",LABOUR DLP
+2018,Council,South-Eastern Metropolitan Region,43,"JOHNSTON, Elizabeth",ANIMAL JUSTICE PARTY
+2018,Council,South-Eastern Metropolitan Region,44,"CRAIG, Derrin",ANIMAL JUSTICE PARTY
+2018,Council,South-Eastern Metropolitan Region,45,"MADDISON, David Sydney",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,South-Eastern Metropolitan Region,46,"SCHUMANN, Ralf",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,South-Eastern Metropolitan Region,47,"DAVY, Peter",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,South-Eastern Metropolitan Region,48,"GUY, Kerri",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,South-Eastern Metropolitan Region,49,"CRESSWELL, Anthony",SUSTAINABLE AUSTRALIA
+2018,Council,South-Eastern Metropolitan Region,50,"BUDGEON, Daryl",SUSTAINABLE AUSTRALIA
+2018,Council,South-Eastern Metropolitan Region,51,"HINE, Stewart",
+2018,Council,South-Eastern Metropolitan Region,52,"MACK, Peter",
+2018,Council,South-Eastern Metropolitan Region,53,"SINGH, Bobby",
+2018,Assembly,South-West Coast District,1,"NEOH, Michael",
+2018,Assembly,South-West Coast District,2,"DOUKAS, Jim",AUSTRALIAN COUNTRY PARTY
+2018,Assembly,South-West Coast District,3,"CAMPBELL, Thomas",AUSTRALIAN GREENS
+2018,Assembly,South-West Coast District,4,"RIGGS, Terry",VICTORIAN SOCIALISTS
+2018,Assembly,South-West Coast District,5,"GASTON, Kylie",AUSTRALIAN LABOR PARTY
+2018,Assembly,South-West Coast District,6,"BRITNELL, Roma",LIBERAL
+2018,Assembly,South-West Coast District,7,"McCLUSKEY, Michael",
+2018,Assembly,South-West Coast District,8,"PURCELL, James",
+2018,Assembly,South-West Coast District,9,"PURTILL, Joseph",LABOUR DLP
+2018,Assembly,South Barwon District,1,"CAMPBELL, Stephen",LABOUR DLP
+2018,Assembly,South Barwon District,2,"BALL, David",VICTORIAN SOCIALISTS
+2018,Assembly,South Barwon District,3,"COLE, Damien",
+2018,Assembly,South Barwon District,4,"SMEDLEY, Marian",AUSTRALIAN GREENS
+2018,Assembly,South Barwon District,5,"RIPA, Robert","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Assembly,South Barwon District,6,"KATOS, Andrew",LIBERAL
+2018,Assembly,South Barwon District,7,"CHEESEMAN, Darren",AUSTRALIAN LABOR PARTY
+2018,Assembly,South Barwon District,8,"OSECKAS, Peter",ANIMAL JUSTICE PARTY
+2018,Council,Southern Metropolitan Region,1,"DAVIS, David",LIBERAL
+2018,Council,Southern Metropolitan Region,2,"CROZIER, Georgie",LIBERAL
+2018,Council,Southern Metropolitan Region,3,"FITZHERBERT, Margaret",LIBERAL
+2018,Council,Southern Metropolitan Region,4,"MacRIDES, Gavan",LIBERAL
+2018,Council,Southern Metropolitan Region,5,"YANG, Miaosheng",LIBERAL
+2018,Council,Southern Metropolitan Region,6,"LEWIS, Catheryn",VICTORIAN SOCIALISTS
+2018,Council,Southern Metropolitan Region,7,"MITCHELL, Ivan",VICTORIAN SOCIALISTS
+2018,Council,Southern Metropolitan Region,8,"YEMINI, Avi",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Southern Metropolitan Region,9,"JONES, Kaylah",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Southern Metropolitan Region,10,"MOORE, Ben",HEALTH AUSTRALIA PARTY
+2018,Council,Southern Metropolitan Region,11,"CERECER, Cindy",HEALTH AUSTRALIA PARTY
+2018,Council,Southern Metropolitan Region,12,"HILLARD, Mark",AUSSIE BATTLER PARTY
+2018,Council,Southern Metropolitan Region,13,"WAIN, Stacey",AUSSIE BATTLER PARTY
+2018,Council,Southern Metropolitan Region,14,"PENNICUIK, Sue",AUSTRALIAN GREENS
+2018,Council,Southern Metropolitan Region,15,"JAMES, Earl",AUSTRALIAN GREENS
+2018,Council,Southern Metropolitan Region,16,"READ, Rose",AUSTRALIAN GREENS
+2018,Council,Southern Metropolitan Region,17,"FORSTER, Duncan",AUSTRALIAN GREENS
+2018,Council,Southern Metropolitan Region,18,"BENNETT, James",AUSTRALIAN GREENS
+2018,Council,Southern Metropolitan Region,19,"MORRIS, Jane E.",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Southern Metropolitan Region,20,"RYAN, Imelda T.",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Southern Metropolitan Region,21,"BOURMAN, Nicole","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Southern Metropolitan Region,22,"LINDFORS-BESWICK, Ryan","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Southern Metropolitan Region,23,"PERRIAM, Matthew",HUDSON 4 NV
+2018,Council,Southern Metropolitan Region,24,"PERRIAM, Grace",HUDSON 4 NV
+2018,Council,Southern Metropolitan Region,25,"DALIDAKIS, Philip",AUSTRALIAN LABOR PARTY
+2018,Council,Southern Metropolitan Region,26,"TAYLOR, Nina",AUSTRALIAN LABOR PARTY
+2018,Council,Southern Metropolitan Region,27,"ARMSTRONG, Judith",AUSTRALIAN LABOR PARTY
+2018,Council,Southern Metropolitan Region,28,"KENDALL, Graeme",AUSTRALIAN LABOR PARTY
+2018,Council,Southern Metropolitan Region,29,"BELLOTE, Danny",AUSTRALIAN LABOR PARTY
+2018,Council,Southern Metropolitan Region,30,"VAN DER HORST, Joel",LABOUR DLP
+2018,Council,Southern Metropolitan Region,31,"De SUMMA, Lucia",LABOUR DLP
+2018,Council,Southern Metropolitan Region,32,"HAYES, Clifford",SUSTAINABLE AUSTRALIA
+2018,Council,Southern Metropolitan Region,33,"HOUGHTON, Cathryn",SUSTAINABLE AUSTRALIA
+2018,Council,Southern Metropolitan Region,34,"MELLON-ROBERTSON, Jill",FIONA PATTEN'S REASON PARTY
+2018,Council,Southern Metropolitan Region,35,"MUNDAY, Edmund",FIONA PATTEN'S REASON PARTY
+2018,Council,Southern Metropolitan Region,36,"NICHOLLS, Nikki",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Southern Metropolitan Region,37,"DOIDGE, Julie",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Southern Metropolitan Region,38,"SCHULTZ, Ben",ANIMAL JUSTICE PARTY
+2018,Council,Southern Metropolitan Region,39,"McROSTIE, Fiona",ANIMAL JUSTICE PARTY
+2018,Council,Southern Metropolitan Region,40,"KENNEDY, Robert",LIBERAL DEMOCRATS
+2018,Council,Southern Metropolitan Region,41,"O'SULLIVAN, Kirsty",LIBERAL DEMOCRATS
+2018,Council,Southern Metropolitan Region,42,"GUEST, Kim",TRANSPORT MATTERS
+2018,Council,Southern Metropolitan Region,43,"MUHAMMAD, Saeed",TRANSPORT MATTERS
+2018,Council,Southern Metropolitan Region,44,"CLOW, Nicola",AUSTRALIAN COUNTRY PARTY
+2018,Council,Southern Metropolitan Region,45,"ARMSTRONG, Michele Mary",AUSTRALIAN COUNTRY PARTY
+2018,Assembly,St Albans District,1,"MAGRI, Cylene",AUSTRALIAN GREENS
+2018,Assembly,St Albans District,2,"SULEYMAN, Natalie",AUSTRALIAN LABOR PARTY
+2018,Assembly,St Albans District,3,"ISA, Jenny",
+2018,Assembly,St Albans District,4,"LUU, Trung",LIBERAL
+2018,Assembly,Sunbury District,1,"MARR, Cassandra",LIBERAL
+2018,Assembly,Sunbury District,2,"KEABLE, Ryan",AUSTRALIAN GREENS
+2018,Assembly,Sunbury District,3,"BULL, Josh",AUSTRALIAN LABOR PARTY
+2018,Assembly,Sydenham District,1,"KERR, Maria",LIBERAL
+2018,Assembly,Sydenham District,2,"HUTCHINS, Natalie",AUSTRALIAN LABOR PARTY
+2018,Assembly,Sydenham District,3,"SINGH, Ramanjit",
+2018,Assembly,Sydenham District,4,"HARE, Clinton",AUSTRALIAN GREENS
+2018,Assembly,Tarneit District,1,"GOODFELLOW, Glenn",LIBERAL
+2018,Assembly,Tarneit District,2,"SYED, Zulfi",
+2018,Assembly,Tarneit District,3,"SHEFFIELD-BROTHERTON, Beck",AUSTRALIAN GREENS
+2018,Assembly,Tarneit District,4,"SATI, Arnav",
+2018,Assembly,Tarneit District,5,"AN, Aaron",
+2018,Assembly,Tarneit District,6,"BATTH, Harkamal Singh",
+2018,Assembly,Tarneit District,7,"CONNOLLY, Sarah",AUSTRALIAN LABOR PARTY
+2018,Assembly,Thomastown District,1,"DESIATO, Alahna",
+2018,Assembly,Thomastown District,2,"NAGORKA-TSINDOS, Tess",ANIMAL JUSTICE PARTY
+2018,Assembly,Thomastown District,3,"HALFPENNY, Bronwyn",AUSTRALIAN LABOR PARTY
+2018,Assembly,Thomastown District,4,"THIRKETTLE-WATTS, David",FIONA PATTEN'S REASON PARTY
+2018,Assembly,Thomastown District,5,"SABA, Ibrahim",
+2018,Assembly,Thomastown District,6,"SINGH, Gurdawar",LIBERAL
+2018,Assembly,Thomastown District,7,"LARKIN, Kath",VICTORIAN SOCIALISTS
+2018,Assembly,Thomastown District,8,"SMITH, Cynthia",AUSTRALIAN GREENS
+2018,Assembly,Thomastown District,9,"STAVRESKI, Nikola",
+2018,Assembly,Warrandyte District,1,"MCGRATH, Elizabeth",AUSTRALIAN LABOR PARTY
+2018,Assembly,Warrandyte District,2,"McGILL, Lachlan",ANIMAL JUSTICE PARTY
+2018,Assembly,Warrandyte District,3,"RAMCHARAN, Ben",AUSTRALIAN GREENS
+2018,Assembly,Warrandyte District,4,"SMITH, Ryan",LIBERAL
+2018,Assembly,Wendouree District,1,"BARNES, Alice",AUSTRALIAN GREENS
+2018,Assembly,Wendouree District,2,"JOHNSON, Amy",LIBERAL
+2018,Assembly,Wendouree District,3,"HILLS, Bryn",ANIMAL JUSTICE PARTY
+2018,Assembly,Wendouree District,4,"SMITH, Jeremy",VICTORIAN SOCIALISTS
+2018,Assembly,Wendouree District,5,"SMITH, Alison May",
+2018,Assembly,Wendouree District,6,"ADDISON, Juliana",AUSTRALIAN LABOR PARTY
+2018,Assembly,Werribee District,1,"PALLAS, Tim",AUSTRALIAN LABOR PARTY
+2018,Assembly,Werribee District,2,"LY, Thanh Nga",
+2018,Assembly,Werribee District,3,"SHARMA, Pratibha",
+2018,Assembly,Werribee District,4,"CARLING-JENKINS, Rachel",
+2018,Assembly,Werribee District,5,"GARRA, Joe",
+2018,Assembly,Werribee District,6,"DESSI, Jay",AUSTRALIAN GREENS
+2018,Assembly,Werribee District,7,"BREAKWELL, Kathryn",LABOUR DLP
+2018,Assembly,Werribee District,8,"MURPHY, Gayle",LIBERAL
+2018,Council,Western Metropolitan Region,1,"CUMMING, Catherine Rebecca",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Western Metropolitan Region,2,"CUMMING, Daniel Henry",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Western Metropolitan Region,3,"BEECH, Terri",ANIMAL JUSTICE PARTY
+2018,Council,Western Metropolitan Region,4,"LEUNG, Karina",ANIMAL JUSTICE PARTY
+2018,Council,Western Metropolitan Region,5,"WEBB, Hayley",HUDSON 4 NV
+2018,Council,Western Metropolitan Region,6,"ECKEL, Casey",HUDSON 4 NV
+2018,Council,Western Metropolitan Region,7,"COHEN, Francine",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Western Metropolitan Region,8,"FRANKLIN, Terri",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Western Metropolitan Region,9,"JORQUERA, Jorge",VICTORIAN SOCIALISTS
+2018,Council,Western Metropolitan Region,10,"CHARLES, Andrew",VICTORIAN SOCIALISTS
+2018,Council,Western Metropolitan Region,11,"O'NEILL, Stuart",AUSSIE BATTLER PARTY
+2018,Council,Western Metropolitan Region,12,"KEARNS, Ian James",AUSSIE BATTLER PARTY
+2018,Council,Western Metropolitan Region,13,"FINN, Bernie",LIBERAL
+2018,Council,Western Metropolitan Region,14,"GOURISETTY, Dinesh",LIBERAL
+2018,Council,Western Metropolitan Region,15,"DEEMING, Moira",LIBERAL
+2018,Council,Western Metropolitan Region,16,"WOOD, David",LIBERAL
+2018,Council,Western Metropolitan Region,17,"Di NOIA, Nathan",LIBERAL
+2018,Council,Western Metropolitan Region,18,"CARUSO, Benito",AUSTRALIAN COUNTRY PARTY
+2018,Council,Western Metropolitan Region,19,"LEEN, Tony",AUSTRALIAN COUNTRY PARTY
+2018,Council,Western Metropolitan Region,20,"KARLOVSKY, Adam",LIBERAL DEMOCRATS
+2018,Council,Western Metropolitan Region,21,"THOMPSON, Mark",LIBERAL DEMOCRATS
+2018,Council,Western Metropolitan Region,22,"REEVES, Christopher",LIBERAL DEMOCRATS
+2018,Council,Western Metropolitan Region,23,"BOTHA, Chris",FIONA PATTEN'S REASON PARTY
+2018,Council,Western Metropolitan Region,24,"TWIDALE, Jamie",FIONA PATTEN'S REASON PARTY
+2018,Council,Western Metropolitan Region,25,"DOENSEN, Allan",SUSTAINABLE AUSTRALIA
+2018,Council,Western Metropolitan Region,26,"BELCHER, Richard",SUSTAINABLE AUSTRALIA
+2018,Council,Western Metropolitan Region,27,"RIGG, Wayne","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Western Metropolitan Region,28,"ASHBY, Geoff","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Western Metropolitan Region,29,"JENKINSON, Briony",HEALTH AUSTRALIA PARTY
+2018,Council,Western Metropolitan Region,30,"GLENN, Deanne",HEALTH AUSTRALIA PARTY
+2018,Council,Western Metropolitan Region,31,"BECKWITH, Joan B.",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Western Metropolitan Region,32,"SIMS, Nia R.",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Western Metropolitan Region,33,"LOWINGER, Daniel",TRANSPORT MATTERS
+2018,Council,Western Metropolitan Region,34,"ABDELNOUR, Ramy",TRANSPORT MATTERS
+2018,Council,Western Metropolitan Region,35,"VILLAGONZALO, Walter",LABOUR DLP
+2018,Council,Western Metropolitan Region,36,"ROYAL, Mark Thomas",LABOUR DLP
+2018,Council,Western Metropolitan Region,37,"TRUONG, Huong",AUSTRALIAN GREENS
+2018,Council,Western Metropolitan Region,38,"CASH, Emely",AUSTRALIAN GREENS
+2018,Council,Western Metropolitan Region,39,"THOMAS, Bernadette",AUSTRALIAN GREENS
+2018,Council,Western Metropolitan Region,40,"PEREYRA, Elena",AUSTRALIAN GREENS
+2018,Council,Western Metropolitan Region,41,"CHESSELLS-BEEBY, Annie",AUSTRALIAN GREENS
+2018,Council,Western Metropolitan Region,42,"MELHEM, Cesar",AUSTRALIAN LABOR PARTY
+2018,Council,Western Metropolitan Region,43,"STITT, Ingrid",AUSTRALIAN LABOR PARTY
+2018,Council,Western Metropolitan Region,44,"VAGHELA, Kaushaliya Virjibhai",AUSTRALIAN LABOR PARTY
+2018,Council,Western Metropolitan Region,45,"PSAILA, Kirsten",AUSTRALIAN LABOR PARTY
+2018,Council,Western Metropolitan Region,46,"PERSSE, Louise",AUSTRALIAN LABOR PARTY
+2018,Council,Western Metropolitan Region,47,"MAJDLIK, Kathy",
+2018,Council,Western Metropolitan Region,48,"GRIMA, Diana",
+2018,Council,Western Victoria Region,1,"NUGENT, Katrina",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Western Victoria Region,2,"BERENYI, John",VOLUNTARY EUTHANASIA PARTY (VICTORIA)
+2018,Council,Western Victoria Region,3,"McARTHUR, Beverley",LIBERAL
+2018,Council,Western Victoria Region,4,"MORRIS, Joshua",LIBERAL
+2018,Council,Western Victoria Region,5,"ARMSTRONG, Jo",THE NATIONALS
+2018,Council,Western Victoria Region,6,"LOWE, Jennifer",LIBERAL
+2018,Council,Western Victoria Region,7,"BLACK, Andrew",THE NATIONALS
+2018,Council,Western Victoria Region,8,"BELL, Michael",FIONA PATTEN'S REASON PARTY
+2018,Council,Western Victoria Region,9,"HASTIE, Liam James",FIONA PATTEN'S REASON PARTY
+2018,Council,Western Victoria Region,10,"COLLINS, Geoff","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Western Victoria Region,11,"STANDEN, Graeme","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Council,Western Victoria Region,12,"CROKER, Nicholas Ian",TRANSPORT MATTERS
+2018,Council,Western Victoria Region,13,"RACO, Francesco Antonio",TRANSPORT MATTERS
+2018,Council,Western Victoria Region,14,"GRIMLEY, Stuart James",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Western Victoria Region,15,"TEDESCO, Michelle",DERRYN HINCH'S JUSTICE PARTY
+2018,Council,Western Victoria Region,16,"MEDDICK, Andy",ANIMAL JUSTICE PARTY
+2018,Council,Western Victoria Region,17,"GAMBLE, Jen",ANIMAL JUSTICE PARTY
+2018,Council,Western Victoria Region,18,"CHRISTIE, Lachlan",LIBERAL DEMOCRATS
+2018,Council,Western Victoria Region,19,"ROBSON, Paul",LIBERAL DEMOCRATS
+2018,Council,Western Victoria Region,20,"GOODEN, Tim",VICTORIAN SOCIALISTS
+2018,Council,Western Victoria Region,21,"ISKRA, Nada",VICTORIAN SOCIALISTS
+2018,Council,Western Victoria Region,22,"DAVIES, Lloyd",AUSTRALIAN GREENS
+2018,Council,Western Victoria Region,23,"CAMERON, Judy",AUSTRALIAN GREENS
+2018,Council,Western Victoria Region,24,"MEWETT, Peter",AUSTRALIAN GREENS
+2018,Council,Western Victoria Region,25,"JEFFERSON, David",AUSTRALIAN GREENS
+2018,Council,Western Victoria Region,26,"BALDACCHINO, Judith",AUSTRALIAN GREENS
+2018,Council,Western Victoria Region,27,"LJAVROSKA, Sonja",HEALTH AUSTRALIA PARTY
+2018,Council,Western Victoria Region,28,"THOREN, Kayleen",HEALTH AUSTRALIA PARTY
+2018,Council,Western Victoria Region,29,"PULFORD, Jaala",AUSTRALIAN LABOR PARTY
+2018,Council,Western Victoria Region,30,"TIERNEY, Gayle",AUSTRALIAN LABOR PARTY
+2018,Council,Western Victoria Region,31,"WIGHT, Dylan James",AUSTRALIAN LABOR PARTY
+2018,Council,Western Victoria Region,32,"O'DAL, Lorraine",AUSTRALIAN LABOR PARTY
+2018,Council,Western Victoria Region,33,"GARTLAND, Bernard",AUSTRALIAN LABOR PARTY
+2018,Council,Western Victoria Region,34,"PRELORENZO, Anthony",AUSSIE BATTLER PARTY
+2018,Council,Western Victoria Region,35,"MITCHELL, Mark",AUSSIE BATTLER PARTY
+2018,Council,Western Victoria Region,36,"BEAUMONT, Frances",LABOUR DLP
+2018,Council,Western Victoria Region,37,"SCHULTINK, Christian",LABOUR DLP
+2018,Council,Western Victoria Region,38,"NICHOLLS, Kenneth",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Western Victoria Region,39,"MACDONALD, Daniel",AUSTRALIAN LIBERTY ALLIANCE
+2018,Council,Western Victoria Region,40,"PASCOE, Robert",SUSTAINABLE AUSTRALIA
+2018,Council,Western Victoria Region,41,"LYNCH, Christopher",SUSTAINABLE AUSTRALIA
+2018,Council,Western Victoria Region,42,"HUDSON, Sally",HUDSON 4 NV
+2018,Council,Western Victoria Region,43,"WRIGHT, Mark",HUDSON 4 NV
+2018,Council,Western Victoria Region,44,"DI BIASE, Costa",AUSTRALIAN COUNTRY PARTY
+2018,Council,Western Victoria Region,45,"BUCHHOLZ, John",AUSTRALIAN COUNTRY PARTY
+2018,Council,Western Victoria Region,46,"PONGRACIC, Karl Jozef",
+2018,Assembly,Williamstown District,1,"HORNE, Melissa",AUSTRALIAN LABOR PARTY
+2018,Assembly,Williamstown District,2,"LONG, Sam",AUSTRALIAN GREENS
+2018,Assembly,Williamstown District,3,"SAINT-JAMES, Virginia",ANIMAL JUSTICE PARTY
+2018,Assembly,Williamstown District,4,"BENTLEY, Lisa",
+2018,Assembly,Williamstown District,5,"HEMPHILL, Peter",
+2018,Assembly,Williamstown District,6,"JOSHI, Pallavee",LIBERAL
+2018,Assembly,Yan Yean District,1,"BROWN, Siobhann",AUSTRALIAN LIBERTY ALLIANCE
+2018,Assembly,Yan Yean District,2,"BABLIS, Arthur",LABOUR DLP
+2018,Assembly,Yan Yean District,3,"BANSAL, Munish",
+2018,Assembly,Yan Yean District,4,"GREEN, Danielle",AUSTRALIAN LABOR PARTY
+2018,Assembly,Yan Yean District,5,"SNELLING, David","SHOOTERS, FISHERS & FARMERS VIC"
+2018,Assembly,Yan Yean District,6,"McKINNON, Hugh",AUSTRALIAN GREENS
+2018,Assembly,Yan Yean District,7,"KLEIN, Meralyn",LIBERAL
+2018,Assembly,Yan Yean District,8,"ALBARRI, Yassin Akram",
+2018,Assembly,Yuroke District,1,"ZOGHEIB, Golda",
+2018,Assembly,Yuroke District,2,"SAMPSON, Louise",AUSTRALIAN GREENS
+2018,Assembly,Yuroke District,3,"DOOK, Emma",VICTORIAN SOCIALISTS
+2018,Assembly,Yuroke District,4,"SPENCE, Ros",AUSTRALIAN LABOR PARTY
+2018,Assembly,Yuroke District,5,"OVEREND, Jim",LIBERAL
