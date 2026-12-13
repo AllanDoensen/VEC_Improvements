@@ -157,3 +157,27 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Awesome. Push it.
 
 **Claude:** Committed the environment record and log updates, and pushed to GitHub `main`.
+
+---
+
+**Allan:** Can you install .NET on this VM so that I can run C# code?
+
+**Claude:** Can't, because installing needs a sudo password. .NET 10 (LTS) is in Ubuntu's own repositories. Gave the command for Allan to run.
+
+---
+
+**Allan:** Write me an install script. Others may need it to reproduce this anyway. Put it somewhere nice and document it.
+
+**Claude:** Created `Setup/install-dotnet.sh`, which installs .NET 10 by default or a version given as an argument, is safe to re-run, and works only on Ubuntu. Documented it in `Setup/ReadMe.md` and added `Setup/` to the top-level readme. Checked the syntax, but the script hasn't been run yet because it needs sudo. Not pushed.
+
+---
+
+**Allan:** The install script ran and looks good. Do you want to check it?
+
+**Claude:** .NET SDK 10.0.116 is installed, and the VEC's `BallotDrawHelper.cs` compiles and runs correctly with it. Found a bug: running the script a second time didn't detect the existing install, because loading `/etc/os-release` overwrote the script's `VERSION` variable. Renamed it to `SDK_VERSION`, and a second run now stops with "already installed". Added .NET to `environment.md`. Not pushed.
+
+---
+
+**Allan:** Push it.
+
+**Claude:** Committed the setup script, its readme, the fix and the log updates, and pushed to GitHub `main`.

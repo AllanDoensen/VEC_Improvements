@@ -12,6 +12,7 @@ The machine this work was done on, recorded so results can be reproduced. When a
 | Python | 3.12.3 |
 | pdftotext, pdfinfo (Poppler) | 24.02.0 |
 | sha256sum (GNU coreutils) | 9.4 |
+| .NET SDK | 10.0.116 (runtime 10.0.16), from Ubuntu's `dotnet-sdk-10.0` package via `Setup/install-dotnet.sh` |
 | Vim | 9.1 |
 | Claude Code | 2.1.346, model Claude Opus 5.5 (`claude-opus-5-5`) |
 
@@ -21,3 +22,4 @@ The machine this work was done on, recorded so results can be reproduced. When a
 - **pdfinfo:** reading the audit PDF's page count and metadata.
 - **sha256sum:** the fingerprint of the audit PDF in `BallotDraw/History/`.
 - **Python:** small edits to text files.
+- **.NET SDK:** compiling and running the VEC's `BallotDrawHelper.cs` to confirm the transcription builds and works.

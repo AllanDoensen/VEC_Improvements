@@ -25,3 +25,6 @@
 - Committed and pushed the project readme, BallotDraw (readme, seed sources, History, Code) and SI logs.
 - Recorded the VM and tool versions in `SI/environment.md`.
 - Committed and pushed `SI/environment.md` and log updates.
+- Added `Setup/install-dotnet.sh` and `Setup/ReadMe.md`; listed `Setup/` in the top-level readme.
+- Verified the .NET install; fixed the "already installed" check in `Setup/install-dotnet.sh` (variable clash with /etc/os-release); added .NET to `environment.md`.
+- Committed and pushed `Setup/` and log updates.
