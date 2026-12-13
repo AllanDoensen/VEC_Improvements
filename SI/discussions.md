@@ -301,3 +301,21 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Push it.
 
 **Claude:** Checked for contact details and personal information, then committed the YAML draw inputs and pushed to GitHub `main`.
+
+---
+
+**Allan:** So this is the input file. What should the output file look like?
+
+**Claude:** Proposed a YAML output that mirrors the input but lists each seat's candidates in ballot order with a position number. It has a header recording everything needed to re-check the draw: the program version, the input file's SHA-256 fingerprint, the seed sources and their values, and the combined seed. Also suggested giving each seat its own seed, derived from the shared seed and the seat's name.
+
+---
+
+**Allan:** Yes, add it to the readme.
+
+**Claude:** Added "Input file" and "Output file" sections to the VerifiableDraw readme. The output section is marked as proposed and covers an example, what each part is for, the rules (byte-identical output, never fed back in) and what's still to decide (seed combining and per-seat seeds, Council groups). Not pushed.
+
+---
+
+**Allan:** Push it.
+
+**Claude:** Committed the readme changes and log updates, and pushed to GitHub `main`.

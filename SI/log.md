@@ -43,3 +43,5 @@
 - Data/Candidates YAML: no party field for candidates without a party (was null).
 - Data/Candidates: YAML is now draw input (no ballot_position); CSV keeps the actual ballot order as the record.
 - Committed and pushed the YAML candidate files and log updates.
+- VerifiableDraw readme: added input file description and proposed output file specification.
+- Committed and pushed the VerifiableDraw input/output spec and log updates.
