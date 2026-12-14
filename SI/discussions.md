@@ -481,3 +481,9 @@ Offered to fix them.
 **Author:** Add the .NET Core 3.1 note to the readme, then push it.
 
 **Claude:** Confirmed the end-of-support date (13 December 2022) from Microsoft. Added the note to `BallotDraw/Code/VEC_2022/ReadMe.md` under "Why it matters": the audit says the service ran on .NET Core 3.1; if "unchanged" for 2026 includes the framework, the draws ran on a version without security fixes for almost four years. Framed as a question for the VEC, with a reference. Committed and pushed to GitHub `main`.
+
+---
+
+**Author:** Save state.
+
+**Claude:** Updated `SI/state.md` (done items, open items, working rules, session end) and committed it locally. Not pushed.
