@@ -21,29 +21,17 @@ public class BitcoinBlockTests
     static List<BitcoinHeader> Headers(int from, int to) =>
         Saved.Where(s => s.Height >= from && s.Height <= to).Select(s => BitcoinHeader.Parse(s.Height, s.Header)).ToList();
 
-    static readonly DateTimeOffset Midnight = DateTimeOffset.Parse("2026-12-14T00:00:00Z");
-    const int Block = 980062;          // the first block whose median time is at or after Midnight
+    const int Block = 980062;
     const string Hash = "00000000000000000001ac89b413695edaf77578e568307c08bdb833ac237243";
-    const long Median = 1797206831;    // 2026-12-14T00:07:11Z
-    const long PreviousMedian = 1797206283; // 2026-12-13T23:58:03Z
 
-    // A fake Esplora provider. It serves the saved blocks, with the median
-    // times worked out from them. Below the saved blocks it makes up blocks
-    // with early median times, which is all the search needs.
-    class FakeProvider : HttpMessageHandler
+    // A fake Esplora provider. It serves the saved blocks. Below them it makes
+    // up block hashes, which the module never needs.
+    internal class FakeProvider : HttpMessageHandler
     {
         public string Base = "";
         public int Tip = 980069;
         public Dictionary<int, string> Hashes = Saved.ToDictionary(s => s.Height, s => s.Hash);
         public Dictionary<string, string> HeaderFor = Saved.ToDictionary(s => s.Hash, s => s.Header);
-        public Dictionary<int, long> MedianTimes = new();
-
-        public FakeProvider()
-        {
-            var headers = Headers(0, int.MaxValue);
-            foreach (var h in headers.Where(h => h.Height >= headers[0].Height + 10))
-                MedianTimes[h.Height] = BitcoinBlock.MedianTime(headers, h.Height);
-        }
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
         {
@@ -58,7 +46,6 @@ public class BitcoinBlockTests
                     {
                         id = Hashes.GetValueOrDefault(h, new string('0', 63) + "1"),
                         height = h,
-                        mediantime = MedianTimes.GetValueOrDefault(h, 0),
                     }));
             else if (parts.Length == 3 && parts[0] == "block" && parts[2] == "header")
                 body = HeaderFor.GetValueOrDefault(parts[1]);
@@ -69,7 +56,7 @@ public class BitcoinBlockTests
     }
 
     // Two fake providers behind one HttpClient, at different addresses.
-    class TwoProviders(FakeProvider first, FakeProvider second) : HttpMessageHandler
+    internal class TwoProviders(FakeProvider first, FakeProvider second) : HttpMessageHandler
     {
         readonly HttpMessageInvoker toFirst = new(first), toSecond = new(second);
 
@@ -85,8 +72,8 @@ public class BitcoinBlockTests
         return (new BitcoinBlock(http, first.Base, second.Base), first, second);
     }
 
-    static async Task<string> Fails(BitcoinBlock bitcoin, DateTimeOffset time) =>
-        (await Assert.ThrowsAsync<SeedSourceException>(() => bitcoin.GetBlockAtOrAfterAsync(time))).Message;
+    static async Task<string> Fails(BitcoinBlock bitcoin, int height) =>
+        (await Assert.ThrowsAsync<SeedSourceException>(() => bitcoin.GetBlockAtHeightAsync(height))).Message;
 
     // ------------------------------------------------------- headers
 
@@ -119,14 +106,6 @@ public class BitcoinBlockTests
     public void The_real_headers_pass_the_chain_checks()
     {
         BitcoinBlock.CheckChain(Headers(0, int.MaxValue));
-    }
-
-    [Fact]
-    public void Median_times_are_worked_out_like_Bitcoins()
-    {
-        var headers = Headers(0, int.MaxValue);
-        Assert.Equal(Median, BitcoinBlock.MedianTime(headers, Block));
-        Assert.Equal(PreviousMedian, BitcoinBlock.MedianTime(headers, Block - 1));
     }
 
     [Fact]
@@ -165,71 +144,50 @@ public class BitcoinBlockTests
         Assert.Contains("proof-of-work", Assert.Throws<SeedSourceException>(() => BitcoinBlock.CheckChain(new() { changed })).Message);
     }
 
-    // ------------------------------------------------- the time rule
+    // ------------------------------------------------ the block at a height
 
     [Fact]
-    public async Task Gives_the_first_block_with_a_median_time_at_or_after_the_time()
+    public async Task Gives_the_block_at_the_height()
     {
-        var result = await Fake().Bitcoin.GetBlockAtOrAfterAsync(Midnight);
+        var result = await Fake().Bitcoin.GetBlockAtHeightAsync(Block);
         Assert.Equal(Block, result.Block.Height);
         Assert.Equal(Hash, result.Value);
-        Assert.Equal(Median, result.MedianTime);
-        Assert.Equal(PreviousMedian, result.PreviousMedianTime);
+        Assert.Equal(2, result.BlocksOnTop);
+        Assert.Equal(new[] { Block - 1, Block, Block + 1, Block + 2 }, result.Headers.Select(h => h.Height));
         Assert.Equal(new[] { "first.test", "second.test" }, result.Sources);
     }
 
     [Fact]
-    public async Task A_median_time_exactly_at_the_time_counts()
+    public async Task A_block_not_yet_mined_is_reported()
     {
-        var result = await Fake().Bitcoin.GetBlockAtOrAfterAsync(DateTimeOffset.FromUnixTimeSeconds(Median));
-        Assert.Equal(Block, result.Block.Height);
-    }
-
-    [Fact]
-    public async Task One_second_later_gives_the_next_block()
-    {
-        var result = await Fake().Bitcoin.GetBlockAtOrAfterAsync(DateTimeOffset.FromUnixTimeSeconds(Median + 1));
-        Assert.Equal(Block + 1, result.Block.Height);
-    }
-
-    [Fact]
-    public async Task Works_with_any_time_zone()
-    {
-        var melbourne = new DateTimeOffset(2026, 12, 14, 11, 0, 0, TimeSpan.FromHours(11)); // = Midnight UTC
-        Assert.Equal(Hash, (await Fake().Bitcoin.GetBlockAtOrAfterAsync(melbourne)).Value);
-    }
-
-    [Fact]
-    public async Task A_time_with_no_block_yet_is_reported()
-    {
-        Assert.Contains("No Bitcoin block", await Fails(Fake().Bitcoin, DateTimeOffset.Parse("2030-01-01T00:00:00Z")));
+        var (bitcoin, first, _) = Fake();
+        first.Tip = Block - 3;
+        Assert.Contains("hasn't been mined yet", await Fails(bitcoin, Block));
     }
 
     [Fact]
     public async Task A_block_without_enough_blocks_on_top_is_not_used_yet()
     {
         var (bitcoin, first, _) = Fake();
-        first.Tip = Block + 5;
-        Assert.Contains("only 5 blocks on top", await Fails(bitcoin, Midnight));
+        first.Tip = Block + 1;
+        Assert.Contains("only 1 block on top", await Fails(bitcoin, Block));
     }
 
     [Fact]
-    public async Task A_provider_that_points_to_the_wrong_block_is_caught()
+    public async Task A_second_provider_that_is_behind_is_refused()
     {
-        // The first provider lies about a median time, so the search lands
-        // one block early. The headers show it isn't the first.
-        var (bitcoin, first, _) = Fake();
-        first.MedianTimes[Block - 1] = Median;
-        Assert.Contains("isn't the first", await Fails(bitcoin, Midnight));
+        var (bitcoin, _, second) = Fake();
+        second.Tip = Block + 1;
+        Assert.Contains("only 1 block on top of it at second.test", await Fails(bitcoin, Block));
     }
 
     [Fact]
-    public async Task A_provider_that_points_to_a_later_block_is_caught()
+    public async Task The_number_of_blocks_on_top_can_be_changed()
     {
-        // Here the lie makes the search land one block late.
-        var (bitcoin, first, _) = Fake();
-        first.MedianTimes[Block] = PreviousMedian;
-        Assert.Contains("isn't the first", await Fails(bitcoin, Midnight));
+        var first = new FakeProvider { Base = "https://first.test/api", Tip = Block + 5 };
+        var second = new FakeProvider { Base = "https://second.test/api" };
+        var bitcoin = new BitcoinBlock(new HttpClient(new TwoProviders(first, second)), first.Base, second.Base, blocksOnTop: 6);
+        Assert.Contains("Wait for 6", await Fails(bitcoin, Block));
     }
 
     [Fact]
@@ -237,33 +195,44 @@ public class BitcoinBlockTests
     {
         var (bitcoin, first, _) = Fake();
         first.HeaderFor[Hash] = Saved.Single(s => s.Height == Block + 1).Header;
-        Assert.Contains("doesn't match its hash", await Fails(bitcoin, Midnight));
+        Assert.Contains("doesn't match its hash", await Fails(bitcoin, Block));
+    }
+
+    [Fact]
+    public async Task Blocks_that_do_not_link_are_refused_even_when_providers_agree()
+    {
+        // Both providers put a real block from elsewhere at height Block + 1.
+        var (bitcoin, first, second) = Fake();
+        var elsewhere = Saved.Single(x => x.Height == Block + 5).Hash;
+        first.Hashes[Block + 1] = elsewhere;
+        second.Hashes[Block + 1] = elsewhere;
+        Assert.Contains("doesn't link", await Fails(bitcoin, Block));
     }
 
     [Fact]
     public async Task Providers_that_disagree_are_refused()
     {
         var (bitcoin, _, second) = Fake();
-        second.Hashes[Block + 3] = new string('0', 20) + new string('a', 44);
-        Assert.Contains("disagree about block 980065", await Fails(bitcoin, Midnight));
+        second.Hashes[Block + 2] = new string('0', 20) + new string('a', 44);
+        Assert.Contains("disagree about block 980064", await Fails(bitcoin, Block));
     }
 
     [Fact]
-    public async Task A_second_provider_that_is_behind_is_refused()
+    public async Task Providers_that_disagree_about_the_block_before_are_refused()
     {
         var (bitcoin, _, second) = Fake();
-        second.Tip = Block + 2;
-        Assert.Contains("second.test doesn't have 6 blocks", await Fails(bitcoin, Midnight));
+        second.Hashes[Block - 1] = new string('0', 20) + new string('b', 44);
+        Assert.Contains("disagree about block 980061", await Fails(bitcoin, Block));
     }
 
     // -------------------------------------------------- command line
 
     [Fact]
-    public void The_seed_command_refuses_a_time_without_a_zone()
+    public void The_seed_command_needs_a_block_height()
     {
         var errors = new StringWriter();
-        Assert.Equal(1, Cli.Run(new[] { "seed", "bitcoin", "2026-12-14" }, new StringWriter(), errors));
-        Assert.Contains("time zone", errors.ToString());
+        Assert.Equal(1, Cli.Run(new[] { "seed", "bitcoin", "2026-12-14T00:00:00Z" }, new StringWriter(), errors));
+        Assert.Contains("isn't a block height", errors.ToString());
     }
 
     // ------------------------------------------- the real providers
@@ -275,7 +244,7 @@ public class BitcoinBlockTests
     {
         using var http = new HttpClient();
         http.DefaultRequestHeaders.UserAgent.ParseAdd("VerifiableDraw-tests");
-        var result = await new BitcoinBlock(http).GetBlockAtOrAfterAsync(Midnight);
+        var result = await new BitcoinBlock(http).GetBlockAtHeightAsync(Block);
         Assert.Equal(Hash, result.Value);
     }
 }

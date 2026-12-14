@@ -509,3 +509,47 @@ Offered to fix them.
 **Claude:** Wrote `Sources/BitcoinBlock.cs` and a `seed bitcoin TIME` command. Rule chosen: the first block whose *median time* (the median of its time and the 10 before, Bitcoin's "median time past") is at or after the time, since miners set block times themselves and may set them up to 2 hours ahead. Cost: the block comes about an hour after the time, plus about an hour for 6 blocks on top. Checks: the median times are worked out from the headers, every header hashes correctly, links and meets a realistic proof-of-work target, 6 blocks on top, and two independent providers (blockstream.info and mempool.space) agree. It doesn't check back to Bitcoin's first block (that needs a full node). 22 new tests using 20 saved real headers and two fake providers, plus a live test that runs only on request (passed). Mutation checks found two gaps, now covered. 210 tests pass.
 
 **Author:** Push it.
+
+---
+
+**Author:** So we now have two sources that can be taken from the internet. I guess we need fields in the source YAML to select the source for the seed, optionally with both or many seeds XORed together. Discuss options.
+
+**Claude:** Laid out options: where to name the sources (input file, recommended, since its published SHA-256 then fixes them; or a separate file, or the command line), a `seed:` block (the top-level `source` key is already used for where the candidate data came from), combining by hashing rather than XOR, what happens if a source fails, keeping a direct seed for tests, and saving evidence. Awaiting the author's decisions.
+
+---
+
+**Author:** 1: the input file. 2: hash. 3: b, with a 15-minute window. 4: keep. 5: we need evidence saving. Put it in the output YAML in fine detail.
+
+**Claude:** Built it. The input file has a `seed` list (`type`, `time`, optional `window_minutes`, default 15). The shared seed is SHA-256 of "VerifiableDraw seed v1" plus one line per source (type, time, window, value or "none"). A source with no valid value in its window is left out. The decision depends only on what the source published: if a source can't be reached, or might still publish in its window, `draw` stops with "Can't draw yet". NIST skips invalid pulses in the window. The output file records every value and the evidence: every field of each NIST pulse involved, NIST's certificates, and all the Bitcoin headers used. Tests rebuild the pulse and headers from the output file and check them without any website. `draw` now takes `--seed HEX` as an option, and the direct-seed output is unchanged byte for byte. Raised a point for the author: with a 15-minute window, Bitcoin would sometimes be left out just because its median time moves in steps of about 10 minutes, so a 60-minute window suits Bitcoin better. 247 tests pass. (Pushed later, with the fixed-height change.)
+
+---
+
+**Author:** I don't like the way you select a block in Bitcoin. Other strategies? Set a block number, or say the last block that happened before this time. There are also chain reorganisations (rare but possible). Discuss.
+
+**Claude:** Compared three rules: a fixed block height, the last block before a time, and the current median-time rule. Any rule based on a block's own time lets the miner who finds a block near the cut-off choose, at no cost, whether their block counts, by setting its time stamp either side of it. The median-time rule narrows this but doesn't remove it. A fixed height has no time stamps involved: the only way to influence it is to throw away a valid block, which is costly. Recommended a fixed height chosen when the input file is finalised (the current height plus a margin of about 3), with the value taken once 6 blocks are on top, and the "window" not applying to Bitcoin. On reorganisations: they are covered by waiting for 6 blocks, the result is fixed by the chain as it stands then, recorded in the evidence, and a fixed height is the least affected rule. Awaiting the author's decision.
+
+---
+
+**Author:** Not certain 2 makes sense: people will run check after the file is published, and it should pass.
+
+**Claude:** Agreed. `check` must give the same result whenever and wherever it's run. So it shouldn't refuse, or even warn, based on the current time; that applies to the existing NIST "time has already passed" warning too. Proposed: `check` stays offline and time-independent, and prints each source with what must hold (the file's SHA-256 must be published before the time or block). A separate online command for whoever prepares the file would show whether each source's value is still in the future and suggest a block height. The other three questions (fixed height, 6 blocks, no window for Bitcoin) are still open.
+
+---
+
+**Author:** I would leave the warnings in (as they make sense).
+
+**Claude:** Agreed: warnings stay, and they never stop `check` from passing. For a Bitcoin block height, a warning needs the current height, which means going online. Asked whether `check` should look that up (skipping the warning quietly if offline), or stay offline with the warning only in a separate command. The other three questions (fixed height, 6 blocks, no window for Bitcoin) are still open.
+
+---
+
+**Author:** Fixed height. 2 blocks. Explain the window.
+
+**Claude:** Explained: the window is for sources that can fail to give a value (NIST can go down or publish invalid pulses). Block N always comes eventually, so Bitcoin can't fail in that way. A Bitcoin deadline ("leave Bitcoin out if block N isn't mined by time D") could only be judged from block time stamps, which the miner sets, so the miner of block N could get Bitcoin left out if they didn't like its hash, at no cost. So the recommendation is no window for Bitcoin: the draw waits for block N and 2 blocks on top. Awaiting confirmation, and the answer on whether `check` looks up the current height online.
+
+---
+
+**Author:** (On the window question) No window for Bitcoin. And yes: `check` should look up the height and print a warning only.
+
+**Claude:** Built it. Bitcoin sources now have a `height` (no time, no window; either is an error with an explanation). The value is block N's hash once 2 blocks are on top, with both providers agreeing on the block before, the block and the 2 on top. The median-time rule is gone. The hashed line is `bitcoin <height> <hash>`. `check` looks up the current height online and warns if block N has already been mined; offline, it leaves the warning out and still passes. `seed bitcoin` now takes a height. The readme now explains why a time-based rule can be steered by miners, why Bitcoin has no window, and how chain reorganisations are handled. 253 tests pass, including live tests.
+
+**Author:** Push it.

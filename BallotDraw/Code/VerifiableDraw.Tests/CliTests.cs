@@ -22,7 +22,8 @@ public class CliTests
     [InlineData()]
     [InlineData("help")]
     [InlineData("check")]
-    [InlineData("draw", "file.yaml")]
+    [InlineData("draw")]
+    [InlineData("draw", "a.yaml", "b.yaml", "c.yaml")]
     public void Bad_commands_show_the_usage(params string[] args)
     {
         var (exit, output, errors) = Run(args);
@@ -65,7 +66,7 @@ public class CliTests
     [Fact]
     public void Draw_prints_the_result()
     {
-        var (exit, output, errors) = Run("draw", Input, TestFiles.TestSeedHex);
+        var (exit, output, errors) = Run("draw", Input, "--seed", TestFiles.TestSeedHex);
         Assert.Equal(0, exit);
         Assert.Equal("", errors);
         var expected = File.ReadAllText(Path.Combine(TestFiles.TestData, "expected", "candidates_2018_Altona.result.yaml"));
@@ -78,7 +79,7 @@ public class CliTests
         var outPath = Path.Combine(Path.GetTempPath(), $"verifiabledraw-test-{Guid.NewGuid():N}.yaml");
         try
         {
-            var (exit, _, _) = Run("draw", Input, TestFiles.TestSeedHex, outPath, "--input-sha256", InputSha256);
+            var (exit, _, _) = Run("draw", Input, "--seed", TestFiles.TestSeedHex, outPath, "--input-sha256", InputSha256);
             Assert.Equal(0, exit);
             Assert.Contains("\"Altona District\"", File.ReadAllText(outPath));
         }
@@ -88,7 +89,7 @@ public class CliTests
     [Fact]
     public void Draw_accepts_the_published_sha256_in_capitals_and_anywhere()
     {
-        var (exit, _, _) = Run("draw", "--input-sha256", InputSha256.ToUpperInvariant(), Input, TestFiles.TestSeedHex);
+        var (exit, _, _) = Run("draw", "--input-sha256", InputSha256.ToUpperInvariant(), Input, "--seed", TestFiles.TestSeedHex);
         Assert.Equal(0, exit);
     }
 
@@ -96,7 +97,7 @@ public class CliTests
     public void Draw_refuses_a_file_that_is_not_the_published_one()
     {
         var other = new string('0', 64);
-        var (exit, output, errors) = Run("draw", Input, TestFiles.TestSeedHex, "--input-sha256", other);
+        var (exit, output, errors) = Run("draw", Input, "--seed", TestFiles.TestSeedHex, "--input-sha256", other);
         Assert.Equal(1, exit);
         Assert.Equal("", output);
         Assert.Contains("This isn't the published file", errors);
@@ -108,7 +109,7 @@ public class CliTests
     [InlineData("--seed", "abc")]
     public void Draw_rejects_bad_options(params string[] options)
     {
-        var (exit, output, _) = Run(new[] { "draw", Input, TestFiles.TestSeedHex }.Concat(options).ToArray());
+        var (exit, output, _) = Run(new[] { "draw", Input, "--seed", TestFiles.TestSeedHex }.Concat(options).ToArray());
         Assert.Equal(1, exit);
         Assert.Equal("", output);
     }
@@ -119,7 +120,7 @@ public class CliTests
         var path = BadFile();
         try
         {
-            var (exit, output, errors) = Run("draw", path, TestFiles.TestSeedHex);
+            var (exit, output, errors) = Run("draw", path, "--seed", TestFiles.TestSeedHex);
             Assert.Equal(1, exit);
             Assert.Equal("", output);
             Assert.Contains("Unknown key \"asembly\"", errors);
@@ -131,7 +132,7 @@ public class CliTests
     [Fact]
     public void Draw_rejects_a_bad_seed()
     {
-        var (exit, output, errors) = Run("draw", Input, "xyz");
+        var (exit, output, errors) = Run("draw", Input, "--seed", "xyz");
         Assert.Equal(1, exit);
         Assert.Equal("", output);
         Assert.Contains("hexadecimal", errors);
@@ -140,7 +141,7 @@ public class CliTests
     [Fact]
     public void Draw_reports_an_output_file_it_cannot_write()
     {
-        var (exit, _, errors) = Run("draw", Input, TestFiles.TestSeedHex, "/no/such/folder/out.yaml");
+        var (exit, _, errors) = Run("draw", Input, "--seed", TestFiles.TestSeedHex, "/no/such/folder/out.yaml");
         Assert.Equal(1, exit);
         Assert.Contains("Can't write the output file", errors);
     }

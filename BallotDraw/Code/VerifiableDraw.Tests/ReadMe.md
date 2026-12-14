@@ -22,7 +22,8 @@ dotnet test --project BallotDraw/Code/VerifiableDraw.Tests
 | `CliTests.cs` | The `check` and `draw` commands: exit codes, messages, refusing a file that isn't the published one, and bad arguments, files and output paths. |
 | `TestVectorTests.cs` | Runs every input in `TestData/` and checks the result matches the expected file. Also checks that one seat drawn on its own matches the same seat in the full draw. |
 | `NistBeaconTests.cs` | The NIST Randomness Beacon module, using two real consecutive pulses and NIST's certificate saved in `TestData/nist/`, and a fake server. Covers choosing the first pulse at or after a time, time zones, and refusing a wrong pulse, a broken chain, a changed pulse, and a wrong or untrusted certificate. One more test talks to NIST's real beacon; it only runs when asked (below). |
-| `BitcoinBlockTests.cs` | The Bitcoin module, using 20 real consecutive block headers saved in `TestData/bitcoin/` and two fake providers. Covers header decoding, proof of work, median times, choosing the right block (including exactly at a median time and one second after), time zones, too few blocks on top, and refusing a provider that points to the wrong block, a header that doesn't match, a broken chain, an easy target, and providers that disagree. One more test talks to the real providers; it only runs when asked (below). |
+| `SharedSeedTests.cs` | The input file's `seed` section and its checks (a time and window for NIST, a height and no window for Bitcoin), `check`'s warnings (including offline), NIST's window (using the first valid pulse, skipping an invalid one, being left out, and waiting while the window is open), combining the values into the shared seed, the evidence in the output (rebuilt from the output file and checked without any website), and `draw` and `check` with seed sources. Uses the saved pulses and headers and fake servers. |
+| `BitcoinBlockTests.cs` | The Bitcoin module, using 20 real consecutive block headers saved in `TestData/bitcoin/` and two fake providers. Covers header decoding, proof of work, getting the block at a height, a block not yet mined, too few blocks on top, and refusing a header that doesn't match, blocks that don't link (even when both providers agree), an easy target, and providers that disagree. One more test talks to the real providers; it only runs when asked (below). |
 | `TestFiles.cs` | The test seed and the locations of the test files, shared by the tests. |
 
 The known answers in the tests were worked out without the program, so they check that the code does what [`../VerifiableDraw/ReadMe.md`](../VerifiableDraw/ReadMe.md) says, not just that it does the same as last time. If the program's code changes but these tests still pass, the draw method is unchanged.
@@ -71,6 +72,6 @@ Only do this when the inputs change on purpose. A change to the code must never 
 SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
 T=BallotDraw/Code/VerifiableDraw.Tests/TestData
 for i in $T/input/*.yaml Data/Candidates/candidates_20{18,22,26}.yaml; do
-  dotnet run --project BallotDraw/Code/VerifiableDraw -- draw "$i" "$SEED" "$T/expected/$(basename "$i" .yaml).result.yaml"
+  dotnet run --project BallotDraw/Code/VerifiableDraw -- draw "$i" "$T/expected/$(basename "$i" .yaml).result.yaml" --seed "$SEED"
 done
 ```

@@ -71,3 +71,10 @@
 - Pushed the state update.
 - VerifiableDraw: NIST Randomness Beacon module (Sources/NistBeacon.cs) and 'seed nist TIME' command, with tests and docs. Committed and pushed.
 - VerifiableDraw: Bitcoin block module (Sources/BitcoinBlock.cs) and 'seed bitcoin TIME' command, with tests and docs. Committed and pushed.
+- Discussed how to name and combine seed sources in the input file. No code changed.
+- VerifiableDraw: seed sources in the input file, the window rule, combining by SHA-256, and evidence in the output (Sources/SharedSeed.cs); draw takes --seed HEX. Tests and docs. Committed and pushed.
+- Discussed Bitcoin block selection rules and chain reorganisations. No code changed.
+- Discussed: check must not depend on when it is run. No code changed.
+- Decision: check keeps its time-based warnings; they never make it fail. No code changed.
+- Decisions: Bitcoin uses a fixed block height, with 2 blocks on top. Window explained; awaiting confirmation. No code changed.
+- VerifiableDraw: Bitcoin by fixed block height (2 blocks on top, no window); check warns online if the block is mined. Tests and docs. Committed and pushed.

@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using YamlDotNet.Core;
 using YamlDotNet.RepresentationModel;
+using VerifiableDraw.Sources;
 
 namespace VerifiableDraw
 {
@@ -39,9 +40,14 @@ namespace VerifiableDraw
 
         public bool Ok => !Errors.Any();
 
+        // The seed sources named in the file, in file order, or null if the
+        // file has no seed section.
+        public List<SeedSourceSpec> SeedSources { get; private set; }
+
         InputCheck(string sha256) { Sha256 = sha256; }
 
-        static readonly string[] TopKeys = { "year", "source", "assembly", "council" };
+        static readonly string[] TopKeys = { "year", "source", "seed", "assembly", "council" };
+        static readonly string[] SeedKeys = { "type", "time", "window_minutes", "height" };
         static readonly string[] SeatKeys = { "candidates", "note" };
         static readonly string[] CandidateKeys = { "name", "party" };
 
@@ -136,6 +142,9 @@ namespace VerifiableDraw
                     case "source":
                         Text(value, "source");
                         break;
+                    case "seed":
+                        ReadSeed(value);
+                        break;
                     case "assembly":
                         anyHouse = true;
                         ReadHouse(value, "Assembly", "assembly", " District");
@@ -153,6 +162,123 @@ namespace VerifiableDraw
             }
             if (!anyHouse)
                 Error(root, "The file has no seats. It needs an assembly or council section, or both.");
+        }
+
+        // The seed section: a list of public random sources. A NIST source has
+        // a time (with a time zone) and, optionally, a window in minutes. A
+        // Bitcoin source has a block height, and no window.
+        void ReadSeed(YamlNode node)
+        {
+            SeedSources = new List<SeedSourceSpec>();
+            if (node is not YamlSequenceNode items || items.Children.Count == 0)
+            {
+                Error(node, "seed must list at least one source, each with a type, and a time or a height.");
+                return;
+            }
+            foreach (var item in items.Children)
+            {
+                if (item is not YamlMappingNode fields)
+                {
+                    Error(item, "Each seed source must have a type, written as: - type: \"nist\"");
+                    continue;
+                }
+                string type = null, timeText = null;
+                DateTimeOffset? time = null;
+                int? window = null, height = null;
+                YamlNode typeNode = null, timeNode = null, windowNode = null, heightNode = null;
+                bool bad = false;
+                foreach (var (keyNode, value) in fields.Children)
+                {
+                    switch (Key(keyNode))
+                    {
+                        case "type":
+                            typeNode = value;
+                            type = Text(value, "The seed source's type");
+                            if (type != null && !SeedSourceSpec.Types.Contains(type))
+                            {
+                                Error(value, $"\"{type}\" isn't a seed source this program knows. "
+                                    + $"Use {string.Join(" or ", SeedSourceSpec.Types.Select(t => $"\"{t}\""))}.");
+                                bad = true;
+                            }
+                            break;
+                        case "time":
+                            timeNode = value;
+                            timeText = Text(value, "The seed source's time");
+                            if (timeText != null && SeedSourceSpec.TryParseTime(timeText, out var t))
+                                time = t;
+                            else
+                            {
+                                if (timeText != null)
+                                    Error(value, $"The time \"{timeText}\" must be ISO 8601 with a time zone, "
+                                        + "for example \"2026-11-09T12:30:00+11:00\".");
+                                bad = true;
+                            }
+                            break;
+                        case "window_minutes":
+                            windowNode = value;
+                            window = Number(value, 1, 1440, "window_minutes must be a whole number of minutes from 1 to 1440, without quotes.");
+                            bad |= window == null;
+                            break;
+                        case "height":
+                            heightNode = value;
+                            height = Number(value, 1, int.MaxValue, "height must be a Bitcoin block number, such as 980200, without quotes.");
+                            bad |= height == null;
+                            break;
+                        case null:
+                            bad = true;
+                            break;
+                        default:
+                            Error(keyNode, $"Unknown key \"{Key(keyNode)}\" for a seed source. The keys allowed here are {List(SeedKeys)}.");
+                            bad = true;
+                            break;
+                    }
+                }
+                if (typeNode == null)
+                {
+                    Error(item, "A seed source has no type.");
+                    continue;
+                }
+                if (type == "nist")
+                {
+                    if (timeNode == null)
+                        Error(item, "A nist seed source needs a time.");
+                    if (heightNode != null)
+                        Error(heightNode, "A nist seed source has a time, not a height.");
+                }
+                else if (type == "bitcoin")
+                {
+                    if (heightNode == null)
+                        Error(item, "A bitcoin seed source needs a height: the number of a block that hasn't been mined "
+                            + "when this file's SHA-256 is published.");
+                    if (timeNode != null)
+                        Error(timeNode, "A bitcoin seed source is named by its height, not a time. A block's time is set "
+                            + "by its miner, so it can't be relied on.");
+                    if (windowNode != null)
+                        Error(windowNode, "A bitcoin seed source has no window: block " + (height?.ToString() ?? "N")
+                            + " always comes, so the draw waits for it. A window would let its miner choose to have Bitcoin left out.");
+                }
+                if (bad || type == null || Problems.Any(p => p.Severity == Severity.Error && p.Line >= item.Start.Line && p.Line <= item.End.Line))
+                    continue;
+                var spec = type == "bitcoin"
+                    ? SeedSourceSpec.Bitcoin(height.Value)
+                    : SeedSourceSpec.Nist(timeText, time.Value, window ?? SeedSourceSpec.DefaultWindowMinutes);
+                if (SeedSources.Any(o => o.Type == spec.Type && o.Time == spec.Time && o.Height == spec.Height))
+                    Error(item, $"The seed source {spec.Name} is listed twice.");
+                else
+                    SeedSources.Add(spec);
+            }
+        }
+
+        // A plain whole number from min to max, written the usual way (no
+        // quotes, signs or leading zeros). Null (after reporting it) if not.
+        int? Number(YamlNode node, int min, int max, string message)
+        {
+            if (node is YamlScalarNode n && n.Style == ScalarStyle.Plain
+                && int.TryParse(n.Value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int value)
+                && value >= min && value <= max && n.Value == value.ToString(System.Globalization.CultureInfo.InvariantCulture))
+                return value;
+            Error(node, message);
+            return null;
         }
 
         void ReadHouse(YamlNode node, string house, string key, string suffix)

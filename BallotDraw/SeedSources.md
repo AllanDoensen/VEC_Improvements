@@ -30,10 +30,10 @@ A good source for the ballot draw:
 
 Each new Bitcoin block has a hash that nobody can know in advance. The VEC would name a specific future block by its number ("block height"). Bonneau, Clark and Goldfeder showed that biasing this value would mean attacking Bitcoin itself, which has a monetary cost that can be measured. [1] The cost here is that a miner would have to throw away a valid block and give up its reward. That's worth far more than any plausible gain from a ballot position.
 
-- **Timing:** blocks arrive about every 10 minutes on average, but not on a schedule. The VEC should name the first block after a set time, not a block number guessed in advance. Because miners set their blocks' times themselves, "after a set time" is best measured by the median time of recent blocks, which runs about an hour behind the clock.
-- **Settling:** a recent block can occasionally be replaced. Waiting for several more blocks on top of it before using the value avoids this.
+- **Timing:** blocks arrive about every 10 minutes on average, but not on a schedule, so the block's arrival can't be fixed to the minute. Naming a block by a time instead ("the first block after noon") doesn't work well: miners set their blocks' time stamps themselves, so the miner who finds a block near the cut-off could choose whether theirs is the one used.
+- **Settling:** a recent block can occasionally be replaced (a chain reorganisation). Waiting for a couple more blocks on top of it before using the value avoids this.
 
-The draw program can already fetch and check the block for a given time: see [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#bitcoin-block-hash).
+The draw program can already fetch and check the block at a given height: see [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#bitcoin-block-hash).
 
 ### drand (League of Entropy)
 
@@ -79,6 +79,8 @@ The VEC already keeps a lottery barrel with numbered balls as its fallback metho
 The seed can be made by hashing several sources together, for example a Bitcoin block hash, a drand round and a NIST pulse. The result is unpredictable as long as any one of them is. This guards against any single source failing or being compromised.
 
 All the sources and their exact times must be named in advance, and all must be published after the candidate lists are fixed. Otherwise whoever controls the last source to be published could see the others first and choose a value that suits them.
+
+The draw program does this: the input file names the sources and their times, and the shared seed is the SHA-256 of all their values. A NIST source with no valid value within a set window (15 minutes by default) is left out. Bitcoin has no window: the draw waits for its block. See [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#seed-sources).
 
 ## References
 

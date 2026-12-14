@@ -145,6 +145,25 @@ namespace VerifiableDraw.Sources
         }
     }
 
+    // NIST might still publish a pulse in the window, or couldn't be asked:
+    // the draw must wait and try again.
+    public class NistNotYetException : SeedSourceException
+    {
+        public NistNotYetException(string message) : base(message) { }
+    }
+
+    // What a draw gets from NIST for one window. Pulse is the pulse used, or
+    // null if NIST is left out (LeftOutReason says why). Previous is the pulse
+    // before the first in the window, AfterWindow the first pulse after the
+    // window when no valid one was found in it: together with Skipped, they
+    // show what NIST published.
+    public record NistWindowResult(DateTimeOffset Time, TimeSpan Window, NistPulse Pulse, NistPulse Previous,
+                                   List<(NistPulse Pulse, string Reason)> Skipped, NistPulse AfterWindow,
+                                   Dictionary<string, X509Certificate2> Certificates, string LeftOutReason)
+    {
+        public string Value => Pulse?.OutputValue.ToLowerInvariant();
+    }
+
     // A pulse that passed every check, with what was used to check it.
     public record NistBeaconResult(DateTimeOffset RequestedTime, NistPulse Pulse, NistPulse Previous,
                                    X509Certificate2 Certificate, List<string> Notes)
@@ -188,58 +207,146 @@ namespace VerifiableDraw.Sources
 
         public async Task<NistBeaconResult> GetPulseAtOrAfterAsync(DateTimeOffset time)
         {
-            var notes = new List<string>();
-            long ms = time.ToUnixTimeMilliseconds();
+            var (pulse, previous) = await FirstAtOrAfterAsync(time)
+                ?? throw new SeedSourceException($"NIST hasn't published a pulse at or after {Utc(time)} yet.");
+            var certificates = new Dictionary<string, X509Certificate2>(StringComparer.OrdinalIgnoreCase);
+            string problem = await ProblemAsync(pulse, certificates);
+            if (problem != null)
+                throw new SeedSourceException(problem);
+            return new NistBeaconResult(time, pulse, previous, certificates[pulse.CertificateId], Notes(pulse));
+        }
 
+        // For a draw: the first valid pulse whose time stamp is from the given
+        // time to the end of the window. Invalid pulses in the window are
+        // skipped, with the reason. If there is no valid pulse in the window,
+        // NIST is left out of the seed.
+        //
+        // Whether NIST is left out must be the same whenever anyone checks,
+        // so it depends only on the pulses NIST has published, never on
+        // whether NIST could be reached. If NIST can't be reached, or might
+        // still publish a pulse in the window, this stops with an error
+        // instead (NistNotYetException), and the draw must wait.
+        public async Task<NistWindowResult> GetForWindowAsync(DateTimeOffset time, TimeSpan window, DateTimeOffset now)
+        {
+            var end = time + window;
+            var certificates = new Dictionary<string, X509Certificate2>(StringComparer.OrdinalIgnoreCase);
+            var skipped = new List<(NistPulse Pulse, string Reason)>();
+            // Pulses are published at their time stamps. Allow a minute for that.
+            bool windowOver = now > end + TimeSpan.FromMinutes(1);
+
+            var first = await FirstAtOrAfterAsync(time);
+            if (first == null)
+            {
+                if (!windowOver)
+                    throw new NistNotYetException($"NIST hasn't published a pulse at or after {Utc(time)} yet. "
+                        + $"Try again after {Utc(end + TimeSpan.FromMinutes(1))}, when the window ends.");
+                return new NistWindowResult(time, window, null, null, skipped, null, certificates,
+                    $"NIST published no pulse from {Utc(time)} to {Utc(end)}.");
+            }
+            var (pulse, previous) = first.Value;
+            while (true)
+            {
+                if (pulse.TimeStamp > end)
+                    return new NistWindowResult(time, window, null, previous, skipped, pulse, certificates,
+                        skipped.Count == 0
+                            ? $"NIST published no pulse from {Utc(time)} to {Utc(end)}: the first after {Utc(time)} is at {Utc(pulse.TimeStamp)}."
+                            : $"NIST published no valid pulse from {Utc(time)} to {Utc(end)}: "
+                              + $"{skipped.Count} pulse{(skipped.Count == 1 ? " was" : "s were")} invalid, and the next is at {Utc(pulse.TimeStamp)}.");
+
+                string problem = await ProblemAsync(pulse, certificates);
+                if (problem == null)
+                    return new NistWindowResult(time, window, pulse, previous, skipped, null, certificates, null);
+                skipped.Add((pulse, problem));
+
+                string json = await GetAsync($"{baseUrl}/pulse/time/next/{pulse.TimeStamp.ToUnixTimeMilliseconds()}");
+                if (json == null)
+                {
+                    if (!windowOver)
+                        throw new NistNotYetException($"NIST's pulse at {Utc(pulse.TimeStamp)} isn't valid ({problem}), and NIST "
+                            + $"hasn't published the next one yet. Try again after {Utc(end + TimeSpan.FromMinutes(1))}, when the window ends.");
+                    return new NistWindowResult(time, window, null, previous, skipped, null, certificates,
+                        $"NIST published no valid pulse from {Utc(time)} to {Utc(end)}: "
+                        + $"{skipped.Count} pulse{(skipped.Count == 1 ? " was" : "s were")} invalid, and nothing after.");
+                }
+                var next = NistPulse.Parse(json);
+                CheckLink(pulse, next);
+                pulse = next;
+            }
+        }
+
+        // The first pulse at or after the time, and the one before it, with
+        // the checks that it really is the first. Null if there isn't one yet.
+        async Task<(NistPulse Pulse, NistPulse Previous)?> FirstAtOrAfterAsync(DateTimeOffset time)
+        {
             // NIST returns the pulse at the given time, or the next one after it.
-            var pulse = NistPulse.Parse(await GetAsync($"{baseUrl}/pulse/time/{ms}",
-                $"NIST hasn't published a pulse at or after {Utc(time)} yet."));
+            string json = await GetAsync($"{baseUrl}/pulse/time/{time.ToUnixTimeMilliseconds()}");
+            if (json == null)
+                return null;
+            var pulse = NistPulse.Parse(json);
             if (pulse.TimeStamp < time)
                 throw new SeedSourceException($"NIST returned the pulse at {Utc(pulse.TimeStamp)}, which is before {Utc(time)}.");
 
             var previous = NistPulse.Parse(await GetAsync(
-                $"{baseUrl}/pulse/time/previous/{pulse.TimeStamp.ToUnixTimeMilliseconds()}",
-                $"NIST has no pulse before {Utc(pulse.TimeStamp)}."));
+                $"{baseUrl}/pulse/time/previous/{pulse.TimeStamp.ToUnixTimeMilliseconds()}")
+                ?? throw new SeedSourceException($"NIST has no pulse before {Utc(pulse.TimeStamp)}."));
             if (previous.TimeStamp >= time)
                 throw new SeedSourceException($"The pulse at {Utc(pulse.TimeStamp)} isn't the first at or after {Utc(time)}: "
                     + $"there's one at {Utc(previous.TimeStamp)}.");
-            if (previous.ChainIndex != pulse.ChainIndex || previous.PulseIndex + 1 != pulse.PulseIndex)
-                throw new SeedSourceException($"The pulse before {pulse.Uri} isn't the one just before it in the same chain.");
-            if (!string.Equals(pulse.PreviousOutputValue, previous.OutputValue, StringComparison.OrdinalIgnoreCase))
-                throw new SeedSourceException($"{pulse.Uri} doesn't link to the pulse before it: the chain is broken.");
-
-            if (!pulse.OutputValueIsCorrect())
-                throw new SeedSourceException($"{pulse.Uri} has an output value that doesn't match its contents.");
+            CheckLink(previous, pulse);
             if (!previous.OutputValueIsCorrect())
                 throw new SeedSourceException($"{previous.Uri} has an output value that doesn't match its contents.");
+            return (pulse, previous);
+        }
 
-            var pem = await GetAsync($"{baseUrl}/certificate/{pulse.CertificateId}",
-                $"NIST has no certificate with the ID {pulse.CertificateId}.");
-            X509Certificate2 certificate;
-            try
+        // A pulse must be the next in the same chain, and record the output
+        // value of the one before it.
+        static void CheckLink(NistPulse before, NistPulse after)
+        {
+            if (before.ChainIndex != after.ChainIndex || before.PulseIndex + 1 != after.PulseIndex)
+                throw new SeedSourceException($"The pulse before {after.Uri} isn't the one just before it in the same chain.");
+            if (!string.Equals(after.PreviousOutputValue, before.OutputValue, StringComparison.OrdinalIgnoreCase))
+                throw new SeedSourceException($"{after.Uri} doesn't link to the pulse before it: the chain is broken.");
+        }
+
+        // What's wrong with the pulse itself, or null if it's valid. Problems
+        // with NIST's server or certificate stop everything instead.
+        async Task<string> ProblemAsync(NistPulse pulse, Dictionary<string, X509Certificate2> certificates)
+        {
+            if (!pulse.OutputValueIsCorrect())
+                return $"{pulse.Uri} has an output value that doesn't match its contents.";
+            if (!certificates.TryGetValue(pulse.CertificateId, out var certificate))
             {
-                certificate = X509CertificateLoader.LoadCertificate(X509Certificate2.CreateFromPem(pem).RawData);
+                string pem = await GetAsync($"{baseUrl}/certificate/{pulse.CertificateId}")
+                    ?? throw new SeedSourceException($"NIST has no certificate with the ID {pulse.CertificateId}.");
+                try
+                {
+                    certificate = X509CertificateLoader.LoadCertificate(X509Certificate2.CreateFromPem(pem).RawData);
+                }
+                catch (CryptographicException e)
+                {
+                    throw new SeedSourceException($"NIST's certificate couldn't be read: {e.Message}");
+                }
+                if (!pulse.CertificateIdMatches(certificate))
+                    throw new SeedSourceException("The certificate NIST returned isn't the one the pulse names.");
+                certificates[pulse.CertificateId] = certificate;
             }
-            catch (CryptographicException e)
-            {
-                throw new SeedSourceException($"NIST's certificate couldn't be read: {e.Message}");
-            }
-            if (!pulse.CertificateIdMatches(certificate))
-                throw new SeedSourceException("The certificate NIST returned isn't the one the pulse names.");
             string trustProblem = trustCheck(certificate, pulse.TimeStamp);
             if (trustProblem != null)
                 throw new SeedSourceException($"NIST's certificate isn't trusted: {trustProblem}");
             if (!pulse.SignatureIsValid(certificate))
-                throw new SeedSourceException($"NIST's signature on {pulse.Uri} isn't valid. "
-                    + "(NIST has said that pulses 1925734 to 1996050 on chain 2 name the wrong certificate, so those can't be checked.)");
-
-            if (pulse.StatusCode != 0)
-                notes.Add($"The pulse has status code {pulse.StatusCode}, which NIST uses to flag events such as a gap "
-                    + "before the pulse or a new certificate. The checks passed regardless.");
-            return new NistBeaconResult(time, pulse, previous, certificate, notes);
+                return $"NIST's signature on {pulse.Uri} isn't valid. "
+                    + "(NIST has said that pulses 1925734 to 1996050 on chain 2 name the wrong certificate, so those can't be checked.)";
+            return null;
         }
 
-        async Task<string> GetAsync(string url, string notFoundMessage)
+        static List<string> Notes(NistPulse pulse) => pulse.StatusCode == 0 ? new List<string>() : new List<string>
+        {
+            $"The pulse has status code {pulse.StatusCode}, which NIST uses to flag events such as a gap "
+                + "before the pulse or a new certificate. The checks passed regardless."
+        };
+
+        // The page at the URL, or null if NIST says there's nothing there (404).
+        async Task<string> GetAsync(string url)
         {
             HttpResponseMessage response;
             try
@@ -253,7 +360,7 @@ namespace VerifiableDraw.Sources
             using (response)
             {
                 if (response.StatusCode == HttpStatusCode.NotFound)
-                    throw new SeedSourceException(notFoundMessage);
+                    return null;
                 if (!response.IsSuccessStatusCode)
                     throw new SeedSourceException($"NIST's beacon answered {(int)response.StatusCode} {response.ReasonPhrase} for {url}.");
                 return await response.Content.ReadAsStringAsync();

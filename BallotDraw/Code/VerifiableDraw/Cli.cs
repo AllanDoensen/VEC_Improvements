@@ -17,15 +17,17 @@ namespace VerifiableDraw
             "Usage:\n" +
             "  VerifiableDraw check INPUT.yaml\n" +
             "      Checks an input file before the seed is known, and prints its SHA-256 to publish.\n" +
-            "  VerifiableDraw draw INPUT.yaml SEED [OUTPUT.yaml] [--input-sha256 HEX]\n" +
-            "      Checks the input file again and draws every seat. With --input-sha256, refuses\n" +
-            "      any input file but the published one. Without OUTPUT.yaml, prints the result.\n" +
+            "  VerifiableDraw draw INPUT.yaml [OUTPUT.yaml] [--seed HEX] [--input-sha256 HEX]\n" +
+            "      Checks the input file again, gets and checks the seed from the sources the file\n" +
+            "      names, and draws every seat. The output file records the evidence for each value.\n" +
+            "      --seed gives the seed directly instead (for tests and re-runs). With --input-sha256,\n" +
+            "      refuses any input file but the published one. Without OUTPUT.yaml, prints the result.\n" +
             "  VerifiableDraw seed nist TIME\n" +
             "      Gets and checks the NIST Randomness Beacon pulse for TIME: the first pulse at or\n" +
             "      after it. TIME is ISO 8601 with a time zone, e.g. 2026-11-09T14:00:00+11:00.\n" +
-            "  VerifiableDraw seed bitcoin TIME\n" +
-            "      Gets and checks the Bitcoin block for TIME: the first block whose median time is at\n" +
-            "      or after it, once 6 blocks are on top of it. Checked against two providers.";
+            "  VerifiableDraw seed bitcoin HEIGHT\n" +
+            "      Gets and checks the hash of Bitcoin block HEIGHT, once 2 blocks are on top of it.\n" +
+            "      Checked against two providers.";
 
         // The program's version, including the git commit it was built from.
         public static string Version { get; } = typeof(Draw).Assembly
@@ -33,13 +35,15 @@ namespace VerifiableDraw
 
         // Runs a command. Returns the exit code: 0 for success, 1 for any problem.
         // http is for the seed commands; tests give their own.
+        // clock gives the current time; tests give their own.
         public static int Run(string[] args, TextWriter output, TextWriter errors, string version = null,
-                              HttpClient http = null)
+                              HttpClient http = null, Func<DateTimeOffset> clock = null)
         {
+            clock ??= () => DateTimeOffset.UtcNow;
             switch (args.FirstOrDefault())
             {
-                case "check": return Check(args.Skip(1).ToList(), output);
-                case "draw": return DrawCommand(args.Skip(1).ToList(), output, errors, version ?? Version);
+                case "check": return Check(args.Skip(1).ToList(), output, clock(), http);
+                case "draw": return DrawCommand(args.Skip(1).ToList(), output, errors, version ?? Version, http, clock());
                 case "seed": return SeedCommand(args.Skip(1).ToList(), output, errors, http);
                 default:
                     errors.WriteLine(Usage);
@@ -47,7 +51,7 @@ namespace VerifiableDraw
             }
         }
 
-        static int Check(List<string> args, TextWriter output)
+        static int Check(List<string> args, TextWriter output, DateTimeOffset now, HttpClient http)
         {
             if (args.Count != 1 || args[0].StartsWith("--", StringComparison.Ordinal))
             {
@@ -72,46 +76,86 @@ namespace VerifiableDraw
                 if (seats.Count > 0)
                     output.WriteLine($"{house}: {Count(seats.Count, kind)}, {Count(seats.Sum(s => s.Candidates.Count), "candidate")}");
             }
+            if (check.SeedSources == null)
+                output.WriteLine("Seed: the file names no seed sources, so the seed must be given with --seed.");
+            int? bitcoinHeight = null;
+            foreach (var s in check.SeedSources ?? new List<SeedSourceSpec>())
+            {
+                if (s.Type == "bitcoin")
+                {
+                    output.WriteLine($"Seed: {s.Name}, once {BitcoinBlock.DefaultBlocksOnTop} blocks are on top of it");
+                    // Warn if the block is already mined. This needs the
+                    // internet; without it, the warning is just left out.
+                    bitcoinHeight ??= CurrentBitcoinHeight(http);
+                    if (bitcoinHeight >= s.Height)
+                        output.WriteLine($"  Warning: block {s.Height} has already been mined (the newest block is "
+                            + $"{bitcoinHeight}), so its hash may already be public.");
+                }
+                else
+                {
+                    output.WriteLine($"Seed: {s.Name}, window {Count(s.WindowMinutes, "minute")}");
+                    if (s.Time <= now)
+                        output.WriteLine($"  Warning: this time has already passed, so this value may already be public.");
+                }
+            }
             output.WriteLine($"SHA-256: {check.Sha256}");
             output.WriteLine("Ready to draw. Publish this file and its SHA-256 before the seed is known.");
             return 0;
         }
 
-        static int DrawCommand(List<string> args, TextWriter output, TextWriter errors, string version)
+        // Removes "--name VALUE" from args. Returns false (after reporting it)
+        // if the value is missing.
+        static bool TakeOption(List<string> args, string name, string what, TextWriter errors, out string value)
         {
-            string expectedSha256 = null;
-            int option = args.IndexOf("--input-sha256");
-            if (option >= 0)
+            value = null;
+            int option = args.IndexOf(name);
+            if (option < 0)
+                return true;
+            if (option + 1 >= args.Count)
             {
-                if (option + 1 >= args.Count)
-                {
-                    errors.WriteLine("--input-sha256 needs the published SHA-256 after it.");
-                    return 1;
-                }
-                expectedSha256 = args[option + 1].Trim().ToLowerInvariant();
-                args.RemoveRange(option, 2);
+                errors.WriteLine($"{name} needs {what} after it.");
+                return false;
+            }
+            value = args[option + 1];
+            args.RemoveRange(option, 2);
+            return true;
+        }
+
+        static int DrawCommand(List<string> args, TextWriter output, TextWriter errors, string version,
+                               HttpClient http, DateTimeOffset now)
+        {
+            if (!TakeOption(args, "--input-sha256", "the published SHA-256", errors, out string expectedSha256)
+                || !TakeOption(args, "--seed", "the seed in hexadecimal", errors, out string seedOption))
+                return 1;
+            if (expectedSha256 != null)
+            {
+                expectedSha256 = expectedSha256.Trim().ToLowerInvariant();
                 if (expectedSha256.Length != 64 || !expectedSha256.All(Uri.IsHexDigit))
                 {
                     errors.WriteLine("--input-sha256 must be 64 hexadecimal digits.");
                     return 1;
                 }
             }
-            if (args.Count < 2 || args.Count > 3 || args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
+            if (args.Count < 1 || args.Count > 2 || args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
             {
                 errors.WriteLine(Usage);
                 return 1;
             }
             string path = args[0];
+            string outputPath = args.Count == 2 ? args[1] : null;
 
-            string seed;
-            try
+            string seed = null;
+            if (seedOption != null)
             {
-                seed = Draw.NormaliseSeed(args[1]);
-            }
-            catch (ArgumentException e)
-            {
-                errors.WriteLine(e.Message);
-                return 1;
+                try
+                {
+                    seed = Draw.NormaliseSeed(seedOption);
+                }
+                catch (ArgumentException e)
+                {
+                    errors.WriteLine(e.Message);
+                    return 1;
+                }
             }
 
             if (!TryRead(path, errors, out var check))
@@ -130,16 +174,54 @@ namespace VerifiableDraw
                 return 1;
             }
 
-            string result = Draw.WriteOutput(Path.GetFileName(path), check.Sha256, seed, version, check.Seats);
-            if (args.Count == 3)
+            SharedSeed sharedSeed = null;
+            if (seed != null)
+            {
+                if (check.SeedSources != null)
+                    errors.WriteLine("Note: the seed was given with --seed, so the seed sources in the input file weren't used.");
+            }
+            else if (check.SeedSources == null)
+            {
+                errors.WriteLine("Can't draw: the input file names no seed sources (a seed section), "
+                    + "so give the seed with --seed HEX.");
+                return 1;
+            }
+            else
+            {
+                bool ownClient = http == null;
+                http ??= NewHttpClient();
+                try
+                {
+                    sharedSeed = SharedSeed.GetAsync(check.SeedSources, new NistBeacon(http), new BitcoinBlock(http), now)
+                        .GetAwaiter().GetResult();
+                }
+                catch (SeedSourceException e)
+                {
+                    errors.WriteLine($"Can't draw yet: {e.Message}");
+                    return 1;
+                }
+                finally
+                {
+                    if (ownClient)
+                        http.Dispose();
+                }
+                foreach (var s in sharedSeed.Sources)
+                    errors.WriteLine($"Seed: {s.Spec.Name}: "
+                        + (s.Used ? $"used, {s.Value}" : $"left out. {s.LeftOutReason}"));
+                errors.WriteLine($"Seed: combined, {sharedSeed.Combined}");
+                seed = sharedSeed.Combined;
+            }
+
+            string result = Draw.WriteOutput(Path.GetFileName(path), check.Sha256, seed, version, check.Seats, sharedSeed);
+            if (outputPath != null)
             {
                 try
                 {
-                    File.WriteAllText(args[2], result, new UTF8Encoding(false));
+                    File.WriteAllText(outputPath, result, new UTF8Encoding(false));
                 }
                 catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
                 {
-                    errors.WriteLine($"Can't write the output file {args[2]}: {e.Message}");
+                    errors.WriteLine($"Can't write the output file {outputPath}: {e.Message}");
                     return 1;
                 }
             }
@@ -150,6 +232,26 @@ namespace VerifiableDraw
             return 0;
         }
 
+        // The newest Bitcoin block's height, or null if it can't be found.
+        static int? CurrentBitcoinHeight(HttpClient http)
+        {
+            bool ownClient = http == null;
+            http ??= NewHttpClient(TimeSpan.FromSeconds(10));
+            try
+            {
+                return new BitcoinBlock(http).CurrentHeightAsync().GetAwaiter().GetResult();
+            }
+            catch (SeedSourceException)
+            {
+                return null;
+            }
+            finally
+            {
+                if (ownClient)
+                    http.Dispose();
+            }
+        }
+
         static int SeedCommand(List<string> args, TextWriter output, TextWriter errors, HttpClient http)
         {
             if (args.Count != 2 || (args[0] != "nist" && args[0] != "bitcoin"))
@@ -157,7 +259,18 @@ namespace VerifiableDraw
                 errors.WriteLine(Usage);
                 return 1;
             }
-            if (!TryParseTime(args[1], out var time))
+            int height = 0;
+            DateTimeOffset time = default;
+            if (args[0] == "bitcoin")
+            {
+                if (!int.TryParse(args[1], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out height)
+                    || height < 1)
+                {
+                    errors.WriteLine($"\"{args[1]}\" isn't a block height. Give the block's number, for example 980200.");
+                    return 1;
+                }
+            }
+            else if (!TryParseTime(args[1], out time))
             {
                 errors.WriteLine($"\"{args[1]}\" isn't a time with a time zone. Use ISO 8601, for example "
                     + "2026-11-09T14:00:00+11:00 or 2026-11-09T03:00:00Z.");
@@ -169,7 +282,7 @@ namespace VerifiableDraw
             try
             {
                 if (args[0] == "bitcoin")
-                    return SeedBitcoin(http, time, output);
+                    return SeedBitcoin(http, height, output);
                 var result = new NistBeacon(http).GetPulseAtOrAfterAsync(time).GetAwaiter().GetResult();
                 var pulse = result.Pulse;
                 output.WriteLine($"NIST Randomness Beacon: the first pulse at or after {time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");
@@ -195,35 +308,23 @@ namespace VerifiableDraw
             }
         }
 
-        static int SeedBitcoin(HttpClient http, DateTimeOffset time, TextWriter output)
+        static int SeedBitcoin(HttpClient http, int height, TextWriter output)
         {
-            var result = new BitcoinBlock(http).GetBlockAtOrAfterAsync(time).GetAwaiter().GetResult();
-            static string Utc(long s) => DateTimeOffset.FromUnixTimeSeconds(s).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
-            output.WriteLine($"Bitcoin: the first block whose median time is at or after {time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");
-            output.WriteLine($"  Block:       {result.Block.Height}");
-            output.WriteLine($"  Median time: {Utc(result.MedianTime)} (the block before: {Utc(result.PreviousMedianTime)})");
-            output.WriteLine($"  Block time:  {Utc(result.Block.Time)} (set by the miner)");
-            output.WriteLine($"  Checked:     first with a median time at or after the time, {result.Headers.Count} headers' hashes,");
-            output.WriteLine($"               links and proof of work, {result.BlocksOnTop} blocks on top, same blocks from {string.Join(" and ", result.Sources)}");
+            var result = new BitcoinBlock(http).GetBlockAtHeightAsync(height).GetAwaiter().GetResult();
+            output.WriteLine($"Bitcoin: block {result.Height}");
+            output.WriteLine($"  Block time: {DateTimeOffset.FromUnixTimeSeconds(result.Block.Time).UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'} (set by the miner)");
+            output.WriteLine($"  Checked:    {result.Headers.Count} headers' hashes, links and proof of work, {result.BlocksOnTop} blocks on top,");
+            output.WriteLine($"              same blocks from {string.Join(" and ", result.Sources)}");
             output.WriteLine($"Value: {result.Value}");
             return 0;
         }
 
-        // ISO 8601, to the second, with "Z" or an offset such as "+11:00". A
-        // time without a zone is refused: it would mean different times on
-        // different computers.
-        public static bool TryParseTime(string text, out DateTimeOffset time)
-        {
-            time = default;
-            if (!Regex.IsMatch(text, @"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$"))
-                return false;
-            return DateTimeOffset.TryParse(text, System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.None, out time);
-        }
+        public static bool TryParseTime(string text, out DateTimeOffset time) =>
+            SeedSourceSpec.TryParseTime(text, out time);
 
-        static HttpClient NewHttpClient()
+        static HttpClient NewHttpClient(TimeSpan? timeout = null)
         {
-            var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+            var http = new HttpClient { Timeout = timeout ?? TimeSpan.FromSeconds(30) };
             http.DefaultRequestHeaders.UserAgent.ParseAdd("VerifiableDraw/" + Version.Split('+')[0]);
             return http;
         }

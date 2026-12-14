@@ -68,8 +68,7 @@ namespace VerifiableDraw.Sources
     }
 
     // A block that passed every check, with the headers used to check it.
-    public record BitcoinBlockResult(DateTimeOffset RequestedTime, BitcoinHeader Block, long MedianTime,
-                                     long PreviousMedianTime, int BlocksOnTop, List<BitcoinHeader> Headers,
+    public record BitcoinBlockResult(int Height, BitcoinHeader Block, int BlocksOnTop, List<BitcoinHeader> Headers,
                                      string[] Sources)
     {
         // The value to use as (part of) a draw seed: the block's hash, as
@@ -77,34 +76,30 @@ namespace VerifiableDraw.Sources
         public string Value => Block.Hash;
     }
 
-    // Gets the Bitcoin block for a given time, and checks it.
+    // Gets the Bitcoin block at a given height (block number), and checks it.
     //
-    // The rule: use the first block whose median time is at or after the
-    // given time. A block's median time is the middle one of the times in
-    // it and the 10 blocks before it (Bitcoin's own "median time past").
+    // The rule: the height is fixed in advance, in the published input file,
+    // before the block exists. Nothing about it depends on block time stamps,
+    // which miners set themselves. The only way to influence the value is to
+    // throw away a valid block at that height, giving up its reward.
     //
-    // Why the median, not the block's own time: miners set a block's time
-    // themselves, and Bitcoin accepts a time up to 2 hours ahead. So a miner
-    // could make a block before the given time that claims a time after it.
-    // Block times also don't always go up. The median time always does, and
-    // can't reach the given time until most of the last 11 blocks claim to
-    // be at or after it. The cost: the median runs about an hour behind
-    // the clock, so the block comes about an hour after the given time.
+    // A block can occasionally be replaced soon after it's found (a chain
+    // reorganisation). So the value is only used once more blocks are on top
+    // of it (2 by default), and it's the block at that height in the chain as
+    // it stands then, with both providers agreeing. Until then, the draw waits.
     //
     // Checks, all of which must pass:
-    //   - the block is the first whose median time is at or after the time,
-    //     worked out from the headers themselves
-    //   - every header used hashes to the hash given for it, links to the one
-    //     before it, and meets its proof-of-work target, which must be
-    //     realistic and change only where Bitcoin allows it to
-    //   - enough blocks are on top of it (6 by default), so it won't be
-    //     replaced
+    //   - every header used (the block before, the block, and the blocks on
+    //     top) hashes to the hash given for it, links to the one before it,
+    //     and meets its proof-of-work target, which must be realistic and
+    //     change only where Bitcoin allows it to
+    //   - enough blocks are on top of it
     //   - a second, independent provider gives the same blocks
     public class BitcoinBlock
     {
         public const string BlockstreamUrl = "https://blockstream.info/api";
         public const string MempoolUrl = "https://mempool.space/api";
-        public const int DefaultBlocksOnTop = 6;
+        public const int DefaultBlocksOnTop = 2;
 
         // Headers must show at least a quarter of the work of block 900000
         // (June 2025, compact target 0x17023774). Real headers have far more;
@@ -126,36 +121,29 @@ namespace VerifiableDraw.Sources
             this.blocksOnTop = blocksOnTop;
         }
 
-        public async Task<BitcoinBlockResult> GetBlockAtOrAfterAsync(DateTimeOffset time)
+        // The height of the newest block, from the first provider.
+        public Task<int> CurrentHeightAsync() => TipAsync(providers[0]);
+
+        public async Task<BitcoinBlockResult> GetBlockAtHeightAsync(int height)
         {
-            long t = time.ToUnixTimeSeconds();
-            string first = providers[0];
-
-            // Find the block: the lowest height whose median time is at or
-            // after the time. This uses the provider's median times, but only
-            // to find it; everything is checked from the headers below.
-            int tip = await TipAsync(first);
-            if (await MedianTimeAsync(first, tip) < t)
-                throw new SeedSourceException($"No Bitcoin block has a median time at or after {Utc(t)} yet. "
-                    + "(The median time runs about an hour behind the clock.)");
-            int low = 11, high = tip;
-            while (low < high)
-            {
-                int middle = low + (high - low) / 2;
-                if (await MedianTimeAsync(first, middle) >= t)
-                    high = middle;
-                else
-                    low = middle + 1;
-            }
-            int height = low;
+            if (height < 1)
+                throw new ArgumentOutOfRangeException(nameof(height));
+            string first = providers[0], second = providers[1];
             int top = height + blocksOnTop;
-            if (tip < top)
-                throw new SeedSourceException($"Block {height} is the one for {Utc(t)}, but it has only {tip - height} "
-                    + $"blocks on top of it so far. Wait for {blocksOnTop}, about {(top - tip) * 10} more minutes.");
+            foreach (var provider in providers)
+            {
+                int tip = await TipAsync(provider);
+                if (tip < height)
+                    throw new SeedSourceException($"Block {height} hasn't been mined yet ({Host(provider)}'s newest block is {tip}). "
+                        + $"Blocks come about every 10 minutes, so that's roughly {(height - tip) * 10} minutes away, "
+                        + $"then {blocksOnTop} more on top.");
+                if (tip < top)
+                    throw new SeedSourceException($"Block {height} has only {tip - height} block{(tip - height == 1 ? "" : "s")} "
+                        + $"on top of it at {Host(provider)} so far. Wait for {blocksOnTop}, about {(top - tip) * 10} more minutes.");
+            }
 
-            // The headers from 11 blocks before it (for the median times) to
-            // the last of the blocks on top of it.
-            int bottom = height - 11;
+            // The headers from the block before it to the last of the blocks on top.
+            int bottom = height - 1;
             var hashes = await HashesAsync(first, bottom, top);
             var headers = new List<BitcoinHeader>();
             foreach (int h in Enumerable.Range(bottom, top - bottom + 1))
@@ -168,25 +156,15 @@ namespace VerifiableDraw.Sources
             }
             CheckChain(headers);
 
-            long median = MedianTime(headers, height);
-            long previousMedian = MedianTime(headers, height - 1);
-            if (median < t || previousMedian >= t)
-                throw new SeedSourceException($"Block {height} isn't the first with a median time at or after {Utc(t)}: "
-                    + $"its median time is {Utc(median)}, and the block before's is {Utc(previousMedian)}.");
-
-            // The second provider must agree on every block from the one
-            // before it to the top, and must have the same blocks on top.
-            string second = providers[1];
-            if (await TipAsync(second) < top)
-                throw new SeedSourceException($"{Host(second)} doesn't have {blocksOnTop} blocks on top of block {height} yet.");
-            var others = await HashesAsync(second, height - 1, top);
-            foreach (int h in Enumerable.Range(height - 1, top - height + 2))
+            // The second provider must agree on every one of these blocks.
+            var others = await HashesAsync(second, bottom, top);
+            foreach (int h in Enumerable.Range(bottom, top - bottom + 1))
                 if (others[h] != hashes[h])
                     throw new SeedSourceException($"{Host(first)} and {Host(second)} disagree about block {h}: "
                         + $"{hashes[h]} and {others[h]}.");
 
-            return new BitcoinBlockResult(time, headers.Single(x => x.Height == height), median, previousMedian,
-                blocksOnTop, headers, providers.Select(Host).ToArray());
+            return new BitcoinBlockResult(height, headers.Single(x => x.Height == height), blocksOnTop, headers,
+                providers.Select(Host).ToArray());
         }
 
         // Each header must link to the one before, meet its target, have a
@@ -216,16 +194,6 @@ namespace VerifiableDraw.Sources
             }
         }
 
-        // The median of the times of a block and the 10 before it.
-        public static long MedianTime(List<BitcoinHeader> headers, int height)
-        {
-            var times = headers.Where(h => h.Height > height - 11 && h.Height <= height).Select(h => (long)h.Time).ToList();
-            if (times.Count != 11)
-                throw new ArgumentException($"Need the 11 headers ending at block {height}.");
-            times.Sort();
-            return times[5];
-        }
-
         async Task<int> TipAsync(string provider)
         {
             string text = await GetAsync($"{provider}/blocks/tip/height", $"{Host(provider)} didn't give its latest block.");
@@ -236,15 +204,14 @@ namespace VerifiableDraw.Sources
 
         // One page of blocks from the provider: the block at the height, then
         // the ones before it, newest first.
-        async Task<List<(int Height, string Hash, long MedianTime)>> PageAsync(string provider, int height)
+        async Task<List<(int Height, string Hash)>> PageAsync(string provider, int height)
         {
             string json = await GetAsync($"{provider}/blocks/{height}", $"{Host(provider)} has no block {height}.");
             try
             {
                 using var document = JsonDocument.Parse(json);
                 var page = document.RootElement.EnumerateArray()
-                    .Select(b => (b.GetProperty("height").GetInt32(), b.GetProperty("id").GetString().ToLowerInvariant(),
-                                  b.GetProperty("mediantime").GetInt64()))
+                    .Select(b => (b.GetProperty("height").GetInt32(), b.GetProperty("id").GetString().ToLowerInvariant()))
                     .ToList();
                 if (page.Count == 0 || page[0].Item1 != height)
                     throw new SeedSourceException($"{Host(provider)} didn't give block {height} when asked for it.");
@@ -255,8 +222,6 @@ namespace VerifiableDraw.Sources
                 throw new SeedSourceException($"{Host(provider)}'s reply isn't a list of blocks: {e.Message}");
             }
         }
-
-        async Task<long> MedianTimeAsync(string provider, int height) => (await PageAsync(provider, height))[0].MedianTime;
 
         // The hashes the provider gives for each height from bottom to top.
         async Task<Dictionary<int, string>> HashesAsync(string provider, int bottom, int top)
@@ -293,8 +258,5 @@ namespace VerifiableDraw.Sources
         }
 
         static string Host(string url) => new Uri(url).Host;
-
-        static string Utc(long seconds) =>
-            DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
     }
 }

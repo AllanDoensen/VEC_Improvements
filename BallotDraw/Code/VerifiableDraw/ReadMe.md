@@ -11,9 +11,9 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 1. **`GenerateRandomPositions` takes a seed.** It's now `GenerateRandomPositions(int count, byte[] seed)`. All its random numbers come from the seed, so the same count and seed always give the same result. The shuffle itself is unchanged. The seeded random number stream is in its own file, `SeededRandom.cs`, so `BallotDrawHelper.cs` stays as close to the VEC's original as possible: it differs by three lines (the new `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`). Run `diff ../VEC_2022/BallotDrawHelper.cs BallotDrawHelper.cs` to see them.
 2. **A full draw from an input file.** The program reads the candidate lists for every seat from a YAML input file, gives each seat its own seed made from one shared seed, draws every seat, and writes the result to a YAML output file.
 3. **Input checks, before and after the seed.** The `check` command checks an input file thoroughly before the seed is known and prints its SHA-256 for publishing. The `draw` command runs exactly the same checks again, and can refuse any file but the published one. See [Checking the input file](#checking-the-input-file).
-4. **Seed sources: the NIST Randomness Beacon and Bitcoin.** The `seed nist` and `seed bitcoin` commands get each source's value for a given time, and check it thoroughly. See [Seed sources](#seed-sources). How several sources are combined into the shared seed is still to be decided.
+4. **Seed sources: the NIST Randomness Beacon and Bitcoin.** The input file names the public random sources (a time for NIST, a block height for Bitcoin). `draw` gets and checks each value, combines them into the shared seed, and records every value and the evidence for it in the output file. A source with no valid value within its window is left out. See [Seed sources](#seed-sources).
 
-Still to do: combine several public random sources into the shared seed (for now, the shared seed is given directly), and handle Council groups.
+Still to do: handle Council groups, and a `verify` command that re-checks a published output file's evidence without the internet.
 
 ## What the program must do
 
@@ -36,18 +36,18 @@ You need the .NET SDK first: see [`Setup/`](../../../Setup/). Then:
 ```bash
 cd BallotDraw/Code/VerifiableDraw
 dotnet run -- check INPUT.yaml
-dotnet run -- draw INPUT.yaml SEED [OUTPUT.yaml] [--input-sha256 HEX]
+dotnet run -- draw INPUT.yaml [OUTPUT.yaml] [--seed HEX] [--input-sha256 HEX]
 ```
 
 - `check`: checks the input file before the seed is known. It lists every problem it finds, with line numbers, or prints the file's SHA-256 if there are none.
-- `draw`: checks the input file again, then draws every seat.
-  - `INPUT.yaml`: the candidate lists. See [Input file](#input-file).
-  - `SEED`: the shared seed, as hexadecimal (an even number of digits, any case).
+- `draw`: checks the input file again, gets the shared seed, then draws every seat.
+  - `INPUT.yaml`: the candidate lists, and the seed sources. See [Input file](#input-file).
   - `OUTPUT.yaml`: where to write the result. If left out, the result is printed.
+  - `--seed HEX`: gives the shared seed directly, as hexadecimal (an even number of digits, any case), instead of getting it from the seed sources in the input file. For tests and re-runs. The output then has no sources or evidence.
   - `--input-sha256 HEX`: the SHA-256 published for the input file. If given, the draw refuses any other file.
 
 - `seed nist TIME`: gets and checks the NIST Randomness Beacon's value for a time. See [Seed sources](#seed-sources).
-- `seed bitcoin TIME`: gets and checks the Bitcoin block hash for a time. See [Seed sources](#seed-sources).
+- `seed bitcoin HEIGHT`: gets and checks the hash of Bitcoin block HEIGHT. See [Seed sources](#seed-sources).
 
 All exit with code 0 on success and 1 on any problem.
 
@@ -56,7 +56,7 @@ For example, with the 2026 candidates and a test seed:
 ```bash
 dotnet run -- check ../../../Data/Candidates/candidates_2026.yaml
 SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
-dotnet run -- draw ../../../Data/Candidates/candidates_2026.yaml $SEED result.yaml \
+dotnet run -- draw ../../../Data/Candidates/candidates_2026.yaml result.yaml --seed $SEED \
     --input-sha256 34c6e7c18ab8bf5abd1643f89e9cadf6e02d3926c767a9455f53a457ee2868ac
 ```
 
@@ -113,7 +113,70 @@ The code is in `CandidateOrder.cs`. The candidate files in [`Data/Candidates/`](
 
 ## Seed sources
 
-The shared seed will come from public random values that nobody can know before a stated time. The sources are compared in [`SeedSources.md`](../../SeedSources.md). How several of them are combined into the shared seed is still to be decided. Each source the program can fetch has its own command.
+The shared seed comes from public random values that nobody can know before a stated time. The sources are compared in [`SeedSources.md`](../../SeedSources.md). Each source the program can fetch has its own command.
+
+### Naming the sources in the input file
+
+The input file's `seed` section names each source:
+
+```yaml
+year: 2026
+source: "..."
+seed:
+  - type: "nist"
+    time: "2026-11-09T12:30:00+11:00"
+  - type: "bitcoin"
+    height: 980200
+assembly:
+  ...
+```
+
+- `type`: `"nist"` or `"bitcoin"`.
+- For NIST:
+  - `time`: ISO 8601 with a time zone (`Z` or an offset such as `+11:00`).
+  - `window_minutes`: optional, from 1 to 1440. The default is 15.
+- For Bitcoin:
+  - `height`: the number of a block that hasn't been mined yet when the file's SHA-256 is published. The current height plus about 3 leaves a margin for the minutes it takes to publish.
+  - No time and no window (see below).
+
+The input file is published, with its SHA-256, before any of the values exist. So the sources are fixed in advance, and nobody can switch to a source after seeing what it gave. The same source can't be listed twice.
+
+`check` lists the sources, and warns about a value that may already be public: a NIST time that has already passed, or a Bitcoin block that has already been mined. The Bitcoin warning needs the internet to find the current height; offline, it's left out. These are only warnings: a published file keeps passing `check` whenever anyone runs it. To confirm the values were unknown when the file was fixed, compare when its SHA-256 was published with the NIST time and with when the Bitcoin block was mined.
+
+### The window: when a NIST source is left out
+
+NIST gives the first valid pulse at or after its time. If it has no valid pulse by the end of its window (its time plus `window_minutes`), it's left out, and the seed is made from the others. At least one source must give a value, or there's no draw.
+
+Whether NIST is left out depends only on what NIST has published, so anyone checking later gets the same answer. If NIST can't be reached, or might still publish a pulse in the window, `draw` stops with "Can't draw yet" and must be run again later. It never leaves a source out just because it couldn't be reached. Otherwise someone could block a website to steer the result.
+
+Invalid pulses in the window (a wrong output value or a bad signature) are skipped, with the reason recorded. NIST's 2026 certificate problem (below) is the kind of thing this covers.
+
+**Bitcoin has no window.** Block *N* always comes, so Bitcoin can't fail to give a value. And the only record of when a block was mined is its time stamp, which its miner sets. A rule such as "leave Bitcoin out if block *N* isn't mined by time *D*" would let the miner of block *N* look at its hash and, if they didn't like it, stamp the block after *D*, at no cost. So the draw simply waits for block *N* and the blocks on top of it.
+
+### Combining the sources
+
+The shared seed is the SHA-256 of this text, as UTF-8, with the lines joined by `\n` and no newline at the end:
+
+```
+VerifiableDraw seed v1
+nist <time as written in the file> <window in minutes> <value, or none if left out>
+bitcoin <block height> <block hash>
+...one line per source, in the file's order
+```
+
+For example:
+
+```
+VerifiableDraw seed v1
+nist 2026-12-14T20:41:30+11:00 15 4811afff...ead84
+bitcoin 980062 00000000000000000001ac89...237243
+```
+
+Hashing rather than XOR means values of different lengths combine cleanly, a value listed twice doesn't cancel out, and nobody revealing a value last can set the result to a chosen value. The seed is unpredictable as long as any one source used is. Anyone can check it with a standard tool, for example:
+
+```bash
+printf 'VerifiableDraw seed v1\nnist 2026-12-14T20:41:30+11:00 15 4811...' | sha256sum
+```
 
 ### NIST Randomness Beacon
 
@@ -149,33 +212,32 @@ Known limitation: NIST says pulses 1925734 to 1996050 on chain 2 (3 September to
 ### Bitcoin block hash
 
 ```bash
-dotnet run -- seed bitcoin 2026-12-14T11:00:00+11:00
+dotnet run -- seed bitcoin 980062
 ```
 
 ```
-Bitcoin: the first block whose median time is at or after 2026-12-14T00:00:00Z
-  Block:       980062
-  Median time: 2026-12-14T00:07:11Z (the block before: 2026-12-13T23:58:03Z)
-  Block time:  2026-12-14T00:39:52Z (set by the miner)
-  Checked:     first with a median time at or after the time, 18 headers' hashes,
-               links and proof of work, 6 blocks on top, same blocks from blockstream.info and mempool.space
+Bitcoin: block 980062
+  Block time: 2026-12-14T00:39:52Z (set by the miner)
+  Checked:    4 headers' hashes, links and proof of work, 2 blocks on top,
+              same blocks from blockstream.info and mempool.space
 Value: 00000000000000000001ac89b413695edaf77578e568307c08bdb833ac237243
 ```
 
 A new Bitcoin block comes about every 10 minutes, at no fixed time. Its hash can't be known before the block is mined. [4]
 
-- **Which block:** the first block whose *median time* is at or after the given time. A block's median time is the middle one of the times recorded in it and the 10 blocks before it. Bitcoin itself uses this ("median time past") for its time rules, and it's the `mediantime` that Bitcoin's own software reports for each block. [5]
-- **Why not the block's own time:** each miner sets its block's time, and Bitcoin accepts a time up to 2 hours ahead. So a miner could make a block well before the given time that claims to be after it. Block times also don't always go up, so "the first block after the time" can be unclear. The median time never goes down, and can't reach the given time until most of the last 11 blocks claim to be at or after it.
-- **The cost of this rule:** the median time runs about an hour behind the clock. So the block arrives about an hour after the given time. In the example, the block for midnight was mined at about 00:40.
-- **Settled:** the value is only given once 6 more blocks are on top of the block (about another hour). Before that, a block can occasionally be replaced.
+- **Which block:** a fixed block number (height), named in the input file before the block exists. Bonneau, Clark and Goldfeder analysed exactly this. [4]
+- **Why not a time:** each miner sets its block's time stamp, within limits: later than the median of the previous 11 blocks, and no more than 2 hours ahead. [5] So with any rule based on time, such as "the last block before noon" or "the first block after noon", the miner who finds a block near the cut-off could choose, by its time stamp, whether their block is the one used. That costs them nothing. With a fixed height, the only way to influence the value is to throw away a valid block at that height and give up its reward (3.125 bitcoin plus fees), and the replacement is just as random.
+- **When it arrives:** not at a set time. A block 3 ahead typically comes in about 30 minutes, but occasionally takes more than an hour.
+- **Settled:** the value is used once 2 more blocks are on top of block *N* (about another 20 minutes). Before that, the draw waits.
 - **The value:** the block's hash, as 64 lowercase hexadecimal digits, as usually shown. The first 18 or so digits are always zero (that's the proof of work), which leaves about 180 unpredictable bits. That's plenty for a seed, since the shared seed is hashed anyway.
+
+**Chain reorganisations.** Now and then two miners find a block at about the same time, and the network later drops one of them, replacing the newest block. Deeper replacements are very rare: the big ones in Bitcoin's history came from software faults, not attacks. Waiting for 2 blocks on top covers the usual case. The value is the hash of block *N* in the chain as it stands then, with both providers agreeing, and the headers are recorded in the output file. If a deeper reorganisation ever replaced block *N* afterwards, the draw would stand, and the evidence would show exactly what the chain was when it was made. A fixed height is the least affected rule: a reorganisation can change the block at height *N*, but not which height is used.
 
 The program gets the blocks from two public providers run by different organisations, blockstream.info and mempool.space, and checks, refusing the block if any check fails:
 
-1. **It's the first block whose median time is at or after the time.** The median times are worked out from the block headers themselves, not taken from the provider. The block before it must have a median time before the given time.
-2. **Every header is real.** For the block, the 11 before it and the 6 on top of it, each header must hash to the hash given for it, link to the header before it, and meet its proof-of-work target. The target must be realistic (no easier than a quarter of block 900000's, from June 2025), and may change only where Bitcoin allows it (every 2016 blocks, by at most 4 times). Faking even one such header would cost about as much as mining a real block.
-3. **It's settled.** 6 blocks are on top of it, by both providers.
-4. **Both providers agree.** The second provider gives the same hash for the block, the one before it and the 6 on top of it.
+1. **Every header is real.** For the block before it, the block, and the 2 on top of it, each header must hash to the hash given for it, link to the header before it, and meet its proof-of-work target. The target must be realistic (no easier than a quarter of block 900000's, from June 2025), and may change only where Bitcoin allows it (every 2016 blocks, by at most 4 times). Faking even one such header would cost about as much as mining a real block.
+2. **It's settled.** Both providers have 2 blocks on top of it.
+3. **Both providers agree.** The second provider gives the same hash for every one of these blocks.
 
 The program doesn't check the whole chain back to Bitcoin's first block, which would need a full Bitcoin node. The two independent providers and the proof-of-work checks take the place of that. Anyone with a Bitcoin node can check the block hash directly.
 
@@ -237,7 +299,7 @@ A ballot draw must give the same result for anyone who re-checks it, on any vers
 
 [4] Joseph Bonneau, Jeremy Clark and Steven Goldfeder, ["On Bitcoin as a public randomness source"](https://eprint.iacr.org/2015/1015), Cryptology ePrint Archive 2015/1015.
 
-[5] [BIP 113: Median time-past as endpoint for lock-time calculations](https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki), and Bitcoin's developer documentation on [block headers](https://developer.bitcoin.org/reference/block_chain.html#block-headers) (time, target and proof of work).
+[5] Bitcoin's developer documentation on [block headers](https://developer.bitcoin.org/reference/block_chain.html#block-headers): a header's time must be later than the median time of the previous 11 blocks, and nodes won't accept one more than two hours in the future.
 
 ## Input file
 
@@ -288,10 +350,13 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
 | `draw.version` | The program's version and the git commit it was built from. A draw can only be re-checked with the same method, and the commit identifies the code permanently. It shows the last commit, so it doesn't reveal uncommitted changes: an official draw must be run from a clean, committed copy. |
 | `draw.input.sha256` | The SHA-256 fingerprint of the input file. It proves which candidate lists were used. Changing even one character of the input changes the fingerprint. |
 | `draw.seed.combined` | The shared seed. |
+| `draw.seed.hashed_text` | The text whose SHA-256 is the shared seed (see [Combining the sources](#combining-the-sources)). Only when the seed came from the sources. |
+| `draw.seed.sources` | For each source, in the input file's order: its `type`, and its `time` and `window_minutes` (NIST) or `height` (Bitcoin), whether it was `used`, and its `value` or the reason it was `left_out`. Then the evidence, below. |
+| `draw.seed.sources[].nist` | Every field of each NIST pulse involved, exactly as NIST published it: the `pulse` used, the `previous` pulse (showing it's the first at or after the time), any `skipped` invalid pulses with the reason, the first pulse `after_window` when none was valid, and NIST's `certificates` in PEM form. Enough to check the output value and NIST's signature without NIST. |
+| `draw.seed.sources[].bitcoin` | The `block` (height, hash, and the time its miner gave it), the number of `blocks_on_top`, the two `providers`, and every block header used (the block before, the block, and the 2 on top). Enough to check the hashes, links and proof of work without any provider. |
 | `seed` for each seat | The seat's own seed, made as described in [How the draw works](#1-a-seed-for-each-seat). |
 | `ballot` | The result: candidates in ballot paper order, with their `position` (1 = top). `party` is left out for candidates with no party, as in the input. |
 
-Not done yet: `draw.seed.sources`, listing each public random value used to make the shared seed. That waits until the way sources are combined is decided.
 
 ### Rules
 
@@ -303,11 +368,10 @@ Not done yet: `draw.seed.sources`, listing each public random value used to make
   - `\n` line endings
 
   Two people can then compare their results by comparing the SHA-256 fingerprints of their output files.
-- **The output never feeds back in.** To check a draw, re-run it from the input and seed, and compare the new output with the published one.
+- **The output never feeds back in.** To check a draw, re-run it from the input file (which gets the same values from the sources), and compare the new output with the published one. The evidence in the output lets the values be checked even if a source's website is gone.
 
 ### Still to decide
 
-- How several public random sources are combined into the shared seed. For now, the shared seed is given directly on the command line.
 - How Council regions are described. Their draw is of groups above the line, then ungrouped candidates, not of individual candidates. That needs group information that the current input files don't have. Until then, each region is drawn as one list of individual candidates.
 
 ## Files
@@ -317,8 +381,9 @@ Not done yet: `draw.seed.sources`, listing each public random value used to make
 | `Program.cs` | Starts the program. |
 | `Cli.cs` | The `check`, `draw` and `seed` commands: reads the arguments and the input file, reports problems, and writes the output. |
 | `InputCheck.cs` | Reads the input file and runs every check on it. Used by both commands. |
-| `Sources/NistBeacon.cs` | Gets a NIST Randomness Beacon pulse for a time, and checks it. |
-| `Sources/BitcoinBlock.cs` | Gets the Bitcoin block for a time from two providers, and checks it. |
+| `Sources/SharedSeed.cs` | The input file's seed sources, the window rule, combining the values into the shared seed, and writing the evidence into the output. |
+| `Sources/NistBeacon.cs` | Gets a NIST Randomness Beacon pulse for a time (or for a window), and checks it. |
+| `Sources/BitcoinBlock.cs` | Gets the Bitcoin block at a height from two providers, and checks it. |
 | `CandidateOrder.cs` | The candidate order rule. Also used by `Data/Candidates/BuildCandidates`. |
 | `Draw.cs` | Seat seeds, the ballot order for a seat, and writing the output file. |
 | `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), kept as close to the VEC's original as possible. |

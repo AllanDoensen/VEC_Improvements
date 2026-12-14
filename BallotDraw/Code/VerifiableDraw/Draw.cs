@@ -4,6 +4,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using BallotDrawRandNumGen.WebApi;
+using VerifiableDraw.Sources;
 
 namespace VerifiableDraw
 {
@@ -51,9 +52,11 @@ namespace VerifiableDraw
         // seats and fields in a fixed order, and every text value quoted.
         //
         // inputFileName and inputSha256 identify the input file; seats are
-        // the seats read from it by InputCheck.
+        // the seats read from it by InputCheck. sharedSeed, when the seed came
+        // from the sources named in the input file, adds them and the
+        // evidence for each value; its Combined must be sharedSeedHex.
         public static string WriteOutput(string inputFileName, string inputSha256, string sharedSeedHex,
-                                         string version, List<Seat> seats)
+                                         string version, List<Seat> seats, SharedSeed sharedSeed = null)
         {
             var o = new StringBuilder();
             void Line(string s) => o.Append(s).Append('\n');
@@ -67,7 +70,10 @@ namespace VerifiableDraw
             Line($"    file: {Q(inputFileName)}");
             Line($"    sha256: {Q(inputSha256)}");
             Line("  seed:");
-            Line($"    combined: {Q(sharedSeedHex)}");
+            if (sharedSeed == null)
+                Line($"    combined: {Q(sharedSeedHex)}");
+            else
+                sharedSeed.WriteEvidence(Line);
 
             foreach (var (key, house) in new[] { ("assembly", "Assembly"), ("council", "Council") })
             {
