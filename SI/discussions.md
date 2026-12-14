@@ -1,6 +1,6 @@
 # Discussion log
 
-The author's messages are cleaned up for spelling and grammar, with the intent unchanged. Claude's replies are summarized.
+The author's messages are cleaned up for spelling and grammar, with the intent unchanged. Claude's replies are summarized, but any questions or numbered options the author is asked to answer are recorded in full, so that each reply makes sense on its own.
 
 ## 2026-12-13
 
@@ -406,7 +406,13 @@ Offered to fix them.
 
 **Author:** On no. 1: the sanity-check issue is something I'm aware of. The file's sanity needs checking before the seed is available, as well as when the draw is run with the seed. Things like alphabetical order and correct spelling of fields are important. What are the options? Let's discuss first.
 
-**Claude:** Recommended one set of checks in the draw program, run in two modes: `check INPUT` before the seed (prints the file's SHA-256 for publishing) and `draw INPUT SEED` after, which re-runs the same checks and can require the published SHA-256. Checks would be strict: known keys only, required fields, text only (no nulls), seat names matching their house, no stray spaces, NFC Unicode, no duplicates, candidates in the defined alphabetical order, and every problem reported at once with line numbers. Recommended rejecting wrong order rather than sorting silently, and writing the sort rule down exactly. Raised options: putting the planned seed source and round in the input file so the published fingerprint also fixes which seed will be used; a by-election-friendly approach to seat counts; and the duplicate-name rule. Noted that spelling of names themselves can only be checked by people, which is what the window between publishing and the seed is for. Asked the author to decide.
+**Claude:** Recommended one set of checks in the draw program, run in two modes: `check INPUT` before the seed (prints the file's SHA-256 for publishing) and `draw INPUT SEED` after, which re-runs the same checks and can require the published SHA-256. Checks would be strict: known keys only, required fields, text only (no nulls), seat names matching their house, no stray spaces, NFC Unicode, no duplicates, candidates in the defined alphabetical order, and every problem reported at once with line numbers. Noted that spelling of names themselves can only be checked by people, which is what the window between publishing and the seed is for. Asked the author to decide:
+1. **Wrong order:** reject it (recommended), or sort it automatically?
+2. **The alphabetical rule:** keep the current rule (split accents off and drop them, lowercase, then compare character codes; recommended), or plain character-code order (simpler, but every capital sorts before every lowercase letter)?
+3. **Duplicate candidate names in a seat:** reject them, or allow them only when the parties differ, ordered by party?
+4. **Name the seed source in the input file,** so the published SHA-256 also fixes which future seed will be used?
+5. **Seat count:** no rule (recommended, because by-elections have one seat), with `check` printing the counts?
+6. **Command shape:** two subcommands, `check` and `draw` (recommended)?
 
 ---
 
@@ -438,7 +444,17 @@ Offered to fix them.
 
 **Author:** Can you verify that the statements made in the readmes and other documentation are correct, based on internet searches? Please note any issues.
 
-**Claude:** Checked the factual claims against the original sources (VEC pages, the audit PDF, Microsoft, NIST, drand, EIP-4399, the King and Leigh abstract, Ubuntu packages, and others). Most were confirmed. Found that the VEC publishes its draw code at vec.vic.gov.au/files/ballot-draw-helper, and that it matches the transcribed copy exactly apart from whitespace. Issues found: the draws are on the same afternoon rather than proven to be at the same time; drand's 12 of 22 are nodes, not members; Victoria's Saturday draw is branded TattsLotto; the CACM reference is vague and couldn't be opened; Inmetro does publish a beacon based on the NIST format; `Data/ReadMe.md` still says the candidates are in ballot order; the top readme is written in the first person; and the candidate order rule doesn't quite match the code for characters above U+FFFF. Also noted that the audited service ran on .NET Core 3.1, which went out of support in December 2022. Nothing changed yet; offered fixes.
+**Claude:** Checked the factual claims against the original sources (VEC pages, the audit PDF, Microsoft, NIST, drand, EIP-4399, the King and Leigh abstract, Ubuntu packages, and others). Most were confirmed. Issues found:
+1. "The draws are held at the same time" (`BallotDraw/ReadMe.md`): the VEC page only says they were held on the same afternoon.
+2. `Data/ReadMe.md` is out of date: it says the candidates are in ballot paper order, but the YAML files are now alphabetical.
+3. drand "12 of its 22 members" (`SeedSources.md`): the source says 12 of 22 nodes.
+4. "Saturday Lotto" (`SeedSources.md`): in Victoria the game is branded TattsLotto.
+5. The Random UChile reference is vague and its link couldn't be opened.
+6. Inmetro, "few public details found", undersells it: Inmetro publishes a beacon based on NIST's protocol (NISTIR 8213).
+7. The top readme is written in the first person.
+8. The candidate order rule and the code differ slightly for characters above U+FFFF.
+
+Worth adding: the VEC publishes its draw code at vec.vic.gov.au/files/ballot-draw-helper, and it matches the transcribed copy apart from whitespace; and the audited service ran on .NET Core 3.1, which went out of support in December 2022. Nothing changed yet; asked whether to fix 1 to 8 and add the two notes.
 
 ---
 
@@ -451,6 +467,12 @@ Offered to fix them.
 **Author:** Yes, put that drand wording in and push it.
 
 **Claude:** Updated `SeedSources.md` with the nodes wording, committed and pushed to GitHub `main`.
+
+---
+
+**Author:** What was the list again?
+
+**Claude:** Listed what was still open from the fact-check: 4, the TattsLotto name; 5, the vague Random UChile reference; 6, the Inmetro description; 7, the first person in the top readme; 8, the order rule and code differing above U+FFFF; plus the two notes worth adding (the VEC's published code, and .NET Core 3.1).
 
 ---
 
@@ -514,7 +536,12 @@ Offered to fix them.
 
 **Author:** So we now have two sources that can be taken from the internet. I guess we need fields in the source YAML to select the source for the seed, optionally with both or many seeds XORed together. Discuss options.
 
-**Claude:** Laid out options: where to name the sources (input file, recommended, since its published SHA-256 then fixes them; or a separate file, or the command line), a `seed:` block (the top-level `source` key is already used for where the candidate data came from), combining by hashing rather than XOR, what happens if a source fails, keeping a direct seed for tests, and saving evidence. Awaiting the author's decisions.
+**Claude:** Laid out the options, with a recommendation for each, and asked the author to decide:
+1. **Where the sources are named:** A, in the input file (recommended: its published SHA-256 then fixes the sources and times); B, a separate seed file; or C, the command line only (nothing fixes the choice in advance). The top-level `source` key is already used for where the candidate data came from, so the new key would be `seed`.
+2. **How values are combined:** hash them (recommended), or XOR them? XOR needs equal lengths, cancels a value listed twice, and lets whoever reveals last set the result exactly.
+3. **If a source fails:** a, every source is required and the draw waits (recommended to start); b, a fallback rule fixed in the file, such as leaving a source out if it has no value within a set time; or c, use whichever sources are available (avoid: someone could block a source to steer the result).
+4. **Keep `--seed HEX`** for tests and offline re-runs?
+5. **Saving evidence:** the raw data from each source, so a draw can be re-checked years later without the internet. Now, or later?
 
 ---
 
@@ -526,7 +553,11 @@ Offered to fix them.
 
 **Author:** I don't like the way you select a block in Bitcoin. Other strategies? Set a block number, or say the last block that happened before this time. There are also chain reorganisations (rare but possible). Discuss.
 
-**Claude:** Compared three rules: a fixed block height, the last block before a time, and the current median-time rule. Any rule based on a block's own time lets the miner who finds a block near the cut-off choose, at no cost, whether their block counts, by setting its time stamp either side of it. The median-time rule narrows this but doesn't remove it. A fixed height has no time stamps involved: the only way to influence it is to throw away a valid block, which is costly. Recommended a fixed height chosen when the input file is finalised (the current height plus a margin of about 3), with the value taken once 6 blocks are on top, and the "window" not applying to Bitcoin. On reorganisations: they are covered by waiting for 6 blocks, the result is fixed by the chain as it stands then, recorded in the evidence, and a fixed height is the least affected rule. Awaiting the author's decision.
+**Claude:** Compared three rules: A, a fixed block height; B, the last block before a time; and C, the current median-time rule. Any rule based on a block's own time lets the miner who finds a block near the cut-off choose, at no cost, whether their block counts, by setting its time stamp either side of it. B is the worst case: a block found after the time can be stamped before it, so the answer can change after the time passes. C narrows this but doesn't remove it. A fixed height has no time stamps involved: the only way to influence it is to throw away a valid block, which is costly. On reorganisations: they are covered by waiting for blocks on top, the result is fixed by the chain as it stands then and recorded in the evidence, and a fixed height is the least affected rule. Asked the author to decide:
+1. Switch to a fixed height (A)?
+2. Should `check` refuse a height that has already been mined, or only warn? (Recommended refuse.)
+3. Is 6 blocks on top right?
+4. Should Bitcoin have no window? (Recommended no window.)
 
 ---
 
@@ -538,18 +569,50 @@ Offered to fix them.
 
 **Author:** I would leave the warnings in (as they make sense).
 
-**Claude:** Agreed: warnings stay, and they never stop `check` from passing. For a Bitcoin block height, a warning needs the current height, which means going online. Asked whether `check` should look that up (skipping the warning quietly if offline), or stay offline with the warning only in a separate command. The other three questions (fixed height, 6 blocks, no window for Bitcoin) are still open.
+**Claude:** Agreed: warnings stay, and they never stop `check` from passing. For a Bitcoin block height, a warning needs the current height, which means going online: either `check` looks it up (skipping the warning quietly if offline; recommended), or `check` stays offline and the warning is only in a separate `seed status` command. Also still open from before: 1, switch to a fixed height? 2, 6 blocks on top? 3, no window for Bitcoin?
 
 ---
 
 **Author:** Fixed height. 2 blocks. Explain the window.
 
-**Claude:** Explained: the window is for sources that can fail to give a value (NIST can go down or publish invalid pulses). Block N always comes eventually, so Bitcoin can't fail in that way. A Bitcoin deadline ("leave Bitcoin out if block N isn't mined by time D") could only be judged from block time stamps, which the miner sets, so the miner of block N could get Bitcoin left out if they didn't like its hash, at no cost. So the recommendation is no window for Bitcoin: the draw waits for block N and 2 blocks on top. Awaiting confirmation, and the answer on whether `check` looks up the current height online.
+**Claude:** Explained: the window is for sources that can fail to give a value (NIST can go down or publish invalid pulses). Block N always comes eventually, so Bitcoin can't fail in that way. A Bitcoin deadline ("leave Bitcoin out if block N isn't mined by time D") could only be judged from block time stamps, which the miner sets, so the miner of block N could get Bitcoin left out if they didn't like its hash, at no cost. Recommended no window for Bitcoin: the draw waits for block N and 2 blocks on top. Asked:
+1. No window for Bitcoin: agreed?
+2. Should `check` look up the current block height online, to warn if block N has already been mined (skipping the warning quietly when offline), or keep that warning in a separate `seed status` command?
 
 ---
 
-**Author:** (On the window question) No window for Bitcoin. And yes: `check` should look up the height and print a warning only.
+**Author:** 1: yes, put a window in. 2: yes, `check` should look it up and print a warning only.
+
+**Claude:** Answer 1 could mean either, so asked: no window for Bitcoin, a window for Bitcoin, or no window with a fuller explanation in the readme?
+
+**Author:** No window for Bitcoin. (Confirmed again with "1".)
 
 **Claude:** Built it. Bitcoin sources now have a `height` (no time, no window; either is an error with an explanation). The value is block N's hash once 2 blocks are on top, with both providers agreeing on the block before, the block and the 2 on top. The median-time rule is gone. The hashed line is `bitcoin <height> <hash>`. `check` looks up the current height online and warns if block N has already been mined; offline, it leaves the warning out and still passes. `seed bitcoin` now takes a height. The readme now explains why a time-based rule can be steered by miners, why Bitcoin has no window, and how chain reorganisations are handled. 253 tests pass, including live tests.
 
+---
+
 **Author:** Push it.
+
+**Claude:** Committed the seed-source work and pushed to GitHub `main` (`1d3c720`).
+
+---
+
+**Author:** Save state.
+
+**Claude:** Updated `SI/state.md`: today's seed-source work and the decisions made, 253 tests, and the next steps (a `verify` command, perhaps drand). Committed locally.
+
+---
+
+**Author:** Push it.
+
+**Claude:** Pushed the state update, then recorded the push in `SI/log.md` and pushed that too.
+
+---
+
+**Author:** I was reading through `discussions.md` and noticed that often, when I reply to questions you've asked, my reply is in the log but the questions or discussion that led to it are not. That makes it nonsensical.
+
+**Claude:** Agreed. Went back to the session transcript and added the numbered questions and options that each short reply answers (the input-check decisions, the fact-check list, the seed-source options, the Bitcoin rules and the window questions), added the missing "What was the list again?" exchange and the last few entries, and restored one reply that had been paraphrased instead of recorded as said. From now on, when a reply asks the author to choose, the log will record the options in full.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.

@@ -80,3 +80,4 @@
 - VerifiableDraw: Bitcoin by fixed block height (2 blocks on top, no window); check warns online if the block is mined. Tests and docs. Committed and pushed.
 - Updated SI/state.md at session end.
 - Pushed the state update.
+- Fixed SI/discussions.md: added the questions and numbered options that the author's short replies answer, the missing entries, and a header note. Committed and pushed.
