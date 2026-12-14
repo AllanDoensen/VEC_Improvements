@@ -59,3 +59,6 @@
 - Committed and pushed: input checks (check/draw), CandidateOrder, .gitattributes, tests.
 - Removed the author's name from readmes, a code comment and SI records; generic wording used. Not pushed.
 - Committed and pushed: author's name replaced with generic wording.
+- Fact-checked the documentation against online sources; issues reported, not yet fixed.
+- Data/ReadMe.md: corrected the description of candidate order. Not pushed.
+- SeedSources.md: drand threshold described as nodes, not members. Committed and pushed.

@@ -433,3 +433,21 @@ Offered to fix them.
 **Author:** Push it.
 
 **Claude:** Committed and pushed to GitHub `main`, leaving `LICENSE` unchanged.
+
+---
+
+**Author:** Can you verify that the statements made in the readmes and other documentation are correct, based on internet searches? Please note any issues.
+
+**Claude:** Checked the factual claims against the original sources (VEC pages, the audit PDF, Microsoft, NIST, drand, EIP-4399, the King and Leigh abstract, Ubuntu packages, and others). Most were confirmed. Found that the VEC publishes its draw code at vec.vic.gov.au/files/ballot-draw-helper, and that it matches the transcribed copy exactly apart from whitespace. Issues found: the draws are on the same afternoon rather than proven to be at the same time; drand's 12 of 22 are nodes, not members; Victoria's Saturday draw is branded TattsLotto; the CACM reference is vague and couldn't be opened; Inmetro does publish a beacon based on the NIST format; `Data/ReadMe.md` still says the candidates are in ballot order; the top readme is written in the first person; and the candidate order rule doesn't quite match the code for characters above U+FFFF. Also noted that the audited service ran on .NET Core 3.1, which went out of support in December 2022. Nothing changed yet; offered fixes.
+
+---
+
+**Author:** Ignore 1. Fix 2. Explain 3.
+
+**Claude:** Fixed `Data/ReadMe.md`: it now says the YAML files are alphabetical (draw input) and the CSV files give the actual ballot positions. Explained 3: drand's threshold counts nodes (signing shares), not member organisations. One organisation can run more than one node, so "12 of 22 members" may overstate how many separate organisations would have to collude. The figures are also from the 2023 launch. Not pushed.
+
+---
+
+**Author:** Yes, put that drand wording in and push it.
+
+**Claude:** Updated `SeedSources.md` with the nodes wording, committed and pushed to GitHub `main`.

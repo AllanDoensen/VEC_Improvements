@@ -35,7 +35,7 @@ Each new Bitcoin block has a hash that nobody can know in advance. The VEC would
 
 ### drand (League of Entropy)
 
-drand is a public randomness service run by the League of Entropy, a group of independent organisations. Each value is produced jointly: a set number of members must cooperate to make it, and nobody can predict or choose it unless that many members collude. Each value is a signature that anyone can check against the group's published key. The "quicknet" network has produced a new value every 3 seconds since 2023. At launch, 12 of its 22 members were needed. [2]
+drand is a public randomness service run by the League of Entropy, a group of independent organisations. Each value is produced jointly: a set number of members must cooperate to make it, and nobody can predict or choose it unless that many members collude. Each value is a signature that anyone can check against the group's published key. The "quicknet" network has produced a new value every 3 seconds since 2023. At launch, 12 of its 22 nodes had to cooperate to produce each value. A member organisation can run more than one node, so the number of separate organisations that would need to collude may be lower. [2]
 
 - **Timing:** values are numbered by round and come at fixed times, so the VEC can name the exact round in advance.
 
