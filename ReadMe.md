@@ -4,7 +4,7 @@ Proposed improvements to the processes of the Victorian Electoral Commission (VE
 
 ## Background
 
-These ideas come from my own experience working on the 2026 Victorian state election, and from discussions with many other people who have worked with the VEC. This project is a place to collect what we saw and turn it into practical, constructive proposals.
+These ideas come from the authors' own experience working on the 2026 Victorian state election, and from discussions with many other people who have worked with the VEC. This project is a place to collect what they saw and turn it into practical, constructive proposals.
 
 ## Goals
 

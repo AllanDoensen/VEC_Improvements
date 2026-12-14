@@ -252,7 +252,7 @@ The author's messages are cleaned up for spelling and grammar, with the intent u
 
 **Author:** And this function isn't going to be changed?
 
-**Claude:** SHA-256 itself won't change: it's a fixed standard, and every correct implementation must give the same output. Our own code around it could change, so the method used for an election must be fixed and published in advance, and old versions kept. Suggested adding test vectors (known seeds with expected results) to catch any accidental change.
+**Claude:** SHA-256 itself won't change: it's a fixed standard, and every correct implementation must give the same output. The project's own code around it could change, so the method used for an election must be fixed and published in advance, and old versions kept. Suggested adding test vectors (known seeds with expected results) to catch any accidental change.
 
 ---
 
@@ -451,3 +451,15 @@ Offered to fix them.
 **Author:** Yes, put that drand wording in and push it.
 
 **Claude:** Updated `SeedSources.md` with the nodes wording, committed and pushed to GitHub `main`.
+
+---
+
+**Author:** Fix 4. Ignore 5. Fix 6. For 7, use the third person everywhere, and check the rest of the repo. Fix 8.
+
+**Claude:** 4: the lottery example now names TattsLotto (Victoria) and Saturday Lotto (most other states). 6: the Inmetro section now says it implements NIST's beacon protocol (NISTIR 8213), was developed in Inmetro's Master's programme, and has MIT-licensed source code (new reference 8); its website didn't respond when checked, so the pulse interval isn't confirmed. 7: the top readme, a line in `SI/log.md` and one Claude summary here are now in the third person; nothing else in the repo was in the first person apart from the author's own quoted messages in this log, which were left as said. 8: the sort key now works on whole Unicode characters, so marks above U+FFFF are removed as the rule says; new test, 164 tests pass, data files unchanged. Not pushed.
+
+---
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.

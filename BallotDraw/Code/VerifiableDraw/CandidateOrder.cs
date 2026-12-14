@@ -25,11 +25,13 @@ namespace VerifiableDraw
     {
         public static string SortKey(string text)
         {
+            // Works on whole characters (runes), not UTF-16 code units, so
+            // marks above U+FFFF are recognised and removed too.
             var b = new StringBuilder();
-            foreach (char c in text.Normalize(NormalizationForm.FormKD))
-                if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
-                    b.Append(c);
-            return b.ToString().ToLowerInvariant();
+            foreach (Rune r in text.Normalize(NormalizationForm.FormKD).EnumerateRunes())
+                if (Rune.GetUnicodeCategory(r) != UnicodeCategory.NonSpacingMark)
+                    b.Append(Rune.ToLowerInvariant(r).ToString());
+            return b.ToString();
         }
 
         // Negative if a comes before b, positive if after, 0 if they're the

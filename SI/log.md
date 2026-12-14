@@ -8,7 +8,7 @@
 - Removed a stray `.wq` from the second commit message and force-pushed to `origin/main` (now `8e3198f`, later rewritten as `56a177b`).
 - Spell and grammar check of user-written text on the VM: nothing wrong except shorthand in that commit message ("ci to c"), which the user chose to keep.
 - User reserved `SI/` for Claude's state and logs.
-- Started `SI/discussions.md`, a cleaned-up log of our conversations.
+- Started `SI/discussions.md`, a cleaned-up log of the conversations between the author and Claude.
 - Wrote `SI/ReadMe.md` introducing the directory.
 - Committed `SI/ReadMe.md`, `SI/log.md` and `SI/discussions.md` as `d13d23f` and pushed to `origin/main`.
 - Removed a mention of a personal file from `discussions.md` (repo is public).
@@ -62,3 +62,5 @@
 - Fact-checked the documentation against online sources; issues reported, not yet fixed.
 - Data/ReadMe.md: corrected the description of candidate order. Not pushed.
 - SeedSources.md: drand threshold described as nodes, not members. Committed and pushed.
+- Fact-check fixes: TattsLotto, Inmetro details, third person throughout, sort key handles characters above U+FFFF. Not pushed.
+- Committed and pushed the fact-check fixes.

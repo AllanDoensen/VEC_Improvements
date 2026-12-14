@@ -15,6 +15,16 @@ public class CandidateOrderTests
     }
 
     [Fact]
+    public void Sort_key_handles_characters_above_U_FFFF()
+    {
+        // U+1D167 is a combining mark (category Mn) above U+FFFF, stored in
+        // UTF-16 as two code units. It must be removed like any other mark.
+        Assert.Equal("ab", CandidateOrder.SortKey("A\U0001D167B"));
+        // U+10400 (Deseret capital long I) lowercases to U+10428.
+        Assert.Equal("\U00010428", CandidateOrder.SortKey("\U00010400"));
+    }
+
+    [Fact]
     public void Names_sort_alphabetically_whatever_their_case_or_accents()
     {
         var names = new[] { "MORRIS, Ann", "de BONO, Carl", "DOLEJŠÍ, Jan", "McLEAN, Laura", "DOLAN, Sue", "ZED" };

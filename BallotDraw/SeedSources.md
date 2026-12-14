@@ -18,7 +18,7 @@ A good source for the ballot draw:
 | [drand (League of Entropy)](#drand-league-of-entropy) | Group of independent organisations | Every 3 seconds (quicknet) | That most of the group's members don't collude | Relies on the group continuing to run |
 | [NIST Randomness Beacon](#nist-randomness-beacon) | US government (NIST) | Every 60 seconds | NIST | One operator. Still labelled beta |
 | [Random UChile](#random-uchile) | University of Chile | Every 60 seconds | University of Chile | One operator |
-| [Inmetro beacon](#inmetro-beacon-brazil) | Brazil's metrology institute | Every 60 seconds | Inmetro | One operator. Few public details found |
+| [Inmetro beacon](#inmetro-beacon-brazil) | Brazil's metrology institute | Regular pulses (interval not confirmed) | Inmetro | One operator. Its website didn't respond when checked |
 | [Ethereum RANDAO](#ethereum-randao) | Open network | Every 12 seconds | No single party | The last block proposer can bias it slightly |
 | [Lottery results](#lottery-results) | Lottery operator | Each scheduled draw | The lottery operator and its regulator | Few possible values. Only on draw nights |
 | [Commit-reveal by the parties](#commit-reveal-by-the-parties) | The candidates and parties | Once, for the draw | That at least one participant is honest | The last to reveal can refuse to reveal |
@@ -49,7 +49,7 @@ Run by the University of Chile. It publishes a 512-bit value every 60 seconds, u
 
 ### Inmetro beacon (Brazil)
 
-Run by Inmetro, Brazil's national metrology institute, using the same format. [4] Few public details about how it works were found while preparing this list.
+Run by Inmetro, Brazil's national metrology institute. It implements NIST's beacon protocol (NISTIR 8213), so its pulses have the same format as NIST's. It was developed in Inmetro's own Master's programme, and its source code is published under the MIT licence. [8] Its website, beacon.inmetro.gov.br, didn't respond when checked in December 2026, so its current status and pulse interval aren't confirmed.
 
 ### Ethereum RANDAO
 
@@ -57,7 +57,7 @@ The Ethereum network produces a shared random value that changes with each block
 
 ### Lottery results
 
-Results of a scheduled public lottery draw, such as Saturday Lotto. These are already widely trusted, regulated and witnessed. But each draw has relatively few possible outcomes (about 8 million for 6 numbers from 45), and draws happen only on set nights. The seed must be published after nominations close and as soon as practicable afterwards, so a lottery draw is unlikely to fit the timing.
+Results of a scheduled public lottery draw, such as the Saturday night lotto draw (called TattsLotto in Victoria, and Saturday Lotto in most other states). These are already widely trusted, regulated and witnessed. But each draw has relatively few possible outcomes (about 8 million for 6 numbers from 45), and draws happen only on set nights. The seed must be published after nominations close and as soon as practicable afterwards, so a lottery draw is unlikely to fit the timing.
 
 ### Commit-reveal by the parties
 
@@ -85,3 +85,4 @@ All the sources and their exact times must be named in advance, and all must be 
 5. CLCERT, [Random UChile beacon documentation](https://www.github.com/clcert/beacon-docs).
 6. Ethereum, [EIP-4399: Supplant DIFFICULTY opcode with PREVRANDAO](https://eips.ethereum.org/EIPS/eip-4399), security considerations.
 7. Victorian Electoral Commission, [Become a state election candidate](https://www.vec.vic.gov.au/candidates-and-parties/become-a-state-election-candidate), section "Ballot paper order".
+8. Inmetro Beacon Engine, [source code](https://github.com/leandrofpk/beacon-engine) ("an implementation of the NISTIR 8213 protocol"), since moved to [siccciber/RandBeacon](https://github.com/siccciber/RandBeacon).
