@@ -82,4 +82,25 @@ public static class Html
         }
         throw new InvalidDataException("no electorate heading found");
     }
+
+    // The page's visible text, one line per piece of text between tags,
+    // with entities decoded and white space collapsed. Empty lines are left out.
+    public static List<string> TextLines(string page)
+    {
+        var lines = new List<string>();
+        int at = 0;
+        void Add(string text)
+        {
+            text = Regex.Replace(WebUtility.HtmlDecode(text), @"\s+", " ").Trim();
+            if (text != "")
+                lines.Add(text);
+        }
+        foreach (Match m in Token.Matches(page))
+        {
+            Add(page[at..m.Index]);
+            at = m.Index + m.Length;
+        }
+        Add(page[at..]);
+        return lines;
+    }
 }

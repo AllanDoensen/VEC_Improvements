@@ -4,9 +4,10 @@
 //     dotnet run --project Data/Candidates/BuildCandidates -- CACHE_DIR
 //
 // CACHE_DIR is a working folder for the downloaded VEC files. It must be
-// outside this repository: the VEC's 2026 candidate file includes contact
-// details (phone numbers, email addresses), which must not be committed.
-// This program reads only the electorate, candidate name and party from it.
+// outside this repository: the VEC's 2026 candidate file and nominations
+// pages include contact details (phone numbers, email addresses), which must
+// not be committed. This program reads only the electorate, candidate name,
+// party and group from them.
 //
 // Writes candidates_YEAR.yaml and candidates_YEAR.csv for each year into
 // Data/Candidates. See ../ReadMe.md.
@@ -27,11 +28,16 @@ const string File2026Candidates = Vec + "/-/media/f487c2abe7274ed4b5bb60daa2b001
 
 var sources = new Dictionary<int, string>
 {
-    [2018] = "VEC archived 2018 results pages, one per district and region (first preference tables)",
+    [2018] = "VEC archived 2018 results pages, one per district and region (first preference tables); "
+           + "groups from each region's votes received spreadsheet",
     [2022] = "VEC 2022 results pages, one per district and region (first preference tables); "
-           + "order checked against the VEC's 2022 district results spreadsheet",
-    [2026] = "VEC candidate information spreadsheet, 9 November 2026, 7:58 pm (after the ballot draw)",
+           + "order checked against the VEC's 2022 district results spreadsheet; "
+           + "groups from each region's votes received spreadsheet",
+    [2026] = "VEC candidate information spreadsheet, 9 November 2026, 7:58 pm (after the ballot draw); "
+           + "groups from each region's nominations page",
 };
+// Each 2018 and 2022 region's votes received spreadsheet, once downloaded.
+var groupSources = new Dictionary<(int, string), string>();
 var notes = new Dictionary<(int, string), string>
 {
     [(2022, "Narracan District")] = "The 2022 election failed after a candidate died. "
@@ -66,7 +72,7 @@ try
 {
     foreach (var (year, build) in new (int, Func<List<Row>>)[] { (2018, Year2018), (2022, Year2022), (2026, Year2026) })
     {
-        var rows = build();
+        var rows = AddGroups(year, build());
         WriteYaml(Path.Combine(outDir, $"candidates_{year}.yaml"), year, rows);
         WriteCsv(Path.Combine(outDir, $"candidates_{year}.csv"), rows);
         var seats = rows.Select(r => r.Electorate).Distinct().ToList();
@@ -111,6 +117,13 @@ List<Row> Year2018()
         var page = ReadText(Fetch($"{Blob2018}/{name}", $"{cache}/2018/{name}"));
         var electorate = Html.PageTitle(page, @"\s*$");
         AddSeat(rows, 2018, electorate, Html.FirstPreferenceRows(page));
+        if (electorate.EndsWith(" Region"))
+        {
+            var file = Regex.Match(page, "href=\"(files/[a-z-]+votesreceived\\.xls)\"").Groups[1].Value;
+            if (file == "")
+                throw new BuildException($"2018: no votes received spreadsheet linked from {name}");
+            groupSources[(2018, electorate)] = Fetch($"{Blob2018}/{file}", $"{cache}/2018/{file}");
+        }
     }
     return rows;
 }
@@ -139,6 +152,13 @@ List<Row> Year2022()
         var page = ReadText(Fetch(url, $"{cache}/2022/{slug}.html"));
         var electorate = Html.PageTitle(page, @"\s*(supplementary election )?results$");
         AddSeat(rows, 2022, electorate, Html.FirstPreferenceRows(page));
+        if (electorate.EndsWith(" Region"))
+        {
+            var file = Regex.Match(page, "href=\"(https://[^\"]+-Votes Received\\.xls)\"").Groups[1].Value;
+            if (file == "")
+                throw new BuildException($"2022: no votes received spreadsheet linked from {slug}");
+            groupSources[(2022, electorate)] = Fetch(file.Replace(" ", "%20"), $"{cache}/2022/{slug}-votes-received.xls");
+        }
     }
     Check2022BallotOrder(rows);
     return rows;
@@ -234,6 +254,114 @@ List<Row> Year2026()
     return rows;
 }
 
+// ------------------------------------------------------------------ groups
+
+// For each region: its candidates in ballot order, each with its group's
+// letter and name, from the VEC's group listing for that year. The listing's
+// candidates must be exactly the candidates already read, in the same order;
+// it only adds the groups.
+List<Row> AddGroups(int year, List<Row> rows)
+{
+    var result = new List<Row>();
+    foreach (var seat in rows.Select(r => r.Electorate).Distinct())
+    {
+        var inSeat = rows.Where(r => r.Electorate == seat).OrderBy(r => r.Position).ToList();
+        if (!seat.EndsWith(" Region"))
+        {
+            result.AddRange(inSeat);
+            continue;
+        }
+        var listed = year == 2026 ? Nominations2026(seat, inSeat) : VotesReceived(groupSources[(year, seat)]);
+        // Ungrouped candidates come after every group.
+        if (listed.SkipWhile(l => l.Letter != null).Any(l => l.Letter != null))
+            throw new BuildException($"{year}: {seat}: a group comes after an ungrouped candidate.");
+        // The grouped candidates must match exactly, in order. The ungrouped
+        // ones must be the same people; their order may differ, because the
+        // 2018 spreadsheets can list them alphabetically. The results page's
+        // order is kept as the ballot order.
+        int grouped = listed.Count(l => l.Letter != null);
+        var names = listed.Select(l => Same(l.Candidate)).ToList();
+        var expected = inSeat.Select(r => Same(r.Name)).ToList();
+        if (names.Count != expected.Count || !names.Take(grouped).SequenceEqual(expected.Take(grouped))
+            || !names.Skip(grouped).Order().SequenceEqual(expected.Skip(grouped).Order()))
+            throw new BuildException($"{year}: {seat}: the group listing's candidates don't match the ballot order.\n"
+                + $"  listing: {string.Join("; ", names)}\n  ballot:  {string.Join("; ", expected)}");
+        if (!names.SequenceEqual(expected))
+            Console.WriteLine($"  {year}: {seat}: the group listing has the ungrouped candidates in a different order "
+                + "from the results page. The results page's order is kept.");
+        for (int i = 0; i < inSeat.Count; i++)
+            result.Add(inSeat[i] with { Group = i < grouped ? listed[i].Letter! : "", GroupName = i < grouped ? listed[i].Name : null });
+    }
+    return result;
+}
+
+// Names compared without regard to case or spacing ("MCINTOSH" and "McINTOSH").
+static string Same(string name) => Regex.Replace(name.Trim(), @"\s+", " ").ToUpperInvariant();
+
+// The name above a group's column, or null if it has none. The VEC writes
+// "Unnamed-1" and so on on its nominations pages, and "Group J" on some
+// results pages, for a group without a name.
+static string? GroupName(string name)
+{
+    name = Regex.Replace(name.Trim(), @"\s+", " ");
+    return name == "" || Regex.IsMatch(name, @"^(Unnamed-\d+|Group [A-Z]{1,2})$") ? null : name;
+}
+
+// 2018 and 2022: the "votes received" spreadsheet for a region. Its column
+// headings, in ballot order, are "Group A\n<name>\n<candidate>" (plus "ATL"
+// and "TOTAL" columns) and "Ungrouped\n<candidate>".
+static List<(string? Letter, string? Name, string Candidate)> VotesReceived(string path)
+{
+    using var stream = File.OpenRead(path);
+    using var reader = ExcelReaderFactory.CreateReader(stream);
+    while (reader.Read())
+    {
+        var cells = Enumerable.Range(0, reader.FieldCount)
+            .Select(i => Convert.ToString(reader.GetValue(i), CultureInfo.InvariantCulture) ?? "").ToList();
+        if (!cells.Any(c => c.StartsWith("Group ") || c.StartsWith("Ungrouped")))
+            continue;
+        var listed = new List<(string?, string?, string)>();
+        foreach (var cell in cells)
+        {
+            var parts = cell.Split('\n').Select(p => p.Trim()).ToArray();
+            var letter = Regex.Match(parts[0], @"^Group ([A-Z]{1,2})$");
+            if (letter.Success && parts.Length == 3 && parts[2] is not ("ATL" or "TOTAL" or ""))
+                listed.Add((letter.Groups[1].Value, GroupName(parts[1]), parts[2]));
+            else if (letter.Success && parts.Length == 2 && parts[1] is not ("ATL" or "TOTAL" or ""))
+                listed.Add((letter.Groups[1].Value, null, parts[1]));
+            else if (parts[0] == "Ungrouped" && parts.Length == 2 && parts[1] != "")
+                listed.Add((null, null, parts[1]));
+        }
+        return listed;
+    }
+    throw new BuildException($"No group headings found in {Path.GetFileName(path)}");
+}
+
+// 2026: the region's nominations page on the VEC's website. It lists each
+// group as "A. <name>" followed by its candidates, then "Ungrouped". It also
+// has each candidate's contact details, which aren't read: only lines that
+// are exactly one of the region's candidate names are used.
+List<(string? Letter, string? Name, string Candidate)> Nominations2026(string seat, List<Row> inSeat)
+{
+    var slug = seat.ToLowerInvariant().Replace(' ', '-');
+    var page = ReadText(Fetch($"{Vec}/electoral-boundaries/state-regions/{slug}/nominations", $"{cache}/2026/{slug}-nominations.html"));
+    var candidates = inSeat.ToDictionary(r => Same(r.Name), r => r.Name);
+    var listed = new List<(string?, string?, string)>();
+    var found = new HashSet<string>();
+    string? letter = null, name = null;
+    foreach (var line in Html.TextLines(page))
+    {
+        var heading = Regex.Match(line, @"^([A-Z]{1,2})\. (.+)$");
+        if (heading.Success)
+            (letter, name) = (heading.Groups[1].Value, GroupName(heading.Groups[2].Value));
+        else if (line == "Ungrouped")
+            (letter, name) = (null, null);
+        else if (candidates.ContainsKey(Same(line)) && found.Add(Same(line)))
+            listed.Add((letter, name, line));
+    }
+    return listed;
+}
+
 static void AddSeat(List<Row> rows, int year, string electorate, List<(string Name, string Party)> candidates)
 {
     int pos = 0;
@@ -253,8 +381,11 @@ void WriteYaml(string path, int year, List<Row> rows)
     var lines = new List<string>
     {
         $"# Candidates at the {year} Victorian state election.",
-        "# Input for a ballot draw: within each seat, candidates are in",
-        "# alphabetical order. The actual ballot order is in the CSV file.",
+        "# Input for a ballot draw. In each district, candidates are in",
+        "# alphabetical order. In each region, groups are in alphabetical order",
+        "# of name (groups without a name last), each with its candidates in the",
+        "# order the group lodged them, then ungrouped candidates in alphabetical",
+        "# order. The actual ballot order and group letters are in the CSV file.",
         "# party is left out for independents and candidates with no party.",
         "# Built by BuildCandidates: edit that, not this file.",
         $"year: {year}",
@@ -269,16 +400,50 @@ void WriteYaml(string path, int year, List<Row> rows)
             lines.Add($"  {CandidateText.YamlQuote(seat)}:");
             if (notes.TryGetValue((year, seat), out var note))
                 lines.Add($"    note: {CandidateText.YamlQuote(note)}");
-            lines.Add("    candidates:");
-            foreach (var r in rows.Where(r => r.Electorate == seat).OrderBy(AsCandidate, CandidateOrder.Comparer))
+            var inSeat = rows.Where(r => r.Electorate == seat).ToList();
+            if (house == "Assembly")
             {
-                lines.Add($"      - name: {CandidateText.YamlQuote(r.Name)}");
-                if (r.Party != "") // no party field for independents
-                    lines.Add($"        party: {CandidateText.YamlQuote(r.Party)}");
+                lines.Add("    candidates:");
+                AddCandidates(lines, inSeat.OrderBy(AsCandidate, CandidateOrder.Comparer), "      ");
+                continue;
+            }
+            // A region: its groups in GroupOrder, each with its candidates in
+            // the order the group lodged them, then its ungrouped candidates
+            // in alphabetical order.
+            var groups = inSeat.Where(r => r.Group != "").GroupBy(r => r.Group)
+                .Select(g => (Group: new VerifiableDraw.Group(g.First().GroupName, g.OrderBy(r => r.Position).Select(AsCandidate).ToList()),
+                              Rows: g.OrderBy(r => r.Position).ToList()))
+                .OrderBy(g => g.Group, GroupOrder.Comparer).ToList();
+            if (groups.Count > 0)
+            {
+                lines.Add("    groups:");
+                foreach (var (group, members) in groups)
+                {
+                    if (group.Name != null)
+                        lines.Add($"      - name: {CandidateText.YamlQuote(group.Name)}");
+                    lines.Add(group.Name != null ? "        candidates:" : "      - candidates:");
+                    AddCandidates(lines, members, "          ");
+                }
+            }
+            var ungrouped = inSeat.Where(r => r.Group == "").OrderBy(AsCandidate, CandidateOrder.Comparer).ToList();
+            if (ungrouped.Count > 0)
+            {
+                lines.Add("    ungrouped:");
+                AddCandidates(lines, ungrouped, "      ");
             }
         }
     }
     var bytes = new UTF8Encoding(false).GetBytes(string.Join("\n", lines) + "\n");
+
+    static void AddCandidates(List<string> lines, IEnumerable<Row> candidates, string indent)
+    {
+        foreach (var r in candidates)
+        {
+            lines.Add($"{indent}- name: {CandidateText.YamlQuote(r.Name)}");
+            if (r.Party != "") // no party field for independents
+                lines.Add($"{indent}  party: {CandidateText.YamlQuote(r.Party)}");
+        }
+    }
 
     // The file must pass the draw program's checks, exactly as a draw would run them.
     var check = InputCheck.Run(bytes);
@@ -290,16 +455,17 @@ void WriteYaml(string path, int year, List<Row> rows)
 }
 
 // The CSV has the same candidates in the same order as the YAML file, plus
-// the actual ballot position: a record of what happened.
+// the actual ballot position and, in regions, the group letter and name: a
+// record of what happened.
 static void WriteCsv(string path, List<Row> rows)
 {
     var sorted = rows.OrderBy(r => r.House, StringComparer.Ordinal)
         .ThenBy(r => r.Electorate, StringComparer.Ordinal)
         .ThenBy(AsCandidate, CandidateOrder.Comparer);
     var sb = new StringBuilder();
-    sb.Append("year,house,electorate,candidate,party,ballot_position\r\n");
+    sb.Append("year,house,electorate,candidate,party,group,group_name,ballot_position\r\n");
     foreach (var r in sorted)
-        sb.Append(string.Join(",", new[] { r.Year.ToString(), r.House, r.Electorate, r.Name, r.Party, r.Position.ToString() }
+        sb.Append(string.Join(",", new[] { r.Year.ToString(), r.House, r.Electorate, r.Name, r.Party, r.Group, r.GroupName ?? "", r.Position.ToString() }
             .Select(CandidateText.CsvField))).Append("\r\n");
     File.WriteAllText(path, sb.ToString(), new UTF8Encoding(false));
 }
@@ -314,6 +480,9 @@ static string? FindUp(string start, Func<string, bool> test)
     return null;
 }
 
-record Row(int Year, string House, string Electorate, int Position, string Name, string Party);
+// Group is the group's letter in a region ("" for districts and ungrouped
+// candidates), and GroupName the name above its column (null if none).
+record Row(int Year, string House, string Electorate, int Position, string Name, string Party,
+           string Group = "", string? GroupName = null);
 
 class BuildException(string message) : Exception(message);

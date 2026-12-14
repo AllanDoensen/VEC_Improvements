@@ -635,3 +635,31 @@ Worth adding: the VEC publishes its draw code at vec.vic.gov.au/files/ballot-dra
 **Author:** Push it.
 
 **Claude:** Committed and pushed to GitHub `main`.
+
+---
+
+**Author:** I have found a major issue in the code. It is an understanding issue. For districts, the ballot draw sorts the order of the candidate names. However, for regions, the ballot draw sorts the order of the parties and group tickets.
+
+**Claude:** Agreed: the program draws each Council region as a flat list of individual candidates, which isn't a valid ballot order. A region's draw orders the groups (columns A, B, C… above the line); candidates keep their group's lodged order, and ungrouped candidates come after. The repo listed "Council groups" as an open item, but as a missing feature rather than as an error in the current region output. The 2026 Eastern Victoria order shows party names can't identify groups: positions 6–10 are one joint Liberal/National group, and PITT and COXALL (26–27, no party) are a group of independents, since the Greens follow at 28. So the input must state groups outright, and the current data has no group boundaries or letters. Proposed: groups in the input, each with members in lodged order, plus ungrouped candidates; shuffle groups to give letters, then shuffle the ungrouped candidates, each with its own seed; output letters and members; rebuild the region data from a VEC source that shows groups. Asked:
+
+1. How should a group be named in the input? (a) the name printed above its column, e.g. "Liberal/National", or blank for independents; (b) an identifier we make up; (c) its first candidate's name. Suggested (a), with blank names allowed.
+2. What fixed order should the groups have in the input file? Suggested alphabetical by group name, then unnamed groups by their first candidate's name.
+3. Does Victoria draw the ungrouped candidates' order, or are they listed some other way (e.g. alphabetically)? `BallotDraw/ReadMe.md` says they're drawn, citing the VEC. Can the author confirm it from the VEC's practice?
+4. The draw only orders the columns, so group tickets shouldn't change the method. Should tickets be recorded in the input as well?
+5. Does the author know of a VEC source that lists the groups (members and letters) for 2018, 2022 and 2026? If not, Claude will look for one.
+
+**Author:** Independents are not part of the draw, only parties and group tickets.
+
+**Claude:** Checked against the VEC's "Become a state election candidate" page (the source `BallotDraw/ReadMe.md` already cites), section "Ballot paper order": "The ballot draw for each region election is drawn randomly in 2 parts: the order of groups above the line; the order of ungrouped candidates." So the VEC says ungrouped candidates are drawn too. Possible explanations: independents can lodge as a group, and a group is drawn like a party (e.g. PITT and COXALL in Eastern Victoria, 2026); and in 2026 only a few regions had any ungrouped candidates, one each at the very end of Northern Metropolitan, Northern Victoria, South-Eastern Metropolitan, Western Metropolitan and Western Victoria, so the second draw had nothing to decide. Recommended supporting both parts, with the second doing nothing when a region has fewer than two ungrouped candidates. Asked:
+
+1. Follow the VEC page: draw the groups, then the ungrouped candidates. (Recommended)
+2. Draw only the groups, and put any ungrouped candidates after the groups in a fixed order, e.g. alphabetical. That would need a source, because it contradicts the VEC page.
+
+Questions 1, 2, 4 and 5 from the previous exchange remain open.
+
+**Author:** OK, so there are two draws for a region: the party/group ticket draw, and the independents draw. Sometimes there are no independents.
+
+**Claude:** Implemented this, using the suggested defaults for the questions still open: groups are named by the name above their column (left out for a group without one); in the input they're listed alphabetically by name, with unnamed groups last, ordered by their first candidate; group tickets aren't recorded.
+- Draw: the input file lists each region's groups (each with its candidates in lodged order) and its ungrouped candidates. Each region has two seeds, with a fifth line, `groups` or `ungrouped`. The groups are shuffled and lettered A, B, C… (after Z: AA, AB…); the ungrouped candidates are shuffled separately. District seeds and results are unchanged. The method label stays "VerifiableDraw v1", because the region draw was corrected before any real use; flagged for the author.
+- Data: group letters, names and members now come from the VEC: each region's "votes received" spreadsheet for 2018 and 2022, and its 2026 "nominations" page. The 2026 nominations pages also say "There are no group voting tickets in the 2026 state election." BuildCandidates checks that each listing has exactly the same candidates, with the grouped ones in the same order. One difference was found: 2018 Western Metropolitan's two ungrouped candidates are in opposite orders in the two VEC sources. The results page's order is kept and the difference documented. The CSVs gain `group` and `group_name` columns; districts and all existing values are unchanged.
+- Checks: an independent Python version (in the scratchpad, not the repo) gave identical results for all 96 seats in 2018, 2022 and 2026. Added region tests with known answers worked out separately; every planted fault in the new code is caught. 317 tests pass. Docs updated.

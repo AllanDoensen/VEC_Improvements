@@ -11,8 +11,19 @@ namespace VerifiableDraw
     // One candidate, as read from the input file.
     public record Candidate(string Name, string Party);
 
-    // One seat (a district or a region) and its candidates, in input order.
-    public record Seat(string House, string Name, List<Candidate> Candidates);
+    // A Council group: the candidates who share a column above the line, in
+    // the order the group lodged them. Name is the name printed above the
+    // column, or null for a group without one.
+    public record Group(string Name, List<Candidate> Candidates);
+
+    // One seat and its candidates, in input order. A district has only
+    // Candidates. A region has Groups, and its Candidates are the ungrouped
+    // candidates (either may be empty, but not both).
+    public record Seat(string House, string Name, List<Candidate> Candidates, List<Group> Groups = null)
+    {
+        public bool IsRegion => Groups != null;
+        public int CandidateCount => Candidates.Count + (Groups?.Sum(g => g.Candidates.Count) ?? 0);
+    }
 
     public static class Draw
     {
@@ -30,22 +41,55 @@ namespace VerifiableDraw
         //
         // Anyone can check it with a standard tool, for example:
         //   printf 'VerifiableDraw v1\n<seed>\nAssembly\nAlbert Park District' | sha256sum
-        public static byte[] SeatSeed(string sharedSeedHex, string house, string seat)
+        //
+        // A region has two draws, each with its own seed: the order of the
+        // groups, and the order of the ungrouped candidates. Their seeds have
+        // a fifth line, "groups" or "ungrouped":
+        //   printf 'VerifiableDraw v1\n<seed>\nCouncil\nEastern Victoria Region\ngroups' | sha256sum
+        public const string GroupsPart = "groups";
+        public const string UngroupedPart = "ungrouped";
+
+        public static byte[] SeatSeed(string sharedSeedHex, string house, string seat, string part = null)
         {
-            string text = string.Join("\n", Method, sharedSeedHex, house, seat);
-            return SHA256.HashData(Encoding.UTF8.GetBytes(text));
+            var lines = new List<string> { Method, sharedSeedHex, house, seat };
+            if (part != null)
+                lines.Add(part);
+            return SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n", lines)));
         }
 
-        // Draws the ballot order for one seat. Returns the seat's candidates
-        // in ballot paper order: the first is at position 1.
+        // Shuffles a list with the VEC's shuffle, from the given seed.
+        static List<T> Shuffle<T>(List<T> items, byte[] seed)
+        {
+            int[] order = new BallotDrawHelper().GenerateRandomPositions(items.Count, seed);
+            // order[k] is the number (1, 2, ...) of the input item that goes
+            // at position k + 1.
+            return order.Select(n => items[n - 1]).ToList();
+        }
+
+        // Draws the ballot order for a district. Returns its candidates in
+        // ballot paper order: the first is at position 1.
         public static List<Candidate> BallotOrder(Seat seat, string sharedSeedHex)
         {
-            byte[] seed = SeatSeed(sharedSeedHex, seat.House, seat.Name);
-            int[] order = new BallotDrawHelper().GenerateRandomPositions(seat.Candidates.Count, seed);
-            // order[k] is the number (1, 2, ...) of the input candidate who
-            // goes at ballot position k + 1.
-            return order.Select(n => seat.Candidates[n - 1]).ToList();
+            if (seat.IsRegion)
+                throw new ArgumentException("A region's draw is of its groups, then its ungrouped candidates.");
+            return Shuffle(seat.Candidates, SeatSeed(sharedSeedHex, seat.House, seat.Name));
         }
+
+        // Draws the order of a region's groups. The first gets column A.
+        public static List<Group> GroupOrder(Seat seat, string sharedSeedHex) =>
+            seat.Groups.Count == 0 ? new List<Group>()
+                : Shuffle(seat.Groups, SeatSeed(sharedSeedHex, seat.House, seat.Name, GroupsPart));
+
+        // Draws the order of a region's ungrouped candidates, which come
+        // after all the groups.
+        public static List<Candidate> UngroupedOrder(Seat seat, string sharedSeedHex) =>
+            seat.Candidates.Count == 0 ? new List<Candidate>()
+                : Shuffle(seat.Candidates, SeatSeed(sharedSeedHex, seat.House, seat.Name, UngroupedPart));
+
+        // The letter for the group in column n (0 for the first): A to Z,
+        // then AA, AB, ... as on ballot papers with more than 26 groups.
+        public static string GroupLetter(int n) =>
+            n < 26 ? ((char)('A' + n)).ToString() : GroupLetter(n / 26 - 1) + (char)('A' + n % 26);
 
         // Writes the output file. The same inputs always give exactly the
         // same bytes: UTF-8 without a byte order mark, "\n" line endings,
@@ -84,19 +128,62 @@ namespace VerifiableDraw
                 foreach (var seat in inHouse)
                 {
                     Line($"  {Q(seat.Name)}:");
+                    if (seat.IsRegion)
+                    {
+                        WriteRegion(Line, seat, sharedSeedHex);
+                        continue;
+                    }
                     Line($"    seed: {Q(Convert.ToHexStringLower(SeatSeed(sharedSeedHex, house, seat.Name)))}");
                     Line("    ballot:");
-                    var ballot = BallotOrder(seat, sharedSeedHex);
-                    for (int i = 0; i < ballot.Count; i++)
-                    {
-                        Line($"      - position: {i + 1}");
-                        Line($"        name: {Q(ballot[i].Name)}");
-                        if (!string.IsNullOrEmpty(ballot[i].Party))
-                            Line($"        party: {Q(ballot[i].Party)}");
-                    }
+                    WriteCandidates(Line, BallotOrder(seat, sharedSeedHex), "      ");
                 }
             }
             return o.ToString();
+        }
+
+        // A region: the groups in column order, each with its letter and its
+        // candidates in their lodged order, then the ungrouped candidates in
+        // their drawn order. A part with nothing in it is left out.
+        static void WriteRegion(Action<string> line, Seat seat, string sharedSeedHex)
+        {
+            if (seat.Groups.Count > 0)
+            {
+                line("    groups:");
+                line($"      seed: {Q(Convert.ToHexStringLower(SeatSeed(sharedSeedHex, seat.House, seat.Name, GroupsPart)))}");
+                line("      ballot:");
+                var groups = GroupOrder(seat, sharedSeedHex);
+                for (int i = 0; i < groups.Count; i++)
+                {
+                    line($"        - group: {Q(GroupLetter(i))}");
+                    if (groups[i].Name != null)
+                        line($"          name: {Q(groups[i].Name)}");
+                    line("          candidates:");
+                    foreach (var c in groups[i].Candidates)
+                    {
+                        line($"            - name: {Q(c.Name)}");
+                        if (!string.IsNullOrEmpty(c.Party))
+                            line($"              party: {Q(c.Party)}");
+                    }
+                }
+            }
+            if (seat.Candidates.Count > 0)
+            {
+                line("    ungrouped:");
+                line($"      seed: {Q(Convert.ToHexStringLower(SeatSeed(sharedSeedHex, seat.House, seat.Name, UngroupedPart)))}");
+                line("      ballot:");
+                WriteCandidates(line, UngroupedOrder(seat, sharedSeedHex), "        ");
+            }
+        }
+
+        static void WriteCandidates(Action<string> line, List<Candidate> ballot, string indent)
+        {
+            for (int i = 0; i < ballot.Count; i++)
+            {
+                line($"{indent}- position: {i + 1}");
+                line($"{indent}  name: {Q(ballot[i].Name)}");
+                if (!string.IsNullOrEmpty(ballot[i].Party))
+                    line($"{indent}  party: {Q(ballot[i].Party)}");
+            }
         }
 
         // A double-quoted YAML string. Only \ and " are escaped, plus any

@@ -79,7 +79,7 @@ namespace VerifiableDraw
             {
                 var seats = check.Seats.Where(s => s.House == house).ToList();
                 if (seats.Count > 0)
-                    output.WriteLine($"{house}: {Count(seats.Count, kind)}, {Count(seats.Sum(s => s.Candidates.Count), "candidate")}");
+                    output.WriteLine($"{house}: {Count(seats.Count, kind)}, {Count(seats.Sum(s => s.CandidateCount), "candidate")}");
             }
             if (check.SeedSources == null)
                 output.WriteLine("Seed: the file names no seed sources, so the seed must be given with --seed.");

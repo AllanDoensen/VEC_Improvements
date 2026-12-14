@@ -13,7 +13,9 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 3. **Input checks, before and after the seed.** The `check` command checks an input file thoroughly before the seed is known and prints its SHA-256 for publishing. The `draw` command runs exactly the same checks again, and can refuse any file but the published one. See [Checking the input file](#checking-the-input-file).
 4. **Seed sources: the NIST Randomness Beacon, Bitcoin, drand and Ethereum.** The input file names the public random sources (a time for NIST, drand and Ethereum, a block height for Bitcoin). `draw` gets and checks each value, combines them into the shared seed, and records every value and the evidence for it in the output file. A source with no valid value within its window is left out. See [Seed sources](#seed-sources).
 
-Still to do: handle Council groups, and a `verify` command that re-checks a published output file's evidence without the internet.
+5. **Council regions drawn as the VEC draws them.** A region's draw is of its groups (the columns above the line), then, separately, of its ungrouped candidates. Earlier versions wrongly drew each region as one list of individual candidates. The input file now lists each region's groups, with their candidates in the order each group lodged them.
+
+Still to do: a `verify` command that re-checks a published output file's evidence without the internet.
 
 ## What the program must do
 
@@ -27,7 +29,8 @@ From these, produce the ballot order. It must:
 - **Give the same result for the same inputs.** Anyone who runs it, on any machine, gets the identical order.
 - **Be unbiased.** Every order is equally likely, given a random seed.
 - **Be simple and open.** Short enough for parties, candidates and the public to read and check for themselves.
-- **Handle every election in one run.** All 96 draws (88 districts and 8 regions) from one seed, with each election getting its own independent order.
+- **Handle every election in one run.** All 96 elections (88 districts and 8 regions) from one seed, with each draw getting its own independent order.
+- **Draw regions as the VEC does.** A district's draw orders its candidates. A region's draw is in two parts: the order of the groups above the line, then the order of any ungrouped candidates, who come after every group. [8] A group's own candidates keep the order the group lodged them in: that isn't drawn.
 
 ## Usage
 
@@ -88,13 +91,15 @@ Errors stop the draw. All of them are reported at once, with line and column num
 - **The file:** UTF-8, with no byte order mark and `\n` line endings only, so the same content always has the same SHA-256. One YAML document. No YAML anchors, aliases or tags.
 - **Keys:** only known keys, written plainly, so misspellings are caught:
   - at the top: `year`, `source`, `assembly` and `council`, with at least one of `assembly` and `council`
-  - for each seat: `candidates` (required) and `note`
+  - for each district: `candidates` (required) and `note`
+  - for each region: `groups`, `ungrouped` (at least one of them) and `note`
+  - for each group: `name` (left out for a group without one) and `candidates` (required)
   - for each candidate: `name` (required) and `party`
-- **Values:** every seat name, candidate name, party, note and source is text in double quotes. This stops YAML reading `~`, `null` or an empty value as "nothing", or `NO` as "false". `year` is a four-digit number.
+- **Values:** every seat name, group name, candidate name, party, note and source is text in double quotes. This stops YAML reading `~`, `null` or an empty value as "nothing", or `NO` as "false". `year` is a four-digit number.
 - **Tidy text:** no empty text, no spaces at the start or end, no two spaces in a row, no tabs, line breaks or unusual spaces, and Unicode in normal form C (NFC), so text that looks the same is stored the same.
-- **Seats:** each house lists at least one seat, and each seat at least one candidate. Seat names end in " District" under `assembly` and " Region" under `council`. No seat is listed twice.
-- **Order:** within each seat, candidates are in the [candidate order](#candidate-order). The program doesn't sort them itself: the published file must be exactly what's drawn.
-- **Duplicates:** no candidate is listed twice. The same name may appear more than once only with different parties. That's allowed, but reported as a note for a person to check.
+- **Seats:** each house lists at least one seat, and each seat at least one candidate. A region's `groups` and `ungrouped`, when given, each list at least one, and each group has at least one candidate. Seat names end in " District" under `assembly` and " Region" under `council`. No seat is listed twice.
+- **Order:** a district's candidates, and a region's ungrouped candidates, are in the [candidate order](#candidate-order). A region's groups are in the [group order](#group-order). A group's own candidates are in the order the group lodged them, which isn't checked. The program doesn't sort anything itself: the published file must be exactly what's drawn.
+- **Duplicates:** no candidate is listed twice in a seat, whether in a group or ungrouped, and no group name is used twice in a region. The same name may appear more than once only with different parties. That's allowed, but reported as a note for a person to check.
 
 There's deliberately no rule about how many seats a file has: a by-election has just one. `check` prints the number of seats and candidates in each house, for people to compare with what they expect.
 
@@ -317,6 +322,12 @@ If Ethereum changes its block format in a future upgrade, the program refuses bl
 
 Random UChile, the University of Chile's randomness beacon, follows the same standard as NIST's. It isn't supported yet: in December 2026 its service returned only server errors.
 
+### Group order
+
+Within each region, groups must be listed in this order. Like the candidate order, it's part of the method. Groups with a name come first, ordered by the sort key of their names, then by their names exactly as written. Then come groups without a name, ordered by their first candidate, in the candidate order.
+
+A group's name is the name printed above its column, such as "Liberal / The Nationals". A group without one (for example, a group of independents) has no `name` key.
+
 ## How the draw works
 
 The method is simple enough to rebuild in any language from this description.
@@ -338,7 +349,15 @@ So every seat gets its own independent draw from the one shared seed, and anyone
 printf 'VerifiableDraw v1\n<shared seed>\nAssembly\nAlbert Park District' | sha256sum
 ```
 
-- **The version label** `VerifiableDraw v1` means that if the method ever changes, the label changes too, and so does every seed. Results from different methods can't be confused.
+A region has two draws, so it has two seeds, each with a fifth line: `groups` for the order of its groups, and `ungrouped` for the order of its ungrouped candidates.
+
+```bash
+printf 'VerifiableDraw v1\n<shared seed>\nCouncil\nEastern Victoria Region\ngroups' | sha256sum
+```
+
+The groups are shuffled exactly as a district's candidates are, and the first drawn gets column A, then B, and so on (after Z: AA, AB, ...). The ungrouped candidates are then shuffled with their own seed. A part with nothing in it isn't drawn. A region with one ungrouped candidate still has an `ungrouped` draw, which can only give one answer.
+
+- **The version label** `VerifiableDraw v1` means that if the method ever changes, the label changes too, and so does every seed. Results from different methods can't be confused. (The region draw was corrected before the method was used for any real draw, so the label is still v1. District seeds and results didn't change.)
 - **The newlines** keep the parts apart, so there's exactly one way to read the text. A seat name can't contain a newline.
 - **The candidate list is deliberately not part of the seed.** The lists are fixed and published before the seed is known (see [Checking the input file](#checking-the-input-file)), so including them would add no protection. And if a list had to be corrected after the draw, only that seat would need re-drawing. The output records the input file's fingerprint, which proves which lists were used.
 
@@ -381,9 +400,30 @@ A ballot draw must give the same result for anyone who re-checks it, on any vers
 
 [7] Ethereum, [EIP-4399: Supplant DIFFICULTY opcode with PREVRANDAO](https://eips.ethereum.org/EIPS/eip-4399), which explains the RANDAO value and the proposer's one-bit choice.
 
+[8] Victorian Electoral Commission, [Become a state election candidate](https://www.vec.vic.gov.au/candidates-and-parties/become-a-state-election-candidate), section "Ballot paper order": "The ballot draw for each region election is drawn randomly in 2 parts: the order of groups above the line; the order of ungrouped candidates." Read 15 December 2026.
+
 ## Input file
 
-The candidate lists, in the YAML format described in [`Data/Candidates/`](../../../Data/Candidates/): for each house and seat, the candidates' names and parties, in alphabetical order. The files there for 2018, 2022 and 2026 are examples. The input doesn't include any ballot order, because that's what the draw produces.
+The candidate lists, in the YAML format described in [`Data/Candidates/`](../../../Data/Candidates/): for each district, the candidates' names and parties, in alphabetical order; for each region, its groups (each with its candidates in lodged order) and its ungrouped candidates. For example:
+
+```yaml
+council:
+  "Eastern Victoria Region":
+    groups:
+      - name: "Liberal / The Nationals"
+        candidates:
+          - name: "HEATH, Renee"
+            party: "Liberal Party of Australia - Victorian Division"
+          - name: "BATH, Melina"
+            party: "National Party of Australia - Victoria"
+          ...
+      - candidates:            # a group without a name
+          - name: "PITT, Ant"
+          - name: "COXALL, Kate"
+    ungrouped:                 # left out when there are none
+      - name: "..."
+```
+ The files there for 2018, 2022 and 2026 are examples. The input doesn't include any ballot order, because that's what the draw produces.
 
 The order of candidates in the input matters. The program numbers them in the order it reads them, so everyone checking a draw must start from the identical file. They must be in the [candidate order](#candidate-order), which makes the list easy to produce and check. The file must pass all the [checks](#what-is-checked).
 
@@ -417,7 +457,23 @@ assembly:
       ...
 council:
   "Eastern Victoria Region":
-    ...
+    groups:
+      seed: "3967a280216fc104e01edde64298064c34f9d5ee3e4a0264a3263b607994b978"
+      ballot:
+        - group: "A"
+          name: "One Nation Victoria"
+          candidates:
+            - name: "ESLER, Clay"
+              party: "One Nation Victoria"
+            ...
+  "Northern Metropolitan Region":
+    groups:
+      ...
+    ungrouped:
+      seed: "422099a0158b1c3f611313b8216c2240d561501849666890e9a72dcfa02e967a"
+      ballot:
+        - position: 1
+          name: "RAZOS, Peter"
 ```
 
 This is real output, from the 2026 candidate lists with the test seed SHA-256("test seed"). It is not a prediction of any real draw.
@@ -436,8 +492,10 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
 | `draw.seed.sources[].bitcoin` | The `block` (height, hash, and the time its miner gave it), the number of `blocks_on_top`, the two `providers`, and every block header used (the block before, the block, and the 2 on top). Enough to check the hashes, links and proof of work without any provider. |
 | `draw.seed.sources[].drand` | The quicknet chain's details (chain hash, scheme, public key, start time and period), the `round` and its time, its `signature` and `randomness`, and the `relay` it came from. Enough to check the signature without drand. |
 | `draw.seed.sources[].ethereum` | The two `providers`, and for the `previous` block, the `block` and the `next` block: number, hash, time, and every header field. Enough to check the hashes, links and value without any provider. |
-| `seed` for each seat | The seat's own seed, made as described in [How the draw works](#1-a-seed-for-each-seat). |
+| `seed` for each district | The district's own seed, made as described in [How the draw works](#1-a-seed-for-each-seat). |
 | `ballot` | The result: candidates in ballot paper order, with their `position` (1 = top). `party` is left out for candidates with no party, as in the input. |
+| `groups` for each region | The region's group draw: its `seed` (with the fifth line `groups`) and its `ballot`, the groups in column order. Each has its `group` letter, its `name` (left out for a group without one) and its `candidates` in the order the group lodged them. Left out if the region has no groups. |
+| `ungrouped` for each region | The region's ungrouped draw: its `seed` (with the fifth line `ungrouped`) and its `ballot`, the ungrouped candidates in order, with their `position` among the ungrouped candidates (1 = first, after every group). Left out if the region has none. |
 
 
 ### Rules
@@ -451,10 +509,6 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
 
   Two people can then compare their results by comparing the SHA-256 fingerprints of their output files.
 - **The output never feeds back in.** To check a draw, re-run it from the input file (which gets the same values from the sources), and compare the new output with the published one. The evidence in the output lets the values be checked even if a source's website is gone.
-
-### Still to decide
-
-- How Council regions are described. Their draw is of groups above the line, then ungrouped candidates, not of individual candidates. That needs group information that the current input files don't have. Until then, each region is drawn as one list of individual candidates.
 
 ## Files
 

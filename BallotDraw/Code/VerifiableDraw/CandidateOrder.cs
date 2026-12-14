@@ -64,4 +64,31 @@ namespace VerifiableDraw
             }
         }
     }
+
+    // The order that a region's groups must be listed in, in an input file.
+    // Like CandidateOrder, it's part of the method, because the draw shuffles
+    // the groups as listed.
+    //
+    // Groups with a name come first, ordered by the sort key of their names,
+    // then the names exactly as written (as in CandidateOrder). Then groups
+    // without a name, ordered by their first candidate, in CandidateOrder.
+    public static class GroupOrder
+    {
+        public static int Compare(Group a, Group b)
+        {
+            if (a.Name != null && b.Name != null)
+            {
+                int c = CandidateOrder.CompareCodePoints(CandidateOrder.SortKey(a.Name), CandidateOrder.SortKey(b.Name));
+                return c != 0 ? c : CandidateOrder.CompareCodePoints(a.Name, b.Name);
+            }
+            if (a.Name != null || b.Name != null)
+                return a.Name != null ? -1 : 1;
+            return CandidateOrder.Compare(a.Candidates[0], b.Candidates[0]);
+        }
+
+        public static IComparer<Group> Comparer { get; } = Comparer<Group>.Create(Compare);
+
+        public static string Describe(Group g) =>
+            g.Name != null ? $"\"{g.Name}\"" : $"the group without a name led by \"{g.Candidates[0].Name}\"";
+    }
 }

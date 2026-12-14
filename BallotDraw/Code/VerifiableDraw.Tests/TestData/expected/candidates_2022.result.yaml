@@ -2,10 +2,10 @@
 # program on the same input file with the same seed.
 draw:
   method: "VerifiableDraw v1"
-  version: "1.0.0+83a1baeb7e953dfdf84eb73640d90e72093a847b"
+  version: "1.0.0+bea2fa053c802e52f82fea211e5295d4220a4523"
   input:
     file: "candidates_2022.yaml"
-    sha256: "5a3f99310d4c270f043de532a650789c3b8cd1c10027736e82df654da76be974"
+    sha256: "c5fbbad62cd7bbc863aa089cd3a1b0c5e301ab3d2374aa3bb1241ef54dfb4b9a"
   seed:
     combined: "235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363"
 assembly:
@@ -2379,1379 +2379,1485 @@ assembly:
         party: "Derryn Hinch's Justice Party"
 council:
   "Eastern Victoria Region":
-    seed: "a7691b8336c25c5ef7083515f51fec3c785e90f90dd120f0ed18656d08d22314"
-    ballot:
-      - position: 1
-        name: "UNKLES, James William"
-        party: "United Australia Party"
-      - position: 2
-        name: "HEATH, Renee"
-        party: "Liberal"
-      - position: 3
-        name: "McCATHIE, Rob"
-        party: "Liberal Democrats"
-      - position: 4
-        name: "WILDE, Milton"
-        party: "Family First Victoria"
-      - position: 5
-        name: "SHING, Harriet"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 6
-        name: "MANN, Richard"
-        party: "Victorian Socialists"
-      - position: 7
-        name: "O'CONNELL, Lachlan"
-        party: "Derryn Hinch's Justice Party"
-      - position: 8
-        name: "BURGESS, David"
-        party: "Liberal"
-      - position: 9
-        name: "CASH, Eve"
-        party: "Fiona Patten's Reason Party"
-      - position: 10
-        name: "CRAM, Austin"
-        party: "Animal Justice Party"
-      - position: 11
-        name: "STANFIELD, Ruth"
-        party: "Derryn Hinch's Justice Party"
-      - position: 12
-        name: "D'ARCY, Marg"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 13
-        name: "WHITE, Tania"
-        party: "Health Australia Party"
-      - position: 14
-        name: "McINTOSH, Tom"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 15
-        name: "WALLACE, Kristy Michelle"
-        party: "Health Australia Party"
-      - position: 16
-        name: "WHEELOCK, Lynda"
-        party: "Australian Greens"
-      - position: 17
-        name: "FORREST, Thomas"
-        party: "Legalise Cannabis Victoria"
-      - position: 18
-        name: "PICKERING, Warren"
-        party: "Pauline Hanson's One Nation"
-      - position: 19
-        name: "DARJI, Komalben Rasiklal"
-        party: "New Democrats"
-      - position: 20
-        name: "BOURMAN, Jeff"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 21
-        name: "TROSHEN, Ralf"
-        party: "Transport Matters"
-      - position: 22
-        name: "CASEY, Shane"
-        party: "Angry Victorians Party"
-      - position: 23
-        name: "WHEELOCK, Jessica"
-        party: "Australian Greens"
-      - position: 24
-        name: "SEMMEL, Philip"
-        party: "Labour DLP"
-      - position: 25
-        name: "DUNN, Mark"
-        party: "Transport Matters"
-      - position: 26
-        name: "BATH, Melina"
-        party: "The Nationals"
-      - position: 27
-        name: "SAWTELL, Natasha"
-        party: "Family First Victoria"
-      - position: 28
-        name: "WARD, Angus"
-        party: "Liberal Democrats"
-      - position: 29
-        name: "McADAM, Jennifer"
-        party: "Animal Justice Party"
-      - position: 30
-        name: "KENNEDY, Catherine"
-        party: "Labour DLP"
-      - position: 31
-        name: "RIZZO, Virginia"
-        party: "Angry Victorians Party"
-      - position: 32
-        name: "SHAH, Namrata Rajan"
-        party: "New Democrats"
-      - position: 33
-        name: "HARRINGTON, Mick"
-        party: "The Nationals"
-      - position: 34
-        name: "TEMPLAR-KANSHLO, Amie"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 35
-        name: "COSKUN, Cengiz"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 36
-        name: "FROGLEY, Adam"
-        party: "Australian Greens"
-      - position: 37
-        name: "WILSON, Paul"
-        party: "United Australia Party"
-      - position: 38
-        name: "COOMBES, Sharn"
-        party: "Liberal"
-      - position: 39
-        name: "BARNES, Dean"
-        party: "Fiona Patten's Reason Party"
-      - position: 40
-        name: "HANSFORD, Greg"
-        party: "Freedom Party of Victoria"
-      - position: 41
-        name: "WADDELL, Jeff"
-        party: "Pauline Hanson's One Nation"
-      - position: 42
-        name: "COSKUN, Connie"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 43
-        name: "CRESSWELL, Anthony"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 44
-        name: "MUIR, Kerrie-Anne"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 45
-        name: "LANGLEY, Jannette"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 46
-        name: "MORGAN, Mat"
-        party: "Australian Greens"
-      - position: 47
-        name: "EDDY, Sean"
-        party: "Companions and Pets Party"
-      - position: 48
-        name: "O'BRIEN, John"
-      - position: 49
-        name: "AKERS, Ray"
-        party: "Freedom Party of Victoria"
-      - position: 50
-        name: "PATERSON, Sophie"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 51
-        name: "ACREMAN, Natalie"
-        party: "Victorian Socialists"
-      - position: 52
-        name: "BARDALES, Rodrigo"
-        party: "Australian Greens"
-      - position: 53
-        name: "HUTCHISON, John"
-        party: "Companions and Pets Party"
-      - position: 54
-        name: "AJJAMPURA, Srilakshmi"
-        party: "New Democrats"
-      - position: 55
-        name: "SMITH, Mark"
-        party: "Legalise Cannabis Victoria"
-      - position: 56
-        name: "MARSHALL, Ben"
-        party: "Angry Victorians Party"
+    groups:
+      seed: "3967a280216fc104e01edde64298064c34f9d5ee3e4a0264a3263b607994b978"
+      ballot:
+        - group: "A"
+          name: "Family First Victoria"
+          candidates:
+            - name: "WILDE, Milton"
+              party: "Family First Victoria"
+            - name: "SAWTELL, Natasha"
+              party: "Family First Victoria"
+        - group: "B"
+          name: "Victorian Socialists"
+          candidates:
+            - name: "MANN, Richard"
+              party: "Victorian Socialists"
+            - name: "ACREMAN, Natalie"
+              party: "Victorian Socialists"
+        - group: "C"
+          name: "Fiona Patten's Reason Party"
+          candidates:
+            - name: "BARNES, Dean"
+              party: "Fiona Patten's Reason Party"
+            - name: "CASH, Eve"
+              party: "Fiona Patten's Reason Party"
+        - group: "D"
+          name: "Labour DLP"
+          candidates:
+            - name: "SEMMEL, Philip"
+              party: "Labour DLP"
+            - name: "KENNEDY, Catherine"
+              party: "Labour DLP"
+        - group: "E"
+          name: "Health Australia Party"
+          candidates:
+            - name: "WALLACE, Kristy Michelle"
+              party: "Health Australia Party"
+            - name: "WHITE, Tania"
+              party: "Health Australia Party"
+        - group: "F"
+          name: "Angry Victorians Party"
+          candidates:
+            - name: "CASEY, Shane"
+              party: "Angry Victorians Party"
+            - name: "RIZZO, Virginia"
+              party: "Angry Victorians Party"
+            - name: "MARSHALL, Ben"
+              party: "Angry Victorians Party"
+        - group: "G"
+          name: "Transport Matters"
+          candidates:
+            - name: "TROSHEN, Ralf"
+              party: "Transport Matters"
+            - name: "DUNN, Mark"
+              party: "Transport Matters"
+        - group: "H"
+          name: "New Democrats"
+          candidates:
+            - name: "AJJAMPURA, Srilakshmi"
+              party: "New Democrats"
+            - name: "DARJI, Komalben Rasiklal"
+              party: "New Democrats"
+            - name: "SHAH, Namrata Rajan"
+              party: "New Democrats"
+        - group: "I"
+          name: "Liberal / The Nationals"
+          candidates:
+            - name: "HEATH, Renee"
+              party: "Liberal"
+            - name: "BATH, Melina"
+              party: "The Nationals"
+            - name: "BURGESS, David"
+              party: "Liberal"
+            - name: "COOMBES, Sharn"
+              party: "Liberal"
+            - name: "HARRINGTON, Mick"
+              party: "The Nationals"
+        - group: "J"
+          name: "Pauline Hanson's One Nation"
+          candidates:
+            - name: "PICKERING, Warren"
+              party: "Pauline Hanson's One Nation"
+            - name: "WADDELL, Jeff"
+              party: "Pauline Hanson's One Nation"
+        - group: "K"
+          name: "Legalise Cannabis Victoria"
+          candidates:
+            - name: "FORREST, Thomas"
+              party: "Legalise Cannabis Victoria"
+            - name: "SMITH, Mark"
+              party: "Legalise Cannabis Victoria"
+        - group: "L"
+          name: "Companions and Pets Party"
+          candidates:
+            - name: "HUTCHISON, John"
+              party: "Companions and Pets Party"
+            - name: "EDDY, Sean"
+              party: "Companions and Pets Party"
+        - group: "M"
+          name: "Animal Justice Party"
+          candidates:
+            - name: "CRAM, Austin"
+              party: "Animal Justice Party"
+            - name: "McADAM, Jennifer"
+              party: "Animal Justice Party"
+        - group: "N"
+          name: "Australian Greens"
+          candidates:
+            - name: "MORGAN, Mat"
+              party: "Australian Greens"
+            - name: "FROGLEY, Adam"
+              party: "Australian Greens"
+            - name: "WHEELOCK, Jessica"
+              party: "Australian Greens"
+            - name: "WHEELOCK, Lynda"
+              party: "Australian Greens"
+            - name: "BARDALES, Rodrigo"
+              party: "Australian Greens"
+        - group: "O"
+          name: "Derryn Hinch's Justice Party"
+          candidates:
+            - name: "STANFIELD, Ruth"
+              party: "Derryn Hinch's Justice Party"
+            - name: "O'CONNELL, Lachlan"
+              party: "Derryn Hinch's Justice Party"
+        - group: "P"
+          name: "United Australia Party"
+          candidates:
+            - name: "UNKLES, James William"
+              party: "United Australia Party"
+            - name: "WILSON, Paul"
+              party: "United Australia Party"
+        - group: "Q"
+          name: "Freedom Party of Victoria"
+          candidates:
+            - name: "HANSFORD, Greg"
+              party: "Freedom Party of Victoria"
+            - name: "AKERS, Ray"
+              party: "Freedom Party of Victoria"
+        - group: "R"
+          name: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+          candidates:
+            - name: "PATERSON, Sophie"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+            - name: "CRESSWELL, Anthony"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+        - group: "S"
+          name: "Shooters, Fishers & Farmers Vic"
+          candidates:
+            - name: "BOURMAN, Jeff"
+              party: "Shooters, Fishers & Farmers Vic"
+            - name: "MUIR, Kerrie-Anne"
+              party: "Shooters, Fishers & Farmers Vic"
+        - group: "T"
+          name: "Liberal Democrats"
+          candidates:
+            - name: "McCATHIE, Rob"
+              party: "Liberal Democrats"
+            - name: "WARD, Angus"
+              party: "Liberal Democrats"
+        - group: "U"
+          name: "Australian Labor Party - Victorian Branch"
+          candidates:
+            - name: "McINTOSH, Tom"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "SHING, Harriet"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "TEMPLAR-KANSHLO, Amie"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "LANGLEY, Jannette"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "D'ARCY, Marg"
+              party: "Australian Labor Party - Victorian Branch"
+        - group: "V"
+          name: "Sack Dan Andrews Restore Democracy"
+          candidates:
+            - name: "COSKUN, Cengiz"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "COSKUN, Connie"
+              party: "Sack Dan Andrews Restore Democracy"
+    ungrouped:
+      seed: "9f12e4f3ab7da167a08359a861b8ef5532a07bcf03ab7a2012c77de70ce54570"
+      ballot:
+        - position: 1
+          name: "O'BRIEN, John"
   "North-Eastern Metropolitan Region":
-    seed: "92e8efb2aaa6c80baf9989c79abe0b4774330a644468f1b7c33d1e6220c77940"
-    ballot:
-      - position: 1
-        name: "VAN DER ENDE, Brenton"
-        party: "Labour DLP"
-      - position: 2
-        name: "HEATHERICH, Daniella"
-        party: "Freedom Party of Victoria"
-      - position: 3
-        name: "LING, Irene"
-        party: "Liberal"
-      - position: 4
-        name: "MUNRO, Leesa Michelle"
-        party: "Health Australia Party"
-      - position: 5
-        name: "COBANKARA, Serife"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 6
-        name: "CORCORAN, Jack"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 7
-        name: "DOLAN, Hugh"
-        party: "Labour DLP"
-      - position: 8
-        name: "PUGLIELLI, Aiv"
-        party: "Australian Greens"
-      - position: 9
-        name: "GUEST, Kim"
-        party: "Transport Matters"
-      - position: 10
-        name: "TERPSTRA, Sonja"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 11
-        name: "CHASE, Liz"
-        party: "Australian Greens"
-      - position: 12
-        name: "SUN, Sophia"
-        party: "Australian Greens"
-      - position: 13
-        name: "LEANE, Shaun"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 14
-        name: "ALEKSOV, Angel"
-        party: "Animal Justice Party"
-      - position: 15
-        name: "THOMPSON, Judith"
-        party: "Derryn Hinch's Justice Party"
-      - position: 16
-        name: "COOKSON, Asher"
-        party: "Australian Greens"
-      - position: 17
-        name: "CAIRNS, Francis"
-        party: "Fiona Patten's Reason Party"
-      - position: 18
-        name: "LANGFORD, Kirsten"
-        party: "Liberal"
-      - position: 19
-        name: "GIANFRIDDO, Joe"
-        party: "Angry Victorians Party"
-      - position: 20
-        name: "JAVED, Rana Shahid"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 21
-        name: "COBANKARA, Husyin"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 22
-        name: "WALLIS, Nicholas"
-        party: "Legalise Cannabis Victoria"
-      - position: 23
-        name: "HICKS, Andrew"
-        party: "Health Australia Party"
-      - position: 24
-        name: "REID, Craig"
-        party: "Companions and Pets Party"
-      - position: 25
-        name: "TRA, James"
-        party: "Labour DLP"
-      - position: 26
-        name: "DELFORCE, Chris"
-        party: "Animal Justice Party"
-      - position: 27
-        name: "BACH, Matthew"
-        party: "Liberal"
-      - position: 28
-        name: "TSINGOPOULOS, George"
-        party: "Labour DLP"
-      - position: 29
-        name: "ZIVKOVIC, Irene"
-        party: "United Australia Party"
-      - position: 30
-        name: "van STRIJP, Nina"
-        party: "Family First Victoria"
-      - position: 31
-        name: "CHEESMAN, Greg"
-        party: "Freedom Party of Victoria"
-      - position: 32
-        name: "SIMPSON, Kieran"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 33
-        name: "JONES, Julia"
-        party: "Companions and Pets Party"
-      - position: 34
-        name: "CAMERON, Alister"
-        party: "Family First Victoria"
-      - position: 35
-        name: "NEWMAN, Sarah"
-        party: "Australian Greens"
-      - position: 36
-        name: "McGOWAN, Nick"
-        party: "Liberal"
-      - position: 37
-        name: "LAY, Josh"
-        party: "Liberal Democrats"
-      - position: 38
-        name: "GADANI, Nildhara"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 39
-        name: "CLOW, William"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 40
-        name: "JAISINGHANI, Darshan Lal"
-        party: "New Democrats"
-      - position: 41
-        name: "SCAGLIONE, Nathan"
-        party: "United Australia Party"
-      - position: 42
-        name: "KOPSCHEWA, Lillian"
-        party: "Victorian Socialists"
-      - position: 43
-        name: "MOORE, Lucas"
-        party: "Victorian Socialists"
-      - position: 44
-        name: "SPRINGLE, Nina"
-        party: "Fiona Patten's Reason Party"
-      - position: 45
-        name: "TESA, Maya"
-        party: "Liberal Democrats"
-      - position: 46
-        name: "GARG, Rajat"
-        party: "New Democrats"
-      - position: 47
-        name: "BANHIDY, Chris"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 48
-        name: "HOUGUET, Sally"
-        party: "Liberal"
-      - position: 49
-        name: "TURNER, William"
-        party: "Pauline Hanson's One Nation"
-      - position: 50
-        name: "EDWARDS, Wally"
-        party: "Angry Victorians Party"
-      - position: 51
-        name: "HANSON, Hugh"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 52
-        name: "BARTON, Rod"
-        party: "Transport Matters"
-      - position: 53
-        name: "PHILPOTT, Annette"
-        party: "Derryn Hinch's Justice Party"
-      - position: 54
-        name: "NEGRI, Anna"
-        party: "Legalise Cannabis Victoria"
-      - position: 55
-        name: "NARANG, Pushpdeep"
-        party: "New Democrats"
-      - position: 56
-        name: "RICHARDSON, Peter"
-        party: "Pauline Hanson's One Nation"
+    groups:
+      seed: "a83ac81589beff907ef6b661016d727af15dda61fc1a9231aabe9fe93af7b321"
+      ballot:
+        - group: "A"
+          name: "Health Australia Party"
+          candidates:
+            - name: "MUNRO, Leesa Michelle"
+              party: "Health Australia Party"
+            - name: "HICKS, Andrew"
+              party: "Health Australia Party"
+        - group: "B"
+          name: "Australian Greens"
+          candidates:
+            - name: "PUGLIELLI, Aiv"
+              party: "Australian Greens"
+            - name: "SUN, Sophia"
+              party: "Australian Greens"
+            - name: "CHASE, Liz"
+              party: "Australian Greens"
+            - name: "COOKSON, Asher"
+              party: "Australian Greens"
+            - name: "NEWMAN, Sarah"
+              party: "Australian Greens"
+        - group: "C"
+          name: "Fiona Patten's Reason Party"
+          candidates:
+            - name: "SPRINGLE, Nina"
+              party: "Fiona Patten's Reason Party"
+            - name: "CAIRNS, Francis"
+              party: "Fiona Patten's Reason Party"
+        - group: "D"
+          name: "Liberal Democrats"
+          candidates:
+            - name: "TESA, Maya"
+              party: "Liberal Democrats"
+            - name: "LAY, Josh"
+              party: "Liberal Democrats"
+        - group: "E"
+          name: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+          candidates:
+            - name: "CORCORAN, Jack"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+            - name: "CLOW, William"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+        - group: "F"
+          name: "New Democrats"
+          candidates:
+            - name: "JAISINGHANI, Darshan Lal"
+              party: "New Democrats"
+            - name: "GARG, Rajat"
+              party: "New Democrats"
+            - name: "NARANG, Pushpdeep"
+              party: "New Democrats"
+        - group: "G"
+          name: "Derryn Hinch's Justice Party"
+          candidates:
+            - name: "THOMPSON, Judith"
+              party: "Derryn Hinch's Justice Party"
+            - name: "PHILPOTT, Annette"
+              party: "Derryn Hinch's Justice Party"
+        - group: "H"
+          name: "Shooters, Fishers & Farmers Vic"
+          candidates:
+            - name: "BANHIDY, Chris"
+              party: "Shooters, Fishers & Farmers Vic"
+            - name: "HANSON, Hugh"
+              party: "Shooters, Fishers & Farmers Vic"
+        - group: "I"
+          name: "Australian Labor Party - Victorian Branch"
+          candidates:
+            - name: "LEANE, Shaun"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "TERPSTRA, Sonja"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "GADANI, Nildhara"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "JAVED, Rana Shahid"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "SIMPSON, Kieran"
+              party: "Australian Labor Party - Victorian Branch"
+        - group: "J"
+          name: "Victorian Socialists"
+          candidates:
+            - name: "MOORE, Lucas"
+              party: "Victorian Socialists"
+            - name: "KOPSCHEWA, Lillian"
+              party: "Victorian Socialists"
+        - group: "K"
+          name: "United Australia Party"
+          candidates:
+            - name: "SCAGLIONE, Nathan"
+              party: "United Australia Party"
+            - name: "ZIVKOVIC, Irene"
+              party: "United Australia Party"
+        - group: "L"
+          name: "Pauline Hanson's One Nation"
+          candidates:
+            - name: "RICHARDSON, Peter"
+              party: "Pauline Hanson's One Nation"
+            - name: "TURNER, William"
+              party: "Pauline Hanson's One Nation"
+        - group: "M"
+          name: "Labour DLP"
+          candidates:
+            - name: "DOLAN, Hugh"
+              party: "Labour DLP"
+            - name: "VAN DER ENDE, Brenton"
+              party: "Labour DLP"
+            - name: "TSINGOPOULOS, George"
+              party: "Labour DLP"
+            - name: "TRA, James"
+              party: "Labour DLP"
+        - group: "N"
+          name: "Liberal"
+          candidates:
+            - name: "BACH, Matthew"
+              party: "Liberal"
+            - name: "McGOWAN, Nick"
+              party: "Liberal"
+            - name: "LANGFORD, Kirsten"
+              party: "Liberal"
+            - name: "LING, Irene"
+              party: "Liberal"
+            - name: "HOUGUET, Sally"
+              party: "Liberal"
+        - group: "O"
+          name: "Family First Victoria"
+          candidates:
+            - name: "CAMERON, Alister"
+              party: "Family First Victoria"
+            - name: "van STRIJP, Nina"
+              party: "Family First Victoria"
+        - group: "P"
+          name: "Companions and Pets Party"
+          candidates:
+            - name: "REID, Craig"
+              party: "Companions and Pets Party"
+            - name: "JONES, Julia"
+              party: "Companions and Pets Party"
+        - group: "Q"
+          name: "Angry Victorians Party"
+          candidates:
+            - name: "EDWARDS, Wally"
+              party: "Angry Victorians Party"
+            - name: "GIANFRIDDO, Joe"
+              party: "Angry Victorians Party"
+        - group: "R"
+          name: "Sack Dan Andrews Restore Democracy"
+          candidates:
+            - name: "COBANKARA, Serife"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "COBANKARA, Husyin"
+              party: "Sack Dan Andrews Restore Democracy"
+        - group: "S"
+          name: "Transport Matters"
+          candidates:
+            - name: "BARTON, Rod"
+              party: "Transport Matters"
+            - name: "GUEST, Kim"
+              party: "Transport Matters"
+        - group: "T"
+          name: "Legalise Cannabis Victoria"
+          candidates:
+            - name: "WALLIS, Nicholas"
+              party: "Legalise Cannabis Victoria"
+            - name: "NEGRI, Anna"
+              party: "Legalise Cannabis Victoria"
+        - group: "U"
+          name: "Freedom Party of Victoria"
+          candidates:
+            - name: "CHEESMAN, Greg"
+              party: "Freedom Party of Victoria"
+            - name: "HEATHERICH, Daniella"
+              party: "Freedom Party of Victoria"
+        - group: "V"
+          name: "Animal Justice Party"
+          candidates:
+            - name: "DELFORCE, Chris"
+              party: "Animal Justice Party"
+            - name: "ALEKSOV, Angel"
+              party: "Animal Justice Party"
   "Northern Metropolitan Region":
-    seed: "ffa09a8559d4a08addf10bc0babe41024983e001d46a670d4e424e8aad031ca5"
-    ballot:
-      - position: 1
-        name: "DAVIS, Jessica"
-        party: "Pauline Hanson's One Nation"
-      - position: 2
-        name: "GAUL, Chloe"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 3
-        name: "HIRMIZ, Imad"
-        party: "Family First Victoria"
-      - position: 4
-        name: "MORAN, Kelly"
-        party: "United Australia Party"
-      - position: 5
-        name: "HORSFALL, Leah"
-        party: "Animal Justice Party"
-      - position: 6
-        name: "ROS, Amita"
-        party: "New Democrats"
-      - position: 7
-        name: "BYERS, Susie"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 8
-        name: "CLARK, Jenn"
-        party: "Fiona Patten's Reason Party"
-      - position: 9
-        name: "BHINDER, Vikram"
-        party: "New Democrats"
-      - position: 10
-        name: "SOMYUREK, Adem"
-        party: "Labour DLP"
-      - position: 11
-        name: "DIAMANTOPOULOS, Georgia"
-        party: "Transport Matters"
-      - position: 12
-        name: "RATNAM, Samantha"
-        party: "Australian Greens"
-      - position: 13
-        name: "SINGH, Pushpinder"
-        party: "New Democrats"
-      - position: 14
-        name: "RICHARDSON, Damien"
-        party: "Freedom Party of Victoria"
-      - position: 15
-        name: "ERDOGAN, Enver"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 16
-        name: "WATT, Sheena"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 17
-        name: "HALE, Andrew"
-        party: "Legalise Cannabis Victoria"
-      - position: 18
-        name: "BUDGEON, Daryl"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 19
-        name: "LEACH, Michael"
-        party: "Australian Greens"
-      - position: 20
-        name: "MORRISON, Kenna"
-        party: "Australian Greens"
-      - position: 21
-        name: "MANCELL, Colin John"
-      - position: 22
-        name: "BRASSETT, Marcella"
-        party: "Fiona Patten's Reason Party"
-      - position: 23
-        name: "QADEER, Hafiz"
-        party: "Liberal"
-      - position: 24
-        name: "LEWIS, Cathy"
-        party: "Victorian Socialists"
-      - position: 25
-        name: "FREEMAN, Nickee"
-        party: "Angry Victorians Party"
-      - position: 26
-        name: "VERSTEEGEN, Rachel"
-        party: "Liberal Democrats"
-      - position: 27
-        name: "YOLCU, Berke"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 28
-        name: "YESILAGAC, Hatice"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 29
-        name: "CONSTANTINOU, Ethan"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 30
-        name: "KENNEDY, Esther"
-        party: "Australian Greens"
-      - position: 31
-        name: "GRUTZNER, Pauline"
-        party: "Companions and Pets Party"
-      - position: 32
-        name: "JAGIELSKI, Tali Siani"
-        party: "Fiona Patten's Reason Party"
-      - position: 33
-        name: "TEMPANY, Melinda"
-        party: "Liberal"
-      - position: 34
-        name: "SILVERBERG, Paul"
-        party: "Liberal Democrats"
-      - position: 35
-        name: "POON, Bruce"
-        party: "Animal Justice Party"
-      - position: 36
-        name: "de WIT, Cary"
-        party: "Labour DLP"
-      - position: 37
-        name: "JEFFORD, Sarah"
-        party: "Australian Greens"
-      - position: 38
-        name: "LOWRY, Denise"
-        party: "Family First Victoria"
-      - position: 39
-        name: "RYAN, Judy"
-        party: "Fiona Patten's Reason Party"
-      - position: 40
-        name: "PHILPOTT-SMART, Simone"
-        party: "Derryn Hinch's Justice Party"
-      - position: 41
-        name: "CASHION, Jake"
-        party: "Angry Victorians Party"
-      - position: 42
-        name: "GUEST, Owen"
-        party: "Liberal"
-      - position: 43
-        name: "CONSIDINE, Matthew"
-        party: "Pauline Hanson's One Nation"
-      - position: 44
-        name: "PRIDHAM, Alison"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 45
-        name: "SMALL, Jerome"
-        party: "Victorian Socialists"
-      - position: 46
-        name: "ALJALIL, Ramy"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 47
-        name: "MCCAMISH, Scott"
-        party: "United Australia Party"
-      - position: 48
-        name: "PULLEN, Linda"
-        party: "Companions and Pets Party"
-      - position: 49
-        name: "STANFIELD, Thomas"
-        party: "Derryn Hinch's Justice Party"
-      - position: 50
-        name: "MULHOLLAND, Evan"
-        party: "Liberal"
-      - position: 51
-        name: "PODGER, Ben"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 52
-        name: "THOMPSON, Renee"
-        party: "Legalise Cannabis Victoria"
-      - position: 53
-        name: "BRODIE, Gabrielle"
-        party: "Health Australia Party"
-      - position: 54
-        name: "RACO, Francesco"
-        party: "Transport Matters"
-      - position: 55
-        name: "STAKER-GUNN, Tim"
-        party: "Liberal"
-      - position: 56
-        name: "TAGGART, Lisa"
-        party: "Health Australia Party"
-      - position: 57
-        name: "PATTEN, Fiona"
-        party: "Fiona Patten's Reason Party"
-      - position: 58
-        name: "STODDART, Cameron"
-        party: "Freedom Party of Victoria"
+    groups:
+      seed: "b5eb9444a1d387733c1d2c09b1f26675e76152d1e4e5b5700e47880025c2c007"
+      ballot:
+        - group: "A"
+          name: "Companions and Pets Party"
+          candidates:
+            - name: "GRUTZNER, Pauline"
+              party: "Companions and Pets Party"
+            - name: "PULLEN, Linda"
+              party: "Companions and Pets Party"
+        - group: "B"
+          name: "Family First Victoria"
+          candidates:
+            - name: "HIRMIZ, Imad"
+              party: "Family First Victoria"
+            - name: "LOWRY, Denise"
+              party: "Family First Victoria"
+        - group: "C"
+          name: "Transport Matters"
+          candidates:
+            - name: "DIAMANTOPOULOS, Georgia"
+              party: "Transport Matters"
+            - name: "RACO, Francesco"
+              party: "Transport Matters"
+        - group: "D"
+          name: "Animal Justice Party"
+          candidates:
+            - name: "HORSFALL, Leah"
+              party: "Animal Justice Party"
+            - name: "POON, Bruce"
+              party: "Animal Justice Party"
+        - group: "E"
+          name: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+          candidates:
+            - name: "PRIDHAM, Alison"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+            - name: "BUDGEON, Daryl"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+        - group: "F"
+          name: "Australian Greens"
+          candidates:
+            - name: "RATNAM, Samantha"
+              party: "Australian Greens"
+            - name: "KENNEDY, Esther"
+              party: "Australian Greens"
+            - name: "JEFFORD, Sarah"
+              party: "Australian Greens"
+            - name: "LEACH, Michael"
+              party: "Australian Greens"
+            - name: "MORRISON, Kenna"
+              party: "Australian Greens"
+        - group: "G"
+          name: "United Australia Party"
+          candidates:
+            - name: "MORAN, Kelly"
+              party: "United Australia Party"
+            - name: "MCCAMISH, Scott"
+              party: "United Australia Party"
+        - group: "H"
+          name: "Freedom Party of Victoria"
+          candidates:
+            - name: "RICHARDSON, Damien"
+              party: "Freedom Party of Victoria"
+            - name: "STODDART, Cameron"
+              party: "Freedom Party of Victoria"
+        - group: "I"
+          name: "Labour DLP"
+          candidates:
+            - name: "SOMYUREK, Adem"
+              party: "Labour DLP"
+            - name: "de WIT, Cary"
+              party: "Labour DLP"
+        - group: "J"
+          name: "Angry Victorians Party"
+          candidates:
+            - name: "FREEMAN, Nickee"
+              party: "Angry Victorians Party"
+            - name: "CASHION, Jake"
+              party: "Angry Victorians Party"
+        - group: "K"
+          name: "Pauline Hanson's One Nation"
+          candidates:
+            - name: "DAVIS, Jessica"
+              party: "Pauline Hanson's One Nation"
+            - name: "CONSIDINE, Matthew"
+              party: "Pauline Hanson's One Nation"
+        - group: "L"
+          name: "Derryn Hinch's Justice Party"
+          candidates:
+            - name: "PHILPOTT-SMART, Simone"
+              party: "Derryn Hinch's Justice Party"
+            - name: "STANFIELD, Thomas"
+              party: "Derryn Hinch's Justice Party"
+        - group: "M"
+          name: "Shooters, Fishers & Farmers Vic"
+          candidates:
+            - name: "CONSTANTINOU, Ethan"
+              party: "Shooters, Fishers & Farmers Vic"
+            - name: "PODGER, Ben"
+              party: "Shooters, Fishers & Farmers Vic"
+        - group: "N"
+          name: "Fiona Patten's Reason Party"
+          candidates:
+            - name: "PATTEN, Fiona"
+              party: "Fiona Patten's Reason Party"
+            - name: "RYAN, Judy"
+              party: "Fiona Patten's Reason Party"
+            - name: "CLARK, Jenn"
+              party: "Fiona Patten's Reason Party"
+            - name: "BRASSETT, Marcella"
+              party: "Fiona Patten's Reason Party"
+            - name: "JAGIELSKI, Tali Siani"
+              party: "Fiona Patten's Reason Party"
+        - group: "O"
+          name: "Victorian Socialists"
+          candidates:
+            - name: "SMALL, Jerome"
+              party: "Victorian Socialists"
+            - name: "LEWIS, Cathy"
+              party: "Victorian Socialists"
+        - group: "P"
+          name: "Liberal"
+          candidates:
+            - name: "MULHOLLAND, Evan"
+              party: "Liberal"
+            - name: "GUEST, Owen"
+              party: "Liberal"
+            - name: "STAKER-GUNN, Tim"
+              party: "Liberal"
+            - name: "TEMPANY, Melinda"
+              party: "Liberal"
+            - name: "QADEER, Hafiz"
+              party: "Liberal"
+        - group: "Q"
+          name: "New Democrats"
+          candidates:
+            - name: "ROS, Amita"
+              party: "New Democrats"
+            - name: "SINGH, Pushpinder"
+              party: "New Democrats"
+            - name: "BHINDER, Vikram"
+              party: "New Democrats"
+        - group: "R"
+          name: "Legalise Cannabis Victoria"
+          candidates:
+            - name: "HALE, Andrew"
+              party: "Legalise Cannabis Victoria"
+            - name: "THOMPSON, Renee"
+              party: "Legalise Cannabis Victoria"
+        - group: "S"
+          name: "Liberal Democrats"
+          candidates:
+            - name: "SILVERBERG, Paul"
+              party: "Liberal Democrats"
+            - name: "VERSTEEGEN, Rachel"
+              party: "Liberal Democrats"
+        - group: "T"
+          name: "Sack Dan Andrews Restore Democracy"
+          candidates:
+            - name: "YESILAGAC, Hatice"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "YOLCU, Berke"
+              party: "Sack Dan Andrews Restore Democracy"
+        - group: "U"
+          name: "Australian Labor Party - Victorian Branch"
+          candidates:
+            - name: "WATT, Sheena"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "ERDOGAN, Enver"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "BYERS, Susie"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "GAUL, Chloe"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "ALJALIL, Ramy"
+              party: "Australian Labor Party - Victorian Branch"
+        - group: "V"
+          name: "Health Australia Party"
+          candidates:
+            - name: "TAGGART, Lisa"
+              party: "Health Australia Party"
+            - name: "BRODIE, Gabrielle"
+              party: "Health Australia Party"
+    ungrouped:
+      seed: "422099a0158b1c3f611313b8216c2240d561501849666890e9a72dcfa02e967a"
+      ballot:
+        - position: 1
+          name: "MANCELL, Colin John"
   "Northern Victoria Region":
-    seed: "b67ebeb7afcd0110588a5283552c3842a1c5f152b57bf54c250b64b44565f1fb"
-    ballot:
-      - position: 1
-        name: "ORHAN, Mukadder"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 2
-        name: "HOCKING, Karen"
-        party: "Victorian Socialists"
-      - position: 3
-        name: "WHITE, Michael"
-        party: "Family First Victoria"
-      - position: 4
-        name: "SHARMA, Erin"
-        party: "New Democrats"
-      - position: 5
-        name: "MAXWELL, Tania"
-        party: "Derryn Hinch's Justice Party"
-      - position: 6
-        name: "CHAPMAN, Callum"
-        party: "Fiona Patten's Reason Party"
-      - position: 7
-        name: "NORTON-SMITH, Carol"
-        party: "Family First Victoria"
-      - position: 8
-        name: "STOREY, Rosemary"
-        party: "Australian Greens"
-      - position: 9
-        name: "BRITTON, Robert"
-        party: "Companions and Pets Party"
-      - position: 10
-        name: "McINALLY, Christopher"
-        party: "Legalise Cannabis Victoria"
-      - position: 11
-        name: "MILLER, Adam"
-        party: "Legalise Cannabis Victoria"
-      - position: 12
-        name: "CHIVERS, Ian"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 13
-        name: "HERRON, John"
-        party: "Derryn Hinch's Justice Party"
-      - position: 14
-        name: "EDWARDS-SCOTT, Nadine"
-        party: "Pauline Hanson's One Nation"
-      - position: 15
-        name: "BARNES, Laura"
-        party: "Companions and Pets Party"
-      - position: 16
-        name: "McWHINNEY, James"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 17
-        name: "KNIGHT, Josh"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 18
-        name: "MORAN, Shaun"
-        party: "Health Australia Party"
-      - position: 19
-        name: "SHARP, Melanie"
-        party: "Fiona Patten's Reason Party"
-      - position: 20
-        name: "QUILTY, Tim"
-        party: "Liberal Democrats"
-      - position: 21
-        name: "TYRRELL, Rikkie-Lee"
-        party: "Pauline Hanson's One Nation"
-      - position: 22
-        name: "SYMES, Jaclyn"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 23
-        name: "BROAD, Gaelle"
-        party: "The Nationals"
-      - position: 24
-        name: "THOMPSON, Lenka"
-        party: "Australian Greens"
-      - position: 25
-        name: "SHAW, Geoff"
-        party: "United Australia Party"
-      - position: 26
-        name: "MILLS, Gareth"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 27
-        name: "MERKEL, Jillian"
-        party: "Liberal"
-      - position: 28
-        name: "NEIL, Christopher James Alan"
-        party: "Freedom Party of Victoria"
-      - position: 29
-        name: "PURCELL, Georgie"
-        party: "Animal Justice Party"
-      - position: 30
-        name: "CHOPRA, Brijesh"
-        party: "New Democrats"
-      - position: 31
-        name: "MILLAR, Amanda"
-        party: "Liberal"
-      - position: 32
-        name: "DOENSEN, Allan"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 33
-        name: "McPHEE, Ross"
-        party: "Labour DLP"
-      - position: 34
-        name: "DYNES, Emma"
-        party: "Victorian Socialists"
-      - position: 35
-        name: "SUARES, Elijah"
-        party: "United Australia Party"
-      - position: 36
-        name: "McGOLDRICK, Michelle"
-        party: "Animal Justice Party"
-      - position: 37
-        name: "JONES, Mark"
-        party: "Angry Victorians Party"
-      - position: 38
-        name: "CEYLAN, Yasemin"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 39
-        name: "WALLENBORN, Henk N."
-        party: "Freedom Party of Victoria"
-      - position: 40
-        name: "WATKINS, Peter"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 41
-        name: "CHAPMAN, Robin David"
-        party: "Australian Greens"
-      - position: 42
-        name: "COWIE, Scott"
-        party: "Transport Matters"
-      - position: 43
-        name: "KRAMMAER, Rahn"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 44
-        name: "MOLESWORTH, Tim"
-        party: "Liberal Democrats"
-      - position: 45
-        name: "CULLEN, Neil"
-        party: "Transport Matters"
-      - position: 46
-        name: "DER, Kuldeep Jitendrakumar"
-        party: "New Democrats"
-      - position: 47
-        name: "FISHER, Liz"
-        party: "The Nationals"
-      - position: 48
-        name: "SINCLAIR, Cate"
-        party: "Australian Greens"
-      - position: 49
-        name: "LOVELL, Wendy"
-        party: "Liberal"
-      - position: 50
-        name: "RANA, Ravinder Singh"
-        party: "New Democrats"
-      - position: 51
-        name: "WARNER, Kim"
-        party: "Health Australia Party"
-      - position: 52
-        name: "THESING, Ralf"
-        party: "Australian Greens"
-      - position: 53
-        name: "BRIDGES, Mitch"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 54
-        name: "ROYAL, Mark"
-        party: "Labour DLP"
-      - position: 55
-        name: "TOMLIN, Melanie"
-        party: "Angry Victorians Party"
+    groups:
+      seed: "e948e9ffaf8a0e8085b859473bf9e04bb23e28ac93a201b34f543996157df778"
+      ballot:
+        - group: "A"
+          name: "Animal Justice Party"
+          candidates:
+            - name: "PURCELL, Georgie"
+              party: "Animal Justice Party"
+            - name: "McGOLDRICK, Michelle"
+              party: "Animal Justice Party"
+        - group: "B"
+          name: "Freedom Party of Victoria"
+          candidates:
+            - name: "NEIL, Christopher James Alan"
+              party: "Freedom Party of Victoria"
+            - name: "WALLENBORN, Henk N."
+              party: "Freedom Party of Victoria"
+        - group: "C"
+          name: "Pauline Hanson's One Nation"
+          candidates:
+            - name: "TYRRELL, Rikkie-Lee"
+              party: "Pauline Hanson's One Nation"
+            - name: "EDWARDS-SCOTT, Nadine"
+              party: "Pauline Hanson's One Nation"
+        - group: "D"
+          name: "Legalise Cannabis Victoria"
+          candidates:
+            - name: "MILLER, Adam"
+              party: "Legalise Cannabis Victoria"
+            - name: "McINALLY, Christopher"
+              party: "Legalise Cannabis Victoria"
+        - group: "E"
+          name: "New Democrats"
+          candidates:
+            - name: "SHARMA, Erin"
+              party: "New Democrats"
+            - name: "CHOPRA, Brijesh"
+              party: "New Democrats"
+            - name: "DER, Kuldeep Jitendrakumar"
+              party: "New Democrats"
+            - name: "RANA, Ravinder Singh"
+              party: "New Democrats"
+        - group: "F"
+          name: "Shooters, Fishers & Farmers Vic"
+          candidates:
+            - name: "KNIGHT, Josh"
+              party: "Shooters, Fishers & Farmers Vic"
+            - name: "WATKINS, Peter"
+              party: "Shooters, Fishers & Farmers Vic"
+        - group: "G"
+          name: "Labour DLP"
+          candidates:
+            - name: "ROYAL, Mark"
+              party: "Labour DLP"
+            - name: "McPHEE, Ross"
+              party: "Labour DLP"
+        - group: "H"
+          name: "Fiona Patten's Reason Party"
+          candidates:
+            - name: "SHARP, Melanie"
+              party: "Fiona Patten's Reason Party"
+            - name: "CHAPMAN, Callum"
+              party: "Fiona Patten's Reason Party"
+        - group: "I"
+          name: "Australian Greens"
+          candidates:
+            - name: "SINCLAIR, Cate"
+              party: "Australian Greens"
+            - name: "THOMPSON, Lenka"
+              party: "Australian Greens"
+            - name: "THESING, Ralf"
+              party: "Australian Greens"
+            - name: "STOREY, Rosemary"
+              party: "Australian Greens"
+            - name: "CHAPMAN, Robin David"
+              party: "Australian Greens"
+        - group: "J"
+          name: "Sack Dan Andrews Restore Democracy"
+          candidates:
+            - name: "CEYLAN, Yasemin"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "ORHAN, Mukadder"
+              party: "Sack Dan Andrews Restore Democracy"
+        - group: "K"
+          name: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+          candidates:
+            - name: "CHIVERS, Ian"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+            - name: "DOENSEN, Allan"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+        - group: "L"
+          name: "Angry Victorians Party"
+          candidates:
+            - name: "JONES, Mark"
+              party: "Angry Victorians Party"
+            - name: "TOMLIN, Melanie"
+              party: "Angry Victorians Party"
+        - group: "M"
+          name: "Victorian Socialists"
+          candidates:
+            - name: "HOCKING, Karen"
+              party: "Victorian Socialists"
+            - name: "DYNES, Emma"
+              party: "Victorian Socialists"
+        - group: "N"
+          name: "Derryn Hinch's Justice Party"
+          candidates:
+            - name: "MAXWELL, Tania"
+              party: "Derryn Hinch's Justice Party"
+            - name: "HERRON, John"
+              party: "Derryn Hinch's Justice Party"
+        - group: "O"
+          name: "Liberal / The Nationals"
+          candidates:
+            - name: "LOVELL, Wendy"
+              party: "Liberal"
+            - name: "BROAD, Gaelle"
+              party: "The Nationals"
+            - name: "MILLAR, Amanda"
+              party: "Liberal"
+            - name: "FISHER, Liz"
+              party: "The Nationals"
+            - name: "MERKEL, Jillian"
+              party: "Liberal"
+        - group: "P"
+          name: "Family First Victoria"
+          candidates:
+            - name: "WHITE, Michael"
+              party: "Family First Victoria"
+            - name: "NORTON-SMITH, Carol"
+              party: "Family First Victoria"
+        - group: "Q"
+          name: "Health Australia Party"
+          candidates:
+            - name: "WARNER, Kim"
+              party: "Health Australia Party"
+            - name: "MORAN, Shaun"
+              party: "Health Australia Party"
+        - group: "R"
+          name: "Australian Labor Party - Victorian Branch"
+          candidates:
+            - name: "SYMES, Jaclyn"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "McWHINNEY, James"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "MILLS, Gareth"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "KRAMMAER, Rahn"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "BRIDGES, Mitch"
+              party: "Australian Labor Party - Victorian Branch"
+        - group: "S"
+          name: "Liberal Democrats"
+          candidates:
+            - name: "QUILTY, Tim"
+              party: "Liberal Democrats"
+            - name: "MOLESWORTH, Tim"
+              party: "Liberal Democrats"
+        - group: "T"
+          name: "Transport Matters"
+          candidates:
+            - name: "COWIE, Scott"
+              party: "Transport Matters"
+            - name: "CULLEN, Neil"
+              party: "Transport Matters"
+        - group: "U"
+          name: "Companions and Pets Party"
+          candidates:
+            - name: "BARNES, Laura"
+              party: "Companions and Pets Party"
+            - name: "BRITTON, Robert"
+              party: "Companions and Pets Party"
+        - group: "V"
+          name: "United Australia Party"
+          candidates:
+            - name: "SHAW, Geoff"
+              party: "United Australia Party"
+            - name: "SUARES, Elijah"
+              party: "United Australia Party"
   "South-Eastern Metropolitan Region":
-    seed: "e84ccfbdac6d46ebe337547f60e2477ca8239b230c210f39dca88b0fd97cc35f"
-    ballot:
-      - position: 1
-        name: "HANUMANTHARAYAPPA, Manju"
-        party: "Liberal"
-      - position: 2
-        name: "DWIVEDI, Mohit"
-        party: "Derryn Hinch's Justice Party"
-      - position: 3
-        name: "HINCH, Derryn"
-        party: "Derryn Hinch's Justice Party"
-      - position: 4
-        name: "KEANE, Michael"
-        party: "Liberal"
-      - position: 5
-        name: "SPELMAN, Rebekah"
-        party: "Freedom Party of Victoria"
-      - position: 6
-        name: "CURRIE, Bronwyn"
-        party: "Animal Justice Party"
-      - position: 7
-        name: "DUNN, Norm"
-        party: "Transport Matters"
-      - position: 8
-        name: "POULTON, Grant"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 9
-        name: "MOLIVIATIS, George"
-        party: "Angry Victorians Party"
-      - position: 10
-        name: "ARMSTRONG, Steven"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 11
-        name: "HEILY, Will"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 12
-        name: "MARR, Cyndi"
-        party: "Pauline Hanson's One Nation"
-      - position: 13
-        name: "HINKLEY, Davina"
-        party: "Animal Justice Party"
-      - position: 14
-        name: "PETERS, Toni"
-        party: "Transport Matters"
-      - position: 15
-        name: "HOULT, Brandon"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 16
-        name: "MORICCA, Antonietta"
-        party: "Liberal"
-      - position: 17
-        name: "KING, Ethelyn"
-        party: "Liberal Democrats"
-      - position: 18
-        name: "HARAHAP, Dewani"
-        party: "Australian Greens"
-      - position: 19
-        name: "LUKIS, Kate"
-        party: "Health Australia Party"
-      - position: 20
-        name: "WONG, Janet"
-        party: "Australian Greens"
-      - position: 21
-        name: "WHITE, Khalif"
-        party: "Labour DLP"
-      - position: 22
-        name: "GALEA, Michael"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 23
-        name: "PATEL, Bhavika Amrutlal"
-        party: "New Democrats"
-      - position: 24
-        name: "LIMBRICK, David"
-        party: "Liberal Democrats"
-      - position: 25
-        name: "SINGH, Bobby"
-        party: "United Australia Party"
-      - position: 26
-        name: "THAVARAJA, Lavanya"
-        party: "Victorian Socialists"
-      - position: 27
-        name: "HAYWARD, Colleen"
-        party: "Family First Victoria"
-      - position: 28
-        name: "BOWDEN, Jennifer"
-        party: "Labour DLP"
-      - position: 29
-        name: "SARIF, Marissa"
-        party: "Companions and Pets Party"
-      - position: 30
-        name: "JONAS, Morgan C."
-        party: "Freedom Party of Victoria"
-      - position: 31
-        name: "PAYNE, Rachel"
-        party: "Legalise Cannabis Victoria"
-      - position: 32
-        name: "SULLIVAN, Katrina"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 33
-        name: "BRESKIN, Alex"
-        party: "Australian Greens"
-      - position: 34
-        name: "JONES, Karen"
-        party: "Australian Greens"
-      - position: 35
-        name: "SINGH, Satinder"
-        party: "New Democrats"
-      - position: 36
-        name: "SAYED, Mehdi"
-      - position: 37
-        name: "JONES, Lee"
-        party: "Family First Victoria"
-      - position: 38
-        name: "PUSCASU IANCULESCU, Rodica Marioara"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 39
-        name: "HUTCHISON, Wendy"
-        party: "Companions and Pets Party"
-      - position: 40
-        name: "WILLOUGHBY, Louisa"
-        party: "Australian Greens"
-      - position: 41
-        name: "STEVENS, Beth"
-        party: "Pauline Hanson's One Nation"
-      - position: 42
-        name: "GONSALVEZ, Geraldine"
-        party: "Health Australia Party"
-      - position: 43
-        name: "PANCHAL, Nilam Dhaval"
-        party: "New Democrats"
-      - position: 44
-        name: "BABET, Matt"
-        party: "United Australia Party"
-      - position: 45
-        name: "TRAVIS, Jaynaya"
-        party: "Victorian Socialists"
-      - position: 46
-        name: "LAKHATARIYA, Bhaveshkumar Vasantlal"
-        party: "New Democrats"
-      - position: 47
-        name: "SAMUEL, Lyndon"
-        party: "Liberal"
-      - position: 48
-        name: "MINSTER, Barry Edward"
-        party: "Angry Victorians Party"
-      - position: 49
-        name: "KIEU, Tien"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 50
-        name: "PUSCASU, Daniel Costin"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 51
-        name: "KHAN, Imran"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 52
-        name: "HERMANS, Ann-Marie"
-        party: "Liberal"
-      - position: 53
-        name: "LEAHY, Martin"
-        party: "Fiona Patten's Reason Party"
-      - position: 54
-        name: "KNIPE, Jeffrey"
-        party: "Legalise Cannabis Victoria"
-      - position: 55
-        name: "MILEIKOWSKI, Ethan"
-        party: "Fiona Patten's Reason Party"
-      - position: 56
-        name: "TARLAMIS, Lee"
-        party: "Australian Labor Party - Victorian Branch"
+    groups:
+      seed: "85cf9dc80abcfd1846bc04829358b79a8bcef074443e8c9dacb477d68694b22a"
+      ballot:
+        - group: "A"
+          name: "Victorian Socialists"
+          candidates:
+            - name: "THAVARAJA, Lavanya"
+              party: "Victorian Socialists"
+            - name: "TRAVIS, Jaynaya"
+              party: "Victorian Socialists"
+        - group: "B"
+          name: "Fiona Patten's Reason Party"
+          candidates:
+            - name: "LEAHY, Martin"
+              party: "Fiona Patten's Reason Party"
+            - name: "MILEIKOWSKI, Ethan"
+              party: "Fiona Patten's Reason Party"
+        - group: "C"
+          name: "Health Australia Party"
+          candidates:
+            - name: "GONSALVEZ, Geraldine"
+              party: "Health Australia Party"
+            - name: "LUKIS, Kate"
+              party: "Health Australia Party"
+        - group: "D"
+          name: "Liberal"
+          candidates:
+            - name: "HERMANS, Ann-Marie"
+              party: "Liberal"
+            - name: "HANUMANTHARAYAPPA, Manju"
+              party: "Liberal"
+            - name: "MORICCA, Antonietta"
+              party: "Liberal"
+            - name: "SAMUEL, Lyndon"
+              party: "Liberal"
+            - name: "KEANE, Michael"
+              party: "Liberal"
+        - group: "E"
+          name: "Liberal Democrats"
+          candidates:
+            - name: "LIMBRICK, David"
+              party: "Liberal Democrats"
+            - name: "KING, Ethelyn"
+              party: "Liberal Democrats"
+        - group: "F"
+          name: "Angry Victorians Party"
+          candidates:
+            - name: "MINSTER, Barry Edward"
+              party: "Angry Victorians Party"
+            - name: "MOLIVIATIS, George"
+              party: "Angry Victorians Party"
+        - group: "G"
+          name: "Sack Dan Andrews Restore Democracy"
+          candidates:
+            - name: "PUSCASU, Daniel Costin"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "PUSCASU IANCULESCU, Rodica Marioara"
+              party: "Sack Dan Andrews Restore Democracy"
+        - group: "H"
+          name: "Animal Justice Party"
+          candidates:
+            - name: "CURRIE, Bronwyn"
+              party: "Animal Justice Party"
+            - name: "HINKLEY, Davina"
+              party: "Animal Justice Party"
+        - group: "I"
+          name: "Pauline Hanson's One Nation"
+          candidates:
+            - name: "STEVENS, Beth"
+              party: "Pauline Hanson's One Nation"
+            - name: "MARR, Cyndi"
+              party: "Pauline Hanson's One Nation"
+        - group: "J"
+          name: "Australian Labor Party - Victorian Branch"
+          candidates:
+            - name: "TARLAMIS, Lee"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "GALEA, Michael"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "KIEU, Tien"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "KHAN, Imran"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "SULLIVAN, Katrina"
+              party: "Australian Labor Party - Victorian Branch"
+        - group: "K"
+          name: "Australian Greens"
+          candidates:
+            - name: "BRESKIN, Alex"
+              party: "Australian Greens"
+            - name: "WILLOUGHBY, Louisa"
+              party: "Australian Greens"
+            - name: "HARAHAP, Dewani"
+              party: "Australian Greens"
+            - name: "WONG, Janet"
+              party: "Australian Greens"
+            - name: "JONES, Karen"
+              party: "Australian Greens"
+        - group: "L"
+          name: "Shooters, Fishers & Farmers Vic"
+          candidates:
+            - name: "POULTON, Grant"
+              party: "Shooters, Fishers & Farmers Vic"
+            - name: "HEILY, Will"
+              party: "Shooters, Fishers & Farmers Vic"
+        - group: "M"
+          name: "Companions and Pets Party"
+          candidates:
+            - name: "SARIF, Marissa"
+              party: "Companions and Pets Party"
+            - name: "HUTCHISON, Wendy"
+              party: "Companions and Pets Party"
+        - group: "N"
+          name: "Labour DLP"
+          candidates:
+            - name: "BOWDEN, Jennifer"
+              party: "Labour DLP"
+            - name: "WHITE, Khalif"
+              party: "Labour DLP"
+        - group: "O"
+          name: "New Democrats"
+          candidates:
+            - name: "LAKHATARIYA, Bhaveshkumar Vasantlal"
+              party: "New Democrats"
+            - name: "SINGH, Satinder"
+              party: "New Democrats"
+            - name: "PANCHAL, Nilam Dhaval"
+              party: "New Democrats"
+            - name: "PATEL, Bhavika Amrutlal"
+              party: "New Democrats"
+        - group: "P"
+          name: "Transport Matters"
+          candidates:
+            - name: "DUNN, Norm"
+              party: "Transport Matters"
+            - name: "PETERS, Toni"
+              party: "Transport Matters"
+        - group: "Q"
+          name: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+          candidates:
+            - name: "HOULT, Brandon"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+            - name: "ARMSTRONG, Steven"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+        - group: "R"
+          name: "Freedom Party of Victoria"
+          candidates:
+            - name: "JONAS, Morgan C."
+              party: "Freedom Party of Victoria"
+            - name: "SPELMAN, Rebekah"
+              party: "Freedom Party of Victoria"
+        - group: "S"
+          name: "United Australia Party"
+          candidates:
+            - name: "BABET, Matt"
+              party: "United Australia Party"
+            - name: "SINGH, Bobby"
+              party: "United Australia Party"
+        - group: "T"
+          name: "Family First Victoria"
+          candidates:
+            - name: "JONES, Lee"
+              party: "Family First Victoria"
+            - name: "HAYWARD, Colleen"
+              party: "Family First Victoria"
+        - group: "U"
+          name: "Legalise Cannabis Victoria"
+          candidates:
+            - name: "PAYNE, Rachel"
+              party: "Legalise Cannabis Victoria"
+            - name: "KNIPE, Jeffrey"
+              party: "Legalise Cannabis Victoria"
+        - group: "V"
+          name: "Derryn Hinch's Justice Party"
+          candidates:
+            - name: "HINCH, Derryn"
+              party: "Derryn Hinch's Justice Party"
+            - name: "DWIVEDI, Mohit"
+              party: "Derryn Hinch's Justice Party"
+    ungrouped:
+      seed: "6bb262680a35e6a2307012977ea6037bc584e5c9080199d5bcf7af6ba927124d"
+      ballot:
+        - position: 1
+          name: "SAYED, Mehdi"
   "Southern Metropolitan Region":
-    seed: "df5939aabeb8809d8adc1c217ae370d7b4d6fd8c8b32bb7890cba0853fe15579"
-    ballot:
-      - position: 1
-        name: "KONS, Madeleine"
-        party: "Freedom Party of Victoria"
-      - position: 2
-        name: "SELAN, Marc"
-        party: "Legalise Cannabis Victoria"
-      - position: 3
-        name: "CROZIER, Georgie"
-        party: "Liberal"
-      - position: 4
-        name: "PSAILA, Lynn"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 5
-        name: "BOURMAN, Nicole"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 6
-        name: "DAVIS, David"
-        party: "Liberal"
-      - position: 7
-        name: "KOFMANSKY, Leon"
-        party: "United Australia Party"
-      - position: 8
-        name: "TODARO, Jack"
-        party: "Victorian Socialists"
-      - position: 9
-        name: "KONS, Natasha"
-        party: "Freedom Party of Victoria"
-      - position: 10
-        name: "FORD, Matthew"
-        party: "Liberal Democrats"
-      - position: 11
-        name: "PARKER, Anna"
-        party: "Australian Greens"
-      - position: 12
-        name: "ROCHA, Kylie"
-        party: "Australian Greens"
-      - position: 13
-        name: "SULLIVAN, Ellie Jean"
-        party: "Derryn Hinch's Justice Party"
-      - position: 14
-        name: "HOWMAN, Ben"
-        party: "Legalise Cannabis Victoria"
-      - position: 15
-        name: "CHAMBERS, Dean"
-        party: "Labour DLP"
-      - position: 16
-        name: "COLLYER, Michelle"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 17
-        name: "COPSEY, Katherine"
-        party: "Australian Greens"
-      - position: 18
-        name: "STAVROU, Nick"
-        party: "Liberal"
-      - position: 19
-        name: "CHAUDHARY, Jigarkumar Abhaysinh"
-        party: "New Democrats"
-      - position: 20
-        name: "THOMAS, Kellie"
-        party: "Health Australia Party"
-      - position: 21
-        name: "JASPER, Stephen"
-        party: "Fiona Patten's Reason Party"
-      - position: 22
-        name: "FRIEND-PEREIRA, John"
-        party: "Australian Greens"
-      - position: 23
-        name: "ADANIR, Reyhan"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 24
-        name: "WINCH, Max"
-        party: "Companions and Pets Party"
-      - position: 25
-        name: "AKDOGAN, Nursin"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 26
-        name: "LAMBRICK, Mark"
-        party: "Health Australia Party"
-      - position: 27
-        name: "SCHULTZ, Ben"
-        party: "Animal Justice Party"
-      - position: 28
-        name: "TAMMESILD, Paul"
-        party: "Transport Matters"
-      - position: 29
-        name: "DALE, Michele"
-        party: "Derryn Hinch's Justice Party"
-      - position: 30
-        name: "HAYES, Clifford"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 31
-        name: "HURLSTON, Dean"
-        party: "Angry Victorians Party"
-      - position: 32
-        name: "LITWINOW, Andrew"
-        party: "Liberal"
-      - position: 33
-        name: "VAN DER END, Alex"
-        party: "Family First Victoria"
-      - position: 34
-        name: "JOHNSON, Andrew"
-        party: "Fiona Patten's Reason Party"
-      - position: 35
-        name: "MOLYNEUX, Joan"
-        party: "Companions and Pets Party"
-      - position: 36
-        name: "SHAHBAZ, Muhammad"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 37
-        name: "DAVIES, Mia"
-        party: "Animal Justice Party"
-      - position: 38
-        name: "TSIONGAS, Theodore"
-        party: "Labour DLP"
-      - position: 39
-        name: "KRUGER, Liam"
-        party: "Victorian Socialists"
-      - position: 40
-        name: "TERRY, Bettina"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 41
-        name: "MARWAHA, Ravinder Singh"
-        party: "New Democrats"
-      - position: 42
-        name: "MCCAMISH, Julie"
-        party: "United Australia Party"
-      - position: 43
-        name: "JANSON, Vickie"
-        party: "Family First Victoria"
-      - position: 44
-        name: "BERGER, John"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 45
-        name: "PETERS, Marc"
-        party: "Transport Matters"
-      - position: 46
-        name: "ROWICK, Shanae"
-        party: "Australian Greens"
-      - position: 47
-        name: "CROSBY, Clive"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 48
-        name: "CLARK, Monica"
-        party: "Liberal"
-      - position: 49
-        name: "BATCHELOR, Ryan"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 50
-        name: "BRADBURY, Chris"
-        party: "Pauline Hanson's One Nation"
-      - position: 51
-        name: "KAMP, Robert John"
-        party: "Angry Victorians Party"
-      - position: 52
-        name: "BRAHMBHATT, Krishna Dharmeshkumar"
-        party: "New Democrats"
-      - position: 53
-        name: "PICKERING, Craig"
-        party: "Pauline Hanson's One Nation"
-      - position: 54
-        name: "SEGAL, David"
-        party: "Liberal Democrats"
+    groups:
+      seed: "a3d2b8c08106eefa63601b49bea6e32288a20dac2ccef7d614ee43539cdb0d8c"
+      ballot:
+        - group: "A"
+          name: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+          candidates:
+            - name: "HAYES, Clifford"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+            - name: "TERRY, Bettina"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+        - group: "B"
+          name: "Victorian Socialists"
+          candidates:
+            - name: "TODARO, Jack"
+              party: "Victorian Socialists"
+            - name: "KRUGER, Liam"
+              party: "Victorian Socialists"
+        - group: "C"
+          name: "Labour DLP"
+          candidates:
+            - name: "TSIONGAS, Theodore"
+              party: "Labour DLP"
+            - name: "CHAMBERS, Dean"
+              party: "Labour DLP"
+        - group: "D"
+          name: "Companions and Pets Party"
+          candidates:
+            - name: "MOLYNEUX, Joan"
+              party: "Companions and Pets Party"
+            - name: "WINCH, Max"
+              party: "Companions and Pets Party"
+        - group: "E"
+          name: "Shooters, Fishers & Farmers Vic"
+          candidates:
+            - name: "BOURMAN, Nicole"
+              party: "Shooters, Fishers & Farmers Vic"
+            - name: "COLLYER, Michelle"
+              party: "Shooters, Fishers & Farmers Vic"
+        - group: "F"
+          name: "Family First Victoria"
+          candidates:
+            - name: "JANSON, Vickie"
+              party: "Family First Victoria"
+            - name: "VAN DER END, Alex"
+              party: "Family First Victoria"
+        - group: "G"
+          name: "Health Australia Party"
+          candidates:
+            - name: "THOMAS, Kellie"
+              party: "Health Australia Party"
+            - name: "LAMBRICK, Mark"
+              party: "Health Australia Party"
+        - group: "H"
+          name: "Liberal"
+          candidates:
+            - name: "DAVIS, David"
+              party: "Liberal"
+            - name: "CROZIER, Georgie"
+              party: "Liberal"
+            - name: "STAVROU, Nick"
+              party: "Liberal"
+            - name: "LITWINOW, Andrew"
+              party: "Liberal"
+            - name: "CLARK, Monica"
+              party: "Liberal"
+        - group: "I"
+          name: "Animal Justice Party"
+          candidates:
+            - name: "SCHULTZ, Ben"
+              party: "Animal Justice Party"
+            - name: "DAVIES, Mia"
+              party: "Animal Justice Party"
+        - group: "J"
+          name: "Fiona Patten's Reason Party"
+          candidates:
+            - name: "JOHNSON, Andrew"
+              party: "Fiona Patten's Reason Party"
+            - name: "JASPER, Stephen"
+              party: "Fiona Patten's Reason Party"
+        - group: "K"
+          name: "Derryn Hinch's Justice Party"
+          candidates:
+            - name: "SULLIVAN, Ellie Jean"
+              party: "Derryn Hinch's Justice Party"
+            - name: "DALE, Michele"
+              party: "Derryn Hinch's Justice Party"
+        - group: "L"
+          name: "Transport Matters"
+          candidates:
+            - name: "TAMMESILD, Paul"
+              party: "Transport Matters"
+            - name: "PETERS, Marc"
+              party: "Transport Matters"
+        - group: "M"
+          name: "Legalise Cannabis Victoria"
+          candidates:
+            - name: "SELAN, Marc"
+              party: "Legalise Cannabis Victoria"
+            - name: "HOWMAN, Ben"
+              party: "Legalise Cannabis Victoria"
+        - group: "N"
+          name: "Freedom Party of Victoria"
+          candidates:
+            - name: "KONS, Natasha"
+              party: "Freedom Party of Victoria"
+            - name: "KONS, Madeleine"
+              party: "Freedom Party of Victoria"
+        - group: "O"
+          name: "Liberal Democrats"
+          candidates:
+            - name: "FORD, Matthew"
+              party: "Liberal Democrats"
+            - name: "SEGAL, David"
+              party: "Liberal Democrats"
+        - group: "P"
+          name: "Australian Greens"
+          candidates:
+            - name: "COPSEY, Katherine"
+              party: "Australian Greens"
+            - name: "FRIEND-PEREIRA, John"
+              party: "Australian Greens"
+            - name: "PARKER, Anna"
+              party: "Australian Greens"
+            - name: "ROCHA, Kylie"
+              party: "Australian Greens"
+            - name: "ROWICK, Shanae"
+              party: "Australian Greens"
+        - group: "Q"
+          name: "Sack Dan Andrews Restore Democracy"
+          candidates:
+            - name: "AKDOGAN, Nursin"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "ADANIR, Reyhan"
+              party: "Sack Dan Andrews Restore Democracy"
+        - group: "R"
+          name: "New Democrats"
+          candidates:
+            - name: "BRAHMBHATT, Krishna Dharmeshkumar"
+              party: "New Democrats"
+            - name: "CHAUDHARY, Jigarkumar Abhaysinh"
+              party: "New Democrats"
+            - name: "MARWAHA, Ravinder Singh"
+              party: "New Democrats"
+        - group: "S"
+          name: "Pauline Hanson's One Nation"
+          candidates:
+            - name: "BRADBURY, Chris"
+              party: "Pauline Hanson's One Nation"
+            - name: "PICKERING, Craig"
+              party: "Pauline Hanson's One Nation"
+        - group: "T"
+          name: "United Australia Party"
+          candidates:
+            - name: "KOFMANSKY, Leon"
+              party: "United Australia Party"
+            - name: "MCCAMISH, Julie"
+              party: "United Australia Party"
+        - group: "U"
+          name: "Australian Labor Party - Victorian Branch"
+          candidates:
+            - name: "BERGER, John"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "BATCHELOR, Ryan"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "CROSBY, Clive"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "PSAILA, Lynn"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "SHAHBAZ, Muhammad"
+              party: "Australian Labor Party - Victorian Branch"
+        - group: "V"
+          name: "Angry Victorians Party"
+          candidates:
+            - name: "HURLSTON, Dean"
+              party: "Angry Victorians Party"
+            - name: "KAMP, Robert John"
+              party: "Angry Victorians Party"
   "Western Metropolitan Region":
-    seed: "4dd223dc2f1947be283ed51af9b7981405335285f8b217e1d68cae9d37f11b27"
-    ballot:
-      - position: 1
-        name: "BISHNOI, Arix Maheshkumar"
-        party: "New Democrats"
-      - position: 2
-        name: "FINN, Bernie"
-        party: "Labour DLP"
-      - position: 3
-        name: "SULLIVAN, Peter"
-        party: "Derryn Hinch's Justice Party"
-      - position: 4
-        name: "HAQUE, Golam"
-        party: "Liberal"
-      - position: 5
-        name: "ASHBY, Geoff"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 6
-        name: "LUU, Trung"
-        party: "Liberal"
-      - position: 7
-        name: "BILIC, Dennis"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 8
-        name: "LE, Thi Kim-Lien"
-        party: "Labour DLP"
-      - position: 9
-        name: "CUMMING, Catherine"
-        party: "Angry Victorians Party"
-      - position: 10
-        name: "VILLAGONZALO, Walter"
-      - position: 11
-        name: "PALKURI, Anitha Jyothi"
-        party: "New Democrats"
-      - position: 12
-        name: "McRAE McLEOD, Isabella"
-        party: "Australian Greens"
-      - position: 13
-        name: "DEMIAN, Esther"
-      - position: 14
-        name: "WALKER, Luan"
-        party: "Liberal"
-      - position: 15
-        name: "PATEL, Manish"
-        party: "Liberal"
-      - position: 16
-        name: "THOMAS, Bernadette"
-        party: "Australian Greens"
-      - position: 17
-        name: "ALCORDO, Sam"
-      - position: 18
-        name: "KHAN, Nurul"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 19
-        name: "VAGHELA, Kaushaliya Virjibhai"
-        party: "New Democrats"
-      - position: 20
-        name: "TREHERNE, Craig"
-        party: "Companions and Pets Party"
-      - position: 21
-        name: "COLLINS, Greg"
-        party: "Transport Matters"
-      - position: 22
-        name: "WALSH, Liz"
-        party: "Victorian Socialists"
-      - position: 23
-        name: "CURSIO, Anthony"
-        party: "Liberal Democrats"
-      - position: 24
-        name: "BRAY, Sarah"
-        party: "Australian Greens"
-      - position: 25
-        name: "FILMER, Mary"
-        party: "Family First Victoria"
-      - position: 26
-        name: "ACKERMAN, Fred"
-      - position: 27
-        name: "BULLER, Darren"
-        party: "Family First Victoria"
-      - position: 28
-        name: "KOPAS, Nat"
-        party: "Animal Justice Party"
-      - position: 29
-        name: "SHAIK, Mohammed Quasim"
-        party: "New Democrats"
-      - position: 30
-        name: "LOWINGER, Daniel"
-        party: "Transport Matters"
-      - position: 31
-        name: "YALAZ, Burcin"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 32
-        name: "ETTERSHANK, David"
-        party: "Legalise Cannabis Victoria"
-      - position: 33
-        name: "LAM, Cuc"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 34
-        name: "JESSUP, Bert"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 35
-        name: "ROCHE, Liam"
-        party: "Liberal Democrats"
-      - position: 36
-        name: "GOLDEN, Isaac"
-        party: "Health Australia Party"
-      - position: 37
-        name: "BARROW, Mark"
-      - position: 38
-        name: "VICKERS, Ken"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 39
-        name: "PALKURI, Samson"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 40
-        name: "D'ARGENT, Jean-Marie"
-        party: "Derryn Hinch's Justice Party"
-      - position: 41
-        name: "McBRIDE, Dan"
-        party: "Freedom Party of Victoria"
-      - position: 42
-        name: "MILLWARD, Harry"
-        party: "Fiona Patten's Reason Party"
-      - position: 43
-        name: "THIRKETTLE-WATTS, David"
-        party: "Fiona Patten's Reason Party"
-      - position: 44
-        name: "MELHEM, Cesar"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 45
-        name: "BANSAL, Deepak"
-        party: "United Australia Party"
-      - position: 46
-        name: "BLANDTHORN, Lizzie"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 47
-        name: "ZALME, Jennifer"
-        party: "Angry Victorians Party"
-      - position: 48
-        name: "MALHOTRA, Yogesh Kumar"
-        party: "New Democrats"
-      - position: 49
-        name: "McBRIDE, John"
-        party: "Freedom Party of Victoria"
-      - position: 50
-        name: "MYLVAGANAM, Aran"
-        party: "Victorian Socialists"
-      - position: 51
-        name: "WATKINS, Meg"
-        party: "Animal Justice Party"
-      - position: 52
-        name: "STITT, Ingrid"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 53
-        name: "VAN BREE, Ursula"
-        party: "Pauline Hanson's One Nation"
-      - position: 54
-        name: "DEEMING, Moira"
-        party: "Liberal"
-      - position: 55
-        name: "MENTA, Raffaela"
-        party: "Legalise Cannabis Victoria"
-      - position: 56
-        name: "VRIONIS, Frank"
-        party: "Pauline Hanson's One Nation"
-      - position: 57
-        name: "CUTHBERTSON, Andrew"
-        party: "United Australia Party"
-      - position: 58
-        name: "ROBINSON, Adam"
-        party: "Angry Victorians Party"
-      - position: 59
-        name: "DAVIES, Lloyd"
-        party: "Australian Greens"
-      - position: 60
-        name: "GOLDEN, Leiah"
-        party: "Health Australia Party"
-      - position: 61
-        name: "VAIRO, Pierre"
-        party: "Australian Greens"
-      - position: 62
-        name: "BRITTON, Mary"
-        party: "Companions and Pets Party"
+    groups:
+      seed: "35a0a159090efc9696012365260309709341e7fd03d01528e7ab27f68b634212"
+      ballot:
+        - group: "A"
+          name: "Angry Victorians Party"
+          candidates:
+            - name: "CUMMING, Catherine"
+              party: "Angry Victorians Party"
+            - name: "ROBINSON, Adam"
+              party: "Angry Victorians Party"
+            - name: "ZALME, Jennifer"
+              party: "Angry Victorians Party"
+        - group: "B"
+          name: "Freedom Party of Victoria"
+          candidates:
+            - name: "McBRIDE, John"
+              party: "Freedom Party of Victoria"
+            - name: "McBRIDE, Dan"
+              party: "Freedom Party of Victoria"
+        - group: "C"
+          name: "Labour DLP"
+          candidates:
+            - name: "FINN, Bernie"
+              party: "Labour DLP"
+            - name: "LE, Thi Kim-Lien"
+              party: "Labour DLP"
+        - group: "D"
+          name: "Fiona Patten's Reason Party"
+          candidates:
+            - name: "THIRKETTLE-WATTS, David"
+              party: "Fiona Patten's Reason Party"
+            - name: "MILLWARD, Harry"
+              party: "Fiona Patten's Reason Party"
+        - group: "E"
+          name: "New Democrats"
+          candidates:
+            - name: "VAGHELA, Kaushaliya Virjibhai"
+              party: "New Democrats"
+            - name: "SHAIK, Mohammed Quasim"
+              party: "New Democrats"
+            - name: "BISHNOI, Arix Maheshkumar"
+              party: "New Democrats"
+            - name: "PALKURI, Anitha Jyothi"
+              party: "New Democrats"
+            - name: "MALHOTRA, Yogesh Kumar"
+              party: "New Democrats"
+        - group: "F"
+          name: "Victorian Socialists"
+          candidates:
+            - name: "WALSH, Liz"
+              party: "Victorian Socialists"
+            - name: "MYLVAGANAM, Aran"
+              party: "Victorian Socialists"
+        - group: "G"
+          name: "Derryn Hinch's Justice Party"
+          candidates:
+            - name: "SULLIVAN, Peter"
+              party: "Derryn Hinch's Justice Party"
+            - name: "D'ARGENT, Jean-Marie"
+              party: "Derryn Hinch's Justice Party"
+        - group: "H"
+          name: "Sack Dan Andrews Restore Democracy"
+          candidates:
+            - name: "PALKURI, Samson"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "YALAZ, Burcin"
+              party: "Sack Dan Andrews Restore Democracy"
+        - group: "I"
+          name: "Australian Labor Party - Victorian Branch"
+          candidates:
+            - name: "BLANDTHORN, Lizzie"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "STITT, Ingrid"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "MELHEM, Cesar"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "LAM, Cuc"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "KHAN, Nurul"
+              party: "Australian Labor Party - Victorian Branch"
+        - group: "J"
+          name: "Australian Greens"
+          candidates:
+            - name: "THOMAS, Bernadette"
+              party: "Australian Greens"
+            - name: "BRAY, Sarah"
+              party: "Australian Greens"
+            - name: "McRAE McLEOD, Isabella"
+              party: "Australian Greens"
+            - name: "DAVIES, Lloyd"
+              party: "Australian Greens"
+            - name: "VAIRO, Pierre"
+              party: "Australian Greens"
+        - group: "K"
+          name: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+          candidates:
+            - name: "JESSUP, Bert"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+            - name: "BILIC, Dennis"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+        - group: "L"
+          name: "Pauline Hanson's One Nation"
+          candidates:
+            - name: "VAN BREE, Ursula"
+              party: "Pauline Hanson's One Nation"
+            - name: "VRIONIS, Frank"
+              party: "Pauline Hanson's One Nation"
+        - group: "M"
+          name: "Liberal Democrats"
+          candidates:
+            - name: "CURSIO, Anthony"
+              party: "Liberal Democrats"
+            - name: "ROCHE, Liam"
+              party: "Liberal Democrats"
+        - group: "N"
+          candidates:
+            - name: "ACKERMAN, Fred"
+            - name: "BARROW, Mark"
+        - group: "O"
+          name: "Legalise Cannabis Victoria"
+          candidates:
+            - name: "ETTERSHANK, David"
+              party: "Legalise Cannabis Victoria"
+            - name: "MENTA, Raffaela"
+              party: "Legalise Cannabis Victoria"
+        - group: "P"
+          name: "Family First Victoria"
+          candidates:
+            - name: "BULLER, Darren"
+              party: "Family First Victoria"
+            - name: "FILMER, Mary"
+              party: "Family First Victoria"
+        - group: "Q"
+          name: "Transport Matters"
+          candidates:
+            - name: "LOWINGER, Daniel"
+              party: "Transport Matters"
+            - name: "COLLINS, Greg"
+              party: "Transport Matters"
+        - group: "R"
+          name: "Health Australia Party"
+          candidates:
+            - name: "GOLDEN, Isaac"
+              party: "Health Australia Party"
+            - name: "GOLDEN, Leiah"
+              party: "Health Australia Party"
+        - group: "S"
+          name: "Liberal"
+          candidates:
+            - name: "DEEMING, Moira"
+              party: "Liberal"
+            - name: "LUU, Trung"
+              party: "Liberal"
+            - name: "HAQUE, Golam"
+              party: "Liberal"
+            - name: "PATEL, Manish"
+              party: "Liberal"
+            - name: "WALKER, Luan"
+              party: "Liberal"
+        - group: "T"
+          name: "United Australia Party"
+          candidates:
+            - name: "CUTHBERTSON, Andrew"
+              party: "United Australia Party"
+            - name: "BANSAL, Deepak"
+              party: "United Australia Party"
+        - group: "U"
+          candidates:
+            - name: "VILLAGONZALO, Walter"
+            - name: "ALCORDO, Sam"
+        - group: "V"
+          name: "Shooters, Fishers & Farmers Vic"
+          candidates:
+            - name: "VICKERS, Ken"
+              party: "Shooters, Fishers & Farmers Vic"
+            - name: "ASHBY, Geoff"
+              party: "Shooters, Fishers & Farmers Vic"
+        - group: "W"
+          name: "Animal Justice Party"
+          candidates:
+            - name: "WATKINS, Meg"
+              party: "Animal Justice Party"
+            - name: "KOPAS, Nat"
+              party: "Animal Justice Party"
+        - group: "X"
+          name: "Companions and Pets Party"
+          candidates:
+            - name: "TREHERNE, Craig"
+              party: "Companions and Pets Party"
+            - name: "BRITTON, Mary"
+              party: "Companions and Pets Party"
+    ungrouped:
+      seed: "26b60e089bb08878373083ab97b3b8f15ea5fb82f530eb2bef4a77a687153f4a"
+      ballot:
+        - position: 1
+          name: "DEMIAN, Esther"
   "Western Victoria Region":
-    seed: "fb826ee724a54bda9dcd602ab6901565b4785442b2ba3199d254c39082c30f8a"
-    ballot:
-      - position: 1
-        name: "KOVAC, Antun"
-        party: "Freedom Party of Victoria"
-      - position: 2
-        name: "McARTHUR, Bev"
-        party: "Liberal"
-      - position: 3
-        name: "DAVE, Hardik Bipinchandra"
-        party: "New Democrats"
-      - position: 4
-        name: "O'BRIEN, Simone"
-        party: "Derryn Hinch's Justice Party"
-      - position: 5
-        name: "LAZOS, Constantine"
-        party: "Health Australia Party"
-      - position: 6
-        name: "HURLEY, Olivia"
-        party: "Fiona Patten's Reason Party"
-      - position: 7
-        name: "HELLMUTH, Storm"
-      - position: 8
-        name: "ERMACORA, Jacinta"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 9
-        name: "RANK, Anita"
-        party: "The Nationals"
-      - position: 10
-        name: "GRIMLEY, Stuart"
-        party: "Derryn Hinch's Justice Party"
-      - position: 11
-        name: "CELIKDOGEN, Ismail Efe"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 12
-        name: "SHEARMAN, Angela"
-        party: "Liberal"
-      - position: 13
-        name: "Di BIASE, Costa"
-        party: "Labour DLP"
-      - position: 14
-        name: "STOKES, Heather"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 15
-        name: "FAILLA, Natalie Valerie"
-        party: "United Australia Party"
-      - position: 16
-        name: "van der VLIES, Eva"
-        party: "Australian Greens"
-      - position: 17
-        name: "TIERNEY, Gayle"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 18
-        name: "WEARNE, Madeleine"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 19
-        name: "FISHER, Simone"
-        party: "Companions and Pets Party"
-      - position: 20
-        name: "ZIBELL, Linda"
-        party: "Australian Greens"
-      - position: 21
-        name: "STANDEN, Graeme"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 22
-        name: "BECERRA-KOVAC, Flor Vanessa"
-        party: "Freedom Party of Victoria"
-      - position: 23
-        name: "ORHAN, Sinan"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 24
-        name: "DUNN, Eddie"
-        party: "Transport Matters"
-      - position: 25
-        name: "LETTS, Robert"
-        party: "The Nationals"
-      - position: 26
-        name: "BARKER, Paul"
-        party: "Liberal Democrats"
-      - position: 27
-        name: "McGRATH, Julia"
-        party: "Liberal Democrats"
-      - position: 28
-        name: "McCRACKEN, Joe"
-        party: "Liberal"
-      - position: 29
-        name: "BARNES, John"
-        party: "Australian Greens"
-      - position: 30
-        name: "PRYSE-SMITH, Terri Elizabeth"
-        party: "Pauline Hanson's One Nation"
-      - position: 31
-        name: "PATEL, Jaymik Mahendrakumar"
-        party: "New Democrats"
-      - position: 32
-        name: "RANDALL, Abbey"
-        party: "Victorian Socialists"
-      - position: 33
-        name: "RAYMOND, Keith"
-        party: "United Australia Party"
-      - position: 34
-        name: "MEDDICK, Andy"
-        party: "Animal Justice Party"
-      - position: 35
-        name: "FINNIGAN, Tosh-Jake"
-        party: "Sack Dan Andrews Restore Democracy"
-      - position: 36
-        name: "BRIDGER-DARLING, Megan"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 37
-        name: "PASCOE, Robert"
-        party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
-      - position: 38
-        name: "PAVLOVICH, Sue"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 39
-        name: "GOMEZ BENITEZ, Cecilia"
-        party: "New Democrats"
-      - position: 40
-        name: "CRONKWRIGHT, Dean"
-        party: "Family First Victoria"
-      - position: 41
-        name: "MANSFIELD, Sarah"
-        party: "Australian Greens"
-      - position: 42
-        name: "SKRUZNY, Ron"
-        party: "Labour DLP"
-      - position: 43
-        name: "KACHHIA, Vijaykumar"
-        party: "New Democrats"
-      - position: 44
-        name: "BURSON, Chris"
-        party: "Angry Victorians Party"
-      - position: 45
-        name: "DE PYLE, Sabine"
-        party: "Pauline Hanson's One Nation"
-      - position: 46
-        name: "BALDACCHINO, Judith"
-        party: "Australian Greens"
-      - position: 47
-        name: "IKEH, Chioma"
-        party: "Family First Victoria"
-      - position: 48
-        name: "DOWLING, Andrew"
-        party: "Legalise Cannabis Victoria"
-      - position: 49
-        name: "COLLINS, Geoff"
-        party: "Companions and Pets Party"
-      - position: 50
-        name: "HUMPHREY, Melanie"
-        party: "Legalise Cannabis Victoria"
-      - position: 51
-        name: "WILSHIER, Hannah"
-        party: "Animal Justice Party"
-      - position: 52
-        name: "KEARNS, Antonela"
-        party: "Transport Matters"
-      - position: 53
-        name: "SINCLAIR, Emma"
-        party: "Fiona Patten's Reason Party"
-      - position: 54
-        name: "COLLYER, Ben"
-        party: "Shooters, Fishers & Farmers Vic"
-      - position: 55
-        name: "GORMAN, Madilyn"
-        party: "Victorian Socialists"
-      - position: 56
-        name: "BEECK, Richard"
-        party: "Angry Victorians Party"
-      - position: 57
-        name: "BRENNFLECK, Angelica"
-        party: "Health Australia Party"
+    groups:
+      seed: "5d7851213ef4fb3cf5da1e13a53717a99ad540e33a2f4dffd9b82f3991bbc61e"
+      ballot:
+        - group: "A"
+          name: "Derryn Hinch's Justice Party"
+          candidates:
+            - name: "GRIMLEY, Stuart"
+              party: "Derryn Hinch's Justice Party"
+            - name: "O'BRIEN, Simone"
+              party: "Derryn Hinch's Justice Party"
+        - group: "B"
+          name: "Labour DLP"
+          candidates:
+            - name: "Di BIASE, Costa"
+              party: "Labour DLP"
+            - name: "SKRUZNY, Ron"
+              party: "Labour DLP"
+        - group: "C"
+          name: "Transport Matters"
+          candidates:
+            - name: "KEARNS, Antonela"
+              party: "Transport Matters"
+            - name: "DUNN, Eddie"
+              party: "Transport Matters"
+        - group: "D"
+          name: "Shooters, Fishers & Farmers Vic"
+          candidates:
+            - name: "COLLYER, Ben"
+              party: "Shooters, Fishers & Farmers Vic"
+            - name: "STANDEN, Graeme"
+              party: "Shooters, Fishers & Farmers Vic"
+        - group: "E"
+          name: "Freedom Party of Victoria"
+          candidates:
+            - name: "KOVAC, Antun"
+              party: "Freedom Party of Victoria"
+            - name: "BECERRA-KOVAC, Flor Vanessa"
+              party: "Freedom Party of Victoria"
+        - group: "F"
+          name: "Victorian Socialists"
+          candidates:
+            - name: "GORMAN, Madilyn"
+              party: "Victorian Socialists"
+            - name: "RANDALL, Abbey"
+              party: "Victorian Socialists"
+        - group: "G"
+          name: "Family First Victoria"
+          candidates:
+            - name: "CRONKWRIGHT, Dean"
+              party: "Family First Victoria"
+            - name: "IKEH, Chioma"
+              party: "Family First Victoria"
+        - group: "H"
+          name: "Angry Victorians Party"
+          candidates:
+            - name: "BURSON, Chris"
+              party: "Angry Victorians Party"
+            - name: "BEECK, Richard"
+              party: "Angry Victorians Party"
+        - group: "I"
+          name: "Companions and Pets Party"
+          candidates:
+            - name: "COLLINS, Geoff"
+              party: "Companions and Pets Party"
+            - name: "FISHER, Simone"
+              party: "Companions and Pets Party"
+        - group: "J"
+          name: "Health Australia Party"
+          candidates:
+            - name: "LAZOS, Constantine"
+              party: "Health Australia Party"
+            - name: "BRENNFLECK, Angelica"
+              party: "Health Australia Party"
+        - group: "K"
+          name: "Australian Greens"
+          candidates:
+            - name: "MANSFIELD, Sarah"
+              party: "Australian Greens"
+            - name: "BARNES, John"
+              party: "Australian Greens"
+            - name: "BALDACCHINO, Judith"
+              party: "Australian Greens"
+            - name: "van der VLIES, Eva"
+              party: "Australian Greens"
+            - name: "ZIBELL, Linda"
+              party: "Australian Greens"
+        - group: "L"
+          name: "Animal Justice Party"
+          candidates:
+            - name: "MEDDICK, Andy"
+              party: "Animal Justice Party"
+            - name: "WILSHIER, Hannah"
+              party: "Animal Justice Party"
+        - group: "M"
+          name: "Liberal / The Nationals"
+          candidates:
+            - name: "McARTHUR, Bev"
+              party: "Liberal"
+            - name: "McCRACKEN, Joe"
+              party: "Liberal"
+            - name: "RANK, Anita"
+              party: "The Nationals"
+            - name: "SHEARMAN, Angela"
+              party: "Liberal"
+            - name: "LETTS, Robert"
+              party: "The Nationals"
+        - group: "N"
+          name: "Liberal Democrats"
+          candidates:
+            - name: "McGRATH, Julia"
+              party: "Liberal Democrats"
+            - name: "BARKER, Paul"
+              party: "Liberal Democrats"
+        - group: "O"
+          name: "New Democrats"
+          candidates:
+            - name: "GOMEZ BENITEZ, Cecilia"
+              party: "New Democrats"
+            - name: "KACHHIA, Vijaykumar"
+              party: "New Democrats"
+            - name: "DAVE, Hardik Bipinchandra"
+              party: "New Democrats"
+            - name: "PATEL, Jaymik Mahendrakumar"
+              party: "New Democrats"
+        - group: "P"
+          name: "Pauline Hanson's One Nation"
+          candidates:
+            - name: "PRYSE-SMITH, Terri Elizabeth"
+              party: "Pauline Hanson's One Nation"
+            - name: "DE PYLE, Sabine"
+              party: "Pauline Hanson's One Nation"
+        - group: "Q"
+          name: "Legalise Cannabis Victoria"
+          candidates:
+            - name: "DOWLING, Andrew"
+              party: "Legalise Cannabis Victoria"
+            - name: "HUMPHREY, Melanie"
+              party: "Legalise Cannabis Victoria"
+        - group: "R"
+          name: "Fiona Patten's Reason Party"
+          candidates:
+            - name: "SINCLAIR, Emma"
+              party: "Fiona Patten's Reason Party"
+            - name: "HURLEY, Olivia"
+              party: "Fiona Patten's Reason Party"
+        - group: "S"
+          name: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+          candidates:
+            - name: "WEARNE, Madeleine"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+            - name: "PASCOE, Robert"
+              party: "Sustainable Australia Party – Stop Overdevelopment / Corruption"
+        - group: "T"
+          name: "United Australia Party"
+          candidates:
+            - name: "FAILLA, Natalie Valerie"
+              party: "United Australia Party"
+            - name: "RAYMOND, Keith"
+              party: "United Australia Party"
+        - group: "U"
+          name: "Australian Labor Party - Victorian Branch"
+          candidates:
+            - name: "ERMACORA, Jacinta"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "TIERNEY, Gayle"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "BRIDGER-DARLING, Megan"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "PAVLOVICH, Sue"
+              party: "Australian Labor Party - Victorian Branch"
+            - name: "STOKES, Heather"
+              party: "Australian Labor Party - Victorian Branch"
+        - group: "V"
+          name: "Sack Dan Andrews Restore Democracy"
+          candidates:
+            - name: "FINNIGAN, Tosh-Jake"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "CELIKDOGEN, Ismail Efe"
+              party: "Sack Dan Andrews Restore Democracy"
+            - name: "ORHAN, Sinan"
+              party: "Sack Dan Andrews Restore Democracy"
+    ungrouped:
+      seed: "15a219f3753898848af6b0885bc2ce776ad89a152c0a934533d8fd05f45f5de6"
+      ballot:
+        - position: 1
+          name: "HELLMUTH, Storm"

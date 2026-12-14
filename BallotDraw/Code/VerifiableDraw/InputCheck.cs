@@ -49,6 +49,8 @@ namespace VerifiableDraw
         static readonly string[] TopKeys = { "year", "source", "seed", "assembly", "council" };
         static readonly string[] SeedKeys = { "type", "time", "window_minutes", "height" };
         static readonly string[] SeatKeys = { "candidates", "note" };
+        static readonly string[] RegionKeys = { "groups", "ungrouped", "note" };
+        static readonly string[] GroupKeys = { "name", "candidates" };
         static readonly string[] CandidateKeys = { "name", "party" };
 
         public static InputCheck Run(byte[] bytes)
@@ -310,6 +312,13 @@ namespace VerifiableDraw
                 if (!name.EndsWith(suffix, StringComparison.Ordinal) || name.Length == suffix.Length)
                     Error(seatKey, $"The seat \"{name}\" is under {key}, so its name must end in \"{suffix.Trim()}\", "
                         + $"for example \"{(house == "Assembly" ? "Albert Park District" : "Northern Victoria Region")}\".");
+                if (house == "Council")
+                {
+                    var region = ReadRegion(seatValue, name);
+                    if (region != null)
+                        Seats.Add(new Seat(house, name, region.Value.Ungrouped, region.Value.Groups));
+                    continue;
+                }
                 var candidates = ReadSeat(seatValue, name);
                 if (candidates != null)
                     Seats.Add(new Seat(house, name, candidates));
@@ -360,6 +369,147 @@ namespace VerifiableDraw
             }
             CheckOrder(seat, candidates, nodes);
             return candidates;
+        }
+
+        // A region: its groups, each with its candidates in the order the
+        // group lodged them, and its ungrouped candidates, in CandidateOrder.
+        // Either may be left out, but not both. Groups are listed in
+        // GroupOrder. No candidate may appear twice in the region.
+        (List<Group> Groups, List<Candidate> Ungrouped)? ReadRegion(YamlNode node, string seat)
+        {
+            if (node is not YamlMappingNode fields)
+            {
+                Error(node, $"The region \"{seat}\" must have groups, ungrouped candidates, or both.");
+                return null;
+            }
+            YamlNode groupsNode = null, ungroupedNode = null;
+            foreach (var (keyNode, value) in fields.Children)
+            {
+                switch (Key(keyNode))
+                {
+                    case "groups": groupsNode = value; break;
+                    case "ungrouped": ungroupedNode = value; break;
+                    case "note": Text(value, $"The note for \"{seat}\""); break;
+                    case "candidates":
+                        Error(keyNode, $"A region's draw is of its groups, then its ungrouped candidates, so \"{seat}\" "
+                            + "lists groups and ungrouped, not candidates.");
+                        break;
+                    case null: break;
+                    default:
+                        Error(keyNode, $"Unknown key \"{Key(keyNode)}\" in the region \"{seat}\". The keys allowed here are {List(RegionKeys)}.");
+                        break;
+                }
+            }
+            if (groupsNode == null && ungroupedNode == null)
+            {
+                Error(node, $"The region \"{seat}\" has no groups and no ungrouped candidates.");
+                return null;
+            }
+
+            var all = new List<(Candidate Candidate, YamlNode Node)>();
+            var groups = new List<Group>();
+            var groupNodes = new List<YamlNode>();
+            if (groupsNode != null)
+            {
+                if (groupsNode is not YamlSequenceNode items || items.Children.Count == 0)
+                    Error(groupsNode, $"The groups in \"{seat}\" must be a list of at least one group. Leave groups out if there are none.");
+                else
+                    foreach (var item in items.Children)
+                    {
+                        var group = ReadGroup(item, seat, all);
+                        if (group != null)
+                        {
+                            groups.Add(group);
+                            groupNodes.Add(item);
+                        }
+                    }
+            }
+            var ungrouped = new List<Candidate>();
+            if (ungroupedNode != null)
+            {
+                if (ungroupedNode is not YamlSequenceNode items || items.Children.Count == 0)
+                    Error(ungroupedNode, $"The ungrouped candidates in \"{seat}\" must be a list of at least one candidate. Leave ungrouped out if there are none.");
+                else
+                {
+                    var nodes = new List<YamlNode>();
+                    foreach (var item in items.Children)
+                    {
+                        var candidate = ReadCandidate(item, seat);
+                        if (candidate != null)
+                        {
+                            ungrouped.Add(candidate);
+                            nodes.Add(item);
+                            all.Add((candidate, item));
+                        }
+                    }
+                    CheckOrder(seat, ungrouped, nodes);
+                }
+            }
+
+            // Groups must be in GroupOrder, and no group name used twice.
+            for (int i = 1; i < groups.Count; i++)
+            {
+                int c = GroupOrder.Compare(groups[i - 1], groups[i]);
+                if (c > 0)
+                    Error(groupNodes[i], $"Groups in \"{seat}\" aren't in order: {GroupOrder.Describe(groups[i])} must come before "
+                        + $"{GroupOrder.Describe(groups[i - 1])}. Named groups come first, alphabetically by name, then groups "
+                        + "without a name, alphabetically by their first candidate.");
+            }
+            foreach (var same in groups.Select((g, i) => (g, i)).Where(x => x.g.Name != null).GroupBy(x => x.g.Name).Where(x => x.Count() > 1))
+                Error(groupNodes[same.Skip(1).First().i], $"The group \"{same.Key}\" is listed twice in \"{seat}\".");
+
+            // No candidate twice anywhere in the region. (Within the ungrouped
+            // list, CheckOrder has already reported it.)
+            var seen = new HashSet<Candidate>();
+            int firstUngrouped = all.Count - ungrouped.Count;
+            for (int i = 0; i < all.Count; i++)
+                if (!seen.Add(all[i].Candidate) && !(i >= firstUngrouped && ungrouped.Count(c => c == all[i].Candidate) > 1))
+                    Error(all[i].Node, $"\"{all[i].Candidate.Name}\"{PartyText(all[i].Candidate)} is listed twice in \"{seat}\".");
+
+            if (groups.Count == 0 && ungrouped.Count == 0)
+                return null;
+            return (groups, ungrouped);
+        }
+
+        Group ReadGroup(YamlNode node, string seat, List<(Candidate, YamlNode)> all)
+        {
+            if (node is not YamlMappingNode fields)
+            {
+                Error(node, $"Each group in \"{seat}\" must have a candidates list, and a name if it has one.");
+                return null;
+            }
+            string name = null;
+            YamlNode list = null;
+            foreach (var (keyNode, value) in fields.Children)
+            {
+                switch (Key(keyNode))
+                {
+                    case "name": name = Text(value, "The group's name"); break;
+                    case "candidates": list = value; break;
+                    case null: break;
+                    default:
+                        Error(keyNode, $"Unknown key \"{Key(keyNode)}\" for a group in \"{seat}\". The keys allowed here are {List(GroupKeys)}.");
+                        break;
+                }
+            }
+            if (list is not YamlSequenceNode items || items.Children.Count == 0)
+            {
+                Error(list ?? node, $"Each group in \"{seat}\" must list at least one candidate.");
+                return null;
+            }
+            var candidates = new List<Candidate>();
+            foreach (var item in items.Children)
+            {
+                var candidate = ReadCandidate(item, seat);
+                if (candidate != null)
+                {
+                    candidates.Add(candidate);
+                    all.Add((candidate, item));
+                }
+            }
+            // A group's candidates stay in the order the group lodged them:
+            // that order isn't drawn, so it isn't checked.
+            return candidates.Count == 0 ? null : new Group(name == "" ? null : name, candidates);
         }
 
         Candidate ReadCandidate(YamlNode node, string seat)

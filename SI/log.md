@@ -85,3 +85,6 @@
 - VerifiableDraw: drand (BLS check via Nethermind.Crypto.Bls) and Ethereum (Keccak-256/RLP header hashes, finality, two providers) seed sources, with input rules, `seed drand|ethereum`, evidence, tests (287 pass, live tests pass, mutation checks caught) and docs. Random UChile not done: service down (500/502). Committed, not pushed.
 - Pushed drand and Ethereum seed sources.
 - Pushed the SI log commit. Updated SI/state.md at session end.
+- Author raised that Council regions draw groups, not candidates; proposed a design and asked 5 questions (SI/discussions.md). No code changed.
+- Checked the VEC page: region draws have 2 parts (groups, then ungrouped candidates); put this to the author. No code changed.
+- VerifiableDraw: Council regions drawn as two parts (groups, then ungrouped), new input format, group order rule, output, tests (317 pass), docs. BuildCandidates: groups from VEC votes received spreadsheets (2018, 2022) and nominations pages (2026); CSV gains group and group_name. Test vectors regenerated and matched by an independent Python check. Committed, not pushed.

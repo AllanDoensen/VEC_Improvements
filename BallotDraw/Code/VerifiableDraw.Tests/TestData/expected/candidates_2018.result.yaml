@@ -2,10 +2,10 @@
 # program on the same input file with the same seed.
 draw:
   method: "VerifiableDraw v1"
-  version: "1.0.0+83a1baeb7e953dfdf84eb73640d90e72093a847b"
+  version: "1.0.0+bea2fa053c802e52f82fea211e5295d4220a4523"
   input:
     file: "candidates_2018.yaml"
-    sha256: "6bfbfd20ca54beccaf3b094e2a73628c8630ab29255b9466e03532dda92683bc"
+    sha256: "8df403822babbb0b0bf3837df775fd379a82c3e4149347e1b3279d0b85504645"
   seed:
     combined: "235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363"
 assembly:
@@ -1694,1157 +1694,1241 @@ assembly:
         name: "ZOGHEIB, Golda"
 council:
   "Eastern Metropolitan Region":
-    seed: "56d9b5bcb6ac11f0529cf962fbc361f4662420c500233804de56678b1a4a78fa"
-    ballot:
-      - position: 1
-        name: "DUNN, Samantha"
-        party: "AUSTRALIAN GREENS"
-      - position: 2
-        name: "CICCHIELLO, Emanuele"
-        party: "LIBERAL"
-      - position: 3
-        name: "BRODIE, Gabrielle"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 4
-        name: "HICKS, Andrew"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 5
-        name: "FERNANDES, Marcos"
-        party: "LIBERAL DEMOCRATS"
-      - position: 6
-        name: "ROY, Grace"
-        party: "LIBERAL"
-      - position: 7
-        name: "POULTON, Grant"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 8
-        name: "WARD, Liam"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 9
-        name: "PETERS, Toni Frances"
-        party: "TRANSPORT MATTERS"
-      - position: 10
-        name: "WEYMOUTH, Theresa"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 11
-        name: "Van LUENEN, Shelley"
-        party: "HUDSON 4 NV"
-      - position: 12
-        name: "CRONSHAW, Benjamin"
-        party: "LABOUR DLP"
-      - position: 13
-        name: "LYNCH, Glenn"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 14
-        name: "FORD, Brenton"
-        party: "LIBERAL DEMOCRATS"
-      - position: 15
-        name: "TERZIC, Barry"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 16
-        name: "LAVIN, Rosemary"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 17
-        name: "BARTON, Rodney Brian"
-        party: "TRANSPORT MATTERS"
-      - position: 18
-        name: "WILDING, Royston"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 19
-        name: "NIPE, Tara A."
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 20
-        name: "TYMMS, Daniela"
-        party: "AUSTRALIAN GREENS"
-      - position: 21
-        name: "TERPSTRA, Sonja"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 22
-        name: "WOOLDRIDGE, Mary"
-        party: "LIBERAL"
-      - position: 23
-        name: "GADANI, Nildhara"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 24
-        name: "WILKINS, Perrin"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 25
-        name: "RYAN, Dermot E."
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 26
-        name: "RUNDLE, Norrian"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 27
-        name: "RUYTER, Monique"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 28
-        name: "ABHIMANYU KUMAR"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 29
-        name: "HARRIS, Helen"
-        party: "AUSTRALIAN GREENS"
-      - position: 30
-        name: "LARSON, Bryce"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 31
-        name: "BIVIECA AQUINO, Indhira"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 32
-        name: "DE RANGO, Linda"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 33
-        name: "EDWARDS, Monique"
-        party: "AUSTRALIAN GREENS"
-      - position: 34
-        name: "LEITCH, Douglas"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 35
-        name: "SALOUMI, Lynnette"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 36
-        name: "PROUD, Russel"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 37
-        name: "LAVELL, Kathryn"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 38
-        name: "LEANE, Shaun"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 39
-        name: "BAILEY, Deidre"
-        party: "HUDSON 4 NV"
-      - position: 40
-        name: "ERIKOZU, Mel"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 41
-        name: "ORCHARD, Jeremy"
-        party: "LABOUR DLP"
-      - position: 42
-        name: "ATKINSON, Bruce"
-        party: "LIBERAL"
-      - position: 43
-        name: "HEGDE, Shilpa"
-        party: "LIBERAL"
-      - position: 44
-        name: "SHNOOKAL, Liezl"
-        party: "AUSTRALIAN GREENS"
-      - position: 45
-        name: "STERRY, Clyde"
-        party: "AUSSIE BATTLER PARTY"
+    groups:
+      seed: "55996332fd95b5e57af4bfeb58dd38e9b7a3ed5d1e344be79a7f5bec6e9bf89b"
+      ballot:
+        - group: "A"
+          name: "AUSSIE BATTLER PARTY"
+          candidates:
+            - name: "LARSON, Bryce"
+              party: "AUSSIE BATTLER PARTY"
+            - name: "STERRY, Clyde"
+              party: "AUSSIE BATTLER PARTY"
+        - group: "B"
+          name: "AUSTRALIAN LABOR PARTY"
+          candidates:
+            - name: "LEANE, Shaun"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "TERPSTRA, Sonja"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "GADANI, Nildhara"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "ABHIMANYU KUMAR"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "TERZIC, Barry"
+              party: "AUSTRALIAN LABOR PARTY"
+        - group: "C"
+          name: "HUDSON 4 NV"
+          candidates:
+            - name: "Van LUENEN, Shelley"
+              party: "HUDSON 4 NV"
+            - name: "BAILEY, Deidre"
+              party: "HUDSON 4 NV"
+        - group: "D"
+          name: "AUSTRALIAN COUNTRY PARTY"
+          candidates:
+            - name: "ERIKOZU, Mel"
+              party: "AUSTRALIAN COUNTRY PARTY"
+            - name: "PROUD, Russel"
+              party: "AUSTRALIAN COUNTRY PARTY"
+        - group: "E"
+          name: "AUSTRALIAN GREENS"
+          candidates:
+            - name: "DUNN, Samantha"
+              party: "AUSTRALIAN GREENS"
+            - name: "HARRIS, Helen"
+              party: "AUSTRALIAN GREENS"
+            - name: "SHNOOKAL, Liezl"
+              party: "AUSTRALIAN GREENS"
+            - name: "EDWARDS, Monique"
+              party: "AUSTRALIAN GREENS"
+            - name: "TYMMS, Daniela"
+              party: "AUSTRALIAN GREENS"
+        - group: "F"
+          name: "HEALTH AUSTRALIA PARTY"
+          candidates:
+            - name: "HICKS, Andrew"
+              party: "HEALTH AUSTRALIA PARTY"
+            - name: "BRODIE, Gabrielle"
+              party: "HEALTH AUSTRALIA PARTY"
+        - group: "G"
+          name: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+          candidates:
+            - name: "RYAN, Dermot E."
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+            - name: "NIPE, Tara A."
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+        - group: "H"
+          name: "TRANSPORT MATTERS"
+          candidates:
+            - name: "BARTON, Rodney Brian"
+              party: "TRANSPORT MATTERS"
+            - name: "PETERS, Toni Frances"
+              party: "TRANSPORT MATTERS"
+        - group: "I"
+          name: "LABOUR DLP"
+          candidates:
+            - name: "ORCHARD, Jeremy"
+              party: "LABOUR DLP"
+            - name: "CRONSHAW, Benjamin"
+              party: "LABOUR DLP"
+        - group: "J"
+          name: "FIONA PATTEN'S REASON PARTY"
+          candidates:
+            - name: "LEITCH, Douglas"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "LYNCH, Glenn"
+              party: "FIONA PATTEN'S REASON PARTY"
+        - group: "K"
+          name: "SUSTAINABLE AUSTRALIA"
+          candidates:
+            - name: "SALOUMI, Lynnette"
+              party: "SUSTAINABLE AUSTRALIA"
+            - name: "WILKINS, Perrin"
+              party: "SUSTAINABLE AUSTRALIA"
+        - group: "L"
+          name: "LIBERAL DEMOCRATS"
+          candidates:
+            - name: "FORD, Brenton"
+              party: "LIBERAL DEMOCRATS"
+            - name: "FERNANDES, Marcos"
+              party: "LIBERAL DEMOCRATS"
+        - group: "M"
+          name: "DERRYN HINCH'S JUSTICE PARTY"
+          candidates:
+            - name: "DE RANGO, Linda"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+            - name: "LAVELL, Kathryn"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+        - group: "N"
+          name: "LIBERAL"
+          candidates:
+            - name: "WOOLDRIDGE, Mary"
+              party: "LIBERAL"
+            - name: "ATKINSON, Bruce"
+              party: "LIBERAL"
+            - name: "CICCHIELLO, Emanuele"
+              party: "LIBERAL"
+            - name: "ROY, Grace"
+              party: "LIBERAL"
+            - name: "HEGDE, Shilpa"
+              party: "LIBERAL"
+        - group: "O"
+          name: "SHOOTERS, FISHERS & FARMERS VIC"
+          candidates:
+            - name: "RUYTER, Monique"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+            - name: "POULTON, Grant"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+        - group: "P"
+          name: "ANIMAL JUSTICE PARTY"
+          candidates:
+            - name: "LAVIN, Rosemary"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "WEYMOUTH, Theresa"
+              party: "ANIMAL JUSTICE PARTY"
+        - group: "Q"
+          name: "VICTORIAN SOCIALISTS"
+          candidates:
+            - name: "RUNDLE, Norrian"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "WARD, Liam"
+              party: "VICTORIAN SOCIALISTS"
+        - group: "R"
+          name: "AUSTRALIAN LIBERTY ALLIANCE"
+          candidates:
+            - name: "BIVIECA AQUINO, Indhira"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+            - name: "WILDING, Royston"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
   "Eastern Victoria Region":
-    seed: "a7691b8336c25c5ef7083515f51fec3c785e90f90dd120f0ed18656d08d22314"
-    ballot:
-      - position: 1
-        name: "CHIPPERFIELD, Karen"
-        party: "LIBERAL"
-      - position: 2
-        name: "MACKENZIE, Lachlan"
-        party: "AUSTRALIAN GREENS"
-      - position: 3
-        name: "McADAM, Jennifer"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 4
-        name: "SEABROOK, Philip Richard"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 5
-        name: "CLOSE, Carmel"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 6
-        name: "FOLLONI, Leah"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 7
-        name: "EDWARDS, Meg"
-        party: "LIBERAL"
-      - position: 8
-        name: "BARNES, Martin"
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 9
-        name: "O'DONOHUE, Edward"
-        party: "LIBERAL"
-      - position: 10
-        name: "DANIELI, Rob"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 11
-        name: "VAN DEN EYNDE, Onno"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 12
-        name: "KELLY, Patrick"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 13
-        name: "GARRETT, Jane Furneaux"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 14
-        name: "GEITENBEEK, Tony"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 15
-        name: "JONES, Daniel"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 16
-        name: "BROWN, Mark"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 17
-        name: "SALMON, Trevor Leslie"
-        party: "TRANSPORT MATTERS"
-      - position: 18
-        name: "SMITH, Reade"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 19
-        name: "BUCKLEY, Ben"
-        party: "LIBERAL DEMOCRATS"
-      - position: 20
-        name: "HUDSON, Kristy"
-        party: "HUDSON 4 NV"
-      - position: 21
-        name: "PAIN, Geoff"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 22
-        name: "ROPERTO, Joshua"
-        party: "TRANSPORT MATTERS"
-      - position: 23
-        name: "O'HEA, Padraig"
-        party: "LABOUR DLP"
-      - position: 24
-        name: "HUGHES, Vern"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 25
-        name: "FORDEN, Russell"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 26
-        name: "BELL, Gregory"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 27
-        name: "MATTSON, Paula"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 28
-        name: "NORMAN, Larry"
-        party: "LABOUR DLP"
-      - position: 29
-        name: "HAIN, Michelle Annette"
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 30
-        name: "BOURMAN, Jeff"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 31
-        name: "CLARKE, Linda Jane"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 32
-        name: "ADAMS, Neale"
-        party: "AUSTRALIAN GREENS"
-      - position: 33
-        name: "FOZARD, Michael Stewart"
-      - position: 34
-        name: "CROOKS, Rhonda Elizabeth"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 35
-        name: "CUMMINGS, Tom"
-        party: "AUSTRALIAN GREENS"
-      - position: 36
-        name: "BATH, Melina"
-        party: "THE NATIONALS"
-      - position: 37
-        name: "WHITTAKER, Megan"
-        party: "HUDSON 4 NV"
-      - position: 38
-        name: "CRUSE, Lainie"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 39
-        name: "HOLMES, Katherine"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 40
-        name: "GENTLE, David"
-        party: "AUSTRALIAN GREENS"
-      - position: 41
-        name: "MUIR, Kerrie-Anne"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 42
-        name: "STOKES, Donald"
-        party: "AUSTRALIAN GREENS"
-      - position: 43
-        name: "HANNAFORD, Donna"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 44
-        name: "SHING, Harriet"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 45
-        name: "HOWE, Darren"
-        party: "THE NATIONALS"
-      - position: 46
-        name: "McCATHIE, Rob"
-        party: "LIBERAL DEMOCRATS"
+    groups:
+      seed: "3967a280216fc104e01edde64298064c34f9d5ee3e4a0264a3263b607994b978"
+      ballot:
+        - group: "A"
+          name: "SUSTAINABLE AUSTRALIA"
+          candidates:
+            - name: "SMITH, Reade"
+              party: "SUSTAINABLE AUSTRALIA"
+            - name: "HANNAFORD, Donna"
+              party: "SUSTAINABLE AUSTRALIA"
+        - group: "B"
+          name: "AUSTRALIAN LABOR PARTY"
+          candidates:
+            - name: "GARRETT, Jane Furneaux"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "SHING, Harriet"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "KELLY, Patrick"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "CLARKE, Linda Jane"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "VAN DEN EYNDE, Onno"
+              party: "AUSTRALIAN LABOR PARTY"
+        - group: "C"
+          name: "AUSTRALIAN COUNTRY PARTY"
+          candidates:
+            - name: "DANIELI, Rob"
+              party: "AUSTRALIAN COUNTRY PARTY"
+            - name: "GEITENBEEK, Tony"
+              party: "AUSTRALIAN COUNTRY PARTY"
+        - group: "D"
+          name: "HUDSON 4 NV"
+          candidates:
+            - name: "WHITTAKER, Megan"
+              party: "HUDSON 4 NV"
+            - name: "HUDSON, Kristy"
+              party: "HUDSON 4 NV"
+        - group: "E"
+          name: "LABOUR DLP"
+          candidates:
+            - name: "O'HEA, Padraig"
+              party: "LABOUR DLP"
+            - name: "NORMAN, Larry"
+              party: "LABOUR DLP"
+        - group: "F"
+          name: "AUSTRALIAN LIBERTY ALLIANCE"
+          candidates:
+            - name: "BROWN, Mark"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+            - name: "JONES, Daniel"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+        - group: "G"
+          name: "LIBERAL DEMOCRATS"
+          candidates:
+            - name: "BUCKLEY, Ben"
+              party: "LIBERAL DEMOCRATS"
+            - name: "McCATHIE, Rob"
+              party: "LIBERAL DEMOCRATS"
+        - group: "H"
+          name: "VICTORIAN SOCIALISTS"
+          candidates:
+            - name: "CRUSE, Lainie"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "FORDEN, Russell"
+              party: "VICTORIAN SOCIALISTS"
+        - group: "I"
+          name: "SHOOTERS, FISHERS & FARMERS VIC"
+          candidates:
+            - name: "BOURMAN, Jeff"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+            - name: "MUIR, Kerrie-Anne"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+        - group: "J"
+          name: "ANIMAL JUSTICE PARTY"
+          candidates:
+            - name: "FOLLONI, Leah"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "McADAM, Jennifer"
+              party: "ANIMAL JUSTICE PARTY"
+        - group: "K"
+          name: "DERRYN HINCH'S JUSTICE PARTY"
+          candidates:
+            - name: "CROOKS, Rhonda Elizabeth"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+            - name: "SEABROOK, Philip Richard"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+        - group: "L"
+          name: "TRANSPORT MATTERS"
+          candidates:
+            - name: "SALMON, Trevor Leslie"
+              party: "TRANSPORT MATTERS"
+            - name: "ROPERTO, Joshua"
+              party: "TRANSPORT MATTERS"
+        - group: "M"
+          name: "FIONA PATTEN'S REASON PARTY"
+          candidates:
+            - name: "CLOSE, Carmel"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "BELL, Gregory"
+              party: "FIONA PATTEN'S REASON PARTY"
+        - group: "N"
+          name: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+          candidates:
+            - name: "HAIN, Michelle Annette"
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+            - name: "BARNES, Martin"
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+        - group: "O"
+          name: "AUSTRALIAN GREENS"
+          candidates:
+            - name: "CUMMINGS, Tom"
+              party: "AUSTRALIAN GREENS"
+            - name: "MACKENZIE, Lachlan"
+              party: "AUSTRALIAN GREENS"
+            - name: "ADAMS, Neale"
+              party: "AUSTRALIAN GREENS"
+            - name: "GENTLE, David"
+              party: "AUSTRALIAN GREENS"
+            - name: "STOKES, Donald"
+              party: "AUSTRALIAN GREENS"
+        - group: "P"
+          name: "HEALTH AUSTRALIA PARTY"
+          candidates:
+            - name: "PAIN, Geoff"
+              party: "HEALTH AUSTRALIA PARTY"
+            - name: "HOLMES, Katherine"
+              party: "HEALTH AUSTRALIA PARTY"
+        - group: "Q"
+          name: "LIBERAL/THE NATIONALS"
+          candidates:
+            - name: "O'DONOHUE, Edward"
+              party: "LIBERAL"
+            - name: "BATH, Melina"
+              party: "THE NATIONALS"
+            - name: "EDWARDS, Meg"
+              party: "LIBERAL"
+            - name: "CHIPPERFIELD, Karen"
+              party: "LIBERAL"
+            - name: "HOWE, Darren"
+              party: "THE NATIONALS"
+        - group: "R"
+          name: "AUSSIE BATTLER PARTY"
+          candidates:
+            - name: "HUGHES, Vern"
+              party: "AUSSIE BATTLER PARTY"
+            - name: "MATTSON, Paula"
+              party: "AUSSIE BATTLER PARTY"
+    ungrouped:
+      seed: "9f12e4f3ab7da167a08359a861b8ef5532a07bcf03ab7a2012c77de70ce54570"
+      ballot:
+        - position: 1
+          name: "FOZARD, Michael Stewart"
   "Northern Metropolitan Region":
-    seed: "ffa09a8559d4a08addf10bc0babe41024983e001d46a670d4e424e8aad031ca5"
-    ballot:
-      - position: 1
-        name: "YIGIT, Burhan"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 2
-        name: "DOUGLAS, Karen"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 3
-        name: "CROSSLAND, Edward"
-        party: "AUSTRALIAN GREENS"
-      - position: 4
-        name: "BOLTON, Sue"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 5
-        name: "GRECO, Domenic"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 6
-        name: "MELTON, Helena"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 7
-        name: "NOTT, Stefan"
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 8
-        name: "POON, Bruce"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 9
-        name: "MULHOLLAND, Evan"
-        party: "LIBERAL"
-      - position: 10
-        name: "DRAKE, Kate"
-        party: "LIBERAL"
-      - position: 11
-        name: "PAYNE, Rachel"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 12
-        name: "TZELEPIS, Chris"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 13
-        name: "STODDART, Cameron"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 14
-        name: "VERMA, Ash"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 15
-        name: "McDONALD, Mark"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 16
-        name: "CAMPBELL, Pippa"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 17
-        name: "HOPKINS, Ange"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 18
-        name: "GOME, Campbell"
-        party: "AUSTRALIAN GREENS"
-      - position: 19
-        name: "CLOW, William"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 20
-        name: "ZIGOURAS, Christina"
-        party: "AUSTRALIAN GREENS"
-      - position: 21
-        name: "GWYNNE, Jackie"
-        party: "LABOUR DLP"
-      - position: 22
-        name: "WRIGHT, Madison"
-        party: "HUDSON 4 NV"
-      - position: 23
-        name: "MUSICO, Dominique"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 24
-        name: "OLDMEADOW, Emily"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 25
-        name: "BOLGER, Colleen"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 26
-        name: "MIAN, Afshan"
-        party: "TRANSPORT MATTERS"
-      - position: 27
-        name: "DAGIANDIS, Carmela"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 28
-        name: "GOMEZ, Russell"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 29
-        name: "VISA, Moti Ram"
-        party: "TRANSPORT MATTERS"
-      - position: 30
-        name: "POLISTENA, Mark"
-        party: "LIBERAL"
-      - position: 31
-        name: "MIKAKOS, Jenny"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 32
-        name: "REISNER, John"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 33
-        name: "CONSTANTINOU, Ethan"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 34
-        name: "ELASMAR, Nazih"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 35
-        name: "MERCIECA, Prudence"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 36
-        name: "WRIGHT, Richard"
-        party: "LIBERAL DEMOCRATS"
-      - position: 37
-        name: "SMITH, Miranda"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 38
-        name: "RATNAM, Samantha"
-        party: "AUSTRALIAN GREENS"
-      - position: 39
-        name: "GRAHAM, David"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 40
-        name: "DELFORCE, Chris"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 41
-        name: "PURCELL, Aaron"
-        party: "VOTE 1 LOCAL JOBS"
-      - position: 42
-        name: "McBRIDE, John"
-        party: "LABOUR DLP"
-      - position: 43
-        name: "McCARTHY, Sandra M."
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 44
-        name: "MIKAC, Walter"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 45
-        name: "HITCHCOCK, Louise"
-        party: "LIBERAL DEMOCRATS"
-      - position: 46
-        name: "RAFALOWICZ, Josef"
-        party: "AUSTRALIAN GREENS"
-      - position: 47
-        name: "MENEGHINI, Marylynn"
-        party: "HUDSON 4 NV"
-      - position: 48
-        name: "JOLLY, Stephen"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 49
-        name: "ONDARCHIE, Craig"
-        party: "LIBERAL"
-      - position: 50
-        name: "PURCELL, Nathan"
-        party: "VOTE 1 LOCAL JOBS"
-      - position: 51
-        name: "PATTEN, Fiona"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 52
-        name: "RAI, Neelam"
-        party: "LIBERAL"
+    groups:
+      seed: "b5eb9444a1d387733c1d2c09b1f26675e76152d1e4e5b5700e47880025c2c007"
+      ballot:
+        - group: "A"
+          name: "AUSTRALIAN COUNTRY PARTY"
+          candidates:
+            - name: "STODDART, Cameron"
+              party: "AUSTRALIAN COUNTRY PARTY"
+            - name: "GRECO, Domenic"
+              party: "AUSTRALIAN COUNTRY PARTY"
+        - group: "B"
+          name: "VOTE 1 LOCAL JOBS"
+          candidates:
+            - name: "PURCELL, Nathan"
+              party: "VOTE 1 LOCAL JOBS"
+            - name: "PURCELL, Aaron"
+              party: "VOTE 1 LOCAL JOBS"
+        - group: "C"
+          name: "AUSTRALIAN GREENS"
+          candidates:
+            - name: "RATNAM, Samantha"
+              party: "AUSTRALIAN GREENS"
+            - name: "ZIGOURAS, Christina"
+              party: "AUSTRALIAN GREENS"
+            - name: "CROSSLAND, Edward"
+              party: "AUSTRALIAN GREENS"
+            - name: "RAFALOWICZ, Josef"
+              party: "AUSTRALIAN GREENS"
+            - name: "GOME, Campbell"
+              party: "AUSTRALIAN GREENS"
+        - group: "D"
+          name: "LIBERAL"
+          candidates:
+            - name: "ONDARCHIE, Craig"
+              party: "LIBERAL"
+            - name: "MULHOLLAND, Evan"
+              party: "LIBERAL"
+            - name: "RAI, Neelam"
+              party: "LIBERAL"
+            - name: "DRAKE, Kate"
+              party: "LIBERAL"
+            - name: "POLISTENA, Mark"
+              party: "LIBERAL"
+        - group: "E"
+          name: "HEALTH AUSTRALIA PARTY"
+          candidates:
+            - name: "CAMPBELL, Pippa"
+              party: "HEALTH AUSTRALIA PARTY"
+            - name: "OLDMEADOW, Emily"
+              party: "HEALTH AUSTRALIA PARTY"
+        - group: "F"
+          name: "SHOOTERS, FISHERS & FARMERS VIC"
+          candidates:
+            - name: "CONSTANTINOU, Ethan"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+            - name: "TZELEPIS, Chris"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+        - group: "G"
+          name: "LABOUR DLP"
+          candidates:
+            - name: "McBRIDE, John"
+              party: "LABOUR DLP"
+            - name: "GWYNNE, Jackie"
+              party: "LABOUR DLP"
+        - group: "H"
+          name: "VICTORIAN SOCIALISTS"
+          candidates:
+            - name: "JOLLY, Stephen"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "BOLTON, Sue"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "BOLGER, Colleen"
+              party: "VICTORIAN SOCIALISTS"
+        - group: "I"
+          name: "DERRYN HINCH'S JUSTICE PARTY"
+          candidates:
+            - name: "DAGIANDIS, Carmela"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+            - name: "MERCIECA, Prudence"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+        - group: "J"
+          name: "SUSTAINABLE AUSTRALIA"
+          candidates:
+            - name: "McDONALD, Mark"
+              party: "SUSTAINABLE AUSTRALIA"
+            - name: "CLOW, William"
+              party: "SUSTAINABLE AUSTRALIA"
+        - group: "K"
+          name: "AUSTRALIAN LABOR PARTY"
+          candidates:
+            - name: "MIKAKOS, Jenny"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "ELASMAR, Nazih"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "YIGIT, Burhan"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "VERMA, Ash"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "DOUGLAS, Karen"
+              party: "AUSTRALIAN LABOR PARTY"
+        - group: "L"
+          name: "AUSSIE BATTLER PARTY"
+          candidates:
+            - name: "MIKAC, Walter"
+              party: "AUSSIE BATTLER PARTY"
+            - name: "GRAHAM, David"
+              party: "AUSSIE BATTLER PARTY"
+        - group: "M"
+          name: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+          candidates:
+            - name: "McCARTHY, Sandra M."
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+            - name: "NOTT, Stefan"
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+        - group: "N"
+          name: "LIBERAL DEMOCRATS"
+          candidates:
+            - name: "HITCHCOCK, Louise"
+              party: "LIBERAL DEMOCRATS"
+            - name: "WRIGHT, Richard"
+              party: "LIBERAL DEMOCRATS"
+        - group: "O"
+          name: "ANIMAL JUSTICE PARTY"
+          candidates:
+            - name: "POON, Bruce"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "SMITH, Miranda"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "DELFORCE, Chris"
+              party: "ANIMAL JUSTICE PARTY"
+        - group: "P"
+          name: "AUSTRALIAN LIBERTY ALLIANCE"
+          candidates:
+            - name: "GOMEZ, Russell"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+            - name: "REISNER, John"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+        - group: "Q"
+          name: "HUDSON 4 NV"
+          candidates:
+            - name: "WRIGHT, Madison"
+              party: "HUDSON 4 NV"
+            - name: "MENEGHINI, Marylynn"
+              party: "HUDSON 4 NV"
+        - group: "R"
+          name: "FIONA PATTEN'S REASON PARTY"
+          candidates:
+            - name: "PATTEN, Fiona"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "MELTON, Helena"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "HOPKINS, Ange"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "PAYNE, Rachel"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "MUSICO, Dominique"
+              party: "FIONA PATTEN'S REASON PARTY"
+        - group: "S"
+          name: "TRANSPORT MATTERS"
+          candidates:
+            - name: "VISA, Moti Ram"
+              party: "TRANSPORT MATTERS"
+            - name: "MIAN, Afshan"
+              party: "TRANSPORT MATTERS"
   "Northern Victoria Region":
-    seed: "b67ebeb7afcd0110588a5283552c3842a1c5f152b57bf54c250b64b44565f1fb"
-    ballot:
-      - position: 1
-        name: "SASH, Anne"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 2
-        name: "SYMES, Jaclyn"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 3
-        name: "COWIE, Scott James"
-        party: "TRANSPORT MATTERS"
-      - position: 4
-        name: "CHAPMAN, Callum"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 5
-        name: "MORGIEWICZ, Jan Edward"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 6
-        name: "GEPP, Mark"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 7
-        name: "RIVENDELL, Julie"
-        party: "AUSTRALIAN GREENS"
-      - position: 8
-        name: "CHIVERS, Ian"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 9
-        name: "O'SULLIVAN, Luke"
-        party: "THE NATIONALS"
-      - position: 10
-        name: "MAXWELL, Tania Maree"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 11
-        name: "GOLDEN, Isaac"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 12
-        name: "MATCHETT, Elizabeth"
-        party: "AUSTRALIAN GREENS"
-      - position: 13
-        name: "QUILTY, Tim"
-        party: "LIBERAL DEMOCRATS"
-      - position: 14
-        name: "MCDONALD, Ewan"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 15
-        name: "KING, Iain"
-        party: "LIBERAL DEMOCRATS"
-      - position: 16
-        name: "HUDSON, Josh"
-        party: "HUDSON 4 NV"
-      - position: 17
-        name: "MATTHEWS, Glenn David"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 18
-        name: "PODGER, Ben"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 19
-        name: "COUSTON, David"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 20
-        name: "LACEY, Dennis"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 21
-        name: "BRUHN, Erin"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 22
-        name: "STEVENS-TODD, Damien"
-        party: "AUSTRALIAN GREENS"
-      - position: 23
-        name: "LEAHY, Martin"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 24
-        name: "HEARN, Brad"
-        party: "LIBERAL"
-      - position: 25
-        name: "JARRETT, Glynn"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 26
-        name: "WILLIAMSON, Emma"
-        party: "THE NATIONALS"
-      - position: 27
-        name: "SINGH, Sukhraj"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 28
-        name: "O'SULLIVAN, Shane"
-        party: "HUDSON 4 NV"
-      - position: 29
-        name: "THOMAS, Matthew"
-        party: "AUSTRALIAN GREENS"
-      - position: 30
-        name: "LARKIN, Phil"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 31
-        name: "McKENNA, Michael"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 32
-        name: "VEHLEN, Jarred"
-        party: "LABOUR DLP"
-      - position: 33
-        name: "MASIH, Robin"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 34
-        name: "ROWAN, Nicole"
-        party: "AUSTRALIAN GREENS"
-      - position: 35
-        name: "HILL, Craig"
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 36
-        name: "AYRES, Jodi Carolyn"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 37
-        name: "FITZ, Eleanore Leonie"
-        party: "TRANSPORT MATTERS"
-      - position: 38
-        name: "YOUNG, Daniel"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 39
-        name: "WYLIE, James"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 40
-        name: "WEARNE, Madeleine"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 41
-        name: "JONES, Miranda"
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 42
-        name: "LOVELL, Wendy"
-        party: "LIBERAL"
-      - position: 43
-        name: "MACDONALD, Moira"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 44
-        name: "McCORMACK, Chris"
-        party: "LABOUR DLP"
-      - position: 45
-        name: "HEAD, Robyne"
-        party: "LIBERAL"
+    groups:
+      seed: "e948e9ffaf8a0e8085b859473bf9e04bb23e28ac93a201b34f543996157df778"
+      ballot:
+        - group: "A"
+          name: "FIONA PATTEN'S REASON PARTY"
+          candidates:
+            - name: "LEAHY, Martin"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "CHAPMAN, Callum"
+              party: "FIONA PATTEN'S REASON PARTY"
+        - group: "B"
+          name: "AUSTRALIAN GREENS"
+          candidates:
+            - name: "ROWAN, Nicole"
+              party: "AUSTRALIAN GREENS"
+            - name: "STEVENS-TODD, Damien"
+              party: "AUSTRALIAN GREENS"
+            - name: "MATCHETT, Elizabeth"
+              party: "AUSTRALIAN GREENS"
+            - name: "RIVENDELL, Julie"
+              party: "AUSTRALIAN GREENS"
+            - name: "THOMAS, Matthew"
+              party: "AUSTRALIAN GREENS"
+        - group: "C"
+          name: "DERRYN HINCH'S JUSTICE PARTY"
+          candidates:
+            - name: "MAXWELL, Tania Maree"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+            - name: "AYRES, Jodi Carolyn"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+        - group: "D"
+          name: "AUSTRALIAN LIBERTY ALLIANCE"
+          candidates:
+            - name: "MCDONALD, Ewan"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+            - name: "WYLIE, James"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+        - group: "E"
+          name: "SHOOTERS, FISHERS & FARMERS VIC"
+          candidates:
+            - name: "YOUNG, Daniel"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+            - name: "PODGER, Ben"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+        - group: "F"
+          name: "TRANSPORT MATTERS"
+          candidates:
+            - name: "COWIE, Scott James"
+              party: "TRANSPORT MATTERS"
+            - name: "FITZ, Eleanore Leonie"
+              party: "TRANSPORT MATTERS"
+        - group: "G"
+          name: "HEALTH AUSTRALIA PARTY"
+          candidates:
+            - name: "GOLDEN, Isaac"
+              party: "HEALTH AUSTRALIA PARTY"
+            - name: "SASH, Anne"
+              party: "HEALTH AUSTRALIA PARTY"
+        - group: "H"
+          name: "AUSTRALIAN LABOR PARTY"
+          candidates:
+            - name: "GEPP, Mark"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "SYMES, Jaclyn"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "SINGH, Sukhraj"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "MORGIEWICZ, Jan Edward"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "MATTHEWS, Glenn David"
+              party: "AUSTRALIAN LABOR PARTY"
+        - group: "I"
+          name: "AUSSIE BATTLER PARTY"
+          candidates:
+            - name: "LACEY, Dennis"
+              party: "AUSSIE BATTLER PARTY"
+            - name: "BRUHN, Erin"
+              party: "AUSSIE BATTLER PARTY"
+        - group: "J"
+          name: "ANIMAL JUSTICE PARTY"
+          candidates:
+            - name: "JARRETT, Glynn"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "MASIH, Robin"
+              party: "ANIMAL JUSTICE PARTY"
+        - group: "K"
+          name: "LIBERAL/THE NATIONALS"
+          candidates:
+            - name: "LOVELL, Wendy"
+              party: "LIBERAL"
+            - name: "O'SULLIVAN, Luke"
+              party: "THE NATIONALS"
+            - name: "HEARN, Brad"
+              party: "LIBERAL"
+            - name: "WILLIAMSON, Emma"
+              party: "THE NATIONALS"
+            - name: "HEAD, Robyne"
+              party: "LIBERAL"
+        - group: "L"
+          name: "VICTORIAN SOCIALISTS"
+          candidates:
+            - name: "MACDONALD, Moira"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "McKENNA, Michael"
+              party: "VICTORIAN SOCIALISTS"
+        - group: "M"
+          name: "LIBERAL DEMOCRATS"
+          candidates:
+            - name: "QUILTY, Tim"
+              party: "LIBERAL DEMOCRATS"
+            - name: "KING, Iain"
+              party: "LIBERAL DEMOCRATS"
+        - group: "N"
+          name: "SUSTAINABLE AUSTRALIA"
+          candidates:
+            - name: "WEARNE, Madeleine"
+              party: "SUSTAINABLE AUSTRALIA"
+            - name: "CHIVERS, Ian"
+              party: "SUSTAINABLE AUSTRALIA"
+        - group: "O"
+          name: "AUSTRALIAN COUNTRY PARTY"
+          candidates:
+            - name: "LARKIN, Phil"
+              party: "AUSTRALIAN COUNTRY PARTY"
+            - name: "COUSTON, David"
+              party: "AUSTRALIAN COUNTRY PARTY"
+        - group: "P"
+          name: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+          candidates:
+            - name: "JONES, Miranda"
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+            - name: "HILL, Craig"
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+        - group: "Q"
+          name: "HUDSON 4 NV"
+          candidates:
+            - name: "HUDSON, Josh"
+              party: "HUDSON 4 NV"
+            - name: "O'SULLIVAN, Shane"
+              party: "HUDSON 4 NV"
+        - group: "R"
+          name: "LABOUR DLP"
+          candidates:
+            - name: "McCORMACK, Chris"
+              party: "LABOUR DLP"
+            - name: "VEHLEN, Jarred"
+              party: "LABOUR DLP"
   "South-Eastern Metropolitan Region":
-    seed: "e84ccfbdac6d46ebe337547f60e2477ca8239b230c210f39dca88b0fd97cc35f"
-    ballot:
-      - position: 1
-        name: "SINGH, Bobby"
-      - position: 2
-        name: "DANIELI, Marilyn"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 3
-        name: "KAUR, Deepakbir"
-        party: "TRANSPORT MATTERS"
-      - position: 4
-        name: "MYLVAGANAM, Aran"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 5
-        name: "HALL, Kassandra J."
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 6
-        name: "PALMA, Michael Joseph"
-        party: "LABOUR DLP"
-      - position: 7
-        name: "LEONE, Vincent"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 8
-        name: "KAGAN, Brett J."
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 9
-        name: "HINE, Stewart"
-      - position: 10
-        name: "SINCLAIR, Janette"
-        party: "HUDSON 4 NV"
-      - position: 11
-        name: "BUDGEON, Daryl"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 12
-        name: "DAVY, Peter"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 13
-        name: "MINIFIE, Tasma"
-        party: "AUSTRALIAN GREENS"
-      - position: 14
-        name: "MACK, Peter"
-      - position: 15
-        name: "SHARMA, Chetan"
-        party: "TRANSPORT MATTERS"
-      - position: 16
-        name: "VOS, Jake"
-        party: "AUSTRALIAN GREENS"
-      - position: 17
-        name: "SINGH, Inderpal"
-        party: "TRANSPORT MATTERS"
-      - position: 18
-        name: "STEVENS, Peter"
-        party: "LABOUR DLP"
-      - position: 19
-        name: "SAYAR, Nessie"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 20
-        name: "FAZAL, Roona"
-        party: "TRANSPORT MATTERS"
-      - position: 21
-        name: "CHIPP, Laura"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 22
-        name: "CHAWLA, Tarang"
-      - position: 23
-        name: "MITCHELL, Jacqueline"
-        party: "AUSTRALIAN GREENS"
-      - position: 24
-        name: "KIEU, Tien Dung"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 25
-        name: "KAUR, Kuldeep"
-        party: "LIBERAL"
-      - position: 26
-        name: "JENNINGS, Gavin Wayne"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 27
-        name: "CRESSWELL, Anthony"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 28
-        name: "CHAMBERLAIN, Michael"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 29
-        name: "HICKS, Robert"
-        party: "LIBERAL"
-      - position: 30
-        name: "HEPNER, Andrew"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 31
-        name: "HILL, Mardi"
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 32
-        name: "ARMSTRONG, David"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 33
-        name: "MEADEN, Carly"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 34
-        name: "MADILL, Holly"
-        party: "HUDSON 4 NV"
-      - position: 35
-        name: "JOHNSTON, Elizabeth"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 36
-        name: "KIRWAN, Matthew"
-        party: "AUSTRALIAN GREENS"
-      - position: 37
-        name: "HUA, George"
-        party: "LIBERAL"
-      - position: 38
-        name: "REID, Ben"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 39
-        name: "BANHIDY, Chris"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 40
-        name: "GUY, Kerri"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 41
-        name: "LIMBRICK, David"
-        party: "LIBERAL DEMOCRATS"
-      - position: 42
-        name: "SPENCER, Ian"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 43
-        name: "KHAN, Ali"
-        party: "TRANSPORT MATTERS"
-      - position: 44
-        name: "SCHUMANN, Ralf"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 45
-        name: "SPRINGLE, Nina"
-        party: "AUSTRALIAN GREENS"
-      - position: 46
-        name: "RICH-PHILLIPS, Gordon"
-        party: "LIBERAL"
-      - position: 47
-        name: "SOMYUREK, Adem"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 48
-        name: "CRAIG, Derrin"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 49
-        name: "MADDISON, David Sydney"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 50
-        name: "PEULICH, Inga"
-        party: "LIBERAL"
-      - position: 51
-        name: "KING, Tamsin"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 52
-        name: "LEE, Nicole"
-      - position: 53
-        name: "FORD, Matt"
-        party: "LIBERAL DEMOCRATS"
+    groups:
+      seed: "85cf9dc80abcfd1846bc04829358b79a8bcef074443e8c9dacb477d68694b22a"
+      ballot:
+        - group: "A"
+          name: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+          candidates:
+            - name: "HALL, Kassandra J."
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+            - name: "HILL, Mardi"
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+        - group: "B"
+          name: "FIONA PATTEN'S REASON PARTY"
+          candidates:
+            - name: "CHIPP, Laura"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "KAGAN, Brett J."
+              party: "FIONA PATTEN'S REASON PARTY"
+        - group: "C"
+          name: "VICTORIAN SOCIALISTS"
+          candidates:
+            - name: "MYLVAGANAM, Aran"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "REID, Ben"
+              party: "VICTORIAN SOCIALISTS"
+        - group: "D"
+          candidates:
+            - name: "CHAWLA, Tarang"
+            - name: "LEE, Nicole"
+        - group: "E"
+          name: "SUSTAINABLE AUSTRALIA"
+          candidates:
+            - name: "CRESSWELL, Anthony"
+              party: "SUSTAINABLE AUSTRALIA"
+            - name: "BUDGEON, Daryl"
+              party: "SUSTAINABLE AUSTRALIA"
+        - group: "F"
+          name: "ANIMAL JUSTICE PARTY"
+          candidates:
+            - name: "JOHNSTON, Elizabeth"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "CRAIG, Derrin"
+              party: "ANIMAL JUSTICE PARTY"
+        - group: "G"
+          name: "AUSTRALIAN COUNTRY PARTY"
+          candidates:
+            - name: "HEPNER, Andrew"
+              party: "AUSTRALIAN COUNTRY PARTY"
+            - name: "DANIELI, Marilyn"
+              party: "AUSTRALIAN COUNTRY PARTY"
+        - group: "H"
+          name: "HUDSON 4 NV"
+          candidates:
+            - name: "SINCLAIR, Janette"
+              party: "HUDSON 4 NV"
+            - name: "MADILL, Holly"
+              party: "HUDSON 4 NV"
+        - group: "I"
+          name: "AUSTRALIAN LABOR PARTY"
+          candidates:
+            - name: "JENNINGS, Gavin Wayne"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "SOMYUREK, Adem"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "KIEU, Tien Dung"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "SAYAR, Nessie"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "SPENCER, Ian"
+              party: "AUSTRALIAN LABOR PARTY"
+        - group: "J"
+          name: "DERRYN HINCH'S JUSTICE PARTY"
+          candidates:
+            - name: "DAVY, Peter"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+            - name: "GUY, Kerri"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+        - group: "K"
+          name: "HEALTH AUSTRALIA PARTY"
+          candidates:
+            - name: "KING, Tamsin"
+              party: "HEALTH AUSTRALIA PARTY"
+            - name: "MEADEN, Carly"
+              party: "HEALTH AUSTRALIA PARTY"
+        - group: "L"
+          name: "LABOUR DLP"
+          candidates:
+            - name: "STEVENS, Peter"
+              party: "LABOUR DLP"
+            - name: "PALMA, Michael Joseph"
+              party: "LABOUR DLP"
+        - group: "M"
+          name: "TRANSPORT MATTERS"
+          candidates:
+            - name: "KHAN, Ali"
+              party: "TRANSPORT MATTERS"
+            - name: "SHARMA, Chetan"
+              party: "TRANSPORT MATTERS"
+            - name: "FAZAL, Roona"
+              party: "TRANSPORT MATTERS"
+            - name: "SINGH, Inderpal"
+              party: "TRANSPORT MATTERS"
+            - name: "KAUR, Deepakbir"
+              party: "TRANSPORT MATTERS"
+        - group: "N"
+          name: "AUSSIE BATTLER PARTY"
+          candidates:
+            - name: "ARMSTRONG, David"
+              party: "AUSSIE BATTLER PARTY"
+            - name: "CHAMBERLAIN, Michael"
+              party: "AUSSIE BATTLER PARTY"
+        - group: "O"
+          name: "SHOOTERS, FISHERS & FARMERS VIC"
+          candidates:
+            - name: "BANHIDY, Chris"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+            - name: "LEONE, Vincent"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+        - group: "P"
+          name: "AUSTRALIAN GREENS"
+          candidates:
+            - name: "SPRINGLE, Nina"
+              party: "AUSTRALIAN GREENS"
+            - name: "KIRWAN, Matthew"
+              party: "AUSTRALIAN GREENS"
+            - name: "MITCHELL, Jacqueline"
+              party: "AUSTRALIAN GREENS"
+            - name: "VOS, Jake"
+              party: "AUSTRALIAN GREENS"
+            - name: "MINIFIE, Tasma"
+              party: "AUSTRALIAN GREENS"
+        - group: "Q"
+          name: "LIBERAL"
+          candidates:
+            - name: "RICH-PHILLIPS, Gordon"
+              party: "LIBERAL"
+            - name: "PEULICH, Inga"
+              party: "LIBERAL"
+            - name: "HUA, George"
+              party: "LIBERAL"
+            - name: "KAUR, Kuldeep"
+              party: "LIBERAL"
+            - name: "HICKS, Robert"
+              party: "LIBERAL"
+        - group: "R"
+          name: "AUSTRALIAN LIBERTY ALLIANCE"
+          candidates:
+            - name: "MADDISON, David Sydney"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+            - name: "SCHUMANN, Ralf"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+        - group: "S"
+          name: "LIBERAL DEMOCRATS"
+          candidates:
+            - name: "LIMBRICK, David"
+              party: "LIBERAL DEMOCRATS"
+            - name: "FORD, Matt"
+              party: "LIBERAL DEMOCRATS"
+    ungrouped:
+      seed: "6bb262680a35e6a2307012977ea6037bc584e5c9080199d5bcf7af6ba927124d"
+      ballot:
+        - position: 1
+          name: "SINGH, Bobby"
+        - position: 2
+          name: "HINE, Stewart"
+        - position: 3
+          name: "MACK, Peter"
   "Southern Metropolitan Region":
-    seed: "df5939aabeb8809d8adc1c217ae370d7b4d6fd8c8b32bb7890cba0853fe15579"
-    ballot:
-      - position: 1
-        name: "MITCHELL, Ivan"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 2
-        name: "READ, Rose"
-        party: "AUSTRALIAN GREENS"
-      - position: 3
-        name: "BOURMAN, Nicole"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 4
-        name: "CROZIER, Georgie"
-        party: "LIBERAL"
-      - position: 5
-        name: "MUNDAY, Edmund"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 6
-        name: "YANG, Miaosheng"
-        party: "LIBERAL"
-      - position: 7
-        name: "JONES, Kaylah"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 8
-        name: "FORSTER, Duncan"
-        party: "AUSTRALIAN GREENS"
-      - position: 9
-        name: "ARMSTRONG, Michele Mary"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 10
-        name: "DALIDAKIS, Philip"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 11
-        name: "PERRIAM, Matthew"
-        party: "HUDSON 4 NV"
-      - position: 12
-        name: "MOORE, Ben"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 13
-        name: "LINDFORS-BESWICK, Ryan"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 14
-        name: "MORRIS, Jane E."
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 15
-        name: "MUHAMMAD, Saeed"
-        party: "TRANSPORT MATTERS"
-      - position: 16
-        name: "TAYLOR, Nina"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 17
-        name: "NICHOLLS, Nikki"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 18
-        name: "DOIDGE, Julie"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 19
-        name: "De SUMMA, Lucia"
-        party: "LABOUR DLP"
-      - position: 20
-        name: "SCHULTZ, Ben"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 21
-        name: "VAN DER HORST, Joel"
-        party: "LABOUR DLP"
-      - position: 22
-        name: "McROSTIE, Fiona"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 23
-        name: "O'SULLIVAN, Kirsty"
-        party: "LIBERAL DEMOCRATS"
-      - position: 24
-        name: "HAYES, Clifford"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 25
-        name: "KENNEDY, Robert"
-        party: "LIBERAL DEMOCRATS"
-      - position: 26
-        name: "MELLON-ROBERTSON, Jill"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 27
-        name: "JAMES, Earl"
-        party: "AUSTRALIAN GREENS"
-      - position: 28
-        name: "DAVIS, David"
-        party: "LIBERAL"
-      - position: 29
-        name: "HOUGHTON, Cathryn"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 30
-        name: "WAIN, Stacey"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 31
-        name: "HILLARD, Mark"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 32
-        name: "BELLOTE, Danny"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 33
-        name: "YEMINI, Avi"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 34
-        name: "CERECER, Cindy"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 35
-        name: "ARMSTRONG, Judith"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 36
-        name: "GUEST, Kim"
-        party: "TRANSPORT MATTERS"
-      - position: 37
-        name: "PENNICUIK, Sue"
-        party: "AUSTRALIAN GREENS"
-      - position: 38
-        name: "LEWIS, Catheryn"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 39
-        name: "CLOW, Nicola"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 40
-        name: "KENDALL, Graeme"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 41
-        name: "FITZHERBERT, Margaret"
-        party: "LIBERAL"
-      - position: 42
-        name: "PERRIAM, Grace"
-        party: "HUDSON 4 NV"
-      - position: 43
-        name: "BENNETT, James"
-        party: "AUSTRALIAN GREENS"
-      - position: 44
-        name: "MacRIDES, Gavan"
-        party: "LIBERAL"
-      - position: 45
-        name: "RYAN, Imelda T."
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+    groups:
+      seed: "a3d2b8c08106eefa63601b49bea6e32288a20dac2ccef7d614ee43539cdb0d8c"
+      ballot:
+        - group: "A"
+          name: "SUSTAINABLE AUSTRALIA"
+          candidates:
+            - name: "HAYES, Clifford"
+              party: "SUSTAINABLE AUSTRALIA"
+            - name: "HOUGHTON, Cathryn"
+              party: "SUSTAINABLE AUSTRALIA"
+        - group: "B"
+          name: "DERRYN HINCH'S JUSTICE PARTY"
+          candidates:
+            - name: "NICHOLLS, Nikki"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+            - name: "DOIDGE, Julie"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+        - group: "C"
+          name: "LIBERAL"
+          candidates:
+            - name: "DAVIS, David"
+              party: "LIBERAL"
+            - name: "CROZIER, Georgie"
+              party: "LIBERAL"
+            - name: "FITZHERBERT, Margaret"
+              party: "LIBERAL"
+            - name: "MacRIDES, Gavan"
+              party: "LIBERAL"
+            - name: "YANG, Miaosheng"
+              party: "LIBERAL"
+        - group: "D"
+          name: "AUSTRALIAN LABOR PARTY"
+          candidates:
+            - name: "DALIDAKIS, Philip"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "TAYLOR, Nina"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "ARMSTRONG, Judith"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "KENDALL, Graeme"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "BELLOTE, Danny"
+              party: "AUSTRALIAN LABOR PARTY"
+        - group: "E"
+          name: "AUSSIE BATTLER PARTY"
+          candidates:
+            - name: "HILLARD, Mark"
+              party: "AUSSIE BATTLER PARTY"
+            - name: "WAIN, Stacey"
+              party: "AUSSIE BATTLER PARTY"
+        - group: "F"
+          name: "VICTORIAN SOCIALISTS"
+          candidates:
+            - name: "LEWIS, Catheryn"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "MITCHELL, Ivan"
+              party: "VICTORIAN SOCIALISTS"
+        - group: "G"
+          name: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+          candidates:
+            - name: "MORRIS, Jane E."
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+            - name: "RYAN, Imelda T."
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+        - group: "H"
+          name: "ANIMAL JUSTICE PARTY"
+          candidates:
+            - name: "SCHULTZ, Ben"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "McROSTIE, Fiona"
+              party: "ANIMAL JUSTICE PARTY"
+        - group: "I"
+          name: "AUSTRALIAN GREENS"
+          candidates:
+            - name: "PENNICUIK, Sue"
+              party: "AUSTRALIAN GREENS"
+            - name: "JAMES, Earl"
+              party: "AUSTRALIAN GREENS"
+            - name: "READ, Rose"
+              party: "AUSTRALIAN GREENS"
+            - name: "FORSTER, Duncan"
+              party: "AUSTRALIAN GREENS"
+            - name: "BENNETT, James"
+              party: "AUSTRALIAN GREENS"
+        - group: "J"
+          name: "FIONA PATTEN'S REASON PARTY"
+          candidates:
+            - name: "MELLON-ROBERTSON, Jill"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "MUNDAY, Edmund"
+              party: "FIONA PATTEN'S REASON PARTY"
+        - group: "K"
+          name: "TRANSPORT MATTERS"
+          candidates:
+            - name: "GUEST, Kim"
+              party: "TRANSPORT MATTERS"
+            - name: "MUHAMMAD, Saeed"
+              party: "TRANSPORT MATTERS"
+        - group: "L"
+          name: "AUSTRALIAN COUNTRY PARTY"
+          candidates:
+            - name: "CLOW, Nicola"
+              party: "AUSTRALIAN COUNTRY PARTY"
+            - name: "ARMSTRONG, Michele Mary"
+              party: "AUSTRALIAN COUNTRY PARTY"
+        - group: "M"
+          name: "AUSTRALIAN LIBERTY ALLIANCE"
+          candidates:
+            - name: "YEMINI, Avi"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+            - name: "JONES, Kaylah"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+        - group: "N"
+          name: "SHOOTERS, FISHERS & FARMERS VIC"
+          candidates:
+            - name: "BOURMAN, Nicole"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+            - name: "LINDFORS-BESWICK, Ryan"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+        - group: "O"
+          name: "LIBERAL DEMOCRATS"
+          candidates:
+            - name: "KENNEDY, Robert"
+              party: "LIBERAL DEMOCRATS"
+            - name: "O'SULLIVAN, Kirsty"
+              party: "LIBERAL DEMOCRATS"
+        - group: "P"
+          name: "HUDSON 4 NV"
+          candidates:
+            - name: "PERRIAM, Matthew"
+              party: "HUDSON 4 NV"
+            - name: "PERRIAM, Grace"
+              party: "HUDSON 4 NV"
+        - group: "Q"
+          name: "HEALTH AUSTRALIA PARTY"
+          candidates:
+            - name: "MOORE, Ben"
+              party: "HEALTH AUSTRALIA PARTY"
+            - name: "CERECER, Cindy"
+              party: "HEALTH AUSTRALIA PARTY"
+        - group: "R"
+          name: "LABOUR DLP"
+          candidates:
+            - name: "VAN DER HORST, Joel"
+              party: "LABOUR DLP"
+            - name: "De SUMMA, Lucia"
+              party: "LABOUR DLP"
   "Western Metropolitan Region":
-    seed: "4dd223dc2f1947be283ed51af9b7981405335285f8b217e1d68cae9d37f11b27"
-    ballot:
-      - position: 1
-        name: "VAGHELA, Kaushaliya Virjibhai"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 2
-        name: "PERSSE, Louise"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 3
-        name: "CASH, Emely"
-        party: "AUSTRALIAN GREENS"
-      - position: 4
-        name: "GOURISETTY, Dinesh"
-        party: "LIBERAL"
-      - position: 5
-        name: "LOWINGER, Daniel"
-        party: "TRANSPORT MATTERS"
-      - position: 6
-        name: "COHEN, Francine"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 7
-        name: "BELCHER, Richard"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 8
-        name: "JENKINSON, Briony"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 9
-        name: "LEEN, Tony"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 10
-        name: "O'NEILL, Stuart"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 11
-        name: "CHARLES, Andrew"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 12
-        name: "DEEMING, Moira"
-        party: "LIBERAL"
-      - position: 13
-        name: "GLENN, Deanne"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 14
-        name: "KARLOVSKY, Adam"
-        party: "LIBERAL DEMOCRATS"
-      - position: 15
-        name: "Di NOIA, Nathan"
-        party: "LIBERAL"
-      - position: 16
-        name: "SIMS, Nia R."
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 17
-        name: "PEREYRA, Elena"
-        party: "AUSTRALIAN GREENS"
-      - position: 18
-        name: "CUMMING, Daniel Henry"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 19
-        name: "VILLAGONZALO, Walter"
-        party: "LABOUR DLP"
-      - position: 20
-        name: "JORQUERA, Jorge"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 21
-        name: "CUMMING, Catherine Rebecca"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 22
-        name: "WOOD, David"
-        party: "LIBERAL"
-      - position: 23
-        name: "THOMAS, Bernadette"
-        party: "AUSTRALIAN GREENS"
-      - position: 24
-        name: "LEUNG, Karina"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 25
-        name: "WEBB, Hayley"
-        party: "HUDSON 4 NV"
-      - position: 26
-        name: "CHESSELLS-BEEBY, Annie"
-        party: "AUSTRALIAN GREENS"
-      - position: 27
-        name: "STITT, Ingrid"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 28
-        name: "MAJDLIK, Kathy"
-      - position: 29
-        name: "ABDELNOUR, Ramy"
-        party: "TRANSPORT MATTERS"
-      - position: 30
-        name: "TRUONG, Huong"
-        party: "AUSTRALIAN GREENS"
-      - position: 31
-        name: "THOMPSON, Mark"
-        party: "LIBERAL DEMOCRATS"
-      - position: 32
-        name: "ROYAL, Mark Thomas"
-        party: "LABOUR DLP"
-      - position: 33
-        name: "GRIMA, Diana"
-      - position: 34
-        name: "BEECH, Terri"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 35
-        name: "ECKEL, Casey"
-        party: "HUDSON 4 NV"
-      - position: 36
-        name: "BECKWITH, Joan B."
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 37
-        name: "REEVES, Christopher"
-        party: "LIBERAL DEMOCRATS"
-      - position: 38
-        name: "ASHBY, Geoff"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 39
-        name: "TWIDALE, Jamie"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 40
-        name: "FINN, Bernie"
-        party: "LIBERAL"
-      - position: 41
-        name: "DOENSEN, Allan"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 42
-        name: "MELHEM, Cesar"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 43
-        name: "PSAILA, Kirsten"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 44
-        name: "FRANKLIN, Terri"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 45
-        name: "BOTHA, Chris"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 46
-        name: "KEARNS, Ian James"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 47
-        name: "RIGG, Wayne"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 48
-        name: "CARUSO, Benito"
-        party: "AUSTRALIAN COUNTRY PARTY"
+    groups:
+      seed: "35a0a159090efc9696012365260309709341e7fd03d01528e7ab27f68b634212"
+      ballot:
+        - group: "A"
+          name: "DERRYN HINCH'S JUSTICE PARTY"
+          candidates:
+            - name: "CUMMING, Catherine Rebecca"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+            - name: "CUMMING, Daniel Henry"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+        - group: "B"
+          name: "SHOOTERS, FISHERS & FARMERS VIC"
+          candidates:
+            - name: "RIGG, Wayne"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+            - name: "ASHBY, Geoff"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+        - group: "C"
+          name: "LIBERAL"
+          candidates:
+            - name: "FINN, Bernie"
+              party: "LIBERAL"
+            - name: "GOURISETTY, Dinesh"
+              party: "LIBERAL"
+            - name: "DEEMING, Moira"
+              party: "LIBERAL"
+            - name: "WOOD, David"
+              party: "LIBERAL"
+            - name: "Di NOIA, Nathan"
+              party: "LIBERAL"
+        - group: "D"
+          name: "LABOUR DLP"
+          candidates:
+            - name: "VILLAGONZALO, Walter"
+              party: "LABOUR DLP"
+            - name: "ROYAL, Mark Thomas"
+              party: "LABOUR DLP"
+        - group: "E"
+          name: "VICTORIAN SOCIALISTS"
+          candidates:
+            - name: "JORQUERA, Jorge"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "CHARLES, Andrew"
+              party: "VICTORIAN SOCIALISTS"
+        - group: "F"
+          name: "TRANSPORT MATTERS"
+          candidates:
+            - name: "LOWINGER, Daniel"
+              party: "TRANSPORT MATTERS"
+            - name: "ABDELNOUR, Ramy"
+              party: "TRANSPORT MATTERS"
+        - group: "G"
+          name: "SUSTAINABLE AUSTRALIA"
+          candidates:
+            - name: "DOENSEN, Allan"
+              party: "SUSTAINABLE AUSTRALIA"
+            - name: "BELCHER, Richard"
+              party: "SUSTAINABLE AUSTRALIA"
+        - group: "H"
+          name: "AUSTRALIAN LABOR PARTY"
+          candidates:
+            - name: "MELHEM, Cesar"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "STITT, Ingrid"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "VAGHELA, Kaushaliya Virjibhai"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "PSAILA, Kirsten"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "PERSSE, Louise"
+              party: "AUSTRALIAN LABOR PARTY"
+        - group: "I"
+          name: "AUSTRALIAN COUNTRY PARTY"
+          candidates:
+            - name: "CARUSO, Benito"
+              party: "AUSTRALIAN COUNTRY PARTY"
+            - name: "LEEN, Tony"
+              party: "AUSTRALIAN COUNTRY PARTY"
+        - group: "J"
+          name: "LIBERAL DEMOCRATS"
+          candidates:
+            - name: "KARLOVSKY, Adam"
+              party: "LIBERAL DEMOCRATS"
+            - name: "THOMPSON, Mark"
+              party: "LIBERAL DEMOCRATS"
+            - name: "REEVES, Christopher"
+              party: "LIBERAL DEMOCRATS"
+        - group: "K"
+          name: "HEALTH AUSTRALIA PARTY"
+          candidates:
+            - name: "JENKINSON, Briony"
+              party: "HEALTH AUSTRALIA PARTY"
+            - name: "GLENN, Deanne"
+              party: "HEALTH AUSTRALIA PARTY"
+        - group: "L"
+          name: "HUDSON 4 NV"
+          candidates:
+            - name: "WEBB, Hayley"
+              party: "HUDSON 4 NV"
+            - name: "ECKEL, Casey"
+              party: "HUDSON 4 NV"
+        - group: "M"
+          name: "ANIMAL JUSTICE PARTY"
+          candidates:
+            - name: "BEECH, Terri"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "LEUNG, Karina"
+              party: "ANIMAL JUSTICE PARTY"
+        - group: "N"
+          name: "AUSTRALIAN LIBERTY ALLIANCE"
+          candidates:
+            - name: "COHEN, Francine"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+            - name: "FRANKLIN, Terri"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+        - group: "O"
+          name: "FIONA PATTEN'S REASON PARTY"
+          candidates:
+            - name: "BOTHA, Chris"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "TWIDALE, Jamie"
+              party: "FIONA PATTEN'S REASON PARTY"
+        - group: "P"
+          name: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+          candidates:
+            - name: "BECKWITH, Joan B."
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+            - name: "SIMS, Nia R."
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+        - group: "Q"
+          name: "AUSTRALIAN GREENS"
+          candidates:
+            - name: "TRUONG, Huong"
+              party: "AUSTRALIAN GREENS"
+            - name: "CASH, Emely"
+              party: "AUSTRALIAN GREENS"
+            - name: "THOMAS, Bernadette"
+              party: "AUSTRALIAN GREENS"
+            - name: "PEREYRA, Elena"
+              party: "AUSTRALIAN GREENS"
+            - name: "CHESSELLS-BEEBY, Annie"
+              party: "AUSTRALIAN GREENS"
+        - group: "R"
+          name: "AUSSIE BATTLER PARTY"
+          candidates:
+            - name: "O'NEILL, Stuart"
+              party: "AUSSIE BATTLER PARTY"
+            - name: "KEARNS, Ian James"
+              party: "AUSSIE BATTLER PARTY"
+    ungrouped:
+      seed: "26b60e089bb08878373083ab97b3b8f15ea5fb82f530eb2bef4a77a687153f4a"
+      ballot:
+        - position: 1
+          name: "GRIMA, Diana"
+        - position: 2
+          name: "MAJDLIK, Kathy"
   "Western Victoria Region":
-    seed: "fb826ee724a54bda9dcd602ab6901565b4785442b2ba3199d254c39082c30f8a"
-    ballot:
-      - position: 1
-        name: "COLLINS, Geoff"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 2
-        name: "PULFORD, Jaala"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 3
-        name: "BALDACCHINO, Judith"
-        party: "AUSTRALIAN GREENS"
-      - position: 4
-        name: "McARTHUR, Beverley"
-        party: "LIBERAL"
-      - position: 5
-        name: "PONGRACIC, Karl Jozef"
-      - position: 6
-        name: "MACDONALD, Daniel"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 7
-        name: "GARTLAND, Bernard"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 8
-        name: "TIERNEY, Gayle"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 9
-        name: "GOODEN, Tim"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 10
-        name: "ROBSON, Paul"
-        party: "LIBERAL DEMOCRATS"
-      - position: 11
-        name: "JEFFERSON, David"
-        party: "AUSTRALIAN GREENS"
-      - position: 12
-        name: "STANDEN, Graeme"
-        party: "SHOOTERS, FISHERS & FARMERS VIC"
-      - position: 13
-        name: "DI BIASE, Costa"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 14
-        name: "LOWE, Jennifer"
-        party: "LIBERAL"
-      - position: 15
-        name: "LYNCH, Christopher"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 16
-        name: "PASCOE, Robert"
-        party: "SUSTAINABLE AUSTRALIA"
-      - position: 17
-        name: "SCHULTINK, Christian"
-        party: "LABOUR DLP"
-      - position: 18
-        name: "THOREN, Kayleen"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 19
-        name: "GRIMLEY, Stuart James"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 20
-        name: "MITCHELL, Mark"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 21
-        name: "DAVIES, Lloyd"
-        party: "AUSTRALIAN GREENS"
-      - position: 22
-        name: "CHRISTIE, Lachlan"
-        party: "LIBERAL DEMOCRATS"
-      - position: 23
-        name: "LJAVROSKA, Sonja"
-        party: "HEALTH AUSTRALIA PARTY"
-      - position: 24
-        name: "BERENYI, John"
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 25
-        name: "HASTIE, Liam James"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 26
-        name: "ISKRA, Nada"
-        party: "VICTORIAN SOCIALISTS"
-      - position: 27
-        name: "GAMBLE, Jen"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 28
-        name: "CROKER, Nicholas Ian"
-        party: "TRANSPORT MATTERS"
-      - position: 29
-        name: "O'DAL, Lorraine"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 30
-        name: "BLACK, Andrew"
-        party: "THE NATIONALS"
-      - position: 31
-        name: "WRIGHT, Mark"
-        party: "HUDSON 4 NV"
-      - position: 32
-        name: "BELL, Michael"
-        party: "FIONA PATTEN'S REASON PARTY"
-      - position: 33
-        name: "BUCHHOLZ, John"
-        party: "AUSTRALIAN COUNTRY PARTY"
-      - position: 34
-        name: "MEWETT, Peter"
-        party: "AUSTRALIAN GREENS"
-      - position: 35
-        name: "RACO, Francesco Antonio"
-        party: "TRANSPORT MATTERS"
-      - position: 36
-        name: "HUDSON, Sally"
-        party: "HUDSON 4 NV"
-      - position: 37
-        name: "BEAUMONT, Frances"
-        party: "LABOUR DLP"
-      - position: 38
-        name: "TEDESCO, Michelle"
-        party: "DERRYN HINCH'S JUSTICE PARTY"
-      - position: 39
-        name: "NUGENT, Katrina"
-        party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - position: 40
-        name: "WIGHT, Dylan James"
-        party: "AUSTRALIAN LABOR PARTY"
-      - position: 41
-        name: "MORRIS, Joshua"
-        party: "LIBERAL"
-      - position: 42
-        name: "NICHOLLS, Kenneth"
-        party: "AUSTRALIAN LIBERTY ALLIANCE"
-      - position: 43
-        name: "PRELORENZO, Anthony"
-        party: "AUSSIE BATTLER PARTY"
-      - position: 44
-        name: "MEDDICK, Andy"
-        party: "ANIMAL JUSTICE PARTY"
-      - position: 45
-        name: "ARMSTRONG, Jo"
-        party: "THE NATIONALS"
-      - position: 46
-        name: "CAMERON, Judy"
-        party: "AUSTRALIAN GREENS"
+    groups:
+      seed: "5d7851213ef4fb3cf5da1e13a53717a99ad540e33a2f4dffd9b82f3991bbc61e"
+      ballot:
+        - group: "A"
+          name: "AUSTRALIAN GREENS"
+          candidates:
+            - name: "DAVIES, Lloyd"
+              party: "AUSTRALIAN GREENS"
+            - name: "CAMERON, Judy"
+              party: "AUSTRALIAN GREENS"
+            - name: "MEWETT, Peter"
+              party: "AUSTRALIAN GREENS"
+            - name: "JEFFERSON, David"
+              party: "AUSTRALIAN GREENS"
+            - name: "BALDACCHINO, Judith"
+              party: "AUSTRALIAN GREENS"
+        - group: "B"
+          name: "LIBERAL DEMOCRATS"
+          candidates:
+            - name: "CHRISTIE, Lachlan"
+              party: "LIBERAL DEMOCRATS"
+            - name: "ROBSON, Paul"
+              party: "LIBERAL DEMOCRATS"
+        - group: "C"
+          name: "LABOUR DLP"
+          candidates:
+            - name: "BEAUMONT, Frances"
+              party: "LABOUR DLP"
+            - name: "SCHULTINK, Christian"
+              party: "LABOUR DLP"
+        - group: "D"
+          name: "AUSSIE BATTLER PARTY"
+          candidates:
+            - name: "PRELORENZO, Anthony"
+              party: "AUSSIE BATTLER PARTY"
+            - name: "MITCHELL, Mark"
+              party: "AUSSIE BATTLER PARTY"
+        - group: "E"
+          name: "TRANSPORT MATTERS"
+          candidates:
+            - name: "CROKER, Nicholas Ian"
+              party: "TRANSPORT MATTERS"
+            - name: "RACO, Francesco Antonio"
+              party: "TRANSPORT MATTERS"
+        - group: "F"
+          name: "AUSTRALIAN LIBERTY ALLIANCE"
+          candidates:
+            - name: "NICHOLLS, Kenneth"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+            - name: "MACDONALD, Daniel"
+              party: "AUSTRALIAN LIBERTY ALLIANCE"
+        - group: "G"
+          name: "HEALTH AUSTRALIA PARTY"
+          candidates:
+            - name: "LJAVROSKA, Sonja"
+              party: "HEALTH AUSTRALIA PARTY"
+            - name: "THOREN, Kayleen"
+              party: "HEALTH AUSTRALIA PARTY"
+        - group: "H"
+          name: "HUDSON 4 NV"
+          candidates:
+            - name: "HUDSON, Sally"
+              party: "HUDSON 4 NV"
+            - name: "WRIGHT, Mark"
+              party: "HUDSON 4 NV"
+        - group: "I"
+          name: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+          candidates:
+            - name: "NUGENT, Katrina"
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+            - name: "BERENYI, John"
+              party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+        - group: "J"
+          name: "SHOOTERS, FISHERS & FARMERS VIC"
+          candidates:
+            - name: "COLLINS, Geoff"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+            - name: "STANDEN, Graeme"
+              party: "SHOOTERS, FISHERS & FARMERS VIC"
+        - group: "K"
+          name: "LIBERAL/THE NATIONALS"
+          candidates:
+            - name: "McARTHUR, Beverley"
+              party: "LIBERAL"
+            - name: "MORRIS, Joshua"
+              party: "LIBERAL"
+            - name: "ARMSTRONG, Jo"
+              party: "THE NATIONALS"
+            - name: "LOWE, Jennifer"
+              party: "LIBERAL"
+            - name: "BLACK, Andrew"
+              party: "THE NATIONALS"
+        - group: "L"
+          name: "DERRYN HINCH'S JUSTICE PARTY"
+          candidates:
+            - name: "GRIMLEY, Stuart James"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+            - name: "TEDESCO, Michelle"
+              party: "DERRYN HINCH'S JUSTICE PARTY"
+        - group: "M"
+          name: "FIONA PATTEN'S REASON PARTY"
+          candidates:
+            - name: "BELL, Michael"
+              party: "FIONA PATTEN'S REASON PARTY"
+            - name: "HASTIE, Liam James"
+              party: "FIONA PATTEN'S REASON PARTY"
+        - group: "N"
+          name: "SUSTAINABLE AUSTRALIA"
+          candidates:
+            - name: "PASCOE, Robert"
+              party: "SUSTAINABLE AUSTRALIA"
+            - name: "LYNCH, Christopher"
+              party: "SUSTAINABLE AUSTRALIA"
+        - group: "O"
+          name: "VICTORIAN SOCIALISTS"
+          candidates:
+            - name: "GOODEN, Tim"
+              party: "VICTORIAN SOCIALISTS"
+            - name: "ISKRA, Nada"
+              party: "VICTORIAN SOCIALISTS"
+        - group: "P"
+          name: "AUSTRALIAN COUNTRY PARTY"
+          candidates:
+            - name: "DI BIASE, Costa"
+              party: "AUSTRALIAN COUNTRY PARTY"
+            - name: "BUCHHOLZ, John"
+              party: "AUSTRALIAN COUNTRY PARTY"
+        - group: "Q"
+          name: "ANIMAL JUSTICE PARTY"
+          candidates:
+            - name: "MEDDICK, Andy"
+              party: "ANIMAL JUSTICE PARTY"
+            - name: "GAMBLE, Jen"
+              party: "ANIMAL JUSTICE PARTY"
+        - group: "R"
+          name: "AUSTRALIAN LABOR PARTY"
+          candidates:
+            - name: "PULFORD, Jaala"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "TIERNEY, Gayle"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "WIGHT, Dylan James"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "O'DAL, Lorraine"
+              party: "AUSTRALIAN LABOR PARTY"
+            - name: "GARTLAND, Bernard"
+              party: "AUSTRALIAN LABOR PARTY"
+    ungrouped:
+      seed: "15a219f3753898848af6b0885bc2ce776ad89a152c0a934533d8fd05f45f5de6"
+      ballot:
+        - position: 1
+          name: "PONGRACIC, Karl Jozef"

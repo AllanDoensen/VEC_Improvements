@@ -26,9 +26,10 @@ public class InputCheckTests
                 party: "Party Z"
         council:
           "Beta Region":
-            candidates:
-              - name: "BEE, Bob"
-                party: "Party B"
+            groups:
+              - candidates:
+                  - name: "BEE, Bob"
+                    party: "Party B"
 
         """;
 
@@ -54,7 +55,7 @@ public class InputCheckTests
     [Fact]
     public void A_file_may_have_only_one_house()
     {
-        var check = Check("council:\n  \"Beta Region\":\n    candidates:\n      - name: \"BEE, Bob\"\n");
+        var check = Check("council:\n  \"Beta Region\":\n    ungrouped:\n      - name: \"BEE, Bob\"\n");
         Assert.True(check.Ok);
         Assert.Equal("Council", Assert.Single(check.Seats).House);
     }
