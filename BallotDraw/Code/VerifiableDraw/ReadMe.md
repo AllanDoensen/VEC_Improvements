@@ -11,7 +11,7 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 1. **`GenerateRandomPositions` takes a seed.** It's now `GenerateRandomPositions(int count, byte[] seed)`. All its random numbers come from the seed, so the same count and seed always give the same result. The shuffle itself is unchanged. The seeded random number stream is in its own file, `SeededRandom.cs`, so `BallotDrawHelper.cs` stays as close to the VEC's original as possible: it differs by three lines (the new `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`). Run `diff ../VEC_2022/BallotDrawHelper.cs BallotDrawHelper.cs` to see them.
 2. **A full draw from an input file.** The program reads the candidate lists for every seat from a YAML input file, gives each seat its own seed made from one shared seed, draws every seat, and writes the result to a YAML output file.
 3. **Input checks, before and after the seed.** The `check` command checks an input file thoroughly before the seed is known and prints its SHA-256 for publishing. The `draw` command runs exactly the same checks again, and can refuse any file but the published one. See [Checking the input file](#checking-the-input-file).
-4. **Seed sources: the NIST Randomness Beacon.** The `seed nist` command gets the NIST beacon's value for a given time, and checks it thoroughly. See [Seed sources](#seed-sources). How several sources are combined into the shared seed is still to be decided.
+4. **Seed sources: the NIST Randomness Beacon and Bitcoin.** The `seed nist` and `seed bitcoin` commands get each source's value for a given time, and check it thoroughly. See [Seed sources](#seed-sources). How several sources are combined into the shared seed is still to be decided.
 
 Still to do: combine several public random sources into the shared seed (for now, the shared seed is given directly), and handle Council groups.
 
@@ -47,6 +47,7 @@ dotnet run -- draw INPUT.yaml SEED [OUTPUT.yaml] [--input-sha256 HEX]
   - `--input-sha256 HEX`: the SHA-256 published for the input file. If given, the draw refuses any other file.
 
 - `seed nist TIME`: gets and checks the NIST Randomness Beacon's value for a time. See [Seed sources](#seed-sources).
+- `seed bitcoin TIME`: gets and checks the Bitcoin block hash for a time. See [Seed sources](#seed-sources).
 
 All exit with code 0 on success and 1 on any problem.
 
@@ -145,6 +146,39 @@ Before giving the value, the program checks, and refuses the pulse if any check 
 
 Known limitation: NIST says pulses 1925734 to 1996050 on chain 2 (3 September to 23 October 2026) name the wrong certificate. [3] Those pulses fail the signature check, so they can't be used. Later pulses aren't affected.
 
+### Bitcoin block hash
+
+```bash
+dotnet run -- seed bitcoin 2026-12-14T11:00:00+11:00
+```
+
+```
+Bitcoin: the first block whose median time is at or after 2026-12-14T00:00:00Z
+  Block:       980062
+  Median time: 2026-12-14T00:07:11Z (the block before: 2026-12-13T23:58:03Z)
+  Block time:  2026-12-14T00:39:52Z (set by the miner)
+  Checked:     first with a median time at or after the time, 18 headers' hashes,
+               links and proof of work, 6 blocks on top, same blocks from blockstream.info and mempool.space
+Value: 00000000000000000001ac89b413695edaf77578e568307c08bdb833ac237243
+```
+
+A new Bitcoin block comes about every 10 minutes, at no fixed time. Its hash can't be known before the block is mined. [4]
+
+- **Which block:** the first block whose *median time* is at or after the given time. A block's median time is the middle one of the times recorded in it and the 10 blocks before it. Bitcoin itself uses this ("median time past") for its time rules, and it's the `mediantime` that Bitcoin's own software reports for each block. [5]
+- **Why not the block's own time:** each miner sets its block's time, and Bitcoin accepts a time up to 2 hours ahead. So a miner could make a block well before the given time that claims to be after it. Block times also don't always go up, so "the first block after the time" can be unclear. The median time never goes down, and can't reach the given time until most of the last 11 blocks claim to be at or after it.
+- **The cost of this rule:** the median time runs about an hour behind the clock. So the block arrives about an hour after the given time. In the example, the block for midnight was mined at about 00:40.
+- **Settled:** the value is only given once 6 more blocks are on top of the block (about another hour). Before that, a block can occasionally be replaced.
+- **The value:** the block's hash, as 64 lowercase hexadecimal digits, as usually shown. The first 18 or so digits are always zero (that's the proof of work), which leaves about 180 unpredictable bits. That's plenty for a seed, since the shared seed is hashed anyway.
+
+The program gets the blocks from two public providers run by different organisations, blockstream.info and mempool.space, and checks, refusing the block if any check fails:
+
+1. **It's the first block whose median time is at or after the time.** The median times are worked out from the block headers themselves, not taken from the provider. The block before it must have a median time before the given time.
+2. **Every header is real.** For the block, the 11 before it and the 6 on top of it, each header must hash to the hash given for it, link to the header before it, and meet its proof-of-work target. The target must be realistic (no easier than a quarter of block 900000's, from June 2025), and may change only where Bitcoin allows it (every 2016 blocks, by at most 4 times). Faking even one such header would cost about as much as mining a real block.
+3. **It's settled.** 6 blocks are on top of it, by both providers.
+4. **Both providers agree.** The second provider gives the same hash for the block, the one before it and the 6 on top of it.
+
+The program doesn't check the whole chain back to Bitcoin's first block, which would need a full Bitcoin node. The two independent providers and the proof-of-work checks take the place of that. Anyone with a Bitcoin node can check the block hash directly.
+
 ## How the draw works
 
 The method is simple enough to rebuild in any language from this description.
@@ -200,6 +234,10 @@ A ballot draw must give the same result for anyone who re-checks it, on any vers
 [2] NIST, [Interoperable Randomness Beacons: Beacon 2.0](https://csrc.nist.gov/projects/interoperable-randomness-beacons/beacon-20), and NISTIR 8213 (draft), *A Reference for Randomness Beacons: Format and Protocol Version 2*.
 
 [3] The notice on NIST's [Beacon 2.0](https://csrc.nist.gov/projects/interoperable-randomness-beacons/beacon-20) page, dated 23 October 2026.
+
+[4] Joseph Bonneau, Jeremy Clark and Steven Goldfeder, ["On Bitcoin as a public randomness source"](https://eprint.iacr.org/2015/1015), Cryptology ePrint Archive 2015/1015.
+
+[5] [BIP 113: Median time-past as endpoint for lock-time calculations](https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki), and Bitcoin's developer documentation on [block headers](https://developer.bitcoin.org/reference/block_chain.html#block-headers) (time, target and proof of work).
 
 ## Input file
 
@@ -280,6 +318,7 @@ Not done yet: `draw.seed.sources`, listing each public random value used to make
 | `Cli.cs` | The `check`, `draw` and `seed` commands: reads the arguments and the input file, reports problems, and writes the output. |
 | `InputCheck.cs` | Reads the input file and runs every check on it. Used by both commands. |
 | `Sources/NistBeacon.cs` | Gets a NIST Randomness Beacon pulse for a time, and checks it. |
+| `Sources/BitcoinBlock.cs` | Gets the Bitcoin block for a time from two providers, and checks it. |
 | `CandidateOrder.cs` | The candidate order rule. Also used by `Data/Candidates/BuildCandidates`. |
 | `Draw.cs` | Seat seeds, the ballot order for a seat, and writing the output file. |
 | `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), kept as close to the VEC's original as possible. |

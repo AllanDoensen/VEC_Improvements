@@ -70,3 +70,4 @@
 - Updated SI/state.md at session end.
 - Pushed the state update.
 - VerifiableDraw: NIST Randomness Beacon module (Sources/NistBeacon.cs) and 'seed nist TIME' command, with tests and docs. Committed and pushed.
+- VerifiableDraw: Bitcoin block module (Sources/BitcoinBlock.cs) and 'seed bitcoin TIME' command, with tests and docs. Committed and pushed.

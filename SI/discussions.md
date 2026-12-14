@@ -501,3 +501,11 @@ Offered to fix them.
 **Claude:** Checked NIST's real API and pulses first. Wrote `Sources/NistBeacon.cs` and a `seed nist TIME` command. Rule: the first pulse at or after the time (checked against the previous pulse, since pulses sometimes have gaps). Checks: output value recalculated (SHA-512 of the fields plus signature, confirmed on pulses back to 2024), link to the previous pulse, certificate matches its ID, is NIST's and chains to a trusted authority, and NIST's RSA/SHA-512 signature. Found that pulses in NIST's known-bad range (1925734–1996050) fail the signature check, and documented it. 24 new tests using two saved real pulses and a fake server, plus a live test that runs only on request (passed). 188 tests pass.
 
 **Author:** Push it.
+
+---
+
+**Author:** Do the same for a Bitcoin block hash.
+
+**Claude:** Wrote `Sources/BitcoinBlock.cs` and a `seed bitcoin TIME` command. Rule chosen: the first block whose *median time* (the median of its time and the 10 before, Bitcoin's "median time past") is at or after the time, since miners set block times themselves and may set them up to 2 hours ahead. Cost: the block comes about an hour after the time, plus about an hour for 6 blocks on top. Checks: the median times are worked out from the headers, every header hashes correctly, links and meets a realistic proof-of-work target, 6 blocks on top, and two independent providers (blockstream.info and mempool.space) agree. It doesn't check back to Bitcoin's first block (that needs a full node). 22 new tests using 20 saved real headers and two fake providers, plus a live test that runs only on request (passed). Mutation checks found two gaps, now covered. 210 tests pass.
+
+**Author:** Push it.

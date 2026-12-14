@@ -22,7 +22,10 @@ namespace VerifiableDraw
             "      any input file but the published one. Without OUTPUT.yaml, prints the result.\n" +
             "  VerifiableDraw seed nist TIME\n" +
             "      Gets and checks the NIST Randomness Beacon pulse for TIME: the first pulse at or\n" +
-            "      after it. TIME is ISO 8601 with a time zone, e.g. 2026-11-09T14:00:00+11:00.";
+            "      after it. TIME is ISO 8601 with a time zone, e.g. 2026-11-09T14:00:00+11:00.\n" +
+            "  VerifiableDraw seed bitcoin TIME\n" +
+            "      Gets and checks the Bitcoin block for TIME: the first block whose median time is at\n" +
+            "      or after it, once 6 blocks are on top of it. Checked against two providers.";
 
         // The program's version, including the git commit it was built from.
         public static string Version { get; } = typeof(Draw).Assembly
@@ -149,7 +152,7 @@ namespace VerifiableDraw
 
         static int SeedCommand(List<string> args, TextWriter output, TextWriter errors, HttpClient http)
         {
-            if (args.Count != 2 || args[0] != "nist")
+            if (args.Count != 2 || (args[0] != "nist" && args[0] != "bitcoin"))
             {
                 errors.WriteLine(Usage);
                 return 1;
@@ -165,6 +168,8 @@ namespace VerifiableDraw
             http ??= NewHttpClient();
             try
             {
+                if (args[0] == "bitcoin")
+                    return SeedBitcoin(http, time, output);
                 var result = new NistBeacon(http).GetPulseAtOrAfterAsync(time).GetAwaiter().GetResult();
                 var pulse = result.Pulse;
                 output.WriteLine($"NIST Randomness Beacon: the first pulse at or after {time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");
@@ -188,6 +193,20 @@ namespace VerifiableDraw
                 if (ownClient)
                     http.Dispose();
             }
+        }
+
+        static int SeedBitcoin(HttpClient http, DateTimeOffset time, TextWriter output)
+        {
+            var result = new BitcoinBlock(http).GetBlockAtOrAfterAsync(time).GetAwaiter().GetResult();
+            static string Utc(long s) => DateTimeOffset.FromUnixTimeSeconds(s).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+            output.WriteLine($"Bitcoin: the first block whose median time is at or after {time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");
+            output.WriteLine($"  Block:       {result.Block.Height}");
+            output.WriteLine($"  Median time: {Utc(result.MedianTime)} (the block before: {Utc(result.PreviousMedianTime)})");
+            output.WriteLine($"  Block time:  {Utc(result.Block.Time)} (set by the miner)");
+            output.WriteLine($"  Checked:     first with a median time at or after the time, {result.Headers.Count} headers' hashes,");
+            output.WriteLine($"               links and proof of work, {result.BlocksOnTop} blocks on top, same blocks from {string.Join(" and ", result.Sources)}");
+            output.WriteLine($"Value: {result.Value}");
+            return 0;
         }
 
         // ISO 8601, to the second, with "Z" or an offset such as "+11:00". A
