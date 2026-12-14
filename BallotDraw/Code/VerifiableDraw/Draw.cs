@@ -29,23 +29,23 @@ namespace VerifiableDraw
     {
         // Changing anything about how the draw works must change this label,
         // so results made by different methods can never be confused.
-        public const string Method = "VerifiableDraw v1";
+        public const string Method = "VerifiableDraw v2";
 
         // The seed for one seat: SHA-256 of these four lines of UTF-8 text,
         // joined by "\n" (no newline at the end):
         //
-        //   VerifiableDraw v1
+        //   VerifiableDraw v2
         //   <shared seed, as lowercase hex>
         //   <house: Assembly or Council>
         //   <seat name, exactly as in the input file>
         //
         // Anyone can check it with a standard tool, for example:
-        //   printf 'VerifiableDraw v1\n<seed>\nAssembly\nAlbert Park District' | sha256sum
+        //   printf 'VerifiableDraw v2\n<seed>\nAssembly\nAlbert Park District' | sha256sum
         //
         // A region has two draws, each with its own seed: the order of the
         // groups, and the order of the ungrouped candidates. Their seeds have
         // a fifth line, "groups" or "ungrouped":
-        //   printf 'VerifiableDraw v1\n<seed>\nCouncil\nEastern Victoria Region\ngroups' | sha256sum
+        //   printf 'VerifiableDraw v2\n<seed>\nCouncil\nEastern Victoria Region\ngroups' | sha256sum
         public const string GroupsPart = "groups";
         public const string UngroupedPart = "ungrouped";
 

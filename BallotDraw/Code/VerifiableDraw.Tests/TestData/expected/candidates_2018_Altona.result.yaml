@@ -1,8 +1,8 @@
 # Ballot draw result. Anyone can check it by running the same
 # program on the same input file with the same seed.
 draw:
-  method: "VerifiableDraw v1"
-  version: "1.0.0+83a1baeb7e953dfdf84eb73640d90e72093a847b"
+  method: "VerifiableDraw v2"
+  version: "1.0.0+27f15ecd8142cb4c8d75650119159eb18487cfe3"
   input:
     file: "candidates_2018_Altona.yaml"
     sha256: "cb2de687ea759f4ad285edc8369d6b8b883d8f1f5f69b3401b56c340596c730b"
@@ -10,18 +10,18 @@ draw:
     combined: "235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363"
 assembly:
   "Altona District":
-    seed: "8bb17fcdb027ee2d40ddb8289c125d00ded89e9a6fb603fefb8d5ce188f95f4a"
+    seed: "0df9b5b781d8a07a710e4c3726113ab724553e407493a0a30daaa965dfddd31b"
     ballot:
       - position: 1
         name: "HENNESSY, Jill"
         party: "AUSTRALIAN LABOR PARTY"
       - position: 2
-        name: "AYLWARD, Maria"
-      - position: 3
         name: "HOOPER, Tony"
+      - position: 3
+        name: "BYRNE, Emma-Jane"
+        party: "AUSTRALIAN GREENS"
       - position: 4
         name: "MARTINU, Christian"
         party: "LIBERAL"
       - position: 5
-        name: "BYRNE, Emma-Jane"
-        party: "AUSTRALIAN GREENS"
+        name: "AYLWARD, Maria"

@@ -13,7 +13,7 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 3. **Input checks, before and after the seed.** The `check` command checks an input file thoroughly before the seed is known and prints its SHA-256 for publishing. The `draw` command runs exactly the same checks again, and can refuse any file but the published one. See [Checking the input file](#checking-the-input-file).
 4. **Seed sources: the NIST Randomness Beacon, Bitcoin, drand and Ethereum.** The input file names the public random sources (a time for NIST, drand and Ethereum, a block height for Bitcoin). `draw` gets and checks each value, combines them into the shared seed, and records every value and the evidence for it in the output file. A source with no valid value within its window is left out. See [Seed sources](#seed-sources).
 
-5. **Council regions drawn as the VEC draws them.** A region's draw is of its groups (the columns above the line), then, separately, of its ungrouped candidates. Earlier versions wrongly drew each region as one list of individual candidates. The input file now lists each region's groups, with their candidates in the order each group lodged them.
+5. **Council regions drawn as the VEC draws them.** A region's draw is of its groups (the columns above the line), then, separately, of its ungrouped candidates. Version 1 of the method wrongly drew each region as one list of individual candidates. This is version 2, labelled `VerifiableDraw v2`. The input file now lists each region's groups, with their candidates in the order each group lodged them.
 
 Still to do: a `verify` command that re-checks a published output file's evidence without the internet.
 
@@ -337,7 +337,7 @@ The method is simple enough to rebuild in any language from this description.
 Each seat's seed is the SHA-256 of four lines of UTF-8 text, joined by `\n`, with no newline at the end:
 
 ```
-VerifiableDraw v1
+VerifiableDraw v2
 <the shared seed, as lowercase hex>
 <the house: Assembly or Council>
 <the seat name, exactly as in the input file>
@@ -346,18 +346,18 @@ VerifiableDraw v1
 So every seat gets its own independent draw from the one shared seed, and anyone can check a seat's seed with a standard tool, without this program:
 
 ```bash
-printf 'VerifiableDraw v1\n<shared seed>\nAssembly\nAlbert Park District' | sha256sum
+printf 'VerifiableDraw v2\n<shared seed>\nAssembly\nAlbert Park District' | sha256sum
 ```
 
 A region has two draws, so it has two seeds, each with a fifth line: `groups` for the order of its groups, and `ungrouped` for the order of its ungrouped candidates.
 
 ```bash
-printf 'VerifiableDraw v1\n<shared seed>\nCouncil\nEastern Victoria Region\ngroups' | sha256sum
+printf 'VerifiableDraw v2\n<shared seed>\nCouncil\nEastern Victoria Region\ngroups' | sha256sum
 ```
 
 The groups are shuffled exactly as a district's candidates are, and the first drawn gets column A, then B, and so on (after Z: AA, AB, ...). The ungrouped candidates are then shuffled with their own seed. A part with nothing in it isn't drawn. A region with one ungrouped candidate still has an `ungrouped` draw, which can only give one answer.
 
-- **The version label** `VerifiableDraw v1` means that if the method ever changes, the label changes too, and so does every seed. Results from different methods can't be confused. (The region draw was corrected before the method was used for any real draw, so the label is still v1. District seeds and results didn't change.)
+- **The version label** `VerifiableDraw v2` means that if the method ever changes, the label changes too, and so does every seed. Results from different methods can't be confused. Version 1 drew each region as one list of candidates, which was wrong; version 2 draws its groups, then its ungrouped candidates. The new label changes every seed, districts included, so no v1 result can be mistaken for a v2 one.
 - **The newlines** keep the parts apart, so there's exactly one way to read the text. A seat name can't contain a newline.
 - **The candidate list is deliberately not part of the seed.** The lists are fixed and published before the seed is known (see [Checking the input file](#checking-the-input-file)), so including them would add no protection. And if a list had to be corrected after the draw, only that seat would need re-drawing. The output records the input file's fingerprint, which proves which lists were used.
 
@@ -435,42 +435,44 @@ The output gives the ballot order for every seat, and records everything needed 
 # Ballot draw result. Anyone can check it by running the same
 # program on the same input file with the same seed.
 draw:
-  method: "VerifiableDraw v1"
-  version: "1.0.0+c4a758b1e5a5ad2305140c92f26dc760d414ae44"
+  method: "VerifiableDraw v2"
+  version: "1.0.0+27f15ecd8142cb4c8d75650119159eb18487cfe3"
   input:
     file: "candidates_2026.yaml"
-    sha256: "34c6e7c18ab8bf5abd1643f89e9cadf6e02d3926c767a9455f53a457ee2868ac"
+    sha256: "7fe98c35c4222d3c4bfd67ef35413db4d077c102c0efb2e6dc6042897a797fb7"
   seed:
     combined: "235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363"
 assembly:
   "Albert Park District":
-    seed: "4607749e7ea6f6002c743c677e696ce9a89c8d2d0f46ae412bd5290439321388"
+    seed: "275a6ffa767fab524abfaefa1e00f0266f08240ae351bec9f78494e63db9c161"
     ballot:
       - position: 1
-        name: "TAYLOR, Nina"
-        party: "Australian Labor Party - Victorian Branch"
-      - position: 2
         name: "BOLGER, Colleen"
         party: "Victorian Socialists"
+      - position: 2
+        name: "DRAGWIDGE, Georgie"
       - position: 3
-        name: "KING, Adrian William"
+        name: "LINDRUM, Tam"
+        party: "One Nation Victoria"
       ...
 council:
   "Eastern Victoria Region":
     groups:
-      seed: "3967a280216fc104e01edde64298064c34f9d5ee3e4a0264a3263b607994b978"
+      seed: "4246b569e8d12a51635fca7a38bc4ef0cedc144039090af74090c0d5644bb124"
       ballot:
         - group: "A"
-          name: "One Nation Victoria"
+          name: "Animal Justice Party"
           candidates:
-            - name: "ESLER, Clay"
-              party: "One Nation Victoria"
-            ...
+            - name: "JEGES, Helen"
+              party: "Animal Justice Party"
+            - name: "WATERS, Philip Keith Geoffrey"
+              party: "Animal Justice Party"
+        ...
   "Northern Metropolitan Region":
     groups:
       ...
     ungrouped:
-      seed: "422099a0158b1c3f611313b8216c2240d561501849666890e9a72dcfa02e967a"
+      seed: "65013e6f998058a7ffc6af320ac26b526811e920f20a7a60cef02e59495b9190"
       ballot:
         - position: 1
           name: "RAZOS, Peter"

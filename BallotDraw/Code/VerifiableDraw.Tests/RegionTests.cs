@@ -145,10 +145,10 @@ public class RegionTests
     [Fact]
     public void Each_part_has_its_own_seed()
     {
-        // printf 'VerifiableDraw v1\n<test seed>\nCouncil\nTest Region\ngroups' | sha256sum
-        Assert.Equal("912b586f478947cb2710bab3ad8caeaf50b0214ed93c306d16abe4ff8018156e",
+        // printf 'VerifiableDraw v2\n<test seed>\nCouncil\nTest Region\ngroups' | sha256sum
+        Assert.Equal("33d3233d9c5cfd2f97e6fb2dd9d9d3eb05aea1d63f052d182c45222835e34885",
             Convert.ToHexStringLower(Draw.SeatSeed(TestFiles.TestSeedHex, "Council", "Test Region", Draw.GroupsPart)));
-        Assert.Equal("7c1de1ccac7293c44f5154c7907a1c336da97ca02fd6b61fc7e4146fa8c2efe0",
+        Assert.Equal("78660cd8080c8bf4419f5aa83959f061a643f311454f308de214f464576b68b4",
             Convert.ToHexStringLower(Draw.SeatSeed(TestFiles.TestSeedHex, "Council", "Test Region", Draw.UngroupedPart)));
     }
 
@@ -156,15 +156,15 @@ public class RegionTests
     public void The_groups_are_drawn_and_keep_their_candidates_in_order()
     {
         var groups = Draw.GroupOrder(Seat(), TestFiles.TestSeedHex);
-        Assert.Equal(new[] { "Beta Party", "Gamma Party", null, "Delta Party", "Alpha Party" }, groups.Select(g => g.Name));
-        Assert.Equal(new[] { "MOSS, Mia", "KING, Kai" }, groups[2].Candidates.Select(c => c.Name));
+        Assert.Equal(new[] { "Gamma Party", null, "Delta Party", "Beta Party", "Alpha Party" }, groups.Select(g => g.Name));
+        Assert.Equal(new[] { "MOSS, Mia", "KING, Kai" }, groups[1].Candidates.Select(c => c.Name));
         Assert.Equal(new[] { "ZED, Zoe", "ABLE, Amy" }, groups[4].Candidates.Select(c => c.Name));
     }
 
     [Fact]
     public void The_ungrouped_candidates_are_drawn_separately()
     {
-        Assert.Equal(new[] { "ADAMS, Ann", "CHAN, Cy", "BROWN, Ben" },
+        Assert.Equal(new[] { "BROWN, Ben", "ADAMS, Ann", "CHAN, Cy" },
             Draw.UngroupedOrder(Seat(), TestFiles.TestSeedHex).Select(c => c.Name));
     }
 
@@ -194,27 +194,27 @@ public class RegionTests
         Assert.Contains("""
               "Test Region":
                 groups:
-                  seed: "912b586f478947cb2710bab3ad8caeaf50b0214ed93c306d16abe4ff8018156e"
+                  seed: "33d3233d9c5cfd2f97e6fb2dd9d9d3eb05aea1d63f052d182c45222835e34885"
                   ballot:
                     - group: "A"
-                      name: "Beta Party"
-                      candidates:
-                        - name: "BEE, Bob"
-                          party: "Beta Party"
-                    - group: "B"
                       name: "Gamma Party"
                       candidates:
                         - name: "GEE, Gil"
                           party: "Gamma Party"
-                    - group: "C"
+                    - group: "B"
                       candidates:
                         - name: "MOSS, Mia"
                         - name: "KING, Kai"
-                    - group: "D"
+                    - group: "C"
                       name: "Delta Party"
                       candidates:
                         - name: "DEE, Dan"
                           party: "Delta Party"
+                    - group: "D"
+                      name: "Beta Party"
+                      candidates:
+                        - name: "BEE, Bob"
+                          party: "Beta Party"
                     - group: "E"
                       name: "Alpha Party"
                       candidates:
@@ -223,14 +223,14 @@ public class RegionTests
                         - name: "ABLE, Amy"
                           party: "Alpha Party"
                 ungrouped:
-                  seed: "7c1de1ccac7293c44f5154c7907a1c336da97ca02fd6b61fc7e4146fa8c2efe0"
+                  seed: "78660cd8080c8bf4419f5aa83959f061a643f311454f308de214f464576b68b4"
                   ballot:
                     - position: 1
-                      name: "ADAMS, Ann"
-                    - position: 2
-                      name: "CHAN, Cy"
-                    - position: 3
                       name: "BROWN, Ben"
+                    - position: 2
+                      name: "ADAMS, Ann"
+                    - position: 3
+                      name: "CHAN, Cy"
 
             """, output);
     }

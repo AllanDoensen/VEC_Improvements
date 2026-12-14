@@ -5,10 +5,10 @@ public class DrawTests
     // ---------------------------------------------------------- seat seeds
 
     // Both expected seeds were checked with a standard tool, for example:
-    //   printf 'VerifiableDraw v1\n<test seed>\nAssembly\nAlbert Park District' | sha256sum
+    //   printf 'VerifiableDraw v2\n<test seed>\nAssembly\nAlbert Park District' | sha256sum
     [Theory]
-    [InlineData("Assembly", "Albert Park District", "4607749e7ea6f6002c743c677e696ce9a89c8d2d0f46ae412bd5290439321388")]
-    [InlineData("Council", "Northern Victoria Region", "b67ebeb7afcd0110588a5283552c3842a1c5f152b57bf54c250b64b44565f1fb")]
+    [InlineData("Assembly", "Albert Park District", "275a6ffa767fab524abfaefa1e00f0266f08240ae351bec9f78494e63db9c161")]
+    [InlineData("Council", "Northern Victoria Region", "4f374fdbe782ec683777e4ea5231049de74869addb41667b4bf8c9c3b416b049")]
     public void Seat_seed_is_the_known_value(string house, string seat, string expected)
     {
         var seed = Draw.SeatSeed(TestFiles.TestSeedHex, house, seat);
