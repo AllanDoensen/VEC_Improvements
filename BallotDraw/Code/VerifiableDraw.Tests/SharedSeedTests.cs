@@ -191,24 +191,16 @@ public class SharedSeedTests
         Assert.Contains("NIST was down.", e.Message);
     }
 
-    // Both sources, from fake servers at the real addresses.
-    internal class FakeInternet(HttpMessageHandler nist, BitcoinBlockTests.FakeProvider first,
-                                BitcoinBlockTests.FakeProvider second) : HttpMessageHandler
+    // Every source, from fake servers at the real addresses.
+    static HttpClient Internet() => new(new DrandTests.ByHost(new()
     {
-        readonly HttpMessageInvoker toNist = new(nist), toFirst = new(first), toSecond = new(second);
-
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token) =>
-            (request.RequestUri!.Host switch
-            {
-                "beacon.nist.gov" => toNist,
-                "blockstream.info" => toFirst,
-                _ => toSecond,
-            }).SendAsync(request, token);
-    }
-
-    static HttpClient Internet() => new(new FakeInternet(new FakeNist(P40, P41, P42),
-        new BitcoinBlockTests.FakeProvider { Base = BitcoinBlock.BlockstreamUrl },
-        new BitcoinBlockTests.FakeProvider { Base = BitcoinBlock.MempoolUrl }));
+        ["beacon.nist.gov"] = new FakeNist(P40, P41, P42),
+        ["blockstream.info"] = new BitcoinBlockTests.FakeProvider { Base = BitcoinBlock.BlockstreamUrl },
+        ["mempool.space"] = new BitcoinBlockTests.FakeProvider { Base = BitcoinBlock.MempoolUrl },
+        ["api.drand.sh"] = new DrandTests.FakeRelay(),
+        ["ethereum-rpc.publicnode.com"] = new EthereumTests.FakeProvider(),
+        ["eth-pokt.nodies.app"] = new EthereumTests.FakeProvider(),
+    }));
 
     const string BitcoinHash = "00000000000000000001ac89b413695edaf77578e568307c08bdb833ac237243";
 
@@ -378,6 +370,56 @@ public class SharedSeedTests
         finally { File.Delete(path); }
     }
 
+    const string AllSources =
+        "seed:\n"
+        + "  - type: \"nist\"\n    time: \"2026-12-14T20:41:30+11:00\"\n"
+        + "  - type: \"bitcoin\"\n    height: 980062\n"
+        + "  - type: \"drand\"\n    time: \"2026-12-14T11:00:00+11:00\"\n"
+        + "  - type: \"ethereum\"\n    time: \"2026-12-14T00:00:00Z\"\n";
+
+    const string DrandValue = "dabd2c1536ab5ad28df47ab24c139eb5eaad64de4b4bff2e1a4fd5620c7868f6";
+    const string EthereumValue = "f498137e5af2b4cd2c21d18a8bce1b7f299178a7c5835f895fc9b6e4c5017b50";
+
+    [Fact]
+    public void Draw_with_all_four_sources()
+    {
+        var path = InputWithSeed(AllSources);
+        try
+        {
+            var (exit, output, errors) = Run("draw", path);
+            Assert.True(exit == 0, errors);
+            var root = Yaml(output);
+            Assert.Equal("VerifiableDraw seed v1\n"
+                + $"nist 2026-12-14T20:41:30+11:00 15 {Value42}\n"
+                + $"bitcoin 980062 {BitcoinHash}\n"
+                + $"drand 2026-12-14T11:00:00+11:00 {DrandValue}\n"
+                + $"ethereum 2026-12-14T00:00:00Z {EthereumValue}",
+                S(root, "draw", "seed", "hashed_text"));
+
+            // drand's evidence is enough to check its value without drand.
+            var d = At(root, "draw", "seed", "sources", 2, "drand");
+            Assert.Equal("34801012", S(d, "round"));
+            Assert.Null(Drand.Problem(ulong.Parse(S(d, "round")), S(d, "signature"), S(d, "randomness")));
+            Assert.Equal(Drand.PublicKey, S(d, "public_key"));
+
+            // Ethereum's evidence is enough to check its value without any provider:
+            // each header gives its hash, they link, and the value is the next block's prevRandao.
+            var e = At(root, "draw", "seed", "sources", 3, "ethereum");
+            var headers = new[] { "previous", "block", "next" }.Select(name =>
+            {
+                var fields = ((YamlMappingNode)At(e, name, "header")).Children
+                    .Select(kv => (((YamlScalarNode)kv.Key).Value!, ((YamlScalarNode)kv.Value).Value!)).ToList();
+                var header = EthereumHeader.FromFields(fields);
+                Assert.Equal(S(e, name, "hash"), header.ComputeHash());
+                return header;
+            }).ToList();
+            Assert.Equal(headers[0].ComputeHash(), headers[1].ParentHash);
+            Assert.Equal(headers[1].ComputeHash(), headers[2].ParentHash);
+            Assert.Equal(EthereumValue, headers[2].PrevRandao);
+        }
+        finally { File.Delete(path); }
+    }
+
     [Fact]
     public void Draw_with_seed_given_directly_ignores_the_sources_and_says_so()
     {
@@ -495,7 +537,11 @@ public class SharedSeedTests
 
     [Theory]
     [InlineData("seed: []\n", "at least one source")]
-    [InlineData("seed:\n  - type: \"drand\"\n    time: \"2026-12-14T00:00:00Z\"\n", "isn't a seed source this program knows")]
+    [InlineData("seed:\n  - type: \"random_org\"\n    time: \"2026-12-14T00:00:00Z\"\n", "isn't a seed source this program knows")]
+    [InlineData("seed:\n  - type: \"drand\"\n", "needs a time")]
+    [InlineData("seed:\n  - type: \"drand\"\n    time: \"2026-12-14T00:00:00Z\"\n    window_minutes: 15\n", "has no window")]
+    [InlineData("seed:\n  - type: \"ethereum\"\n    time: \"2026-12-14T00:00:00Z\"\n    height: 5\n", "not a height")]
+    [InlineData("seed:\n  - type: \"ethereum\"\n    time: \"2026-12-14T00:00:00Z\"\n  - type: \"ethereum\"\n    time: \"2026-12-14T11:00:00+11:00\"\n", "listed twice")]
     [InlineData("seed:\n  - type: nist\n    time: \"2026-12-14T00:00:00Z\"\n", "double quotes")]
     [InlineData("seed:\n  - type: \"nist\"\n    time: \"2026-12-14T00:00:00\"\n", "with a time zone")]
     [InlineData("seed:\n  - type: \"nist\"\n    time: \"14/12/2026 11am\"\n", "with a time zone")]

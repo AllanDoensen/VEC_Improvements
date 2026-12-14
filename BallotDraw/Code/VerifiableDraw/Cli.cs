@@ -25,6 +25,11 @@ namespace VerifiableDraw
             "  VerifiableDraw seed nist TIME\n" +
             "      Gets and checks the NIST Randomness Beacon pulse for TIME: the first pulse at or\n" +
             "      after it. TIME is ISO 8601 with a time zone, e.g. 2026-11-09T14:00:00+11:00.\n" +
+            "  VerifiableDraw seed drand TIME\n" +
+            "      Gets and checks the drand (League of Entropy, quicknet) round for TIME.\n" +
+            "  VerifiableDraw seed ethereum TIME\n" +
+            "      Gets and checks Ethereum's RANDAO value just after the first block at or after TIME,\n" +
+            "      once finalized. Checked against two providers.\n" +
             "  VerifiableDraw seed bitcoin HEIGHT\n" +
             "      Gets and checks the hash of Bitcoin block HEIGHT, once 2 blocks are on top of it.\n" +
             "      Checked against two providers.";
@@ -44,7 +49,7 @@ namespace VerifiableDraw
             {
                 case "check": return Check(args.Skip(1).ToList(), output, clock(), http);
                 case "draw": return DrawCommand(args.Skip(1).ToList(), output, errors, version ?? Version, http, clock());
-                case "seed": return SeedCommand(args.Skip(1).ToList(), output, errors, http);
+                case "seed": return SeedCommand(args.Skip(1).ToList(), output, errors, http, clock());
                 default:
                     errors.WriteLine(Usage);
                     return 1;
@@ -93,7 +98,7 @@ namespace VerifiableDraw
                 }
                 else
                 {
-                    output.WriteLine($"Seed: {s.Name}, window {Count(s.WindowMinutes, "minute")}");
+                    output.WriteLine(s.Type == "nist" ? $"Seed: {s.Name}, window {Count(s.WindowMinutes, "minute")}" : $"Seed: {s.Name}");
                     if (s.Time <= now)
                         output.WriteLine($"  Warning: this time has already passed, so this value may already be public.");
                 }
@@ -192,7 +197,8 @@ namespace VerifiableDraw
                 http ??= NewHttpClient();
                 try
                 {
-                    sharedSeed = SharedSeed.GetAsync(check.SeedSources, new NistBeacon(http), new BitcoinBlock(http), now)
+                    sharedSeed = SharedSeed.GetAsync(check.SeedSources, new NistBeacon(http), new BitcoinBlock(http), now,
+                            new Drand(http), new Ethereum(http))
                         .GetAwaiter().GetResult();
                 }
                 catch (SeedSourceException e)
@@ -252,9 +258,9 @@ namespace VerifiableDraw
             }
         }
 
-        static int SeedCommand(List<string> args, TextWriter output, TextWriter errors, HttpClient http)
+        static int SeedCommand(List<string> args, TextWriter output, TextWriter errors, HttpClient http, DateTimeOffset now)
         {
-            if (args.Count != 2 || (args[0] != "nist" && args[0] != "bitcoin"))
+            if (args.Count != 2 || !SeedSourceSpec.Types.Contains(args[0]))
             {
                 errors.WriteLine(Usage);
                 return 1;
@@ -283,6 +289,27 @@ namespace VerifiableDraw
             {
                 if (args[0] == "bitcoin")
                     return SeedBitcoin(http, height, output);
+                if (args[0] == "drand")
+                {
+                    var d = new Drand(http).GetRoundAtOrAfterAsync(time, now).GetAwaiter().GetResult();
+                    output.WriteLine($"drand (quicknet): the first round at or after {time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");
+                    output.WriteLine($"  Round:   {d.Round}, at {d.Time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");
+                    output.WriteLine($"  Relay:   {d.Relay}");
+                    output.WriteLine($"  Checked: the League of Entropy's signature on the round, and randomness = SHA-256(signature)");
+                    output.WriteLine($"Value: {d.Randomness}");
+                    return 0;
+                }
+                if (args[0] == "ethereum")
+                {
+                    var e = new Ethereum(http).GetAtOrAfterAsync(time).GetAwaiter().GetResult();
+                    static string U(long s) => DateTimeOffset.FromUnixTimeSeconds(s).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+                    output.WriteLine($"Ethereum: the RANDAO value after the first block at or after {time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");
+                    output.WriteLine($"  Block:   {e.Block.Number}, at {U(e.Block.Timestamp)} (the block before: {U(e.Previous.Timestamp)})");
+                    output.WriteLine($"  Value from block {e.Next.Number} (its prevRandao), finalized");
+                    output.WriteLine($"  Checked: 3 headers' hashes and links, finalized, same blocks from {string.Join(" and ", e.Providers)}");
+                    output.WriteLine($"Value: {e.Value}");
+                    return 0;
+                }
                 var result = new NistBeacon(http).GetPulseAtOrAfterAsync(time).GetAwaiter().GetResult();
                 var pulse = result.Pulse;
                 output.WriteLine($"NIST Randomness Beacon: the first pulse at or after {time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");

@@ -165,8 +165,9 @@ namespace VerifiableDraw
         }
 
         // The seed section: a list of public random sources. A NIST source has
-        // a time (with a time zone) and, optionally, a window in minutes. A
-        // Bitcoin source has a block height, and no window.
+        // a time (with a time zone) and, optionally, a window in minutes.
+        // drand and Ethereum sources have a time and no window. A Bitcoin
+        // source has a block height, and no window.
         void ReadSeed(YamlNode node)
         {
             SeedSources = new List<SeedSourceSpec>();
@@ -245,6 +246,16 @@ namespace VerifiableDraw
                     if (heightNode != null)
                         Error(heightNode, "A nist seed source has a time, not a height.");
                 }
+                else if (type == "drand" || type == "ethereum")
+                {
+                    if (timeNode == null)
+                        Error(item, $"A {type} seed source needs a time.");
+                    if (heightNode != null)
+                        Error(heightNode, $"A {type} seed source has a time, not a height.");
+                    if (windowNode != null)
+                        Error(windowNode, $"A {type} seed source has no window: its value for a time can't change, "
+                            + "so the draw waits for it.");
+                }
                 else if (type == "bitcoin")
                 {
                     if (heightNode == null)
@@ -259,9 +270,12 @@ namespace VerifiableDraw
                 }
                 if (bad || type == null || Problems.Any(p => p.Severity == Severity.Error && p.Line >= item.Start.Line && p.Line <= item.End.Line))
                     continue;
-                var spec = type == "bitcoin"
-                    ? SeedSourceSpec.Bitcoin(height.Value)
-                    : SeedSourceSpec.Nist(timeText, time.Value, window ?? SeedSourceSpec.DefaultWindowMinutes);
+                var spec = type switch
+                {
+                    "bitcoin" => SeedSourceSpec.Bitcoin(height.Value),
+                    "nist" => SeedSourceSpec.Nist(timeText, time.Value, window ?? SeedSourceSpec.DefaultWindowMinutes),
+                    _ => SeedSourceSpec.AtTime(type, timeText, time.Value),
+                };
                 if (SeedSources.Any(o => o.Type == spec.Type && o.Time == spec.Time && o.Height == spec.Height))
                     Error(item, $"The seed source {spec.Name} is listed twice.");
                 else

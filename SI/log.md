@@ -81,3 +81,5 @@
 - Updated SI/state.md at session end.
 - Pushed the state update.
 - Fixed SI/discussions.md: added the questions and numbered options that the author's short replies answer, the missing entries, and a header note. Committed and pushed.
+- Explained the proposed verify command. No code changed.
+- VerifiableDraw: drand (BLS check via Nethermind.Crypto.Bls) and Ethereum (Keccak-256/RLP header hashes, finality, two providers) seed sources, with input rules, `seed drand|ethereum`, evidence, tests (287 pass, live tests pass, mutation checks caught) and docs. Random UChile not done: service down (500/502). Committed, not pushed.

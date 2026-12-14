@@ -41,6 +41,8 @@ drand is a public randomness service run by the League of Entropy, a group of in
 
 - **Timing:** values are numbered by round and come at fixed times, so the VEC can name the exact round in advance.
 
+The draw program can already fetch and check the drand round for a given time: see [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#drand).
+
 ### NIST Randomness Beacon
 
 Run by the US National Institute of Standards and Technology. It publishes a 512-bit random value every 60 seconds. Each value is signed and linked to earlier ones, so the record can't be changed afterwards. [3] NIST still labels version 2.0 "beta". It is a single operator, so using it means trusting NIST.
@@ -49,7 +51,7 @@ The draw program can already fetch and check a NIST pulse for a given time: see 
 
 ### Random UChile
 
-Run by the University of Chile. It publishes a 512-bit value every 60 seconds, using the same format as NIST. Its inputs include a hardware random number generator and outside data such as readings from Chile's national seismology centre. [4][5] Chile's Comptroller General has piloted it for selecting government bodies for audit, which is a close parallel to a ballot draw. [4]
+Run by the University of Chile. It publishes a 512-bit value every 60 seconds, using the same format as NIST. Its inputs include a hardware random number generator and outside data such as readings from Chile's national seismology centre. [4][5] Chile's Comptroller General has piloted it for selecting government bodies for audit, which is a close parallel to a ballot draw. [4] In December 2026 its service returned only server errors, so the draw program doesn't support it yet.
 
 ### Inmetro beacon (Brazil)
 
@@ -58,6 +60,8 @@ Run by Inmetro, Brazil's national metrology institute. It implements NIST's beac
 ### Ethereum RANDAO
 
 The Ethereum network produces a shared random value that changes with each block. Ethereum's own specification warns that each block's proposer can bias it slightly, by choosing whether or not to publish their block. [6] This is a real but small weakness. It's best used only together with other sources.
+
+The draw program can already fetch and check the RANDAO value for a given time: see [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#ethereum).
 
 ### Lottery results
 
@@ -80,7 +84,7 @@ The seed can be made by hashing several sources together, for example a Bitcoin 
 
 All the sources and their exact times must be named in advance, and all must be published after the candidate lists are fixed. Otherwise whoever controls the last source to be published could see the others first and choose a value that suits them.
 
-The draw program does this: the input file names the sources and their times, and the shared seed is the SHA-256 of all their values. A NIST source with no valid value within a set window (15 minutes by default) is left out. Bitcoin has no window: the draw waits for its block. See [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#seed-sources).
+The draw program does this: the input file names the sources and their times, and the shared seed is the SHA-256 of all their values. A NIST source with no valid value within a set window (15 minutes by default) is left out. Bitcoin, drand and Ethereum have no window: the draw waits for them. See [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#seed-sources).
 
 ## References
 

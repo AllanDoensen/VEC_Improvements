@@ -11,7 +11,7 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 1. **`GenerateRandomPositions` takes a seed.** It's now `GenerateRandomPositions(int count, byte[] seed)`. All its random numbers come from the seed, so the same count and seed always give the same result. The shuffle itself is unchanged. The seeded random number stream is in its own file, `SeededRandom.cs`, so `BallotDrawHelper.cs` stays as close to the VEC's original as possible: it differs by three lines (the new `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`). Run `diff ../VEC_2022/BallotDrawHelper.cs BallotDrawHelper.cs` to see them.
 2. **A full draw from an input file.** The program reads the candidate lists for every seat from a YAML input file, gives each seat its own seed made from one shared seed, draws every seat, and writes the result to a YAML output file.
 3. **Input checks, before and after the seed.** The `check` command checks an input file thoroughly before the seed is known and prints its SHA-256 for publishing. The `draw` command runs exactly the same checks again, and can refuse any file but the published one. See [Checking the input file](#checking-the-input-file).
-4. **Seed sources: the NIST Randomness Beacon and Bitcoin.** The input file names the public random sources (a time for NIST, a block height for Bitcoin). `draw` gets and checks each value, combines them into the shared seed, and records every value and the evidence for it in the output file. A source with no valid value within its window is left out. See [Seed sources](#seed-sources).
+4. **Seed sources: the NIST Randomness Beacon, Bitcoin, drand and Ethereum.** The input file names the public random sources (a time for NIST, drand and Ethereum, a block height for Bitcoin). `draw` gets and checks each value, combines them into the shared seed, and records every value and the evidence for it in the output file. A source with no valid value within its window is left out. See [Seed sources](#seed-sources).
 
 Still to do: handle Council groups, and a `verify` command that re-checks a published output file's evidence without the internet.
 
@@ -48,6 +48,8 @@ dotnet run -- draw INPUT.yaml [OUTPUT.yaml] [--seed HEX] [--input-sha256 HEX]
 
 - `seed nist TIME`: gets and checks the NIST Randomness Beacon's value for a time. See [Seed sources](#seed-sources).
 - `seed bitcoin HEIGHT`: gets and checks the hash of Bitcoin block HEIGHT. See [Seed sources](#seed-sources).
+- `seed drand TIME`: gets and checks the drand round for a time. See [Seed sources](#seed-sources).
+- `seed ethereum TIME`: gets and checks Ethereum's RANDAO value for a time. See [Seed sources](#seed-sources).
 
 All exit with code 0 on success and 1 on any problem.
 
@@ -127,21 +129,28 @@ seed:
     time: "2026-11-09T12:30:00+11:00"
   - type: "bitcoin"
     height: 980200
+  - type: "drand"
+    time: "2026-11-09T12:30:00+11:00"
+  - type: "ethereum"
+    time: "2026-11-09T12:30:00+11:00"
 assembly:
   ...
 ```
 
-- `type`: `"nist"` or `"bitcoin"`.
+- `type`: `"nist"`, `"bitcoin"`, `"drand"` or `"ethereum"`.
 - For NIST:
   - `time`: ISO 8601 with a time zone (`Z` or an offset such as `+11:00`).
   - `window_minutes`: optional, from 1 to 1440. The default is 15.
 - For Bitcoin:
   - `height`: the number of a block that hasn't been mined yet when the file's SHA-256 is published. The current height plus about 3 leaves a margin for the minutes it takes to publish.
   - No time and no window (see below).
+- For drand and Ethereum:
+  - `time`: as for NIST.
+  - No window (see below).
 
 The input file is published, with its SHA-256, before any of the values exist. So the sources are fixed in advance, and nobody can switch to a source after seeing what it gave. The same source can't be listed twice.
 
-`check` lists the sources, and warns about a value that may already be public: a NIST time that has already passed, or a Bitcoin block that has already been mined. The Bitcoin warning needs the internet to find the current height; offline, it's left out. These are only warnings: a published file keeps passing `check` whenever anyone runs it. To confirm the values were unknown when the file was fixed, compare when its SHA-256 was published with the NIST time and with when the Bitcoin block was mined.
+`check` lists the sources, and warns about a value that may already be public: a NIST, drand or Ethereum time that has already passed, or a Bitcoin block that has already been mined. The Bitcoin warning needs the internet to find the current height; offline, it's left out. These are only warnings: a published file keeps passing `check` whenever anyone runs it. To confirm the values were unknown when the file was fixed, compare when its SHA-256 was published with the sources' times and with when the Bitcoin block was mined.
 
 ### The window: when a NIST source is left out
 
@@ -153,6 +162,8 @@ Invalid pulses in the window (a wrong output value or a bad signature) are skipp
 
 **Bitcoin has no window.** Block *N* always comes, so Bitcoin can't fail to give a value. And the only record of when a block was mined is its time stamp, which its miner sets. A rule such as "leave Bitcoin out if block *N* isn't mined by time *D*" would let the miner of block *N* look at its hash and, if they didn't like it, stamp the block after *D*, at no cost. So the draw simply waits for block *N* and the blocks on top of it.
 
+**drand and Ethereum have no window either.** Each round or block for a time comes eventually, and its value can't change by coming late: a drand round has only one valid signature, and Ethereum block times are fixed by the protocol, not chosen. So the draw waits for them too.
+
 ### Combining the sources
 
 The shared seed is the SHA-256 of this text, as UTF-8, with the lines joined by `\n` and no newline at the end:
@@ -161,6 +172,8 @@ The shared seed is the SHA-256 of this text, as UTF-8, with the lines joined by 
 VerifiableDraw seed v1
 nist <time as written in the file> <window in minutes> <value, or none if left out>
 bitcoin <block height> <block hash>
+drand <time as written in the file> <randomness>
+ethereum <time as written in the file> <RANDAO value>
 ...one line per source, in the file's order
 ```
 
@@ -241,6 +254,69 @@ The program gets the blocks from two public providers run by different organisat
 
 The program doesn't check the whole chain back to Bitcoin's first block, which would need a full Bitcoin node. The two independent providers and the proof-of-work checks take the place of that. Anyone with a Bitcoin node can check the block hash directly.
 
+### drand
+
+```bash
+dotnet run -- seed drand 2026-12-14T11:00:00+11:00
+```
+
+```
+drand (quicknet): the first round at or after 2026-12-14T00:00:00Z
+  Round:   34801012, at 2026-12-14T00:00:00Z
+  Relay:   api.drand.sh
+  Checked: the League of Entropy's signature on the round, and randomness = SHA-256(signature)
+Value: dabd2c1536ab5ad28df47ab24c139eb5eaad64de4b4bff2e1a4fd5620c7868f6
+```
+
+drand is run by the League of Entropy, a group of independent organisations (universities, companies and foundations in several countries). Its "quicknet" chain gives a value every 3 seconds. Each value is a threshold BLS signature on the round number: a set number of the members must cooperate to make it, so no one member can know it early or choose it. [6]
+
+- **Which round:** the first round whose time is at or after the given time. Rounds come at fixed times (every 3 seconds from the chain's start, 23 August 2023, 15:09:27 UTC), so the round number follows from the time alone.
+- **The value:** the round's `randomness`, the SHA-256 of its signature, as 64 lowercase hexadecimal digits.
+- **No choice, even by delay:** BLS signatures are unique: for a given round and key, only one signature is valid. If the network stalled, the round would still have the same value when it resumed.
+
+Before giving the value, the program checks, refusing the round if either check fails:
+
+1. **The group's signature is valid for the round.** The quicknet group's public key, chain hash and timing are fixed in the program, from drand's published chain information. The check uses blst, the widely used BLS library, through the `Nethermind.Crypto.Bls` package.
+2. **The randomness is the SHA-256 of the signature.**
+
+So the relay that serves the round doesn't need to be trusted: a wrong value can't pass. The program tries several public relays (api.drand.sh, drand.cloudflare.com, api2.drand.sh) in turn.
+
+### Ethereum
+
+```bash
+dotnet run -- seed ethereum 2026-12-14T11:00:00+11:00
+```
+
+```
+Ethereum: the RANDAO value after the first block at or after 2026-12-14T00:00:00Z
+  Block:   26624787, at 2026-12-14T00:00:11Z (the block before: 2026-12-13T23:59:59Z)
+  Value from block 26624788 (its prevRandao), finalized
+  Checked: 3 headers' hashes and links, finalized, same blocks from ethereum-rpc.publicnode.com and eth-pokt.nodies.app
+Value: f498137e5af2b4cd2c21d18a8bce1b7f299178a7c5835f895fc9b6e4c5017b50
+```
+
+Ethereum keeps a running random value, the RANDAO mix. Each block's proposer adds their contribution: a signature they can't choose. Each block records the mix as it stood before it, in a header field called `prevRandao`. [7]
+
+- **Which block:** the first block whose time is at or after the given time. Ethereum has a slot every 12 seconds at fixed times, and a block's time is its slot's time. So, unlike Bitcoin's, block times can't be chosen by whoever makes the block.
+- **The value:** the RANDAO mix just after that block, which includes its proposer's contribution. It's recorded in the next block's `prevRandao`, and is given as 64 lowercase hexadecimal digits.
+- **Settled:** the value is used only once the next block is *finalized*. Ethereum's validators have then committed to it, and replacing it would cost at least a third of all staked ether. Finality takes about 13 to 15 minutes. Before that, the draw waits.
+- **Known weakness:** a block's proposer can work out the new mix a few seconds before publishing. They could then choose not to publish, giving up the block's reward, and the value would come from the next block instead. That's a choice between two values, at a cost, and only for whoever happens to propose that one block. [7] It's the same kind of choice a Bitcoin miner has. Combining several sources makes it pointless, since the seed is unpredictable as long as any one source is.
+
+The program gets the blocks from two public providers run by different organisations, ethereum-rpc.publicnode.com and eth-pokt.nodies.app, and checks, refusing the value if any check fails:
+
+1. **Every header is real.** For the block before, the block, and the next block, every header field is recorded, and each header must hash to its block hash (Keccak-256 of the RLP-encoded fields, as Ethereum defines it). They must link in a chain.
+2. **It's the first block at or after the time.** The block's time is at or after the time, and the block before it is before the time.
+3. **It's final.** Both providers have finalized the next block.
+4. **Both providers agree.** The second provider gives the same hash for all three blocks.
+
+The program doesn't check validators' signatures, which would need an Ethereum node. The two independent providers take the place of that. Anyone with an Ethereum node can check the blocks directly.
+
+If Ethereum changes its block format in a future upgrade, the program refuses blocks with fields it doesn't know, rather than guessing, and needs updating.
+
+### Random UChile
+
+Random UChile, the University of Chile's randomness beacon, follows the same standard as NIST's. It isn't supported yet: in December 2026 its service returned only server errors.
+
 ## How the draw works
 
 The method is simple enough to rebuild in any language from this description.
@@ -301,6 +377,10 @@ A ballot draw must give the same result for anyone who re-checks it, on any vers
 
 [5] Bitcoin's developer documentation on [block headers](https://developer.bitcoin.org/reference/block_chain.html#block-headers): a header's time must be later than the median time of the previous 11 blocks, and nodes won't accept one more than two hours in the future.
 
+[6] drand, [documentation](https://docs.drand.love/) and [quicknet chain information](https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/info); the League of Entropy, [members](https://www.drand.love/loe).
+
+[7] Ethereum, [EIP-4399: Supplant DIFFICULTY opcode with PREVRANDAO](https://eips.ethereum.org/EIPS/eip-4399), which explains the RANDAO value and the proposer's one-bit choice.
+
 ## Input file
 
 The candidate lists, in the YAML format described in [`Data/Candidates/`](../../../Data/Candidates/): for each house and seat, the candidates' names and parties, in alphabetical order. The files there for 2018, 2022 and 2026 are examples. The input doesn't include any ballot order, because that's what the draw produces.
@@ -351,9 +431,11 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
 | `draw.input.sha256` | The SHA-256 fingerprint of the input file. It proves which candidate lists were used. Changing even one character of the input changes the fingerprint. |
 | `draw.seed.combined` | The shared seed. |
 | `draw.seed.hashed_text` | The text whose SHA-256 is the shared seed (see [Combining the sources](#combining-the-sources)). Only when the seed came from the sources. |
-| `draw.seed.sources` | For each source, in the input file's order: its `type`, and its `time` and `window_minutes` (NIST) or `height` (Bitcoin), whether it was `used`, and its `value` or the reason it was `left_out`. Then the evidence, below. |
+| `draw.seed.sources` | For each source, in the input file's order: its `type`, and its `time` and `window_minutes` (NIST), `height` (Bitcoin) or `time` (drand, Ethereum), whether it was `used`, and its `value` or the reason it was `left_out`. Then the evidence, below. |
 | `draw.seed.sources[].nist` | Every field of each NIST pulse involved, exactly as NIST published it: the `pulse` used, the `previous` pulse (showing it's the first at or after the time), any `skipped` invalid pulses with the reason, the first pulse `after_window` when none was valid, and NIST's `certificates` in PEM form. Enough to check the output value and NIST's signature without NIST. |
 | `draw.seed.sources[].bitcoin` | The `block` (height, hash, and the time its miner gave it), the number of `blocks_on_top`, the two `providers`, and every block header used (the block before, the block, and the 2 on top). Enough to check the hashes, links and proof of work without any provider. |
+| `draw.seed.sources[].drand` | The quicknet chain's details (chain hash, scheme, public key, start time and period), the `round` and its time, its `signature` and `randomness`, and the `relay` it came from. Enough to check the signature without drand. |
+| `draw.seed.sources[].ethereum` | The two `providers`, and for the `previous` block, the `block` and the `next` block: number, hash, time, and every header field. Enough to check the hashes, links and value without any provider. |
 | `seed` for each seat | The seat's own seed, made as described in [How the draw works](#1-a-seed-for-each-seat). |
 | `ballot` | The result: candidates in ballot paper order, with their `position` (1 = top). `party` is left out for candidates with no party, as in the input. |
 
@@ -384,11 +466,14 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
 | `Sources/SharedSeed.cs` | The input file's seed sources, the window rule, combining the values into the shared seed, and writing the evidence into the output. |
 | `Sources/NistBeacon.cs` | Gets a NIST Randomness Beacon pulse for a time (or for a window), and checks it. |
 | `Sources/BitcoinBlock.cs` | Gets the Bitcoin block at a height from two providers, and checks it. |
+| `Sources/Drand.cs` | Gets the drand quicknet round for a time, and checks its BLS signature. |
+| `Sources/Ethereum.cs` | Gets the Ethereum RANDAO value for a time from two providers, and checks the block headers. |
+| `Sources/Keccak.cs` | Keccak-256 and RLP encoding, which Ethereum uses for block hashes. |
 | `CandidateOrder.cs` | The candidate order rule. Also used by `Data/Candidates/BuildCandidates`. |
 | `Draw.cs` | Seat seeds, the ballot order for a seat, and writing the output file. |
 | `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), kept as close to the VEC's original as possible. |
 | `SeededRandom.cs` | The seeded random number stream (`SeededRandom`): SHA-256 in counter mode, with the bias rule. It also checks that a seed is given. |
-| `VerifiableDraw.csproj` | The .NET project file (targets .NET 10, uses the YamlDotNet package to read YAML). |
+| `VerifiableDraw.csproj` | The .NET project file (targets .NET 10, uses the YamlDotNet package to read YAML and Nethermind.Crypto.Bls to check drand's signatures). |
 | `.gitignore` | Keeps build output (`bin/`, `obj/`) out of git. |
 
 ## Copyright

@@ -616,3 +616,18 @@ Worth adding: the VEC publishes its draw code at vec.vic.gov.au/files/ballot-dra
 **Author:** Push it.
 
 **Claude:** Committed and pushed to GitHub `main`.
+
+---
+
+**Author:** What is the verify command you pointed me at?
+
+**Claude:** Explained that it doesn't exist yet; it's a suggested next step. `verify INPUT.yaml OUTPUT.yaml` would re-check a published draw using only the two files, with no internet: that the input's SHA-256 matches the output; that each NIST pulse in the evidence has the right output value and NIST's valid signature, is the first valid one in its window, and links to the pulse before; that the Bitcoin headers hash, link and meet their proof of work, and give the recorded hash at the named height; that the hashed text matches the sources and its SHA-256 is the combined seed; and that re-drawing with that seed gives exactly the published ballots. Compared with re-running `draw`, it works when the sources' websites are gone, and checks the evidence itself. Two caveats: offline, it can't show that the Bitcoin block is on the real chain (only that it's real work and consistent), and checking NIST's certificate against trusted authorities still uses the computer's own list. Asked whether to build it.
+
+**Author:** I see that, but we'll do that later. Let's complete the seed sources first. Implement drand, UChile and Ethereum.
+
+**Claude:** Implemented drand and Ethereum as seed sources. Both are named by a `time` in the input file, with no window, and are fetched, checked and recorded in the output's evidence.
+- drand: uses the first quicknet round at or after the time. The program checks the League of Entropy's BLS signature against the group key fixed in the program, using the blst library via the `Nethermind.Crypto.Bls` package, and checks that the randomness is the SHA-256 of the signature. It tries several relays.
+- Ethereum: uses the RANDAO value just after the first block at or after the time, read from the next block's `prevRandao`, and only once that block is finalized. The program recomputes the three headers' Keccak-256 hashes and checks their links, and two providers must agree (publicnode and nodies; drpc and 1rpc proved unreliable).
+- Noted Ethereum's known weakness: the proposer of that one block can withhold it, at a cost, giving a choice between two values.
+- Random UChile wasn't implemented: its service returned only server errors (500 and 502) throughout, so there was nothing to test against. Documented this.
+- Added tests, with real saved rounds and blocks, and live tests. All planted faults are caught. Updated the readmes.

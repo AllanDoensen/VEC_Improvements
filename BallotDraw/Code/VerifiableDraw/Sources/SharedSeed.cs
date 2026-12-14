@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace VerifiableDraw.Sources
 {
-    // One seed source as named in the input file's seed section. NIST is
-    // named by a time (TimeText, as written in the file) and has a window;
-    // Bitcoin is named by a block height and has no window.
+    // One seed source as named in the input file's seed section. NIST,
+    // drand and Ethereum are named by a time (TimeText, as written in the
+    // file); only NIST has a window. Bitcoin is named by a block height.
     public record SeedSourceSpec(string Type, string TimeText, DateTimeOffset Time, int WindowMinutes, int Height = 0)
     {
         public static SeedSourceSpec Nist(string timeText, DateTimeOffset time, int windowMinutes = DefaultWindowMinutes) =>
@@ -19,17 +19,23 @@ namespace VerifiableDraw.Sources
 
         public static SeedSourceSpec Bitcoin(int height) => new("bitcoin", null, default, 0, height);
 
+        public static SeedSourceSpec AtTime(string type, string timeText, DateTimeOffset time) =>
+            new(type, timeText, time, 0);
+
         // How the source is described in messages, e.g. "nist at 2026-11-09T12:30:00+11:00".
         public string Name => Type == "bitcoin" ? $"bitcoin block {Height}" : $"{Type} at {TimeText}";
 
         // The source's line in the text that is hashed into the shared seed.
-        public string HashedLine(string value) => Type == "bitcoin"
-            ? $"bitcoin {Height} {value ?? "none"}"
-            : $"{Type} {TimeText} {WindowMinutes} {value ?? "none"}";
+        public string HashedLine(string value) => Type switch
+        {
+            "bitcoin" => $"bitcoin {Height} {value ?? "none"}",
+            "nist" => $"nist {TimeText} {WindowMinutes} {value ?? "none"}",
+            _ => $"{Type} {TimeText} {value ?? "none"}",
+        };
 
         public const int DefaultWindowMinutes = 15;
 
-        public static readonly string[] Types = { "nist", "bitcoin" };
+        public static readonly string[] Types = { "nist", "bitcoin", "drand", "ethereum" };
 
         // ISO 8601, to the second, with "Z" or an offset such as "+11:00". A
         // time without a zone is refused: it would mean different times on
@@ -47,7 +53,8 @@ namespace VerifiableDraw.Sources
     // What one source gave: its value, or the reason it was left out, and
     // the evidence either way.
     public record SourceOutcome(SeedSourceSpec Spec, string Value, string LeftOutReason,
-                                NistWindowResult Nist = null, BitcoinBlockResult Bitcoin = null)
+                                NistWindowResult Nist = null, BitcoinBlockResult Bitcoin = null,
+                                DrandRound Drand = null, EthereumResult Ethereum = null)
     {
         public bool Used => Value != null;
     }
@@ -57,8 +64,9 @@ namespace VerifiableDraw.Sources
     // Each source gives a value. A NIST source with no valid value within
     // its window (15 minutes after its time, unless the file says otherwise)
     // is left out, and the seed is made from the rest. Bitcoin has no window:
-    // its block always comes, so the draw waits for it. At least one source
-    // must give a value.
+    // its block always comes, so the draw waits for it. drand and Ethereum
+    // have no window either: their values for a time can't change, so the
+    // draw waits for them too. At least one source must give a value.
     //
     // The shared seed is the SHA-256 of this text, as UTF-8, with the lines
     // joined by "\n" and no newline at the end:
@@ -66,6 +74,8 @@ namespace VerifiableDraw.Sources
     //   VerifiableDraw seed v1
     //   nist <time as written in the file> <window in minutes> <value, or "none">
     //   bitcoin <block height> <block hash>
+    //   drand <time as written in the file> <randomness>
+    //   ethereum <time as written in the file> <RANDAO value>
     //   ... one line per source, in the file's order
     //
     // Anyone can check it with a standard tool, for example:
@@ -91,7 +101,7 @@ namespace VerifiableDraw.Sources
         // Gets and checks every source's value, then combines them. now is
         // the current time, which decides whether a NIST window is over.
         public static async Task<SharedSeed> GetAsync(List<SeedSourceSpec> specs, NistBeacon nist, BitcoinBlock bitcoin,
-                                                      DateTimeOffset now)
+                                                      DateTimeOffset now, Drand drand = null, Ethereum ethereum = null)
         {
             var outcomes = new List<SourceOutcome>();
             foreach (var spec in specs)
@@ -105,6 +115,14 @@ namespace VerifiableDraw.Sources
                     case "bitcoin":
                         var b = await bitcoin.GetBlockAtHeightAsync(spec.Height);
                         outcomes.Add(new SourceOutcome(spec, b.Value, null, Bitcoin: b));
+                        break;
+                    case "drand":
+                        var d = await (drand ?? throw new ArgumentNullException(nameof(drand))).GetRoundAtOrAfterAsync(spec.Time, now);
+                        outcomes.Add(new SourceOutcome(spec, d.Randomness, null, Drand: d));
+                        break;
+                    case "ethereum":
+                        var e = await (ethereum ?? throw new ArgumentNullException(nameof(ethereum))).GetAtOrAfterAsync(spec.Time);
+                        outcomes.Add(new SourceOutcome(spec, e.Value, null, Ethereum: e));
                         break;
                     default:
                         throw new ArgumentException($"Unknown seed source type \"{spec.Type}\".");
@@ -132,7 +150,8 @@ namespace VerifiableDraw.Sources
                 else
                 {
                     line($"        time: {Draw.Q(s.Spec.TimeText)}");
-                    line($"        window_minutes: {s.Spec.WindowMinutes}");
+                    if (s.Spec.Type == "nist")
+                        line($"        window_minutes: {s.Spec.WindowMinutes}");
                 }
                 line($"        used: {(s.Used ? "true" : "false")}");
                 if (s.Used)
@@ -143,6 +162,10 @@ namespace VerifiableDraw.Sources
                     WriteNist(line, s.Nist);
                 if (s.Bitcoin != null)
                     WriteBitcoin(line, s.Bitcoin);
+                if (s.Drand != null)
+                    WriteDrand(line, s.Drand);
+                if (s.Ethereum != null)
+                    WriteEthereum(line, s.Ethereum);
             }
         }
 
@@ -234,6 +257,39 @@ namespace VerifiableDraw.Sources
                 line($"            - height: {h.Height}");
                 line($"              hash: {Draw.Q(h.Hash)}");
                 line($"              header: {Draw.Q(Convert.ToHexStringLower(h.Raw))}");
+            }
+        }
+
+        static void WriteDrand(Action<string> line, DrandRound d)
+        {
+            line("        drand:");
+            line($"          chain_hash: {Draw.Q(VerifiableDraw.Sources.Drand.ChainHash)}");
+            line($"          scheme: {Draw.Q(VerifiableDraw.Sources.Drand.Scheme)}");
+            line($"          public_key: {Draw.Q(VerifiableDraw.Sources.Drand.PublicKey)}");
+            line($"          genesis_time: {VerifiableDraw.Sources.Drand.GenesisTime}");
+            line($"          period_seconds: {VerifiableDraw.Sources.Drand.Period}");
+            line($"          round: {d.Round}");
+            line($"          round_time: {Draw.Q(Utc(d.Time.ToUnixTimeSeconds()))}");
+            line($"          signature: {Draw.Q(d.Signature)}");
+            line($"          randomness: {Draw.Q(d.Randomness)}");
+            line($"          relay: {Draw.Q(d.Relay)}");
+        }
+
+        static void WriteEthereum(Action<string> line, EthereumResult e)
+        {
+            line("        ethereum:");
+            line("          providers:");
+            foreach (var provider in e.Providers)
+                line($"            - {Draw.Q(provider)}");
+            foreach (var (name, header) in new[] { ("previous", e.Previous), ("block", e.Block), ("next", e.Next) })
+            {
+                line($"          {name}:");
+                line($"            number: {header.Number}");
+                line($"            hash: {Draw.Q(header.GivenHash)}");
+                line($"            time: {Draw.Q(Utc(header.Timestamp))}");
+                line("            header:");
+                foreach (var (field, value) in header.Fields)
+                    line($"              {field}: {Draw.Q(value)}");
             }
         }
 
