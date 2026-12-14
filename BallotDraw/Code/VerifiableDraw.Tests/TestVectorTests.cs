@@ -21,8 +21,9 @@ public class TestVectorTests
     [MemberData(nameof(Vectors))]
     public void Result_matches_the_expected_file(string input, string expected)
     {
-        var seats = Draw.ReadInput(input);
-        var actual = Draw.WriteOutput(input, TestFiles.TestSeedHex, "test", seats);
+        var check = InputCheck.Run(File.ReadAllBytes(input));
+        Assert.Empty(check.Problems);
+        var actual = Draw.WriteOutput(Path.GetFileName(input), check.Sha256, TestFiles.TestSeedHex, "test", check.Seats);
         // The version line names the git commit, so it changes with every
         // commit. Everything else must match exactly.
         Assert.Equal(WithoutVersion(File.ReadAllText(expected)), WithoutVersion(actual));
@@ -43,8 +44,8 @@ public class TestVectorTests
     [InlineData("candidates_2018_Altona.yaml")]
     public void A_seat_drawn_alone_matches_the_full_draw(string file)
     {
-        var full = Draw.ReadInput(TestFiles.Candidates(2018));
-        foreach (var seat in Draw.ReadInput(Path.Combine(TestFiles.TestData, "input", file)))
+        var full = Seats(TestFiles.Candidates(2018));
+        foreach (var seat in Seats(Path.Combine(TestFiles.TestData, "input", file)))
         {
             var same = Assert.Single(full, s => s.House == seat.House && s.Name == seat.Name);
             Assert.Equal(same.Candidates, seat.Candidates);
@@ -58,10 +59,13 @@ public class TestVectorTests
     public void The_same_input_and_seed_always_give_identical_output()
     {
         var input = TestFiles.Candidates(2026);
-        var first = Draw.WriteOutput(input, TestFiles.TestSeedHex, "test", Draw.ReadInput(input));
-        var second = Draw.WriteOutput(input, TestFiles.TestSeedHex, "test", Draw.ReadInput(input));
+        var check = InputCheck.Run(File.ReadAllBytes(input));
+        var first = Draw.WriteOutput("input.yaml", check.Sha256, TestFiles.TestSeedHex, "test", Seats(input));
+        var second = Draw.WriteOutput("input.yaml", check.Sha256, TestFiles.TestSeedHex, "test", Seats(input));
         Assert.Equal(first, second);
     }
+
+    static List<Seat> Seats(string path) => InputCheck.Run(File.ReadAllBytes(path)).Seats;
 
     static string WithoutVersion(string text) =>
         string.Join("\n", text.Split('\n').Where(line => !line.StartsWith("  version: ")));

@@ -13,7 +13,8 @@ Where the work stands, for picking up in the next session. Updated at the end of
 - **`BallotDraw/Code/VerifiableDraw/`:** a working draw program. It reads a YAML input file and a shared seed (hex), makes a seed for each seat (SHA-256 of "VerifiableDraw v1", the seed, the house and the seat name, one per line), shuffles each seat, and writes a YAML output file. It was verified against an independent Python version: the output was byte-identical for 2018, 2022 and 2026.
 - **`Data/Candidates/`:** candidates for 2018, 2022 and 2026. YAML files are the draw input (alphabetical, no ballot order). CSV files are the record (with the actual ballot position). `BuildCandidates/` (C#) rebuilds both from the VEC's data.
 - **`Setup/install-dotnet.sh`:** installs .NET on Ubuntu.
-- **Tests:** xUnit test projects next to each program (`VerifiableDraw.Tests/`, `BuildCandidates.Tests/`), 97 tests. `VerifiableDraw.Tests/TestData/` holds test vectors (test seed SHA-256("test seed")). `dotnet test` at the repo root runs everything (`VEC_Improvements.slnx`, `global.json`).
+- **Input checks:** `VerifiableDraw check INPUT` (before the seed, prints the SHA-256 to publish) and `draw INPUT SEED [OUT] [--input-sha256 HEX]` (same checks, refuses any other file). Strict keys, double-quoted text, tidy NFC text, seat suffixes, candidate order (rule in `CandidateOrder.cs`, shared with BuildCandidates), duplicates (same name allowed only with different parties, as a note). `.gitattributes` keeps YAML at LF.
+- **Tests:** xUnit test projects next to each program (`VerifiableDraw.Tests/`, `BuildCandidates.Tests/`), 163 tests. `VerifiableDraw.Tests/TestData/` holds test vectors (test seed SHA-256("test seed")). `dotnet test` at the repo root runs everything (`VEC_Improvements.slnx`, `global.json`).
 
 ## Open items
 
@@ -22,7 +23,9 @@ Where the work stands, for picking up in the next session. Updated at the end of
 3. **Cost evidence.** The cost concern in `BallotDraw/ReadMe.md` has Allan's first-hand account (96 staff, 96 laptops) but no figures yet.
 4. **Offered, not yet decided:**
    - Ask the VEC for its 2020 audit (VEC.1007.01).
-5. **To confirm:** whether s 74(1) of the Electoral Act already allows the proposed method without a law change (needs a legal view).
+5. **Rest of the code audit (2026-12-14), not yet fixed:** seed length (any even-length hex is accepted, even `00`); BuildCandidates doesn't insist on 88 districts and 8 regions; BuildCandidates reads every 2026 column into memory although its comment says contact columns aren't read; unguarded crashes and culture-sensitive string comparisons in BuildCandidates; cache files not written atomically; no NuGet lock files; no tests for BuildCandidates' year parsers.
+6. **Later:** naming the seed source (and round) in the input file, so the published SHA-256 also fixes which seed is used. Postponed by Allan.
+7. **To confirm:** whether s 74(1) of the Electoral Act already allows the proposed method without a law change (needs a legal view).
 
 ## Working rules
 

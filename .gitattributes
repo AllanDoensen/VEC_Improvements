@@ -1,0 +1,3 @@
+# Draw input and output files are identified by their SHA-256, so their
+# bytes must be the same on every system: always "\n" line endings.
+*.yaml text eol=lf

@@ -12,4 +12,10 @@
     <PackageReference Include="ExcelDataReader" Version="3.9.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The draw program's sort rule and input checks, so the files built
+         here are in exactly the order the draw requires, and pass its checks. -->
+    <ProjectReference Include="../../../BallotDraw/Code/VerifiableDraw/VerifiableDraw.csproj" />
+  </ItemGroup>
+
 </Project>

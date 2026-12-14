@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using BallotDrawRandNumGen.WebApi;
-using YamlDotNet.RepresentationModel;
 
 namespace VerifiableDraw
 {
@@ -48,48 +46,15 @@ namespace VerifiableDraw
             return order.Select(n => seat.Candidates[n - 1]).ToList();
         }
 
-        // Reads an input file in the format described in Data/Candidates.
-        // Seats and candidates are kept in the order the file lists them.
-        public static List<Seat> ReadInput(string path)
-        {
-            var yaml = new YamlStream();
-            using (var reader = new StreamReader(path, new UTF8Encoding(false)))
-                yaml.Load(reader);
-            var root = (YamlMappingNode)yaml.Documents[0].RootNode;
-
-            var seats = new List<Seat>();
-            foreach (var (key, house) in new[] { ("assembly", "Assembly"), ("council", "Council") })
-            {
-                if (!root.Children.TryGetValue(new YamlScalarNode(key), out var houseNode))
-                    continue;
-                foreach (var entry in ((YamlMappingNode)houseNode).Children)
-                {
-                    string seatName = ((YamlScalarNode)entry.Key).Value;
-                    var list = (YamlSequenceNode)((YamlMappingNode)entry.Value)
-                        .Children[new YamlScalarNode("candidates")];
-                    var candidates = new List<Candidate>();
-                    foreach (YamlMappingNode c in list)
-                    {
-                        string name = ((YamlScalarNode)c.Children[new YamlScalarNode("name")]).Value;
-                        string party = c.Children.TryGetValue(new YamlScalarNode("party"), out var p)
-                            ? ((YamlScalarNode)p).Value : null;
-                        candidates.Add(new Candidate(name, party));
-                    }
-                    if (candidates.Count == 0)
-                        throw new InvalidDataException($"{seatName} has no candidates");
-                    seats.Add(new Seat(house, seatName, candidates));
-                }
-            }
-            return seats;
-        }
-
         // Writes the output file. The same inputs always give exactly the
         // same bytes: UTF-8 without a byte order mark, "\n" line endings,
         // seats and fields in a fixed order, and every text value quoted.
-        public static string WriteOutput(string inputPath, string sharedSeedHex,
+        //
+        // inputFileName and inputSha256 identify the input file; seats are
+        // the seats read from it by InputCheck.
+        public static string WriteOutput(string inputFileName, string inputSha256, string sharedSeedHex,
                                          string version, List<Seat> seats)
         {
-            byte[] input = File.ReadAllBytes(inputPath);
             var o = new StringBuilder();
             void Line(string s) => o.Append(s).Append('\n');
 
@@ -99,8 +64,8 @@ namespace VerifiableDraw
             Line($"  method: {Q(Method)}");
             Line($"  version: {Q(version)}");
             Line("  input:");
-            Line($"    file: {Q(Path.GetFileName(inputPath))}");
-            Line($"    sha256: {Q(Convert.ToHexStringLower(SHA256.HashData(input)))}");
+            Line($"    file: {Q(inputFileName)}");
+            Line($"    sha256: {Q(inputSha256)}");
             Line("  seed:");
             Line($"    combined: {Q(sharedSeedHex)}");
 

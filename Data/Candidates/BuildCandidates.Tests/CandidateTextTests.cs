@@ -32,25 +32,6 @@ public class CandidateTextTests
         Assert.Null(CandidateText.SamePerson(listed, full));
     }
 
-    // ---------------------------------------------------------- sorting
-
-    [Theory]
-    [InlineData("McLEAN, Laura", "mclean, laura")]
-    [InlineData("DOLEJŠÍ, Jan", "dolejsi, jan")]
-    [InlineData("O'BRIEN, Pat", "o'brien, pat")]
-    public void Sort_key_ignores_case_and_accents(string name, string expected)
-    {
-        Assert.Equal(expected, CandidateText.SortKey(name));
-    }
-
-    [Fact]
-    public void Names_sort_alphabetically_whatever_their_case_or_accents()
-    {
-        var names = new[] { "MORRIS, Ann", "de BONO, Carl", "DOLEJŠÍ, Jan", "McLEAN, Laura", "DOLAN, Sue" };
-        var sorted = names.OrderBy(CandidateText.SortKey, StringComparer.Ordinal);
-        Assert.Equal(new[] { "de BONO, Carl", "DOLAN, Sue", "DOLEJŠÍ, Jan", "McLEAN, Laura", "MORRIS, Ann" }, sorted);
-    }
-
     // -------------------------------------------------------------- CSV
 
     [Theory]

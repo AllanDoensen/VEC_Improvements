@@ -16,6 +16,7 @@ using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using ExcelDataReader;
+using VerifiableDraw;
 
 const string Vec = "https://www.vec.vic.gov.au";
 const string Blob2018 = "https://itsitecoreblobvecprd01.blob.core.windows.net/public-files/historical-results/state2018";
@@ -240,6 +241,9 @@ static void AddSeat(List<Row> rows, int year, string electorate, List<(string Na
         rows.Add(new Row(year, HouseOf(electorate), electorate, ++pos, name, party));
 }
 
+// The draw program's view of a candidate: no party is null, not "".
+static Candidate AsCandidate(Row r) => new Candidate(r.Name, r.Party == "" ? null : r.Party);
+
 static string HouseOf(string electorate) => electorate.EndsWith("District") ? "Assembly" : "Council";
 
 // ------------------------------------------------------------------ output
@@ -266,7 +270,7 @@ void WriteYaml(string path, int year, List<Row> rows)
             if (notes.TryGetValue((year, seat), out var note))
                 lines.Add($"    note: {CandidateText.YamlQuote(note)}");
             lines.Add("    candidates:");
-            foreach (var r in rows.Where(r => r.Electorate == seat).OrderBy(r => CandidateText.SortKey(r.Name), StringComparer.Ordinal))
+            foreach (var r in rows.Where(r => r.Electorate == seat).OrderBy(AsCandidate, CandidateOrder.Comparer))
             {
                 lines.Add($"      - name: {CandidateText.YamlQuote(r.Name)}");
                 if (r.Party != "") // no party field for independents
@@ -274,7 +278,15 @@ void WriteYaml(string path, int year, List<Row> rows)
             }
         }
     }
-    File.WriteAllText(path, string.Join("\n", lines) + "\n", new UTF8Encoding(false));
+    var bytes = new UTF8Encoding(false).GetBytes(string.Join("\n", lines) + "\n");
+
+    // The file must pass the draw program's checks, exactly as a draw would run them.
+    var check = InputCheck.Run(bytes);
+    foreach (var problem in check.Problems)
+        Console.WriteLine($"  {Path.GetFileName(path)}:{problem}");
+    if (!check.Ok)
+        throw new BuildException($"{Path.GetFileName(path)} doesn't pass the draw program's checks.");
+    File.WriteAllBytes(path, bytes);
 }
 
 // The CSV has the same candidates in the same order as the YAML file, plus
@@ -283,7 +295,7 @@ static void WriteCsv(string path, List<Row> rows)
 {
     var sorted = rows.OrderBy(r => r.House, StringComparer.Ordinal)
         .ThenBy(r => r.Electorate, StringComparer.Ordinal)
-        .ThenBy(r => CandidateText.SortKey(r.Name), StringComparer.Ordinal);
+        .ThenBy(AsCandidate, CandidateOrder.Comparer);
     var sb = new StringBuilder();
     sb.Append("year,house,electorate,candidate,party,ballot_position\r\n");
     foreach (var r in sorted)

@@ -53,3 +53,7 @@
 - Set up `BallotDraw/Code/VerifiableDraw.Tests/` with test vectors (Allan's single-seat inputs, full 2018/2022/2026 expected results, test seed). Unit-test tool not yet chosen. Not pushed.
 - xUnit test projects (VerifiableDraw.Tests, BuildCandidates.Tests), root solution and global.json; 97 tests passing. BuildCandidates helpers moved to CandidateText.cs (output unchanged). Not pushed.
 - Committed and pushed: SeededRandom split, C# BuildCandidates, test vectors and xUnit tests.
+- Code audit of VerifiableDraw, BuildCandidates and tests; findings reported to Allan, not yet fixed.
+- Discussed input sanity checks (before and after the seed); options given, waiting for Allan's decisions.
+- VerifiableDraw: check/draw subcommands, InputCheck, CandidateOrder (shared with BuildCandidates), --input-sha256, .gitattributes. 163 tests. Not pushed.
+- Committed and pushed: input checks (check/draw), CandidateOrder, .gitattributes, tests.

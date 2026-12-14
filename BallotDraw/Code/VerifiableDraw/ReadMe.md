@@ -10,6 +10,7 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 
 1. **`GenerateRandomPositions` takes a seed.** It's now `GenerateRandomPositions(int count, byte[] seed)`. All its random numbers come from the seed, so the same count and seed always give the same result. The shuffle itself is unchanged. The seeded random number stream is in its own file, `SeededRandom.cs`, so `BallotDrawHelper.cs` stays as close to the VEC's original as possible: it differs by three lines (the new `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`). Run `diff ../VEC_2022/BallotDrawHelper.cs BallotDrawHelper.cs` to see them.
 2. **A full draw from an input file.** The program reads the candidate lists for every seat from a YAML input file, gives each seat its own seed made from one shared seed, draws every seat, and writes the result to a YAML output file.
+3. **Input checks, before and after the seed.** The `check` command checks an input file thoroughly before the seed is known and prints its SHA-256 for publishing. The `draw` command runs exactly the same checks again, and can refuse any file but the published one. See [Checking the input file](#checking-the-input-file).
 
 Still to do: combine several public random sources into the shared seed (for now, the shared seed is given directly), and handle Council groups.
 
@@ -33,21 +34,78 @@ You need the .NET SDK first: see [`Setup/`](../../../Setup/). Then:
 
 ```bash
 cd BallotDraw/Code/VerifiableDraw
-dotnet run -- INPUT.yaml SEED [OUTPUT.yaml]
+dotnet run -- check INPUT.yaml
+dotnet run -- draw INPUT.yaml SEED [OUTPUT.yaml] [--input-sha256 HEX]
 ```
 
-- `INPUT.yaml`: the candidate lists. See [Input file](#input-file).
-- `SEED`: the shared seed, as hexadecimal (an even number of digits, any case).
-- `OUTPUT.yaml`: where to write the result. If left out, the result is printed.
+- `check`: checks the input file before the seed is known. It lists every problem it finds, with line numbers, or prints the file's SHA-256 if there are none.
+- `draw`: checks the input file again, then draws every seat.
+  - `INPUT.yaml`: the candidate lists. See [Input file](#input-file).
+  - `SEED`: the shared seed, as hexadecimal (an even number of digits, any case).
+  - `OUTPUT.yaml`: where to write the result. If left out, the result is printed.
+  - `--input-sha256 HEX`: the SHA-256 published for the input file. If given, the draw refuses any other file.
 
-For example, to draw the 2026 candidates with a test seed:
+Both exit with code 0 on success and 1 on any problem.
+
+For example, with the 2026 candidates and a test seed:
 
 ```bash
+dotnet run -- check ../../../Data/Candidates/candidates_2026.yaml
 SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
-dotnet run -- ../../../Data/Candidates/candidates_2026.yaml $SEED result.yaml
+dotnet run -- draw ../../../Data/Candidates/candidates_2026.yaml $SEED result.yaml \
+    --input-sha256 34c6e7c18ab8bf5abd1643f89e9cadf6e02d3926c767a9455f53a457ee2868ac
 ```
 
 Run it again with the same input and seed and you get exactly the same file.
+
+## Checking the input file
+
+Who controls the input file could control the result. A seat's seed fixes the shuffle, but which candidate gets which position depends on their order in the file. Anyone who could change the file after seeing the seed could reorder candidates to put someone first. So the file must be fixed, and published, before the seed exists:
+
+| Step | Who | What |
+| --- | --- | --- |
+| 1 | VEC | Nominations close. The VEC makes the input file. |
+| 2 | VEC | `check` the file. Fix any problems until it passes. |
+| 3 | VEC | Publish the file and its SHA-256, before the seed is known. |
+| 4 | Parties and the public | `check` the file themselves, and check their own candidates' names. There's time to object. |
+| 5 | | The seed becomes known. |
+| 6 | Anyone | `draw` with `--input-sha256` set to the published SHA-256. It runs the same checks again, refuses any file but the published one, and draws. |
+
+`check` and `draw` use the same code for the checks (`InputCheck.cs`), so a file that passes one passes the other. The published SHA-256 fixes every byte of the file: no candidate can be moved and no name changed once the seed is known.
+
+The program can't tell whether a name is spelt correctly: "SMTIH, John" passes. That's why the file is published before the seed: so the people who know the names can check them.
+
+### What is checked
+
+Errors stop the draw. All of them are reported at once, with line and column numbers.
+
+- **The file:** UTF-8, with no byte order mark and `\n` line endings only, so the same content always has the same SHA-256. One YAML document. No YAML anchors, aliases or tags.
+- **Keys:** only known keys, written plainly, so misspellings are caught:
+  - at the top: `year`, `source`, `assembly` and `council`, with at least one of `assembly` and `council`
+  - for each seat: `candidates` (required) and `note`
+  - for each candidate: `name` (required) and `party`
+- **Values:** every seat name, candidate name, party, note and source is text in double quotes. This stops YAML reading `~`, `null` or an empty value as "nothing", or `NO` as "false". `year` is a four-digit number.
+- **Tidy text:** no empty text, no spaces at the start or end, no two spaces in a row, no tabs, line breaks or unusual spaces, and Unicode in normal form C (NFC), so text that looks the same is stored the same.
+- **Seats:** each house lists at least one seat, and each seat at least one candidate. Seat names end in " District" under `assembly` and " Region" under `council`. No seat is listed twice.
+- **Order:** within each seat, candidates are in the [candidate order](#candidate-order). The program doesn't sort them itself: the published file must be exactly what's drawn.
+- **Duplicates:** no candidate is listed twice. The same name may appear more than once only with different parties. That's allowed, but reported as a note for a person to check.
+
+There's deliberately no rule about how many seats a file has: a by-election has just one. `check` prints the number of seats and candidates in each house, for people to compare with what they expect.
+
+### Candidate order
+
+Within each seat, candidates must be listed in this order. It's part of the method, so any other implementation must follow it exactly. Two candidates are compared by, in turn:
+
+1. the sort key of their names
+2. their names exactly as written
+3. the sort key of their parties (no party counts as empty text, so it comes first)
+4. their parties exactly as written
+
+The first of these that differs decides. Text is compared by Unicode code point.
+
+The **sort key** of a piece of text is made by decomposing it (Unicode NFKD), removing every non-spacing mark (Unicode general category Mn), and lowercasing every character (Unicode simple lowercase mapping). So case and accents don't matter: "McLEAN" sorts as "mclean", "DOLEJŠÍ" as "dolejsi", and "de BONO" comes before "DOLAN".
+
+The code is in `CandidateOrder.cs`. The candidate files in [`Data/Candidates/`](../../../Data/Candidates/) are built with the same code.
 
 ## How the draw works
 
@@ -72,7 +130,7 @@ printf 'VerifiableDraw v1\n<shared seed>\nAssembly\nAlbert Park District' | sha2
 
 - **The version label** `VerifiableDraw v1` means that if the method ever changes, the label changes too, and so does every seed. Results from different methods can't be confused.
 - **The newlines** keep the parts apart, so there's exactly one way to read the text. A seat name can't contain a newline.
-- **The candidate list is deliberately not part of the seed.** The seed isn't known until after the lists are fixed, so including them would add no protection. And if a list had to be corrected after the draw, only that seat would need re-drawing. The output records the input file's fingerprint, which proves which lists were used.
+- **The candidate list is deliberately not part of the seed.** The lists are fixed and published before the seed is known (see [Checking the input file](#checking-the-input-file)), so including them would add no protection. And if a list had to be corrected after the draw, only that seat would need re-drawing. The output records the input file's fingerprint, which proves which lists were used.
 
 ### 2. A stream of random numbers from the seat's seed
 
@@ -105,7 +163,7 @@ A ballot draw must give the same result for anyone who re-checks it, on any vers
 
 The candidate lists, in the YAML format described in [`Data/Candidates/`](../../../Data/Candidates/): for each house and seat, the candidates' names and parties, in alphabetical order. The files there for 2018, 2022 and 2026 are examples. The input doesn't include any ballot order, because that's what the draw produces.
 
-The order of candidates in the input matters. The program numbers them in the order it reads them, so everyone checking a draw must start from the identical file. Alphabetical order makes that list easy to produce and check.
+The order of candidates in the input matters. The program numbers them in the order it reads them, so everyone checking a draw must start from the identical file. They must be in the [candidate order](#candidate-order), which makes the list easy to produce and check. The file must pass all the [checks](#what-is-checked).
 
 ## Output file
 
@@ -119,7 +177,7 @@ draw:
   version: "1.0.0+c4a758b1e5a5ad2305140c92f26dc760d414ae44"
   input:
     file: "candidates_2026.yaml"
-    sha256: "c8f13de57370e7479ea4b792933e9909402686a5970b5c43c77b0c7e7e322436"
+    sha256: "34c6e7c18ab8bf5abd1643f89e9cadf6e02d3926c767a9455f53a457ee2868ac"
   seed:
     combined: "235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363"
 assembly:
@@ -176,8 +234,11 @@ Not done yet: `draw.seed.sources`, listing each public random value used to make
 
 | File | What it is |
 | --- | --- |
-| `Program.cs` | The command-line program: reads the arguments, runs the draw and writes the output. |
-| `Draw.cs` | Seat seeds, reading the input file, and writing the output file. |
+| `Program.cs` | Starts the program. |
+| `Cli.cs` | The `check` and `draw` commands: reads the arguments and the input file, reports problems, and writes the output. |
+| `InputCheck.cs` | Reads the input file and runs every check on it. Used by both commands. |
+| `CandidateOrder.cs` | The candidate order rule. Also used by `Data/Candidates/BuildCandidates`. |
+| `Draw.cs` | Seat seeds, the ballot order for a seat, and writing the output file. |
 | `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), kept as close to the VEC's original as possible. |
 | `SeededRandom.cs` | The seeded random number stream (`SeededRandom`): SHA-256 in counter mode, with the bias rule. It also checks that a seed is given. |
 | `VerifiableDraw.csproj` | The .NET project file (targets .NET 10, uses the YamlDotNet package to read YAML). |

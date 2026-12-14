@@ -16,7 +16,10 @@ dotnet test --project BallotDraw/Code/VerifiableDraw.Tests
 | --- | --- |
 | `SeededRandomTests.cs` | The seeded random number stream. Its first numbers for the test seed match values worked out separately with `sha256sum`, including across a block boundary. Numbers that would favour small values are thrown away. Results are always in range, the same seed gives the same numbers, and bad arguments are rejected. |
 | `BallotDrawHelperTests.cs` | The shuffle. Its order for 5 candidates and the test seed matches one worked out by hand. Every position is used exactly once, the same seed gives the same order, and bad arguments are rejected. Over 24,000 seeds, all 24 orders of 4 candidates come up about equally often. |
-| `DrawTests.cs` | Seat seeds (checked against `sha256sum`), seed checking, quoting, and reading input files, including broken ones. |
+| `DrawTests.cs` | Seat seeds (checked against `sha256sum`), the ballot order for a seat, seed checking, and quoting. |
+| `InputCheckTests.cs` | Every input check: each kind of mistake gives the right error on the right line, a good file gives none, and the same name with different parties gives a note. |
+| `CandidateOrderTests.cs` | The candidate order rule, including case, accents, ties and code point order. The candidate files in `Data/Candidates/` are in this order and pass every check. |
+| `CliTests.cs` | The `check` and `draw` commands: exit codes, messages, refusing a file that isn't the published one, and bad arguments, files and output paths. |
 | `TestVectorTests.cs` | Runs every input in `TestData/` and checks the result matches the expected file. Also checks that one seat drawn on its own matches the same seat in the full draw. |
 | `TestFiles.cs` | The test seed and the locations of the test files, shared by the tests. |
 
@@ -60,6 +63,6 @@ Only do this when the inputs change on purpose. A change to the code must never 
 SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
 T=BallotDraw/Code/VerifiableDraw.Tests/TestData
 for i in $T/input/*.yaml Data/Candidates/candidates_20{18,22,26}.yaml; do
-  dotnet run --project BallotDraw/Code/VerifiableDraw -- "$i" "$SEED" "$T/expected/$(basename "$i" .yaml).result.yaml"
+  dotnet run --project BallotDraw/Code/VerifiableDraw -- draw "$i" "$SEED" "$T/expected/$(basename "$i" .yaml).result.yaml"
 done
 ```

@@ -389,3 +389,35 @@ Checked that the tests can fail: breaking the bias rule made its test fail. Upda
 **Allan:** Push it.
 
 **Claude:** Committed everything and pushed to GitHub `main`.
+
+---
+
+**Allan:** Can you do a code audit?
+
+**Claude:** Audited VerifiableDraw, BuildCandidates and the tests (VEC_2022 left alone as a historical record), and probed the draw program with bad inputs. The core method is sound: SHA-256 counter stream, correct rejection sampling, unambiguous seat seeds, deterministic output. Findings, most serious first:
+1. The program accepts candidates in any order, so whoever prepares the input after the seed is known could pick the outcome. The input must be published (with its SHA-256) before the seed is known, and the program should check the alphabetical order and reject duplicate names.
+2. A misspelt house key (for example `asembly:`) gives an empty draw with exit code 0, and unknown keys are silently ignored.
+3. Any even-length hex seed is accepted, even `00`.
+4. BuildCandidates doesn't check that all 88 districts and 8 regions were found.
+5. Smaller issues: `party: ~` is read as the text "~"; crashes with stack traces on an empty input file or an unwritable output path; the input is hashed and parsed from two separate reads; the 2026 reader reads every column into memory although the comment says the contact columns aren't read; a few unguarded crashes and culture-sensitive string comparisons in BuildCandidates; the cache file isn't written atomically; no NuGet lock files; no tests for the command line or the year parsers.
+Offered to fix them.
+
+---
+
+**Allan:** On no. 1: the sanity-check issue is something I'm aware of. The file's sanity needs checking before the seed is available, as well as when the draw is run with the seed. Things like alphabetical order and correct spelling of fields are important. What are the options? Let's discuss first.
+
+**Claude:** Recommended one set of checks in the draw program, run in two modes: `check INPUT` before the seed (prints the file's SHA-256 for publishing) and `draw INPUT SEED` after, which re-runs the same checks and can require the published SHA-256. Checks would be strict: known keys only, required fields, text only (no nulls), seat names matching their house, no stray spaces, NFC Unicode, no duplicates, candidates in the defined alphabetical order, and every problem reported at once with line numbers. Recommended rejecting wrong order rather than sorting silently, and writing the sort rule down exactly. Raised options: putting the planned seed source and round in the input file so the published fingerprint also fixes which seed will be used; a by-election-friendly approach to seat counts; and the duplicate-name rule. Noted that spelling of names themselves can only be checked by people, which is what the window between publishing and the seed is for. Asked Allan to decide.
+
+---
+
+**Allan:** 1: reject. 2: current rule. 3: allow only, but also note it as an info. 4: let's avoid this till later. 5: no rule. 6: two subcommands.
+
+**Claude:** Building it: a shared set of input checks used by both `check` and `draw`; the sort rule written down exactly and shared with BuildCandidates; duplicate names allowed only with different parties, reported as a note; the seed source in the input file postponed; no seat-count rule.
+
+**Claude (done):** Built it. `VerifiableDraw` now has `check` and `draw` subcommands sharing one set of checks (`InputCheck.cs`); the candidate order rule is in `CandidateOrder.cs` and written down exactly in the readme; BuildCandidates sorts with it and runs the checks on every file it writes (the data files are unchanged). The draw reads the input once, so the checked, hashed and drawn bytes are the same. Also fixed from the audit: the empty-file and unwritable-output crashes, and `party: ~`. Added `.gitattributes` so YAML keeps `\n` line endings on Windows. 163 tests pass; disabling the order check makes 3 fail. Not pushed.
+
+---
+
+**Allan:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.

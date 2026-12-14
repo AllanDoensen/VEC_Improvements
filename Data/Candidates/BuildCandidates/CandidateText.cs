@@ -1,8 +1,8 @@
-using System.Globalization;
 using System.Text;
 
-// Text rules for the candidate lists: matching names, sorting, and writing
-// CSV and YAML values. Kept apart from Program.cs so they can be tested.
+// Text rules for the candidate lists: matching names, and writing CSV and
+// YAML values. Sorting uses the draw program's CandidateOrder. Kept apart
+// from Program.cs so they can be tested.
 public static class CandidateText
 {
     // listed is "SIRNINGER RANKIN, Nadia"; full is "Nadia Sirninger Rankin".
@@ -20,17 +20,6 @@ public static class CandidateText
         if (fullWords[0] == Words(given)[0] && Prefix(fullWords[^1], 4) == Prefix(surnameWords[^1], 4))
             return "close";
         return null;
-    }
-
-    // The key for sorting names alphabetically, ignoring case and accents:
-    // "McLEAN" sorts as "mclean", and "DOLEJŠÍ" as "dolejsi".
-    public static string SortKey(string name)
-    {
-        var sb = new StringBuilder();
-        foreach (var c in name.Normalize(NormalizationForm.FormKD))
-            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
-                sb.Append(c);
-        return sb.ToString().ToLowerInvariant();
     }
 
     // Quotes a CSV field only when it holds a comma, quote or line break.
