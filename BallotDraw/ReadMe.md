@@ -22,7 +22,7 @@ That audit shows that the software, as reviewed, was fit for purpose. It doesn't
 
 ### 2. It is costly
 
-A state election has 96 separate ballot draws: one for each of the 88 Legislative Assembly districts and one for each of the 8 Legislative Council regions. [5] They are held at the same time. [1] From Allan's experience of the 2026 election, that takes 96 VEC staff with 96 laptops, each running the draw software as a public event in a different place.
+A state election has 96 separate ballot draws: one for each of the 88 Legislative Assembly districts and one for each of the 8 Legislative Council regions. [5] They are held at the same time. [1] From the authors' experience of the 2026 election, that takes 96 VEC staff with 96 laptops, each running the draw software as a public event in a different place.
 
 Cost figures and their sources are still to be gathered.
 
@@ -52,7 +52,7 @@ This makes the draw provably fair: nobody can know or choose the seed before the
 
 ## Status
 
-Early. The background and the fairness concern are sourced. The cost concern is based on Allan's experience and still needs figures. The proposal is outlined but not yet worked through.
+Early. The background and the fairness concern are sourced. The cost concern is based on the authors' experience and still needs figures. The proposal is outlined but not yet worked through.
 
 ## Sources
 

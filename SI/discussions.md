@@ -1,398 +1,398 @@
 # Discussion log
 
-Allan's messages are cleaned up for spelling and grammar, with the intent unchanged. Claude's replies are summarized.
+The author's messages are cleaned up for spelling and grammar, with the intent unchanged. Claude's replies are summarized.
 
 ## 2026-12-13
 
-**Allan:** Take a look at this directory. What do you see?
+**Author:** Take a look at this directory. What do you see?
 
 **Claude:** A new, nearly empty repo: an MIT LICENSE, an empty `ReadMe.md`, and an empty `SI/ReadMe.md`. Two commits, the second with a stray `.wq` (a leftover vim `:wq`) at the end of its message. Asked what the project is meant to be.
 
 ---
 
-**Allan:** Git defaults to nano, but I use vim. Can you make git default to vim?
+**Author:** Git defaults to nano, but I use vim. Can you make git default to vim?
 
 **Claude:** Set `core.editor = vim` in `~/.gitconfig`, so it applies to every repo on the VM. Suggested setting `EDITOR` and `VISUAL` in `~/.bashrc` for other programs.
 
 ---
 
-**Allan:** Add `EDITOR=vim` to my `.bashrc` too.
+**Author:** Add `EDITOR=vim` to my `.bashrc` too.
 
 **Claude:** Added `export EDITOR=vim` and `export VISUAL=vim` to the end of `~/.bashrc`. Takes effect in new terminals or after `source ~/.bashrc`.
 
 ---
 
-**Allan:** Fix the `.wq` in the last commit message.
+**Author:** Fix the `.wq` in the last commit message.
 
 **Claude:** Changed the message to "Initial ci to c if everything works on this VM." locally. Since the commit was already on GitHub, it would need a force-push. Asked first.
 
 ---
 
-**Allan:** Yes, force-push it.
+**Author:** Yes, force-push it.
 
 **Claude:** Force-pushed. GitHub `main` now has `8e3198f` in place of `39692a1`.
 
 ---
 
-**Allan:** Do a spelling and grammar check of everything on this VM.
+**Author:** Do a spelling and grammar check of everything on this VM.
 
-**Claude:** Very little text on the VM is Allan's own writing. The only possible fix was the shorthand in that commit message ("ci to c" could be "commit to see"). Asked whether to reword the commit message and force-push again.
+**Claude:** Very little text on the VM is the author's own writing. The only possible fix was the shorthand in that commit message ("ci to c" could be "commit to see"). Asked whether to reword the commit message and force-push again.
 
 ---
 
-**Allan:** No, let's move on. The `SI` directory is reserved for you and your logs. When you do things like saving your state, that's where I want you to put it.
+**Author:** No, let's move on. The `SI` directory is reserved for you and your logs. When you do things like saving your state, that's where I want you to put it.
 
 **Claude:** Saved that rule to memory for future sessions and started `SI/log.md` with today's actions.
 
 ---
 
-**Allan:** I would like a log of our discussions. Clean them up and improve my spelling and grammar, but never change my intent.
+**Author:** I would like a log of our discussions. Clean them up and improve my spelling and grammar, but never change my intent.
 
 **Claude:** Created this file, `SI/discussions.md`, and will keep adding to it.
 
 ---
 
-**Allan:** Can you add to the SI readme to give the directory a meaning and an introduction?
+**Author:** Can you add to the SI readme to give the directory a meaning and an introduction?
 
 **Claude:** Wrote `SI/ReadMe.md`, explaining that the directory is reserved for Claude, what `log.md` and `discussions.md` are, and how entries are organized.
 
 ---
 
-**Allan:** OK, push it.
+**Author:** OK, push it.
 
 **Claude:** Committed the three `SI/` files as `d13d23f` and pushed to GitHub `main`.
 
 ---
 
-**Allan:** This repo is public on GitHub, so anything you do is public. Just warning you of that. Keep everything clean: don't leak personal or secret information such as passwords or keys.
+**Author:** This repo is public on GitHub, so anything you do is public. Just warning you of that. Keep everything clean: don't leak personal or secret information such as passwords or keys.
 
-**Claude:** Checked the `SI/` files. Removed one mention of a file in Allan's personal folders from this log. Will keep personal details, local paths, and secrets out of everything in the repo.
+**Claude:** Checked the `SI/` files. Removed one mention of a file in the author's personal folders from this log. Will keep personal details, local paths, and secrets out of everything in the repo.
 
 ---
 
-**Allan:** Remove that line from the history if you can. My email is already fairly public, but anonymize it if possible.
+**Author:** Remove that line from the history if you can. My email is already fairly public, but anonymize it if possible.
 
 **Claude:** Switched git to the GitHub noreply address, rewrote the commits made from this VM to use it, removed the line from history, and force-pushed.
 
 ---
 
-**Allan:** Push the log update.
+**Author:** Push the log update.
 
 **Claude:** Committed and pushed the log updates to GitHub `main`.
 
 ---
 
-**Allan:** For git, only push when I tell you to. Never push automatically.
+**Author:** For git, only push when I tell you to. Never push automatically.
 
 **Claude:** Saved this as a standing rule. Will commit and edit locally, report what's waiting, and push only on an explicit instruction.
 
 ---
 
-**Allan:** This project is about improvements I would like to make to the VEC's processes and to legislation. It comes from my personal experience working on the 2026 Victorian election and my discussions with many other people who have worked with the VEC. I would like to expand that into the top-level readme.
+**Author:** This project is about improvements I would like to make to the VEC's processes and to legislation. It comes from my personal experience working on the 2026 Victorian election and my discussions with many other people who have worked with the VEC. I would like to expand that into the top-level readme.
 
 **Claude:** Rewrote the top-level `ReadMe.md` with the project's purpose, background, goals, scope, repository layout, status and licence. Not pushed.
 
 ---
 
-**Allan:** There are a number of issues with the ballot draw: it isn't provably fair, and it's costly compared with other methods. I would like a subdirectory to deal with that issue. Make a subdirectory, name it, and put up a readme and so on.
+**Author:** There are a number of issues with the ballot draw: it isn't provably fair, and it's costly compared with other methods. I would like a subdirectory to deal with that issue. Make a subdirectory, name it, and put up a readme and so on.
 
 **Claude:** Created `BallotDraw/` with a `ReadMe.md` setting out the issue (not provably fair, costly), what the directory will cover, and its status. Added it to the top-level readme. Not pushed.
 
 ---
 
-**Allan:** Did you verify what you wrote, or did you just take my word for it?
+**Author:** Did you verify what you wrote, or did you just take my word for it?
 
-**Claude:** Didn't verify any of it. The two concerns came from Allan; the background (how the draw works, the ballot position effect, the Electoral Act 2002) came from Claude's general knowledge, unchecked. Offered to check it against sources.
+**Claude:** Didn't verify any of it. The two concerns came from the author; the background (how the draw works, the ballot position effect, the Electoral Act 2002) came from Claude's general knowledge, unchecked. Offered to check it against sources.
 
 ---
 
-**Allan:** Yes, verify it.
+**Author:** Yes, verify it.
 
 **Claude:** Checked everything against the VEC's candidate page, the Electoral Act 2002 (s 74), the VEC's 2022 audit of its draw software, and King and Leigh's 2009 study on ballot order. All the background was right. One sentence was too strong: the draw is public and the software is audited, so "can't check" became "can't reproduce or check a particular draw", because no seed is published. Rewrote `BallotDraw/ReadMe.md` with numbered sources, and linked the Act from the top-level readme. The cost concern is still unsourced. Not pushed.
 
 ---
 
-**Allan:** My position on cost: there are 96 seats in total. This requires 96 VEC employees with 96 laptops to run the software at the same time. Instead, we could make a program that takes the set of candidates and draws a seed from a random source at a specific time (for example, block X on the Bitcoin blockchain). Anyone could then run the software (all the parties could run it), they would all get the same result, and the result would be provably fair. That's a cost reduction, because there'd be no need for a public draw in 96 places at the same time.
+**Author:** My position on cost: there are 96 seats in total. This requires 96 VEC employees with 96 laptops to run the software at the same time. Instead, we could make a program that takes the set of candidates and draws a seed from a random source at a specific time (for example, block X on the Bitcoin blockchain). Anyone could then run the software (all the parties could run it), they would all get the same result, and the result would be provably fair. That's a cost reduction, because there'd be no need for a public draw in 96 places at the same time.
 
 **Claude:** Added the cost position and the proposal to `BallotDraw/ReadMe.md`. Wrote "96 draws" (88 districts plus 8 regions) rather than "96 seats", since there are 128 seats. Added open questions: the seed source (miners could in theory withhold Bitcoin blocks; NIST Beacon and drand are alternatives), timing under s 74(1), and whether s 74(1) already allows this method without a law change. Not pushed.
 
 ---
 
-**Allan:** Make a nice list of random seed sources. Bitcoin is one choice, but having many choices is useful.
+**Author:** Make a nice list of random seed sources. Bitcoin is one choice, but having many choices is useful.
 
 **Claude:** Wrote `BallotDraw/SeedSources.md`, covering nine sources: Bitcoin, drand, NIST, Random UChile, Inmetro, Ethereum RANDAO, lottery results, commit-reveal by the parties, and a single public physical draw. Each has its strengths and weaknesses, with a summary table, notes on combining sources, and references. Linked it from the ballot draw readme. Not pushed.
 
 ---
 
-**Allan:** There is a document of the VEC's audit of the software. Can you pull it into this repo as an item of history?
+**Author:** There is a document of the VEC's audit of the software. Can you pull it into this repo as an item of history?
 
 **Claude:** Copied the 2022 BMM audit PDF, unchanged, into `BallotDraw/History/`. Added a readme giving its source, download date, size, SHA-256 fingerprint and a short summary, and noting that the document's copyright isn't covered by the repo's MIT licence. Linked it from the ballot draw readme. Not pushed.
 
 ---
 
-**Allan:** The readme mentions Bitcoin. It's probably better to just reference the list of sources.
+**Author:** The readme mentions Bitcoin. It's probably better to just reference the list of sources.
 
 **Claude:** Removed both Bitcoin mentions from `BallotDraw/ReadMe.md` (in the proposal steps and the open questions) and pointed them to `SeedSources.md` instead. Not pushed.
 
 ---
 
-**Allan:** Can you make a code directory and pull out the C# code in the history file?
+**Author:** Can you make a code directory and pull out the C# code in the history file?
 
 **Claude:** Created `BallotDraw/Code/` and transcribed the C# from the audit's Appendix A into `Code/VEC_2022/BallotDrawHelper.cs`. Checked it matches the report word for word, with only the indentation tidied. Added a readme on where it came from, what it does, and why it matters (no seed, only part of the system). Linked it from the History readme. Not pushed.
 
 ---
 
-**Allan:** Push this.
+**Author:** Push this.
 
 **Claude:** Checked for personal details, then committed everything and pushed to GitHub `main`.
 
 ---
 
-**Allan:** This is an Ubuntu VM. Can you log the version for reproducibility?
+**Author:** This is an Ubuntu VM. Can you log the version for reproducibility?
 
 **Claude:** Created `SI/environment.md`, recording Ubuntu 24.04.5 LTS, the kernel, and the versions of the tools used so far (Git, Python, Poppler, coreutils, Vim, Claude Code), with what each was used for. Added it to the SI readme. Not pushed.
 
 ---
 
-**Allan:** Awesome. Push it.
+**Author:** Awesome. Push it.
 
 **Claude:** Committed the environment record and log updates, and pushed to GitHub `main`.
 
 ---
 
-**Allan:** Can you install .NET on this VM so that I can run C# code?
+**Author:** Can you install .NET on this VM so that I can run C# code?
 
-**Claude:** Can't, because installing needs a sudo password. .NET 10 (LTS) is in Ubuntu's own repositories. Gave the command for Allan to run.
+**Claude:** Can't, because installing needs a sudo password. .NET 10 (LTS) is in Ubuntu's own repositories. Gave the command for the author to run.
 
 ---
 
-**Allan:** Write me an install script. Others may need it to reproduce this anyway. Put it somewhere nice and document it.
+**Author:** Write me an install script. Others may need it to reproduce this anyway. Put it somewhere nice and document it.
 
 **Claude:** Created `Setup/install-dotnet.sh`, which installs .NET 10 by default or a version given as an argument, is safe to re-run, and works only on Ubuntu. Documented it in `Setup/ReadMe.md` and added `Setup/` to the top-level readme. Checked the syntax, but the script hasn't been run yet because it needs sudo. Not pushed.
 
 ---
 
-**Allan:** The install script ran and looks good. Do you want to check it?
+**Author:** The install script ran and looks good. Do you want to check it?
 
 **Claude:** .NET SDK 10.0.116 is installed, and the VEC's `BallotDrawHelper.cs` compiles and runs correctly with it. Found a bug: running the script a second time didn't detect the existing install, because loading `/etc/os-release` overwrote the script's `VERSION` variable. Renamed it to `SDK_VERSION`, and a second run now stops with "already installed". Added .NET to `environment.md`. Not pushed.
 
 ---
 
-**Allan:** Push it.
+**Author:** Push it.
 
 **Claude:** Committed the setup script, its readme, the fix and the log updates, and pushed to GitHub `main`.
 
 ---
 
-**Allan:** Make a small project so I can run the VEC code, and make it generate positions for counts of 3 to 15.
+**Author:** Make a small project so I can run the VEC code, and make it generate positions for counts of 3 to 15.
 
 **Claude:** Added a .NET 10 project in `BallotDraw/Code/VEC_2022/` (`VEC_2022.csproj` and `Program.cs`) that runs the unchanged `BallotDrawHelper.cs` for 3 to 15 candidates. Tested it with `dotnet run`. Added a `.gitignore` for build output and documented how to run it in `Code/ReadMe.md`. Not pushed.
 
 ---
 
-**Allan:** Put a readme in the VEC_2022 directory explaining what this code is and how to use it, and remove some of that information from the higher readme. I probably won't do any more on this directory; just leave it for historical reference.
+**Author:** Put a readme in the VEC_2022 directory explaining what this code is and how to use it, and remove some of that information from the higher readme. I probably won't do any more on this directory; just leave it for historical reference.
 
 **Claude:** Wrote `BallotDraw/Code/VEC_2022/ReadMe.md`, covering where the code came from, what it does, why it matters, how to use it, its files and copyright, and marking it as kept for historical reference. Cut `Code/ReadMe.md` down to a short index of subdirectories. Not pushed.
 
 ---
 
-**Allan:** Push it.
+**Author:** Push it.
 
 **Claude:** Committed the VEC_2022 project and readmes, and pushed to GitHub `main`.
 
 ---
 
-**Allan:** Make a new code directory for the verifiable draw.
+**Author:** Make a new code directory for the verifiable draw.
 
 **Claude:** Created `BallotDraw/Code/VerifiableDraw/` with a readme stating its purpose, status and what the program must do. Listed it in `Code/ReadMe.md`. Not pushed.
 
 ---
 
-**Allan:** Can you duplicate the code from VEC_2022? I would like to use it as a base and make changes to it step by step.
+**Author:** Can you duplicate the code from VEC_2022? I would like to use it as a base and make changes to it step by step.
 
 **Claude:** Copied `BallotDrawHelper.cs`, `Program.cs` and `.gitignore` into `VerifiableDraw/` unchanged, with the project file renamed to `VerifiableDraw.csproj`. Confirmed it builds and runs. Updated the readmes with status, usage, files and copyright. Not pushed.
 
 ---
 
-**Allan:** First, let's modify `GenerateRandomPositions()` to take a count and a seed.
+**Author:** First, let's modify `GenerateRandomPositions()` to take a count and a seed.
 
 **Claude:** Changed it to `GenerateRandomPositions(int count, byte[] seed)`. Random numbers now come from SHA-256(seed + counter), with rejection sampling to avoid bias, and the shuffle is unchanged. `Program.cs` takes the seed text as an argument (default "example seed"). Tested: the same seed gives the same output, and a different seed gives a different one. An independent Python version matched exactly, and 60,000 seeds gave an even spread of orders. Documented the method in the readme. Not pushed.
 
 ---
 
-**Allan:** Push it.
+**Author:** Push it.
 
 **Claude:** Made two commits, first the unchanged copy of the VEC code and then the seed change, so git shows the difference from the original. Pushed both to GitHub `main`.
 
 ---
 
-**Allan:** Is C#'s `Random` always guaranteed to produce the same random sequence for any given seed? Is that documented as a hard rule in C#?
+**Author:** Is C#'s `Random` always guaranteed to produce the same random sequence for any given seed? Is that documented as a hard rule in C#?
 
 **Claude:** No. Microsoft's documentation says the `System.Random` algorithm isn't guaranteed to stay the same across major .NET versions, so the same seed may give a different sequence. In practice seeded `Random` has kept its old algorithm for compatibility, but that's not a promise. The verifiable draw doesn't use `Random`: it uses SHA-256, a fixed published standard, so its results don't depend on the .NET version or the language.
 
 ---
 
-**Allan:** Yes, add that note to the readme.
+**Author:** Yes, add that note to the readme.
 
 **Claude:** Added a "Why not use C#'s built-in `System.Random`?" section to the VerifiableDraw readme, with Microsoft's documentation as the source. Not pushed.
 
 ---
 
-**Allan:** The code uses SHA? I don't see that in the code yet.
+**Author:** The code uses SHA? I don't see that in the code yet.
 
 **Claude:** It's in the `SeededRandom` class further down `BallotDrawHelper.cs` (line 89, `SHA256.HashData`), not in `GenerateRandomPositions` itself. Offered to move `SeededRandom` into its own file.
 
 ---
 
-**Allan:** So `SeededRandom` has SHA behind it?
+**Author:** So `SeededRandom` has SHA behind it?
 
 **Claude:** Yes. Explained how `SeededRandom` turns the seed into numbers with SHA-256.
 
 ---
 
-**Allan:** And this function isn't going to be changed?
+**Author:** And this function isn't going to be changed?
 
 **Claude:** SHA-256 itself won't change: it's a fixed standard, and every correct implementation must give the same output. Our own code around it could change, so the method used for an election must be fixed and published in advance, and old versions kept. Suggested adding test vectors (known seeds with expected results) to catch any accidental change.
 
 ---
 
-**Allan:** No, just push it.
+**Author:** No, just push it.
 
 **Claude:** Committed the readme note and log updates, and pushed to GitHub `main`. No test vectors added.
 
 ---
 
-**Allan:** The VEC has published the list of candidates for the last several elections on its website. Can you pull that information down and organise it in some form of data directory? The years 2018, 2022 and 2026 would be good. Include seat name, candidate name, and party if possible.
+**Author:** The VEC has published the list of candidates for the last several elections on its website. Can you pull that information down and organise it in some form of data directory? The years 2018, 2022 and 2026 would be good. Include seat name, candidate name, and party if possible.
 
 **Claude:** Created `Data/Candidates/` with one CSV per year (year, house, electorate, position, candidate, party) and a script, `build_candidates.py`, that rebuilds them from the VEC's pages and files. Sources: 2018 and 2022 results pages, and the 2026 candidate spreadsheet. The 2026 file also holds contact people's phone numbers and emails; none of that was kept. Totals match the VEC: 887 (2018), 1,037 (2026); 2022 has 1,196, including the Narracan supplementary election. The order is ballot order: confirmed for 2022 districts against the VEC's "Ballot order" column, and for a sample of 2026 districts. Documented everything in readmes. Not pushed.
 
 ---
 
-**Allan:** Awesome. Push it.
+**Author:** Awesome. Push it.
 
 **Claude:** Checked for contact details and personal information, then committed the candidate data and pushed to GitHub `main`.
 
 ---
 
-**Allan:** I generally use a more structured file for human-readable data of this type. Any suggestions for a structure other than CSV?
+**Author:** I generally use a more structured file for human-readable data of this type. Any suggestions for a structure other than CSV?
 
 **Claude:** Recommended YAML, nested as election, house, electorate, candidates in ballot order, with an example. Mentioned JSON and TOML as alternatives, and the option to generate both YAML and CSV from the same script.
 
 ---
 
-**Allan:** Yes, I've used YAML in the past, so let's go with that. Also, the candidates should be ordered alphabetically in each seat.
+**Author:** Yes, I've used YAML in the past, so let's go with that. Also, the candidates should be ordered alphabetically in each seat.
 
 **Claude:** The build script now writes `candidates_YEAR.yaml` (election, house, seat, candidates) as the main format, and still writes the CSVs from the same data. Candidates are sorted alphabetically within each seat, ignoring case and accents, with ballot order kept in a `ballot_position` field. All strings are quoted to avoid YAML misreadings, and the Narracan 2022 note is included in the file. Checked with a YAML parser that each file matches its CSV exactly and has complete ballot positions. Updated the readme. Not pushed.
 
 ---
 
-**Allan:** If the party is blank, don't put null. Leave it blank, or optionally leave the field out.
+**Author:** If the party is blank, don't put null. Leave it blank, or optionally leave the field out.
 
 **Claude:** Left the `party` field out for candidates with no party (111 in 2018, 131 in 2022, 112 in 2026). Rebuilt, re-checked that YAML matches CSV, and updated the file header comment and readme. Not pushed.
 
 ---
 
-**Allan:** I guess I'm creating an input file to feed into the ballot draw. So why ballot position? Even though it's known now, it doesn't belong in an input file.
+**Author:** I guess I'm creating an input file to feed into the ballot draw. So why ballot position? Even though it's known now, it doesn't belong in an input file.
 
 **Claude:** Agreed. Removed `ballot_position` from the YAML files, which are now the draw input (candidates in a fixed alphabetical order). Kept the actual ballot positions in the CSVs as the historical record, and documented the two roles in the readme. Not pushed.
 
 ---
 
-**Allan:** Push it.
+**Author:** Push it.
 
 **Claude:** Checked for contact details and personal information, then committed the YAML draw inputs and pushed to GitHub `main`.
 
 ---
 
-**Allan:** So this is the input file. What should the output file look like?
+**Author:** So this is the input file. What should the output file look like?
 
 **Claude:** Proposed a YAML output that mirrors the input but lists each seat's candidates in ballot order with a position number. It has a header recording everything needed to re-check the draw: the program version, the input file's SHA-256 fingerprint, the seed sources and their values, and the combined seed. Also suggested giving each seat its own seed, derived from the shared seed and the seat's name.
 
 ---
 
-**Allan:** Yes, add it to the readme.
+**Author:** Yes, add it to the readme.
 
 **Claude:** Added "Input file" and "Output file" sections to the VerifiableDraw readme. The output section is marked as proposed and covers an example, what each part is for, the rules (byte-identical output, never fed back in) and what's still to decide (seed combining and per-seat seeds, Council groups). Not pushed.
 
 ---
 
-**Allan:** Push it.
+**Author:** Push it.
 
 **Claude:** Committed the readme changes and log updates, and pushed to GitHub `main`.
 
 ---
 
-**Allan:** One of the issues I see with the code is that it takes a seed, but for each district to get a new random set of values, a different seed would need to be used. My suggestion is to take the seed from the random source and combine it with the hash of the district name. But I'm open to other ideas.
+**Author:** One of the issues I see with the code is that it takes a seed, but for each district to get a new random set of values, a different seed would need to be used. My suggestion is to take the seed from the random source and combine it with the hash of the district name. But I'm open to other ideas.
 
 **Claude:** Agreed with the approach, and suggested making it exact: hash the shared seed together with a version label, the house and the seat name in one SHA-256, using a simple text format that anyone can reproduce with a command-line tool. Compared it with alternatives (XOR with a hash of the name, one stream for all seats, HKDF) and recommended the single-hash text format.
 
 ---
 
-**Allan:** Yes, add it to the readme and code it.
+**Author:** Yes, add it to the readme and code it.
 
 **Claude:** Built the full draw. The program now reads a YAML input file and a shared seed (hex), makes each seat's seed as SHA-256 of "VerifiableDraw v1", the seed, the house and the seat name (newline-separated), draws every seat, and writes the YAML output with method, version (git commit), input fingerprint, seed, per-seat seeds and ballots. New file `Draw.cs`; `Program.cs` rewritten; YamlDotNet added. Tested: repeat runs give byte-identical output; a seat seed checked with `sha256sum` matched; an independent Python version gave byte-identical output for 2018, 2022 and 2026; bad input gives clear errors. Rewrote the readme to match. Seed-source combining and Council groups are still to do. Not pushed.
 
 ---
 
-**Allan:** Push it and save state. I'm going to bed. We made good progress, though. Save your state if you want.
+**Author:** Push it and save state. I'm going to bed. We made good progress, though. Save your state if you want.
 
 **Claude:** Wrote `SI/state.md` (what's done, open items, working rules), listed it in the SI readme, updated memory, and pushed everything to GitHub `main`.
 
 ---
 
-**Allan:** Refactor the code. I'd like `SeededRandom` moved out into its own file. I'd like to keep `BallotDrawHelper` as close to the original as possible.
+**Author:** Refactor the code. I'd like `SeededRandom` moved out into its own file. I'd like to keep `BallotDrawHelper` as close to the original as possible.
 
 **Claude:** Moved `SeededRandom` into `SeededRandom.cs`, and moved the empty-seed check into its constructor, so `BallotDrawHelper.cs` now differs from the VEC's original by only three lines: the `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`. Output for 2018, 2022 and 2026 is still byte-identical to the independent Python version. Updated the readme. Not pushed.
 
 ---
 
-**Allan:** Where is this Python code?
+**Author:** Where is this Python code?
 
 **Claude:** It's only in Claude's temporary scratch folder, not the repo. It was written as an independent check that the C# draw is correct. Offered to add it to the repo.
 
 ---
 
-**Allan:** No, I'm trying to keep this tight and not use too many languages. Why did you use Python, not C#?
+**Author:** No, I'm trying to keep this tight and not use too many languages. Why did you use Python, not C#?
 
 **Claude:** For independence: a second version in another language, with its own SHA-256, UTF-8 and YAML code, can't share a bug with the C# version or copy its logic, so matching output shows the readme describes the method fully. Python was also quick for a throwaway script. Agreed to keep the repo's code in C# and leave the checker out. Noted that `Data/Candidates/build_candidates.py` is already Python.
 
 ---
 
-**Allan:** Yes. Do everything in C#.
+**Author:** Yes. Do everything in C#.
 
 **Claude:** Rewrote `build_candidates.py` in C# as `Data/Candidates/BuildCandidates/` (Program.cs, Html.cs, using the ExcelDataReader package for the spreadsheets) and removed the Python script. The output CSV files are byte-identical, and the YAML files differ only in the line naming the program that built them, both from cached downloads and from a fresh download. Same checks as before: the 2022 ballot order against the VEC spreadsheet, 2026 counts, and refusing a cache inside the repo. Updated the readmes, state and environment. Not pushed.
 
 ---
 
-**Allan:** I ran some personal tests on the code. Note the new files. I tested whether I could generate a single district with the same seed as when generating all districts, and that appears to work.
+**Author:** I ran some personal tests on the code. Note the new files. I tested whether I could generate a single district with the same seed as when generating all districts, and that appears to work.
 
 **Claude:** Noted the new files `Data/Candidates/candidates_2018_AlbertPark.yaml` and `candidates_2018_Altona.yaml`. Confirmed with the test seed: each single-seat run gives exactly the same seat seed and ballot as the full 2018 draw. That's by design, because a seat's seed depends only on the shared seed, the house and the seat name. It holds as long as the seat name, house, and candidate names and order match exactly. Only the input fingerprint in the header differs. Suggested moving the files to a test folder as test vectors.
 
 ---
 
-**Allan:** Yes, let's set up a test folder. I'd also like to write some unit tests for the code. Any suggestions on structure and tools?
+**Author:** Yes, let's set up a test folder. I'd also like to write some unit tests for the code. Any suggestions on structure and tools?
 
-**Claude:** Set up `BallotDraw/Code/VerifiableDraw.Tests/`, next to the program rather than inside it (a folder inside would be compiled into the program). Moved Allan's two single-seat files into `TestData/input/`, fixed their header comments, and added expected results for them and for the full 2018, 2022 and 2026 draws, using the test seed SHA-256("test seed"). Every seat in the full results matches the earlier independent check. Wrote a readme explaining the test vectors, comparing them (ignore the `version:` line) and regenerating them. Recommended xUnit for unit tests, with a test project in the same folder and a solution file so one `dotnet test` runs everything, and listed suggested tests. Waiting for Allan's choice.
+**Claude:** Set up `BallotDraw/Code/VerifiableDraw.Tests/`, next to the program rather than inside it (a folder inside would be compiled into the program). Moved the author's two single-seat files into `TestData/input/`, fixed their header comments, and added expected results for them and for the full 2018, 2022 and 2026 draws, using the test seed SHA-256("test seed"). Every seat in the full results matches the earlier independent check. Wrote a readme explaining the test vectors, comparing them (ignore the `version:` line) and regenerating them. Recommended xUnit for unit tests, with a test project in the same folder and a solution file so one `dotnet test` runs everything, and listed suggested tests. Waiting for the author's choice.
 
 ---
 
-**Allan:** Yes, set up xUnit and write the tests.
+**Author:** Yes, set up xUnit and write the tests.
 
 **Claude:** Set up xUnit (v3) test projects next to each program, a solution file at the repo root and a `global.json` (needed for `dotnet test` on .NET 10), so `dotnet test` at the root runs everything. 97 tests, all passing:
-- `VerifiableDraw.Tests` (62): known answers for `SeededRandom`, the shuffle and seat seeds worked out independently with `sha256sum` and by hand; the bias rule; range and argument checks; a fairness test over 24,000 seeds; reading input; the test vectors; and Allan's single-seat test.
+- `VerifiableDraw.Tests` (62): known answers for `SeededRandom`, the shuffle and seat seeds worked out independently with `sha256sum` and by hand; the bias rule; range and argument checks; a fairness test over 24,000 seeds; reading input; the test vectors; and the author's single-seat test.
 - `BuildCandidates.Tests` (35): name matching, sorting, CSV and YAML quoting, and HTML reading. This needed the helper functions moved into `CandidateText.cs`; the output files are unchanged.
 
 Checked that the tests can fail: breaking the bias rule made its test fail. Updated readmes, environment and state. Not pushed.
 
 ---
 
-**Allan:** Push it.
+**Author:** Push it.
 
 **Claude:** Committed everything and pushed to GitHub `main`.
 
 ---
 
-**Allan:** Can you do a code audit?
+**Author:** Can you do a code audit?
 
 **Claude:** Audited VerifiableDraw, BuildCandidates and the tests (VEC_2022 left alone as a historical record), and probed the draw program with bad inputs. The core method is sound: SHA-256 counter stream, correct rejection sampling, unambiguous seat seeds, deterministic output. Findings, most serious first:
 1. The program accepts candidates in any order, so whoever prepares the input after the seed is known could pick the outcome. The input must be published (with its SHA-256) before the seed is known, and the program should check the alphabetical order and reject duplicate names.
@@ -404,13 +404,13 @@ Offered to fix them.
 
 ---
 
-**Allan:** On no. 1: the sanity-check issue is something I'm aware of. The file's sanity needs checking before the seed is available, as well as when the draw is run with the seed. Things like alphabetical order and correct spelling of fields are important. What are the options? Let's discuss first.
+**Author:** On no. 1: the sanity-check issue is something I'm aware of. The file's sanity needs checking before the seed is available, as well as when the draw is run with the seed. Things like alphabetical order and correct spelling of fields are important. What are the options? Let's discuss first.
 
-**Claude:** Recommended one set of checks in the draw program, run in two modes: `check INPUT` before the seed (prints the file's SHA-256 for publishing) and `draw INPUT SEED` after, which re-runs the same checks and can require the published SHA-256. Checks would be strict: known keys only, required fields, text only (no nulls), seat names matching their house, no stray spaces, NFC Unicode, no duplicates, candidates in the defined alphabetical order, and every problem reported at once with line numbers. Recommended rejecting wrong order rather than sorting silently, and writing the sort rule down exactly. Raised options: putting the planned seed source and round in the input file so the published fingerprint also fixes which seed will be used; a by-election-friendly approach to seat counts; and the duplicate-name rule. Noted that spelling of names themselves can only be checked by people, which is what the window between publishing and the seed is for. Asked Allan to decide.
+**Claude:** Recommended one set of checks in the draw program, run in two modes: `check INPUT` before the seed (prints the file's SHA-256 for publishing) and `draw INPUT SEED` after, which re-runs the same checks and can require the published SHA-256. Checks would be strict: known keys only, required fields, text only (no nulls), seat names matching their house, no stray spaces, NFC Unicode, no duplicates, candidates in the defined alphabetical order, and every problem reported at once with line numbers. Recommended rejecting wrong order rather than sorting silently, and writing the sort rule down exactly. Raised options: putting the planned seed source and round in the input file so the published fingerprint also fixes which seed will be used; a by-election-friendly approach to seat counts; and the duplicate-name rule. Noted that spelling of names themselves can only be checked by people, which is what the window between publishing and the seed is for. Asked the author to decide.
 
 ---
 
-**Allan:** 1: reject. 2: current rule. 3: allow only, but also note it as an info. 4: let's avoid this till later. 5: no rule. 6: two subcommands.
+**Author:** 1: reject. 2: current rule. 3: allow only, but also note it as an info. 4: let's avoid this till later. 5: no rule. 6: two subcommands.
 
 **Claude:** Building it: a shared set of input checks used by both `check` and `draw`; the sort rule written down exactly and shared with BuildCandidates; duplicate names allowed only with different parties, reported as a note; the seed source in the input file postponed; no seat-count rule.
 
@@ -418,6 +418,18 @@ Offered to fix them.
 
 ---
 
-**Allan:** Push it.
+**Author:** Push it.
 
 **Claude:** Committed and pushed to GitHub `main`.
+
+---
+
+**Author:** Looking at the readme files, I see my name here and there. I'd prefer not to be named explicitly: use "the authors", "the contributors" or something more generic.
+
+**Claude:** Replaced the name throughout the readmes, a code comment and the `SI/` records ("the authors" in the readmes, "the author" in the logs, and "Author:" as the speaker label here). Left the candidate data alone, since it's the VEC's public record, and pointed out the remaining places the name appears: the LICENSE copyright line and the git commit author. Not pushed.
+
+---
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`, leaving `LICENSE` unchanged.

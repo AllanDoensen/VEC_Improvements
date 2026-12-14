@@ -37,7 +37,7 @@ public class TestVectorTests
             Assert.Contains(file, inputs);
     }
 
-    // Allan's test: drawing one seat on its own gives exactly the same seed
+    // Single-seat test: drawing one seat on its own gives exactly the same seed
     // and ballot as drawing it with every other seat.
     [Theory]
     [InlineData("candidates_2018_AlbertPark.yaml")]

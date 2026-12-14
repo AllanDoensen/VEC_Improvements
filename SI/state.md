@@ -6,7 +6,7 @@ Where the work stands, for picking up in the next session. Updated at the end of
 
 ## Done
 
-- **Project readme:** purpose (improving VEC processes and electoral law, from Allan's experience of the 2026 election), goals, scope, layout.
+- **Project readme:** purpose (improving VEC processes and electoral law, from the authors' experience of the 2026 election), goals, scope, layout.
 - **`BallotDraw/`:** the issue (not provably fair, costly), the verifiable-draw proposal, open questions, and sources. `SeedSources.md` compares nine public random sources.
 - **`BallotDraw/History/`:** the VEC's 2022 audit (BMM, VEC.1009.01), with its fingerprint.
 - **`BallotDraw/Code/VEC_2022/`:** the VEC's draw code from the audit, runnable. Kept unchanged for the record.
@@ -20,16 +20,16 @@ Where the work stands, for picking up in the next session. Updated at the end of
 
 1. **Combining seed sources.** Decide how several public sources (for example drand and a Bitcoin block) become the shared seed, then add `draw.seed.sources` to the output.
 2. **Council groups.** Region draws are really of groups above the line, then ungrouped candidates. This needs group data (which candidates formed which group, and their order within the group) that the current input files don't have.
-3. **Cost evidence.** The cost concern in `BallotDraw/ReadMe.md` has Allan's first-hand account (96 staff, 96 laptops) but no figures yet.
+3. **Cost evidence.** The cost concern in `BallotDraw/ReadMe.md` has the authors' first-hand account (96 staff, 96 laptops) but no figures yet.
 4. **Offered, not yet decided:**
    - Ask the VEC for its 2020 audit (VEC.1007.01).
 5. **Rest of the code audit (2026-12-14), not yet fixed:** seed length (any even-length hex is accepted, even `00`); BuildCandidates doesn't insist on 88 districts and 8 regions; BuildCandidates reads every 2026 column into memory although its comment says contact columns aren't read; unguarded crashes and culture-sensitive string comparisons in BuildCandidates; cache files not written atomically; no NuGet lock files; no tests for BuildCandidates' year parsers.
-6. **Later:** naming the seed source (and round) in the input file, so the published SHA-256 also fixes which seed is used. Postponed by Allan.
+6. **Later:** naming the seed source (and round) in the input file, so the published SHA-256 also fixes which seed is used. Postponed by the author.
 7. **To confirm:** whether s 74(1) of the Electoral Act already allows the proposed method without a law change (needs a legal view).
 
 ## Working rules
 
-- Push only when Allan says to push.
+- Push only when the author says to push.
 - Repo code is C# only. No Python or other languages.
 - The repo is public: no personal details, contact details, local paths or secrets.
 - Keep `SI/log.md` (actions) and `SI/discussions.md` (cleaned-up conversation) up to date.

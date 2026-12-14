@@ -13,7 +13,7 @@
 - Committed `SI/ReadMe.md`, `SI/log.md` and `SI/discussions.md` as `d13d23f` and pushed to `origin/main`.
 - Removed a mention of a personal file from `discussions.md` (repo is public).
 - Set git user.email to the GitHub noreply address, rewrote VM commits to use it, removed the personal-file line from history, and force-pushed.
-- Rule from Allan: push only when told, never automatically.
+- Rule from the author: push only when told, never automatically.
 - Wrote the top-level `ReadMe.md` describing the project.
 - Created `BallotDraw/` with a readme, and listed it in the top-level `ReadMe.md`.
 - Verified the ballot draw readme against sources; rewrote it with citations. Linked the Electoral Act from the top-level readme.
@@ -49,11 +49,13 @@
 - Wrote `SI/state.md` for the next session; committed and pushed everything.
 - VerifiableDraw: moved `SeededRandom` into its own file; `BallotDrawHelper.cs` now three lines from the VEC original. Output unchanged (checked against Python version). Not pushed.
 - Data/Candidates: replaced `build_candidates.py` with C# `BuildCandidates/`. Output identical apart from the 'Built by' line. Docs, state and environment updated. Not pushed.
-- Allan added single-seat test inputs (2018 Albert Park, Altona); confirmed single-seat draws match the full draw.
-- Set up `BallotDraw/Code/VerifiableDraw.Tests/` with test vectors (Allan's single-seat inputs, full 2018/2022/2026 expected results, test seed). Unit-test tool not yet chosen. Not pushed.
+- the author added single-seat test inputs (2018 Albert Park, Altona); confirmed single-seat draws match the full draw.
+- Set up `BallotDraw/Code/VerifiableDraw.Tests/` with test vectors (the author's single-seat inputs, full 2018/2022/2026 expected results, test seed). Unit-test tool not yet chosen. Not pushed.
 - xUnit test projects (VerifiableDraw.Tests, BuildCandidates.Tests), root solution and global.json; 97 tests passing. BuildCandidates helpers moved to CandidateText.cs (output unchanged). Not pushed.
 - Committed and pushed: SeededRandom split, C# BuildCandidates, test vectors and xUnit tests.
-- Code audit of VerifiableDraw, BuildCandidates and tests; findings reported to Allan, not yet fixed.
-- Discussed input sanity checks (before and after the seed); options given, waiting for Allan's decisions.
+- Code audit of VerifiableDraw, BuildCandidates and tests; findings reported to the author, not yet fixed.
+- Discussed input sanity checks (before and after the seed); options given, waiting for the author's decisions.
 - VerifiableDraw: check/draw subcommands, InputCheck, CandidateOrder (shared with BuildCandidates), --input-sha256, .gitattributes. 163 tests. Not pushed.
 - Committed and pushed: input checks (check/draw), CandidateOrder, .gitattributes, tests.
+- Removed the author's name from readmes, a code comment and SI records; generic wording used. Not pushed.
+- Committed and pushed: author's name replaced with generic wording.
