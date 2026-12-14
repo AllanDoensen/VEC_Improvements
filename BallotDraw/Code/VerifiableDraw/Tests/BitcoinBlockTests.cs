@@ -237,8 +237,8 @@ public class BitcoinBlockTests
 
     // ------------------------------------------- the real providers
 
-    // Talks to the real providers, so it only runs when asked:
-    //   dotnet test --project BallotDraw/Code/VerifiableDraw/Tests -- --explicit only
+    // Talks to the real providers, so it only runs when asked. From BallotDraw/:
+    //   dotnet test --project Code/VerifiableDraw/Tests -- --explicit only
     [Fact(Explicit = true)]
     public async Task The_real_providers_give_the_saved_block()
     {

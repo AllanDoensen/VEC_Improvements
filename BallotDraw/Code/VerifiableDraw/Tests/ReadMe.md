@@ -4,10 +4,11 @@ Tests for [`VerifiableDraw`](../), using xUnit.
 
 ## Running the tests
 
-From `BallotDraw/`, `dotnet test` runs every test in the repository (it uses `BallotDraw.slnx`). To run only these, from the top of the repository:
+Run tests from `BallotDraw/`: its `global.json` tells `dotnet test` which test runner to use, and without it (for example, from the top of the repository) `dotnet test` gives an error. In `BallotDraw/`, `dotnet test` runs every test in the repository, using `BallotDraw.slnx`. To run only these:
 
 ```bash
-dotnet test --project BallotDraw/Code/VerifiableDraw/Tests
+cd BallotDraw
+dotnet test --project Code/VerifiableDraw/Tests
 ```
 
 ## Unit tests
@@ -31,10 +32,10 @@ dotnet test --project BallotDraw/Code/VerifiableDraw/Tests
 
 The known answers in the tests were worked out without the program, so they check that the code does what [`../ReadMe.md`](../ReadMe.md) says, not just that it does the same as last time. If the program's code changes but these tests still pass, the draw method is unchanged.
 
-The tests that talk to NIST's real beacon and the real Bitcoin, drand and Ethereum providers are left out of normal runs, because they need the internet. To run them:
+The tests that talk to NIST's real beacon and the real Bitcoin, drand and Ethereum providers are left out of normal runs, because they need the internet. To run them, from `BallotDraw/`:
 
 ```bash
-dotnet test --project BallotDraw/Code/VerifiableDraw/Tests -- --explicit only
+dotnet test --project Code/VerifiableDraw/Tests -- --explicit only
 ```
 
 ## Test data

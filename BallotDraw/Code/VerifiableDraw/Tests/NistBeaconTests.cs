@@ -221,8 +221,8 @@ public class NistBeaconTests
 
     // --------------------------------------------- the real beacon
 
-    // Talks to NIST's real beacon, so it only runs when asked:
-    //   dotnet test --project BallotDraw/Code/VerifiableDraw/Tests -- --explicit only
+    // Talks to NIST's real beacon, so it only runs when asked. From BallotDraw/:
+    //   dotnet test --project Code/VerifiableDraw/Tests -- --explicit only
     [Fact(Explicit = true)]
     public async Task The_real_beacon_gives_the_saved_pulse()
     {

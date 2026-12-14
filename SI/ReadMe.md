@@ -1,6 +1,6 @@
 # SI
 
-This directory is reserved for Claude (the AI assistant working on this repo). It holds Claude's own records, kept apart from the project files.
+This directory is reserved for Claude (the SI assistant working on this repo). It holds Claude's own records, kept apart from the project files.
 
 ## What's here
 

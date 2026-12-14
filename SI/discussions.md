@@ -699,3 +699,14 @@ Questions 1, 2, 4 and 5 from the previous exchange remain open.
 - Kept `global.json` at the top of the repository: .NET looks for it from the folder a command is run in, upward, so at the top it applies wherever a `dotnet` command is run.
 
 Fixed every path that changed: project references, the solution, test data paths, BuildCandidates' usage text, the setup script's usage, readme links and commands, and the top readme's layout table. Also fixed a stale input SHA-256 in the draw readme's example. All 317 tests pass, a rebuild of the candidate data gives identical files, and neither program contains test code.
+
+**Author:** Should the global.json be at the top level?
+
+**Claude:** Tested it by moving `global.json` into `BallotDraw/` temporarily. From inside `BallotDraw/`, all 317 tests still passed. From the top of the repository, the documented `dotnet test --project ...` failed with "Switch: --project", because without the file .NET falls back to its older test runner, which doesn't know `--project`. `dotnet build` and `dotnet run` aren't affected. Recommended keeping it at the top: a one-line, repository-wide setting like `.gitattributes`, which works from any folder and would cover future code elsewhere. Moving it would mean telling readers to run tests from `BallotDraw/`. Put it back at the top. Asked:
+
+1. Keep it at the top. (Recommended)
+2. Move it into `BallotDraw/`, and change the docs to run tests from there.
+
+**Author:** Move it to BallotDraw and update the docs and paths.
+
+**Claude:** Moved `global.json` to `BallotDraw/global.json`. Changed every test command in the docs and code comments to run from `BallotDraw/` (for example, `dotnet test --project Code/VerifiableDraw/Tests`), noted in the tests readme why tests must be run from there, and updated the top readme's layout table. `dotnet run` commands from the top still work, since the setting only affects tests. Ran the documented commands: all 317 tests pass.

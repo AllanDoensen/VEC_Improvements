@@ -105,4 +105,4 @@ The program was first written in Python and then rewritten in C#, so that the re
 | `BuildCandidates/CandidateText.cs` | Text rules: matching names between sources, and writing CSV and YAML values. |
 | `BuildCandidates/Html.cs` | Just enough HTML reading to get the candidate tables and headings from the VEC's results pages. |
 | `BuildCandidates/BuildCandidates.csproj` | The .NET project file (targets .NET 10, uses ExcelDataReader 3.9.0). |
-| `BuildCandidates/Tests/` | xUnit tests for the text rules and HTML reading. They use small made-up examples and don't download anything. Run them with `dotnet test --project BallotDraw/Data/Candidates/BuildCandidates/Tests`. |
+| `BuildCandidates/Tests/` | xUnit tests for the text rules and HTML reading. They use small made-up examples and don't download anything. Run them from `BallotDraw/` with `dotnet test --project Data/Candidates/BuildCandidates/Tests`. |
