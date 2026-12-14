@@ -27,3 +27,14 @@ The machine this work was done on, recorded so results can be reproduced. When a
 - **Python:** small edits to text files.
 - **xlrd, openpyxl:** reading the VEC's spreadsheets for `Data/Candidates/`.
 - **.NET SDK:** compiling and running the VEC's `BallotDrawHelper.cs` to confirm the transcription builds and works.
+
+## 2026-12-14
+
+Changes since 2026-12-13:
+
+| Item | Version |
+| --- | --- |
+| NuGet package | ExcelDataReader 3.9.0 (used by `Data/Candidates/BuildCandidates`, which replaced the Python script) |
+| NuGet package | xunit.v3 4.0.4 (used by the test projects), run by the Microsoft Testing Platform (set in `global.json`) |
+
+- **Python, xlrd, openpyxl:** no longer used by anything in the repository. `Data/Candidates/` is now built by C# code.

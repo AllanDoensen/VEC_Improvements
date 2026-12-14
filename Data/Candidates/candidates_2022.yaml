@@ -2,7 +2,7 @@
 # Input for a ballot draw: within each seat, candidates are in
 # alphabetical order. The actual ballot order is in the CSV file.
 # party is left out for independents and candidates with no party.
-# Built by build_candidates.py: edit that, not this file.
+# Built by BuildCandidates: edit that, not this file.
 year: 2022
 source: "VEC 2022 results pages, one per district and region (first preference tables); order checked against the VEC's 2022 district results spreadsheet"
 assembly:

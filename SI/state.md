@@ -2,7 +2,7 @@
 
 Where the work stands, for picking up in the next session. Updated at the end of each session.
 
-## Last updated: 2026-12-13
+## Last updated: 2026-12-14
 
 ## Done
 
@@ -11,8 +11,9 @@ Where the work stands, for picking up in the next session. Updated at the end of
 - **`BallotDraw/History/`:** the VEC's 2022 audit (BMM, VEC.1009.01), with its fingerprint.
 - **`BallotDraw/Code/VEC_2022/`:** the VEC's draw code from the audit, runnable. Kept unchanged for the record.
 - **`BallotDraw/Code/VerifiableDraw/`:** a working draw program. It reads a YAML input file and a shared seed (hex), makes a seed for each seat (SHA-256 of "VerifiableDraw v1", the seed, the house and the seat name, one per line), shuffles each seat, and writes a YAML output file. It was verified against an independent Python version: the output was byte-identical for 2018, 2022 and 2026.
-- **`Data/Candidates/`:** candidates for 2018, 2022 and 2026. YAML files are the draw input (alphabetical, no ballot order). CSV files are the record (with the actual ballot position). `build_candidates.py` rebuilds both from the VEC's data.
+- **`Data/Candidates/`:** candidates for 2018, 2022 and 2026. YAML files are the draw input (alphabetical, no ballot order). CSV files are the record (with the actual ballot position). `BuildCandidates/` (C#) rebuilds both from the VEC's data.
 - **`Setup/install-dotnet.sh`:** installs .NET on Ubuntu.
+- **Tests:** xUnit test projects next to each program (`VerifiableDraw.Tests/`, `BuildCandidates.Tests/`), 97 tests. `VerifiableDraw.Tests/TestData/` holds test vectors (test seed SHA-256("test seed")). `dotnet test` at the repo root runs everything (`VEC_Improvements.slnx`, `global.json`).
 
 ## Open items
 
@@ -20,14 +21,13 @@ Where the work stands, for picking up in the next session. Updated at the end of
 2. **Council groups.** Region draws are really of groups above the line, then ungrouped candidates. This needs group data (which candidates formed which group, and their order within the group) that the current input files don't have.
 3. **Cost evidence.** The cost concern in `BallotDraw/ReadMe.md` has Allan's first-hand account (96 staff, 96 laptops) but no figures yet.
 4. **Offered, not yet decided:**
-   - Add the Python checker to the repo as an independent verifier.
-   - Add test vectors (known seeds and expected results).
    - Ask the VEC for its 2020 audit (VEC.1007.01).
 5. **To confirm:** whether s 74(1) of the Electoral Act already allows the proposed method without a law change (needs a legal view).
 
 ## Working rules
 
 - Push only when Allan says to push.
+- Repo code is C# only. No Python or other languages.
 - The repo is public: no personal details, contact details, local paths or secrets.
 - Keep `SI/log.md` (actions) and `SI/discussions.md` (cleaned-up conversation) up to date.
 - Verify claims against sources before writing them as fact.

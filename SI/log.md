@@ -47,3 +47,9 @@
 - Committed and pushed the VerifiableDraw input/output spec and log updates.
 - VerifiableDraw: per-seat seeds, YAML input/output, full draw. Verified against an independent Python version. Readme rewritten.
 - Wrote `SI/state.md` for the next session; committed and pushed everything.
+- VerifiableDraw: moved `SeededRandom` into its own file; `BallotDrawHelper.cs` now three lines from the VEC original. Output unchanged (checked against Python version). Not pushed.
+- Data/Candidates: replaced `build_candidates.py` with C# `BuildCandidates/`. Output identical apart from the 'Built by' line. Docs, state and environment updated. Not pushed.
+- Allan added single-seat test inputs (2018 Albert Park, Altona); confirmed single-seat draws match the full draw.
+- Set up `BallotDraw/Code/VerifiableDraw.Tests/` with test vectors (Allan's single-seat inputs, full 2018/2022/2026 expected results, test seed). Unit-test tool not yet chosen. Not pushed.
+- xUnit test projects (VerifiableDraw.Tests, BuildCandidates.Tests), root solution and global.json; 97 tests passing. BuildCandidates helpers moved to CandidateText.cs (output unchanged). Not pushed.
+- Committed and pushed: SeededRandom split, C# BuildCandidates, test vectors and xUnit tests.

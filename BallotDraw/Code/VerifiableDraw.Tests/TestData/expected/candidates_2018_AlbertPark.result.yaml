@@ -1,0 +1,34 @@
+# Ballot draw result. Anyone can check it by running the same
+# program on the same input file with the same seed.
+draw:
+  method: "VerifiableDraw v1"
+  version: "1.0.0+83a1baeb7e953dfdf84eb73640d90e72093a847b"
+  input:
+    file: "candidates_2018_AlbertPark.yaml"
+    sha256: "93b216707523e2be7c842688dc1189119f4e1114ca16680ab018641a2d1708dd"
+  seed:
+    combined: "235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363"
+assembly:
+  "Albert Park District":
+    seed: "4607749e7ea6f6002c743c677e696ce9a89c8d2d0f46ae412bd5290439321388"
+    ballot:
+      - position: 1
+        name: "TOSCANO, Joseph"
+      - position: 2
+        name: "ARMSTRONG, Steven"
+        party: "SUSTAINABLE AUSTRALIA"
+      - position: 3
+        name: "FOLEY, Martin"
+        party: "AUSTRALIAN LABOR PARTY"
+      - position: 4
+        name: "SIMIC, Ogy"
+        party: "AUSTRALIAN GREENS"
+      - position: 5
+        name: "BOND, Andrew"
+        party: "LIBERAL"
+      - position: 6
+        name: "RAMSAY, Tamasin"
+        party: "ANIMAL JUSTICE PARTY"
+      - position: 7
+        name: "BARTLE, Jarryd"
+        party: "FIONA PATTEN'S REASON PARTY"

@@ -26,6 +26,19 @@ These ideas come from my own experience working on the 2026 Victorian state elec
 | `Data/` | Data used by the project, such as candidate lists from past elections. |
 | `Setup/` | Scripts to set up a machine to reproduce this work, such as installing .NET. |
 | `SI/` | Records kept by Claude, the AI assistant helping with this project. See `SI/ReadMe.md`. |
+| `VEC_Improvements.slnx` | The .NET solution: lists every C# project, so one command builds or tests them all. |
+| `global.json` | .NET settings for the repository: tells `dotnet test` to use the Microsoft Testing Platform runner. |
+
+## Code and tests
+
+All code is C#. It needs the .NET 10 SDK (see `Setup/`). From the repository root:
+
+```bash
+dotnet build      # build every project
+dotnet test       # run every test
+```
+
+The tests use xUnit. Each program has a test project next to it, named after it with `.Tests` on the end.
 
 ## Status
 

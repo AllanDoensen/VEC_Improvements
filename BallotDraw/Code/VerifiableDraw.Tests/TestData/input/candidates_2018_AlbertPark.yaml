@@ -1,0 +1,21 @@
+# Test input: one seat (Albert Park District) copied by hand from
+# Data/Candidates/candidates_2018.yaml. Its draw must match that seat in
+# the full 2018 draw with the same seed.
+year: 2018
+source: "VEC archived 2018 results pages"
+assembly:
+  "Albert Park District":
+    candidates:
+      - name: "ARMSTRONG, Steven"
+        party: "SUSTAINABLE AUSTRALIA"
+      - name: "BARTLE, Jarryd"
+        party: "FIONA PATTEN'S REASON PARTY"
+      - name: "BOND, Andrew"
+        party: "LIBERAL"
+      - name: "FOLEY, Martin"
+        party: "AUSTRALIAN LABOR PARTY"
+      - name: "RAMSAY, Tamasin"
+        party: "ANIMAL JUSTICE PARTY"
+      - name: "SIMIC, Ogy"
+        party: "AUSTRALIAN GREENS"
+      - name: "TOSCANO, Joseph"

@@ -8,7 +8,7 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 
 ### Changes so far
 
-1. **`GenerateRandomPositions` takes a seed.** It's now `GenerateRandomPositions(int count, byte[] seed)`. All its random numbers come from the seed, so the same count and seed always give the same result. The shuffle itself is unchanged.
+1. **`GenerateRandomPositions` takes a seed.** It's now `GenerateRandomPositions(int count, byte[] seed)`. All its random numbers come from the seed, so the same count and seed always give the same result. The shuffle itself is unchanged. The seeded random number stream is in its own file, `SeededRandom.cs`, so `BallotDrawHelper.cs` stays as close to the VEC's original as possible: it differs by three lines (the new `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`). Run `diff ../VEC_2022/BallotDrawHelper.cs BallotDrawHelper.cs` to see them.
 2. **A full draw from an input file.** The program reads the candidate lists for every seat from a YAML input file, gives each seat its own seed made from one shared seed, draws every seat, and writes the result to a YAML output file.
 
 Still to do: combine several public random sources into the shared seed (for now, the shared seed is given directly), and handle Council groups.
@@ -88,7 +88,8 @@ Number the seat's candidates 1 to *n* in the order the input file lists them. St
 
 ### Checks
 
-- A separate version of the whole method, written in Python from this description alone, produced output files **byte-identical** to the C# program's for the 2018, 2022 and 2026 candidate lists (96 seats each).
+- Known inputs and the results they must give (test vectors) are in [`../VerifiableDraw.Tests/`](../VerifiableDraw.Tests/).
+- A separate version of the whole method, written in Python from this description alone (a one-off check, not kept in this repository), produced output files **byte-identical** to the C# program's for the 2018, 2022 and 2026 candidate lists (96 seats each).
 - A seat seed calculated with `printf ... | sha256sum` matched the seed in the program's output.
 - Over 60,000 different seeds, all 24 possible orders of 4 candidates came up about equally often (2,422 to 2,600 times each, against an expected 2,500).
 
@@ -177,7 +178,8 @@ Not done yet: `draw.seed.sources`, listing each public random value used to make
 | --- | --- |
 | `Program.cs` | The command-line program: reads the arguments, runs the draw and writes the output. |
 | `Draw.cs` | Seat seeds, reading the input file, and writing the output file. |
-| `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), and the seeded random number stream (`SeededRandom`). |
+| `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), kept as close to the VEC's original as possible. |
+| `SeededRandom.cs` | The seeded random number stream (`SeededRandom`): SHA-256 in counter mode, with the bias rule. It also checks that a seed is given. |
 | `VerifiableDraw.csproj` | The .NET project file (targets .NET 10, uses the YamlDotNet package to read YAML). |
 | `.gitignore` | Keeps build output (`bin/`, `obj/`) out of git. |
 

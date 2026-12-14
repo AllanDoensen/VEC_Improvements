@@ -337,3 +337,55 @@ Allan's messages are cleaned up for spelling and grammar, with the intent unchan
 **Allan:** Push it and save state. I'm going to bed. We made good progress, though. Save your state if you want.
 
 **Claude:** Wrote `SI/state.md` (what's done, open items, working rules), listed it in the SI readme, updated memory, and pushed everything to GitHub `main`.
+
+---
+
+**Allan:** Refactor the code. I'd like `SeededRandom` moved out into its own file. I'd like to keep `BallotDrawHelper` as close to the original as possible.
+
+**Claude:** Moved `SeededRandom` into `SeededRandom.cs`, and moved the empty-seed check into its constructor, so `BallotDrawHelper.cs` now differs from the VEC's original by only three lines: the `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`. Output for 2018, 2022 and 2026 is still byte-identical to the independent Python version. Updated the readme. Not pushed.
+
+---
+
+**Allan:** Where is this Python code?
+
+**Claude:** It's only in Claude's temporary scratch folder, not the repo. It was written as an independent check that the C# draw is correct. Offered to add it to the repo.
+
+---
+
+**Allan:** No, I'm trying to keep this tight and not use too many languages. Why did you use Python, not C#?
+
+**Claude:** For independence: a second version in another language, with its own SHA-256, UTF-8 and YAML code, can't share a bug with the C# version or copy its logic, so matching output shows the readme describes the method fully. Python was also quick for a throwaway script. Agreed to keep the repo's code in C# and leave the checker out. Noted that `Data/Candidates/build_candidates.py` is already Python.
+
+---
+
+**Allan:** Yes. Do everything in C#.
+
+**Claude:** Rewrote `build_candidates.py` in C# as `Data/Candidates/BuildCandidates/` (Program.cs, Html.cs, using the ExcelDataReader package for the spreadsheets) and removed the Python script. The output CSV files are byte-identical, and the YAML files differ only in the line naming the program that built them, both from cached downloads and from a fresh download. Same checks as before: the 2022 ballot order against the VEC spreadsheet, 2026 counts, and refusing a cache inside the repo. Updated the readmes, state and environment. Not pushed.
+
+---
+
+**Allan:** I ran some personal tests on the code. Note the new files. I tested whether I could generate a single district with the same seed as when generating all districts, and that appears to work.
+
+**Claude:** Noted the new files `Data/Candidates/candidates_2018_AlbertPark.yaml` and `candidates_2018_Altona.yaml`. Confirmed with the test seed: each single-seat run gives exactly the same seat seed and ballot as the full 2018 draw. That's by design, because a seat's seed depends only on the shared seed, the house and the seat name. It holds as long as the seat name, house, and candidate names and order match exactly. Only the input fingerprint in the header differs. Suggested moving the files to a test folder as test vectors.
+
+---
+
+**Allan:** Yes, let's set up a test folder. I'd also like to write some unit tests for the code. Any suggestions on structure and tools?
+
+**Claude:** Set up `BallotDraw/Code/VerifiableDraw.Tests/`, next to the program rather than inside it (a folder inside would be compiled into the program). Moved Allan's two single-seat files into `TestData/input/`, fixed their header comments, and added expected results for them and for the full 2018, 2022 and 2026 draws, using the test seed SHA-256("test seed"). Every seat in the full results matches the earlier independent check. Wrote a readme explaining the test vectors, comparing them (ignore the `version:` line) and regenerating them. Recommended xUnit for unit tests, with a test project in the same folder and a solution file so one `dotnet test` runs everything, and listed suggested tests. Waiting for Allan's choice.
+
+---
+
+**Allan:** Yes, set up xUnit and write the tests.
+
+**Claude:** Set up xUnit (v3) test projects next to each program, a solution file at the repo root and a `global.json` (needed for `dotnet test` on .NET 10), so `dotnet test` at the root runs everything. 97 tests, all passing:
+- `VerifiableDraw.Tests` (62): known answers for `SeededRandom`, the shuffle and seat seeds worked out independently with `sha256sum` and by hand; the bias rule; range and argument checks; a fairness test over 24,000 seeds; reading input; the test vectors; and Allan's single-seat test.
+- `BuildCandidates.Tests` (35): name matching, sorting, CSV and YAML quoting, and HTML reading. This needed the helper functions moved into `CandidateText.cs`; the output files are unchanged.
+
+Checked that the tests can fail: breaking the bias rule made its test fail. Updated readmes, environment and state. Not pushed.
+
+---
+
+**Allan:** Push it.
+
+**Claude:** Committed everything and pushed to GitHub `main`.

@@ -15,7 +15,7 @@ There are two kinds of file for each year:
 | 2022 | `candidates_2022.yaml` | `candidates_2022.csv` | 1,196 | 742 in 88 districts | 454 in 8 regions |
 | 2026 | `candidates_2026.yaml` | `candidates_2026.csv` | 1,037 | 734 in 88 districts | 303 in 8 regions |
 
-`build_candidates.py` builds both from the VEC's data, so they always list the same candidates. Don't edit the data files by hand: change the script and rebuild.
+The C# program in [`BuildCandidates/`](BuildCandidates/) builds both from the VEC's data, so they always list the same candidates. Don't edit the data files by hand: change the program and rebuild.
 
 In both, seats are in alphabetical order, and **candidates are in alphabetical order within each seat** (ignoring case and accents). For a draw input, a fixed order like this matters: a draw program numbers the candidates in the order it reads them, so everyone must start from the same list to get the same result.
 
@@ -59,7 +59,7 @@ Every text value is in double quotes, so YAML can't misread a value such as `NO`
 | 2022 | The VEC's [2022 results pages](https://www.vec.vic.gov.au/se22), one per district and region, from each page's first preference table. Also the VEC's 2022 district results spreadsheet, used to check the order. |
 | 2026 | The VEC's candidate information spreadsheet for the 2026 election, dated 9 November 2026 at 7:58 pm, after the ballot draw. Linked from the VEC's 2026 election downloads page. |
 
-The 2026 spreadsheet also lists each candidate's contact person, with phone numbers and email addresses. **None of those are included here.** The script reads only the electorate, name and party.
+The 2026 spreadsheet also lists each candidate's contact person, with phone numbers and email addresses. **None of those are included here.** The program reads only the electorate, name and party.
 
 ## How reliable is the order?
 
@@ -74,12 +74,22 @@ The 2026 spreadsheet also lists each candidate's contact person, with phone numb
 - **Narracan, 2022.** The 2022 election in Narracan District failed after a candidate died, and a supplementary election was held on 28 January 2023. The 2022 file has the candidates from that supplementary election. That's why its Assembly count (742) differs from the 740 the VEC reports for the November 2022 election.
 ## Rebuilding the files
 
-The script downloads the VEC's pages and files and rebuilds the YAML and CSV files. It checks that the 2022 order matches the VEC's ballot order, and that each 2026 seat has the number of candidates the VEC's file states.
+The program downloads the VEC's pages and files and rebuilds the YAML and CSV files. It checks that the 2022 order matches the VEC's ballot order, and that each 2026 seat has the number of candidates the VEC's file states.
 
 ```bash
-python3 -m venv ~/vec-venv
-~/vec-venv/bin/pip install xlrd openpyxl
-~/vec-venv/bin/python Data/Candidates/build_candidates.py ~/vec-cache
+dotnet run --project Data/Candidates/BuildCandidates -- ~/vec-cache
 ```
 
-Use a cache folder outside this repository (the script refuses one inside it), because the downloaded 2026 file contains contact details. Tested with Python 3.12, xlrd 2.0.2 and openpyxl 3.1.5. If the VEC moves or changes its pages, the script will need updating.
+It needs the .NET SDK (see [`Setup/`](../../Setup/)) and uses the ExcelDataReader package to read the VEC's spreadsheets; `dotnet run` fetches the package automatically. Files already in the cache folder aren't downloaded again.
+
+Use a cache folder outside this repository (the program refuses one inside it), because the downloaded 2026 file contains contact details. If the VEC moves or changes its pages, the program will need updating.
+
+The program was first written in Python and then rewritten in C#, so that the repository uses one language. The C# version gives byte-identical CSV and YAML files (apart from the line naming the program that built them), both from the cached downloads and from a fresh download.
+
+| File | What it is |
+| --- | --- |
+| `BuildCandidates/Program.cs` | Downloads the VEC's data, reads each year, checks it, and writes the YAML and CSV files. |
+| `BuildCandidates/CandidateText.cs` | Text rules: matching names between sources, alphabetical sorting, and writing CSV and YAML values. |
+| `BuildCandidates/Html.cs` | Just enough HTML reading to get the candidate tables and headings from the VEC's results pages. |
+| `BuildCandidates/BuildCandidates.csproj` | The .NET project file (targets .NET 10, uses ExcelDataReader 3.9.0). |
+| `BuildCandidates.Tests/` | xUnit tests for the text rules and HTML reading. They use small made-up examples and don't download anything. Run them with `dotnet test --project Data/Candidates/BuildCandidates.Tests`. |

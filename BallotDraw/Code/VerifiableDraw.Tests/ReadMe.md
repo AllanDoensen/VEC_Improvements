@@ -1,0 +1,65 @@
+# VerifiableDraw tests
+
+Tests for [`../VerifiableDraw/`](../VerifiableDraw/), using xUnit.
+
+## Running the tests
+
+From the repository root, `dotnet test` runs every test in the repository. To run only these:
+
+```bash
+dotnet test --project BallotDraw/Code/VerifiableDraw.Tests
+```
+
+## Unit tests
+
+| File | What it tests |
+| --- | --- |
+| `SeededRandomTests.cs` | The seeded random number stream. Its first numbers for the test seed match values worked out separately with `sha256sum`, including across a block boundary. Numbers that would favour small values are thrown away. Results are always in range, the same seed gives the same numbers, and bad arguments are rejected. |
+| `BallotDrawHelperTests.cs` | The shuffle. Its order for 5 candidates and the test seed matches one worked out by hand. Every position is used exactly once, the same seed gives the same order, and bad arguments are rejected. Over 24,000 seeds, all 24 orders of 4 candidates come up about equally often. |
+| `DrawTests.cs` | Seat seeds (checked against `sha256sum`), seed checking, quoting, and reading input files, including broken ones. |
+| `TestVectorTests.cs` | Runs every input in `TestData/` and checks the result matches the expected file. Also checks that one seat drawn on its own matches the same seat in the full draw. |
+| `TestFiles.cs` | The test seed and the locations of the test files, shared by the tests. |
+
+The known answers in the tests were worked out without the program, so they check that the code does what [`../VerifiableDraw/ReadMe.md`](../VerifiableDraw/ReadMe.md) says, not just that it does the same as last time. If the program's code changes but these tests still pass, the draw method is unchanged.
+
+## Test data
+
+[`TestData/`](TestData/) holds known inputs and the results the program must give for them. They're test vectors: anyone who builds or rewrites the draw can check that they get exactly these results.
+
+All the expected results use the same test seed:
+
+```
+235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363
+```
+
+That's the SHA-256 of the text `test seed`, so anyone can recreate it with `printf 'test seed' | sha256sum`. It isn't a real public random value: it's only for testing.
+
+| Input | Expected result | What it tests |
+| --- | --- | --- |
+| `TestData/input/candidates_2018_AlbertPark.yaml` | `TestData/expected/candidates_2018_AlbertPark.result.yaml` | One seat on its own. Its seed and ballot must match Albert Park District in the full 2018 result. |
+| `TestData/input/candidates_2018_Altona.yaml` | `TestData/expected/candidates_2018_Altona.result.yaml` | The same, for Altona District. |
+| `Data/Candidates/candidates_2018.yaml` | `TestData/expected/candidates_2018.result.yaml` | A full draw: 96 seats, 887 candidates. |
+| `Data/Candidates/candidates_2022.yaml` | `TestData/expected/candidates_2022.result.yaml` | A full draw: 96 seats, 1,196 candidates. |
+| `Data/Candidates/candidates_2026.yaml` | `TestData/expected/candidates_2026.result.yaml` | A full draw: 96 seats, 1,037 candidates. |
+
+The single-seat inputs were made by hand by copying one seat from the 2018 file. They show that a party can draw or check just the seats it cares about: a seat's result depends only on the shared seed, the house, the seat name and its candidates, not on any other seat.
+
+The full-draw results were also produced by a separate implementation of the method, written from the description in [`../VerifiableDraw/ReadMe.md`](../VerifiableDraw/ReadMe.md), and every seat matched.
+
+### Comparing results
+
+Compare everything except the `version:` line. It records the git commit the program was built from, so it changes with every commit even when the draw doesn't. Everything else must match exactly, byte for byte.
+
+The full-draw inputs live in `Data/Candidates/`. If those files are ever rebuilt and change, their expected results here must be regenerated, and the change explained.
+
+### Regenerating the expected results
+
+Only do this when the inputs change on purpose. A change to the code must never need new expected results, because that would mean the draw method itself had changed. From the repository root:
+
+```bash
+SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
+T=BallotDraw/Code/VerifiableDraw.Tests/TestData
+for i in $T/input/*.yaml Data/Candidates/candidates_20{18,22,26}.yaml; do
+  dotnet run --project BallotDraw/Code/VerifiableDraw -- "$i" "$SEED" "$T/expected/$(basename "$i" .yaml).result.yaml"
+done
+```
