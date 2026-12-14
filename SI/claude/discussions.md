@@ -781,3 +781,11 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Do 1.
 
 **Claude:** Done. Every group now needs a `name` line; `name:` with nothing after it means no name, and `name: ~`, `name: null` and `name: ""` are errors with a message saying how to write it. BuildCandidates writes the new form, and a rebuild changed only the ten unnamed groups across the three years (matching the author's hand edit exactly). In the expected test results only the input SHA-256 lines changed: no draw result moved. Added tests for the rule; all four planted faults are caught; 323 tests pass. Updated the readmes, including the input example and the 2026 fingerprint in the usage example. The output file still leaves `name` out for a group without one.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`. Repeated the open question: should the draw's output file also write `name:` with nothing after it for a group without a name, to match the input?
+
+**Author:** Save state.
+
+**Claude:** Updated SI/claude/state.md.
