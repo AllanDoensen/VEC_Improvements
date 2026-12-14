@@ -43,6 +43,8 @@ drand is a public randomness service run by the League of Entropy, a group of in
 
 Run by the US National Institute of Standards and Technology. It publishes a 512-bit random value every 60 seconds. Each value is signed and linked to earlier ones, so the record can't be changed afterwards. [3] NIST still labels version 2.0 "beta". It is a single operator, so using it means trusting NIST.
 
+The draw program can already fetch and check a NIST pulse for a given time: see [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#nist-randomness-beacon).
+
 ### Random UChile
 
 Run by the University of Chile. It publishes a 512-bit value every 60 seconds, using the same format as NIST. Its inputs include a hardware random number generator and outside data such as readings from Chile's national seismology centre. [4][5] Chile's Comptroller General has piloted it for selecting government bodies for audit, which is a close parallel to a ballot draw. [4]

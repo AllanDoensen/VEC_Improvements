@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
+using System.Text.RegularExpressions;
+using VerifiableDraw.Sources;
 using System.Reflection;
 using System.Text;
 
@@ -16,19 +19,25 @@ namespace VerifiableDraw
             "      Checks an input file before the seed is known, and prints its SHA-256 to publish.\n" +
             "  VerifiableDraw draw INPUT.yaml SEED [OUTPUT.yaml] [--input-sha256 HEX]\n" +
             "      Checks the input file again and draws every seat. With --input-sha256, refuses\n" +
-            "      any input file but the published one. Without OUTPUT.yaml, prints the result.";
+            "      any input file but the published one. Without OUTPUT.yaml, prints the result.\n" +
+            "  VerifiableDraw seed nist TIME\n" +
+            "      Gets and checks the NIST Randomness Beacon pulse for TIME: the first pulse at or\n" +
+            "      after it. TIME is ISO 8601 with a time zone, e.g. 2026-11-09T14:00:00+11:00.";
 
         // The program's version, including the git commit it was built from.
         public static string Version { get; } = typeof(Draw).Assembly
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "unknown";
 
         // Runs a command. Returns the exit code: 0 for success, 1 for any problem.
-        public static int Run(string[] args, TextWriter output, TextWriter errors, string version = null)
+        // http is for the seed commands; tests give their own.
+        public static int Run(string[] args, TextWriter output, TextWriter errors, string version = null,
+                              HttpClient http = null)
         {
             switch (args.FirstOrDefault())
             {
                 case "check": return Check(args.Skip(1).ToList(), output);
                 case "draw": return DrawCommand(args.Skip(1).ToList(), output, errors, version ?? Version);
+                case "seed": return SeedCommand(args.Skip(1).ToList(), output, errors, http);
                 default:
                     errors.WriteLine(Usage);
                     return 1;
@@ -136,6 +145,68 @@ namespace VerifiableDraw
                 output.Write(result);
             }
             return 0;
+        }
+
+        static int SeedCommand(List<string> args, TextWriter output, TextWriter errors, HttpClient http)
+        {
+            if (args.Count != 2 || args[0] != "nist")
+            {
+                errors.WriteLine(Usage);
+                return 1;
+            }
+            if (!TryParseTime(args[1], out var time))
+            {
+                errors.WriteLine($"\"{args[1]}\" isn't a time with a time zone. Use ISO 8601, for example "
+                    + "2026-11-09T14:00:00+11:00 or 2026-11-09T03:00:00Z.");
+                return 1;
+            }
+
+            bool ownClient = http == null;
+            http ??= NewHttpClient();
+            try
+            {
+                var result = new NistBeacon(http).GetPulseAtOrAfterAsync(time).GetAwaiter().GetResult();
+                var pulse = result.Pulse;
+                output.WriteLine($"NIST Randomness Beacon: the first pulse at or after {time.UtcDateTime:yyyy-MM-dd'T'HH:mm:ss'Z'}");
+                output.WriteLine($"  Pulse:      {pulse.Uri}");
+                output.WriteLine($"  Time stamp: {pulse.TimeStampText}");
+                output.WriteLine($"  Previous:   {result.Previous.Uri} ({result.Previous.TimeStampText})");
+                output.WriteLine($"  Checked:    first at or after the time, output value, link to the previous pulse,");
+                output.WriteLine($"              certificate ({result.Certificate.GetNameInfo(System.Security.Cryptography.X509Certificates.X509NameType.SimpleName, false)}, trusted), NIST's signature");
+                foreach (var note in result.Notes)
+                    output.WriteLine($"  Note:       {note}");
+                output.WriteLine($"Value: {result.Value}");
+                return 0;
+            }
+            catch (SeedSourceException e)
+            {
+                errors.WriteLine(e.Message);
+                return 1;
+            }
+            finally
+            {
+                if (ownClient)
+                    http.Dispose();
+            }
+        }
+
+        // ISO 8601, to the second, with "Z" or an offset such as "+11:00". A
+        // time without a zone is refused: it would mean different times on
+        // different computers.
+        public static bool TryParseTime(string text, out DateTimeOffset time)
+        {
+            time = default;
+            if (!Regex.IsMatch(text, @"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$"))
+                return false;
+            return DateTimeOffset.TryParse(text, System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None, out time);
+        }
+
+        static HttpClient NewHttpClient()
+        {
+            var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("VerifiableDraw/" + Version.Split('+')[0]);
+            return http;
         }
 
         // Reads the file's bytes once: the same bytes are checked, hashed and drawn.

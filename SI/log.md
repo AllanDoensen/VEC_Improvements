@@ -69,3 +69,4 @@
 - VEC_2022 readme: .NET Core 3.1 end-of-support note. Committed and pushed.
 - Updated SI/state.md at session end.
 - Pushed the state update.
+- VerifiableDraw: NIST Randomness Beacon module (Sources/NistBeacon.cs) and 'seed nist TIME' command, with tests and docs. Committed and pushed.

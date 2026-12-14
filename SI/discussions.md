@@ -493,3 +493,11 @@ Offered to fix them.
 **Author:** Push it.
 
 **Claude:** Pushed to GitHub `main`.
+
+---
+
+**Author:** We have a list of sources for seeds, and some can be pulled from the internet. Let's start with the simplest: write a code module to pull the NIST Randomness Beacon at a specific time.
+
+**Claude:** Checked NIST's real API and pulses first. Wrote `Sources/NistBeacon.cs` and a `seed nist TIME` command. Rule: the first pulse at or after the time (checked against the previous pulse, since pulses sometimes have gaps). Checks: output value recalculated (SHA-512 of the fields plus signature, confirmed on pulses back to 2024), link to the previous pulse, certificate matches its ID, is NIST's and chains to a trusted authority, and NIST's RSA/SHA-512 signature. Found that pulses in NIST's known-bad range (1925734–1996050) fail the signature check, and documented it. 24 new tests using two saved real pulses and a fake server, plus a live test that runs only on request (passed). 188 tests pass.
+
+**Author:** Push it.

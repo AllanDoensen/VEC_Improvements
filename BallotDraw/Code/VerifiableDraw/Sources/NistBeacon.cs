@@ -1,0 +1,282 @@
+using System;
+using System.Buffers.Binary;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+
+namespace VerifiableDraw.Sources
+{
+    // A problem getting or checking a seed source's value.
+    public class SeedSourceException : Exception
+    {
+        public SeedSourceException(string message) : base(message) { }
+    }
+
+    // One pulse from the NIST Randomness Beacon (version 2.0), as NIST
+    // publishes it. See NISTIR 8213, "A Reference for Randomness Beacons".
+    public class NistPulse
+    {
+        public string Json { get; private set; }
+        public string Uri { get; private set; }
+        public string Version { get; private set; }
+        public uint CipherSuite { get; private set; }
+        public uint Period { get; private set; }
+        public string CertificateId { get; private set; }
+        public ulong ChainIndex { get; private set; }
+        public ulong PulseIndex { get; private set; }
+        public string TimeStampText { get; private set; }
+        public DateTimeOffset TimeStamp { get; private set; }
+        public string LocalRandomValue { get; private set; }
+        public string ExternalSourceId { get; private set; }
+        public uint ExternalStatusCode { get; private set; }
+        public string ExternalValue { get; private set; }
+        public List<(string Type, string Uri, string Value)> ListValues { get; private set; }
+        public string PrecommitmentValue { get; private set; }
+        public uint StatusCode { get; private set; }
+        public string SignatureValue { get; private set; }
+        public string OutputValue { get; private set; }
+
+        // The output value of the pulse before this one, as this pulse records it.
+        public string PreviousOutputValue =>
+            ListValues.FirstOrDefault(v => v.Type == "previous").Value;
+
+        // Reads a pulse from NIST's JSON: { "pulse": { ... } }.
+        public static NistPulse Parse(string json)
+        {
+            try
+            {
+                using var document = JsonDocument.Parse(json);
+                var p = document.RootElement.GetProperty("pulse");
+                var external = p.GetProperty("external");
+                var pulse = new NistPulse
+                {
+                    Json = json,
+                    Uri = p.GetProperty("uri").GetString(),
+                    Version = p.GetProperty("version").GetString(),
+                    CipherSuite = p.GetProperty("cipherSuite").GetUInt32(),
+                    Period = p.GetProperty("period").GetUInt32(),
+                    CertificateId = p.GetProperty("certificateId").GetString(),
+                    ChainIndex = p.GetProperty("chainIndex").GetUInt64(),
+                    PulseIndex = p.GetProperty("pulseIndex").GetUInt64(),
+                    TimeStampText = p.GetProperty("timeStamp").GetString(),
+                    LocalRandomValue = p.GetProperty("localRandomValue").GetString(),
+                    ExternalSourceId = external.GetProperty("sourceId").GetString(),
+                    ExternalStatusCode = external.GetProperty("statusCode").GetUInt32(),
+                    ExternalValue = external.GetProperty("value").GetString(),
+                    ListValues = p.GetProperty("listValues").EnumerateArray()
+                        .Select(v => (v.GetProperty("type").GetString(), v.GetProperty("uri").GetString(), v.GetProperty("value").GetString()))
+                        .ToList(),
+                    PrecommitmentValue = p.GetProperty("precommitmentValue").GetString(),
+                    StatusCode = p.GetProperty("statusCode").GetUInt32(),
+                    SignatureValue = p.GetProperty("signatureValue").GetString(),
+                    OutputValue = p.GetProperty("outputValue").GetString(),
+                };
+                pulse.TimeStamp = DateTimeOffset.Parse(pulse.TimeStampText, System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.AssumeUniversal);
+                if (pulse.Version != "2.0" || pulse.CipherSuite != 0)
+                    throw new SeedSourceException($"The pulse is version {pulse.Version}, cipher suite {pulse.CipherSuite}. Only version 2.0, cipher suite 0 is supported.");
+                return pulse;
+            }
+            catch (Exception e) when (e is JsonException || e is KeyNotFoundException || e is InvalidOperationException
+                                      || e is FormatException)
+            {
+                throw new SeedSourceException($"NIST's reply isn't a pulse in the expected format: {e.Message}");
+            }
+        }
+
+        // The pulse's fields in NIST's byte format, up to but not including
+        // the signature: this is what NIST signs. Text is UTF-8, hex values
+        // are raw bytes, and each text or byte value is preceded by its length
+        // as 4 bytes. Numbers are 4 or 8 bytes. All most significant byte first.
+        public byte[] SignedBytes()
+        {
+            var b = new MemoryStream();
+            void U32(uint v) { Span<byte> x = stackalloc byte[4]; BinaryPrimitives.WriteUInt32BigEndian(x, v); b.Write(x); }
+            void U64(ulong v) { Span<byte> x = stackalloc byte[8]; BinaryPrimitives.WriteUInt64BigEndian(x, v); b.Write(x); }
+            void Bytes(byte[] v) { U32((uint)v.Length); b.Write(v); }
+            void Text(string v) => Bytes(Encoding.UTF8.GetBytes(v));
+            void Hex(string v) => Bytes(Convert.FromHexString(v));
+
+            Text(Uri);
+            Text(Version);
+            U32(CipherSuite);
+            U32(Period);
+            Hex(CertificateId);
+            U64(ChainIndex);
+            U64(PulseIndex);
+            Text(TimeStampText);
+            Hex(LocalRandomValue);
+            Hex(ExternalSourceId);
+            U32(ExternalStatusCode);
+            Hex(ExternalValue);
+            foreach (var v in ListValues)
+                Hex(v.Value);
+            Hex(PrecommitmentValue);
+            U32(StatusCode);
+            return b.ToArray();
+        }
+
+        // The output value must be SHA-512 of the signed bytes followed by
+        // the signature itself. This ties the value to everything in the pulse.
+        public bool OutputValueIsCorrect()
+        {
+            byte[] input = SignedBytes().Concat(Convert.FromHexString(SignatureValue)).ToArray();
+            return Convert.ToHexString(SHA512.HashData(input)).Equals(OutputValue, StringComparison.OrdinalIgnoreCase);
+        }
+
+        // The certificate the pulse names must be the one given: its ID is
+        // the SHA-512 of the certificate.
+        public bool CertificateIdMatches(X509Certificate2 certificate) =>
+            Convert.ToHexString(SHA512.HashData(certificate.RawData)).Equals(CertificateId, StringComparison.OrdinalIgnoreCase);
+
+        // NIST signs the pulse with RSA (PKCS #1 v1.5) and SHA-512.
+        public bool SignatureIsValid(X509Certificate2 certificate)
+        {
+            using var rsa = certificate.GetRSAPublicKey();
+            return rsa != null && rsa.VerifyData(SignedBytes(), Convert.FromHexString(SignatureValue),
+                HashAlgorithmName.SHA512, RSASignaturePadding.Pkcs1);
+        }
+    }
+
+    // A pulse that passed every check, with what was used to check it.
+    public record NistBeaconResult(DateTimeOffset RequestedTime, NistPulse Pulse, NistPulse Previous,
+                                   X509Certificate2 Certificate, List<string> Notes)
+    {
+        // The value to use as (part of) a draw seed: the pulse's output
+        // value, 512 bits, as lowercase hex.
+        public string Value => Pulse.OutputValue.ToLowerInvariant();
+    }
+
+    // Gets the NIST Randomness Beacon pulse for a given time, and checks it.
+    //
+    // The rule: use the first pulse whose time stamp is at or after the
+    // given time. So the value can't be known before that time. To be sure
+    // it is the first, the pulse before it must have a time stamp before
+    // the given time. (Pulses are usually a minute apart, but there are gaps.)
+    //
+    // Checks, all of which must pass:
+    //   - the pulse is the first at or after the time (as above)
+    //   - its output value is correct for its contents and signature
+    //   - it links to the pulse before it (the chain is unbroken)
+    //   - its certificate is the one it names, is NIST's, and was issued by
+    //     a certificate authority this computer trusts
+    //   - NIST's signature on it is valid
+    public class NistBeacon
+    {
+        public const string DefaultBaseUrl = "https://beacon.nist.gov/beacon/2.0";
+
+        readonly HttpClient http;
+        readonly string baseUrl;
+        readonly Func<X509Certificate2, DateTimeOffset, string> trustCheck;
+
+        // trustCheck returns null if the certificate is trusted at the given
+        // time, or the reason it isn't. Tests replace it; normally leave it out.
+        public NistBeacon(HttpClient http, string baseUrl = DefaultBaseUrl,
+                          Func<X509Certificate2, DateTimeOffset, string> trustCheck = null)
+        {
+            this.http = http;
+            this.baseUrl = baseUrl.TrimEnd('/');
+            this.trustCheck = trustCheck ?? CertificateTrustProblem;
+        }
+
+        public async Task<NistBeaconResult> GetPulseAtOrAfterAsync(DateTimeOffset time)
+        {
+            var notes = new List<string>();
+            long ms = time.ToUnixTimeMilliseconds();
+
+            // NIST returns the pulse at the given time, or the next one after it.
+            var pulse = NistPulse.Parse(await GetAsync($"{baseUrl}/pulse/time/{ms}",
+                $"NIST hasn't published a pulse at or after {Utc(time)} yet."));
+            if (pulse.TimeStamp < time)
+                throw new SeedSourceException($"NIST returned the pulse at {Utc(pulse.TimeStamp)}, which is before {Utc(time)}.");
+
+            var previous = NistPulse.Parse(await GetAsync(
+                $"{baseUrl}/pulse/time/previous/{pulse.TimeStamp.ToUnixTimeMilliseconds()}",
+                $"NIST has no pulse before {Utc(pulse.TimeStamp)}."));
+            if (previous.TimeStamp >= time)
+                throw new SeedSourceException($"The pulse at {Utc(pulse.TimeStamp)} isn't the first at or after {Utc(time)}: "
+                    + $"there's one at {Utc(previous.TimeStamp)}.");
+            if (previous.ChainIndex != pulse.ChainIndex || previous.PulseIndex + 1 != pulse.PulseIndex)
+                throw new SeedSourceException($"The pulse before {pulse.Uri} isn't the one just before it in the same chain.");
+            if (!string.Equals(pulse.PreviousOutputValue, previous.OutputValue, StringComparison.OrdinalIgnoreCase))
+                throw new SeedSourceException($"{pulse.Uri} doesn't link to the pulse before it: the chain is broken.");
+
+            if (!pulse.OutputValueIsCorrect())
+                throw new SeedSourceException($"{pulse.Uri} has an output value that doesn't match its contents.");
+            if (!previous.OutputValueIsCorrect())
+                throw new SeedSourceException($"{previous.Uri} has an output value that doesn't match its contents.");
+
+            var pem = await GetAsync($"{baseUrl}/certificate/{pulse.CertificateId}",
+                $"NIST has no certificate with the ID {pulse.CertificateId}.");
+            X509Certificate2 certificate;
+            try
+            {
+                certificate = X509CertificateLoader.LoadCertificate(X509Certificate2.CreateFromPem(pem).RawData);
+            }
+            catch (CryptographicException e)
+            {
+                throw new SeedSourceException($"NIST's certificate couldn't be read: {e.Message}");
+            }
+            if (!pulse.CertificateIdMatches(certificate))
+                throw new SeedSourceException("The certificate NIST returned isn't the one the pulse names.");
+            string trustProblem = trustCheck(certificate, pulse.TimeStamp);
+            if (trustProblem != null)
+                throw new SeedSourceException($"NIST's certificate isn't trusted: {trustProblem}");
+            if (!pulse.SignatureIsValid(certificate))
+                throw new SeedSourceException($"NIST's signature on {pulse.Uri} isn't valid. "
+                    + "(NIST has said that pulses 1925734 to 1996050 on chain 2 name the wrong certificate, so those can't be checked.)");
+
+            if (pulse.StatusCode != 0)
+                notes.Add($"The pulse has status code {pulse.StatusCode}, which NIST uses to flag events such as a gap "
+                    + "before the pulse or a new certificate. The checks passed regardless.");
+            return new NistBeaconResult(time, pulse, previous, certificate, notes);
+        }
+
+        async Task<string> GetAsync(string url, string notFoundMessage)
+        {
+            HttpResponseMessage response;
+            try
+            {
+                response = await http.GetAsync(url);
+            }
+            catch (Exception e) when (e is HttpRequestException || e is TaskCanceledException)
+            {
+                throw new SeedSourceException($"Can't reach NIST's beacon ({url}): {e.Message}");
+            }
+            using (response)
+            {
+                if (response.StatusCode == HttpStatusCode.NotFound)
+                    throw new SeedSourceException(notFoundMessage);
+                if (!response.IsSuccessStatusCode)
+                    throw new SeedSourceException($"NIST's beacon answered {(int)response.StatusCode} {response.ReasonPhrase} for {url}.");
+                return await response.Content.ReadAsStringAsync();
+            }
+        }
+
+        // The certificate must be NIST's beacon certificate, and must chain to
+        // a certificate authority this computer trusts, as at the pulse's time.
+        public static string CertificateTrustProblem(X509Certificate2 certificate, DateTimeOffset at)
+        {
+            var subject = certificate.SubjectName.Name ?? "";
+            if (!subject.Contains("O=National Institute of Standards and Technology", StringComparison.Ordinal)
+                || certificate.GetNameInfo(X509NameType.SimpleName, false) != "engine.beacon.nist.gov")
+                return $"it belongs to \"{subject}\", not to NIST's beacon (engine.beacon.nist.gov).";
+            using var chain = new X509Chain();
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.ChainPolicy.VerificationTime = at.UtcDateTime;
+            if (!chain.Build(certificate))
+                return "it doesn't chain to a trusted certificate authority ("
+                    + string.Join(", ", chain.ChainStatus.Select(s => s.Status)) + ").";
+            return null;
+        }
+
+        static string Utc(DateTimeOffset t) => t.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+    }
+}

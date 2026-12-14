@@ -11,6 +11,7 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 1. **`GenerateRandomPositions` takes a seed.** It's now `GenerateRandomPositions(int count, byte[] seed)`. All its random numbers come from the seed, so the same count and seed always give the same result. The shuffle itself is unchanged. The seeded random number stream is in its own file, `SeededRandom.cs`, so `BallotDrawHelper.cs` stays as close to the VEC's original as possible: it differs by three lines (the new `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`). Run `diff ../VEC_2022/BallotDrawHelper.cs BallotDrawHelper.cs` to see them.
 2. **A full draw from an input file.** The program reads the candidate lists for every seat from a YAML input file, gives each seat its own seed made from one shared seed, draws every seat, and writes the result to a YAML output file.
 3. **Input checks, before and after the seed.** The `check` command checks an input file thoroughly before the seed is known and prints its SHA-256 for publishing. The `draw` command runs exactly the same checks again, and can refuse any file but the published one. See [Checking the input file](#checking-the-input-file).
+4. **Seed sources: the NIST Randomness Beacon.** The `seed nist` command gets the NIST beacon's value for a given time, and checks it thoroughly. See [Seed sources](#seed-sources). How several sources are combined into the shared seed is still to be decided.
 
 Still to do: combine several public random sources into the shared seed (for now, the shared seed is given directly), and handle Council groups.
 
@@ -45,7 +46,9 @@ dotnet run -- draw INPUT.yaml SEED [OUTPUT.yaml] [--input-sha256 HEX]
   - `OUTPUT.yaml`: where to write the result. If left out, the result is printed.
   - `--input-sha256 HEX`: the SHA-256 published for the input file. If given, the draw refuses any other file.
 
-Both exit with code 0 on success and 1 on any problem.
+- `seed nist TIME`: gets and checks the NIST Randomness Beacon's value for a time. See [Seed sources](#seed-sources).
+
+All exit with code 0 on success and 1 on any problem.
 
 For example, with the 2026 candidates and a test seed:
 
@@ -107,6 +110,41 @@ The **sort key** of a piece of text is made by decomposing it (Unicode NFKD), re
 
 The code is in `CandidateOrder.cs`. The candidate files in [`Data/Candidates/`](../../../Data/Candidates/) are built with the same code.
 
+## Seed sources
+
+The shared seed will come from public random values that nobody can know before a stated time. The sources are compared in [`SeedSources.md`](../../SeedSources.md). How several of them are combined into the shared seed is still to be decided. Each source the program can fetch has its own command.
+
+### NIST Randomness Beacon
+
+```bash
+dotnet run -- seed nist 2026-11-09T14:00:00+11:00
+```
+
+```
+NIST Randomness Beacon: the first pulse at or after 2026-11-09T03:00:00Z
+  Pulse:      https://beacon.nist.gov/beacon/2.0/chain/2/pulse/...
+  Time stamp: 2026-11-09T03:00:00.000Z
+  Previous:   ...
+  Checked:    first at or after the time, output value, link to the previous pulse,
+              certificate (engine.beacon.nist.gov, trusted), NIST's signature
+Value: <128 hexadecimal digits>
+```
+
+NIST publishes a "pulse" about once a minute, each with a 512-bit random output value. [2]
+
+- **Which pulse:** the first pulse whose time stamp is at or after the given time. So nobody, NIST included, could know the value before that time. The time must include a time zone (`Z` or an offset such as `+11:00`), so it means the same moment on every computer.
+- **The value:** the pulse's `outputValue`, as 128 lowercase hexadecimal digits.
+
+Before giving the value, the program checks, and refuses the pulse if any check fails:
+
+1. **It's the first pulse at or after the time.** The pulse's time stamp is at or after the time, and the pulse before it is before the time. (Pulses are usually a minute apart, but there are sometimes gaps, so this is checked, not assumed.)
+2. **It links to the pulse before it.** Each pulse records the previous pulse's output value, so they form a chain that can't be changed later without detection.
+3. **Its output value is right.** The output value is the SHA-512 of the pulse's other fields (in NIST's byte format) followed by its signature. The program recalculates it.
+4. **The certificate is NIST's.** The pulse names its certificate by the certificate's SHA-512. The certificate must match it, belong to `engine.beacon.nist.gov` at the National Institute of Standards and Technology, and chain to a certificate authority this computer trusts, as at the pulse's time.
+5. **NIST's signature is valid.** The pulse is signed with RSA and SHA-512.
+
+Known limitation: NIST says pulses 1925734 to 1996050 on chain 2 (3 September to 23 October 2026) name the wrong certificate. [3] Those pulses fail the signature check, so they can't be used. Later pulses aren't affected.
+
 ## How the draw works
 
 The method is simple enough to rebuild in any language from this description.
@@ -158,6 +196,10 @@ Number the seat's candidates 1 to *n* in the order the input file lists them. St
 A ballot draw must give the same result for anyone who re-checks it, on any version of .NET or in any other language, possibly years later. So this code uses SHA-256 instead. SHA-256 is a fixed, published standard (FIPS 180-4), it gives the same output everywhere, and it's available in almost every programming language. The rest of the method is a few lines of code in this repository, described above.
 
 [1] Microsoft Learn, [System.Random class](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-random).
+
+[2] NIST, [Interoperable Randomness Beacons: Beacon 2.0](https://csrc.nist.gov/projects/interoperable-randomness-beacons/beacon-20), and NISTIR 8213 (draft), *A Reference for Randomness Beacons: Format and Protocol Version 2*.
+
+[3] The notice on NIST's [Beacon 2.0](https://csrc.nist.gov/projects/interoperable-randomness-beacons/beacon-20) page, dated 23 October 2026.
 
 ## Input file
 
@@ -235,8 +277,9 @@ Not done yet: `draw.seed.sources`, listing each public random value used to make
 | File | What it is |
 | --- | --- |
 | `Program.cs` | Starts the program. |
-| `Cli.cs` | The `check` and `draw` commands: reads the arguments and the input file, reports problems, and writes the output. |
+| `Cli.cs` | The `check`, `draw` and `seed` commands: reads the arguments and the input file, reports problems, and writes the output. |
 | `InputCheck.cs` | Reads the input file and runs every check on it. Used by both commands. |
+| `Sources/NistBeacon.cs` | Gets a NIST Randomness Beacon pulse for a time, and checks it. |
 | `CandidateOrder.cs` | The candidate order rule. Also used by `Data/Candidates/BuildCandidates`. |
 | `Draw.cs` | Seat seeds, the ballot order for a seat, and writing the output file. |
 | `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), kept as close to the VEC's original as possible. |

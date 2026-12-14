@@ -21,9 +21,16 @@ dotnet test --project BallotDraw/Code/VerifiableDraw.Tests
 | `CandidateOrderTests.cs` | The candidate order rule, including case, accents, ties and code point order. The candidate files in `Data/Candidates/` are in this order and pass every check. |
 | `CliTests.cs` | The `check` and `draw` commands: exit codes, messages, refusing a file that isn't the published one, and bad arguments, files and output paths. |
 | `TestVectorTests.cs` | Runs every input in `TestData/` and checks the result matches the expected file. Also checks that one seat drawn on its own matches the same seat in the full draw. |
+| `NistBeaconTests.cs` | The NIST Randomness Beacon module, using two real consecutive pulses and NIST's certificate saved in `TestData/nist/`, and a fake server. Covers choosing the first pulse at or after a time, time zones, and refusing a wrong pulse, a broken chain, a changed pulse, and a wrong or untrusted certificate. One more test talks to NIST's real beacon; it only runs when asked (below). |
 | `TestFiles.cs` | The test seed and the locations of the test files, shared by the tests. |
 
 The known answers in the tests were worked out without the program, so they check that the code does what [`../VerifiableDraw/ReadMe.md`](../VerifiableDraw/ReadMe.md) says, not just that it does the same as last time. If the program's code changes but these tests still pass, the draw method is unchanged.
+
+The test that talks to NIST's real beacon is left out of normal runs, because it needs the internet. To run it:
+
+```bash
+dotnet test --project BallotDraw/Code/VerifiableDraw.Tests -- --explicit only
+```
 
 ## Test data
 
