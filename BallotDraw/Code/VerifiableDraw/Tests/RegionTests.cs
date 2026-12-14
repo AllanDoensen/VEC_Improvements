@@ -228,6 +228,7 @@ public class RegionTests
                         - name: "GEE, Gil"
                           party: "Gamma Party"
                     - group: "B"
+                      name:
                       candidates:
                         - name: "MOSS, Mia"
                         - name: "KING, Kai"

@@ -104,3 +104,4 @@
 - Discussed the author's proposed `name:` form for unnamed groups; asked 3 options. No code changed.
 - Group name line now required; bare `name:` means no name. BuildCandidates writes it; data rebuilt (10 groups changed); expected results only changed input SHA-256; tests added (323 pass); docs updated. Committed, not pushed.
 - Pushed the group name change. Updated SI/claude/state.md.
+- Output now writes `name:` for groups without a name; expected results regenerated (only those lines changed), Python check matches; 323 tests pass. Committed, not pushed.

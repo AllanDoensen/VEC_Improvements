@@ -497,7 +497,7 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
 | `draw.seed.sources[].ethereum` | The two `providers`, and for the `previous` block, the `block` and the `next` block: number, hash, time, and every header field. Enough to check the hashes, links and value without any provider. |
 | `seed` for each district | The district's own seed, made as described in [How the draw works](#1-a-seed-for-each-seat). |
 | `ballot` | The result: candidates in ballot paper order, with their `position` (1 = top). `party` is left out for candidates with no party, as in the input. |
-| `groups` for each region | The region's group draw: its `seed` (with the fifth line `groups`) and its `ballot`, the groups in column order. Each has its `group` letter, its `name` (left out for a group without one) and its `candidates` in the order the group lodged them. Left out if the region has no groups. |
+| `groups` for each region | The region's group draw: its `seed` (with the fifth line `groups`) and its `ballot`, the groups in column order. Each has its `group` letter, its `name` (`name:` with nothing after it for a group without one, as in the input) and its `candidates` in the order the group lodged them. Left out if the region has no groups. |
 | `ungrouped` for each region | The region's ungrouped draw: its `seed` (with the fifth line `ungrouped`) and its `ballot`, the ungrouped candidates in order, with their `position` among the ungrouped candidates (1 = first, after every group). Left out if the region has none. |
 
 

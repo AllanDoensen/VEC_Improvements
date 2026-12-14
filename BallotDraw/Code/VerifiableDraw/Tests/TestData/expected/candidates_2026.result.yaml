@@ -2,7 +2,7 @@
 # program on the same input file with the same seed.
 draw:
   method: "VerifiableDraw v2"
-  version: "1.0.0+3c79cd4cdf45b958c78688df4ab7b1ed5ac45b8b"
+  version: "1.0.0+44c416ca40c5051280a8563e41a4363938997f0f"
   input:
     file: "candidates_2026.yaml"
     sha256: "f1e145196c26d9b9dc71bc07ff910d9a264bfd578600a290647436c324b76042"
@@ -2411,6 +2411,7 @@ council:
             - name: "MELDGAARD, Inge"
               party: "Affordable Housing Now – Sustainable Australia Party"
         - group: "D"
+          name:
           candidates:
             - name: "PITT, Ant"
             - name: "COXALL, Kate"
@@ -2566,6 +2567,7 @@ council:
             - name: "SCHWAB, David"
               party: "Libertarian Party (formerly Liberal Democrats)"
         - group: "I"
+          name:
           candidates:
             - name: "CHOW, Wai Man Raymond"
             - name: "CHOW, Yeung Yee Big Lily"
@@ -2665,6 +2667,7 @@ council:
             - name: "SHEEHAN, Tim"
               party: "Australian Greens Victoria"
         - group: "G"
+          name:
           candidates:
             - name: "HAWLI, Bassima"
             - name: "DRAPANIOTIS, Anastasia"
@@ -2698,6 +2701,7 @@ council:
             - name: "FUNG, James"
               party: "Democratic Labour Party (DLP)"
         - group: "K"
+          name:
           candidates:
             - name: "PEACH, Morgan"
             - name: "BYRNE, Peter"
@@ -2801,6 +2805,7 @@ council:
             - name: "BLACKER, Cheryl"
               party: "Affordable Housing Now – Sustainable Australia Party"
         - group: "I"
+          name:
           candidates:
             - name: "WHITE, Kate"
             - name: "GREEN, Alex"
@@ -3043,6 +3048,7 @@ council:
             - name: "DEAN, Paul"
               party: "Democratic Labour Party (DLP)"
         - group: "K"
+          name:
           candidates:
             - name: "LOWE, Melissa"
             - name: "NESS, Jess"
@@ -3229,6 +3235,7 @@ council:
             - name: "MACKENZIE, Fiona"
               party: "Australian Labor Party - Victorian Branch"
         - group: "F"
+          name:
           candidates:
             - name: "MORIARTY, Aleta"
             - name: "DENTON, Timothy"

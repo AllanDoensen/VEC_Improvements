@@ -2,7 +2,7 @@
 # program on the same input file with the same seed.
 draw:
   method: "VerifiableDraw v2"
-  version: "1.0.0+3c79cd4cdf45b958c78688df4ab7b1ed5ac45b8b"
+  version: "1.0.0+44c416ca40c5051280a8563e41a4363938997f0f"
   input:
     file: "candidates_2022.yaml"
     sha256: "12f971a0fd68dad74ace063975a05083e905d788862d1e26579a17ebaa22cf11"
@@ -3482,6 +3482,7 @@ council:
       seed: "56e6ef6dae251c99c23fdec8d15c438a5d2674aa63203f73e4dcb790afcf39a5"
       ballot:
         - group: "A"
+          name:
           candidates:
             - name: "VILLAGONZALO, Walter"
             - name: "ALCORDO, Sam"
@@ -3618,6 +3619,7 @@ council:
             - name: "FILMER, Mary"
               party: "Family First Victoria"
         - group: "R"
+          name:
           candidates:
             - name: "ACKERMAN, Fred"
             - name: "BARROW, Mark"

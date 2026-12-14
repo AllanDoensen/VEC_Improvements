@@ -155,8 +155,8 @@ namespace VerifiableDraw
                 for (int i = 0; i < groups.Count; i++)
                 {
                     line($"        - group: {Q(GroupLetter(i))}");
-                    if (groups[i].Name != null)
-                        line($"          name: {Q(groups[i].Name)}");
+                    // As in the input, a group without a name has "name:" with nothing after it.
+                    line(groups[i].Name != null ? $"          name: {Q(groups[i].Name)}" : "          name:");
                     line("          candidates:");
                     foreach (var c in groups[i].Candidates)
                     {

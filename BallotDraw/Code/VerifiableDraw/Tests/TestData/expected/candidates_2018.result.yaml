@@ -2,7 +2,7 @@
 # program on the same input file with the same seed.
 draw:
   method: "VerifiableDraw v2"
-  version: "1.0.0+3c79cd4cdf45b958c78688df4ab7b1ed5ac45b8b"
+  version: "1.0.0+44c416ca40c5051280a8563e41a4363938997f0f"
   input:
     file: "candidates_2018.yaml"
     sha256: "e2e16e3c4e3f991579019b4fd948320b3916b128c54dd3f8160eec809bf5d69b"
@@ -2414,6 +2414,7 @@ council:
             - name: "KAUR, Deepakbir"
               party: "TRANSPORT MATTERS"
         - group: "M"
+          name:
           candidates:
             - name: "CHAWLA, Tarang"
             - name: "LEE, Nicole"
