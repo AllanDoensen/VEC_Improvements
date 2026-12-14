@@ -29,7 +29,7 @@ These ideas come from the authors' own experience as candidates at the 2018 and 
 | `BallotDraw/Setup/` | Scripts to set up a machine to reproduce this work, such as installing .NET. |
 | `BallotDraw/BallotDraw.slnx` | The .NET solution: lists every C# project, so one command builds or tests them all. |
 | `BallotDraw/global.json` | .NET settings: tells `dotnet test` to use the Microsoft Testing Platform runner. It applies to commands run in `BallotDraw/` or below, so run tests from there. |
-| `SI/` | Records kept by Claude, the AI assistant helping with this project. See `SI/ReadMe.md`. |
+| `SI/` | Records kept by the AI assistants on this project, one folder each: `SI/claude/` for Claude, which helped do the work. Others may be added for independent audits. See `SI/ReadMe.md`. |
 | `.gitattributes` | Keeps YAML files with `\n` line endings on every system, so their SHA-256 fingerprints match everywhere. |
 
 ## Code and tests

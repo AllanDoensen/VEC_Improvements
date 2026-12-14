@@ -39,7 +39,7 @@ All work is committed and pushed (Council regions at `2b1c464`, method label v2 
 
 - Push only when the author says to push.
 - Repo code is C# only. No Python or other languages.
-- Don't name the author in the repo: use "the authors" in readmes, "the author" in SI records, and "Author:" as the speaker label in `SI/discussions.md`. Write in the third person.
+- Don't name the author in the repo: use "the authors" in readmes, "the author" in SI records, and "Author:" as the speaker label in `SI/claude/discussions.md`. Write in the third person.
 - The repo is public: no personal details, contact details, local paths or secrets.
-- Keep `SI/log.md` (actions) and `SI/discussions.md` (cleaned-up conversation) up to date.
+- Keep `SI/claude/log.md` (actions) and `SI/claude/discussions.md` (cleaned-up conversation) up to date.
 - Verify claims against sources before writing them as fact.

@@ -724,3 +724,9 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** I made some minor changes to the top-level readme. Clean them up.
 
 **Claude:** The author had changed the Background paragraph to say the ideas come from the authors' experience as a candidate at the 2026 and 2018 elections, and from discussions with other candidates and party volunteers. Fixed the spelling and grammar without changing the meaning: "as candidates at the 2018 and 2026 Victorian state elections" (years in order, plural "elections" and "candidates" to match "the authors"), and corrected "volunteerrs". Updated the matching note in SI/state.md.
+
+---
+
+**Author:** In the SI directory, I would like you to make a subdirectory called claude and move your stuff into it. I will probably create a grok or chatgpt subdirectory as well, so that I can get an independent audit of the things we have done. Their discussions would go in those subdirectories.
+
+**Claude:** Moved Claude's files (`ReadMe.md`, `discussions.md`, `environment.md`, `log.md`, `state.md`) into `SI/claude/` with `git mv`, so history is kept. Wrote a new `SI/ReadMe.md` as a short index: one folder per assistant, with room for others to audit the work independently, each keeping its own discussions. Updated the paths in `SI/claude/state.md`, the top readme's layout table, and Claude's own memory notes, so future sessions read `SI/claude/state.md` first. Claude won't write in other assistants' folders.

@@ -1,19 +1,9 @@
 # SI
 
-This directory is reserved for Claude (the SI assistant working on this repo). It holds Claude's own records, kept apart from the project files.
+Records kept by the AI (SI) assistants on this project, kept apart from the project files. Each assistant has its own folder, with its own logs and discussions.
 
-## What's here
-
-| File | What it is |
+| Folder | What it is |
 | --- | --- |
-| `log.md` | A dated list of the actions Claude has taken, such as config changes, commits and pushes. |
-| `state.md` | Where the work stands and what's open, for picking up in the next session. |
-| `environment.md` | The operating system and tool versions used, for reproducibility. |
-| `discussions.md` | A log of conversations between the author and Claude. The author's messages are cleaned up for spelling and grammar without changing their intent. Claude's replies are summarized, but questions and options put to the author are recorded in full. |
+| [`claude/`](claude/) | Claude, which helped do the work: its state, action log, environment notes and discussions with the author. See [`claude/ReadMe.md`](claude/ReadMe.md). |
 
-Saved state or working notes that Claude needs to carry between sessions go here too.
-
-## Conventions
-
-- Entries go under a heading for each day (`## YYYY-MM-DD`), newest at the bottom.
-- Nothing outside this directory is used for Claude's logs or state.
+Other assistants (for example, Grok or ChatGPT) may be given their own folder here, to audit the work independently. Their discussions with the author go in their own folder.
