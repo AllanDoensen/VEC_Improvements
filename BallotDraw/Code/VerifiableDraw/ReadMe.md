@@ -328,6 +328,8 @@ Within each region, groups must be listed in this order. Like the candidate orde
 
 A group's name is the name printed above its column, such as "Liberal / The Nationals". A group without one (for example, a group of independents) has `name:` with nothing after it.
 
+**Group voting tickets aren't recorded.** At earlier elections, such as 2018 and 2022, a group could lodge voting tickets: preference orders used for votes cast above the line for that group. The VEC's 2026 region nominations pages say there are no group voting tickets in the 2026 state election. [9] Tickets never affected the draw, which orders only the groups' columns, so the input file has no place for them. If tickets come back in a future election and the draw needs them, the format can be extended once there's a real example to work from.
+
 ## How the draw works
 
 The method is simple enough to rebuild in any language from this description.
@@ -401,6 +403,8 @@ A ballot draw must give the same result for anyone who re-checks it, on any vers
 [7] Ethereum, [EIP-4399: Supplant DIFFICULTY opcode with PREVRANDAO](https://eips.ethereum.org/EIPS/eip-4399), which explains the RANDAO value and the proposer's one-bit choice.
 
 [8] Victorian Electoral Commission, [Become a state election candidate](https://www.vec.vic.gov.au/candidates-and-parties/become-a-state-election-candidate), section "Ballot paper order": "The ballot draw for each region election is drawn randomly in 2 parts: the order of groups above the line; the order of ungrouped candidates." Read 15 December 2026.
+
+[9] Victorian Electoral Commission, nominations page for each region, for example [Eastern Victoria Region](https://www.vec.vic.gov.au/electoral-boundaries/state-regions/eastern-victoria-region/nominations): "There are no group voting tickets in the 2026 state election." Read 15 December 2026.
 
 ## Input file
 

@@ -801,3 +801,9 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Save state.
 
 **Claude:** Updated SI/claude/state.md.
+
+---
+
+**Author:** Yes. We don't appear to have a real example of group tickets, and they are now mostly a thing of history. Place a note about them somewhere in the readme. There's not much more we can do without concrete (future) examples.
+
+**Claude:** Took the "yes" as confirming the region defaults (group order in the input; group tickets not recorded). Added a note under "Group order" in the draw program's readme: at earlier elections such as 2018 and 2022 groups could lodge voting tickets (the VEC's 2018 and 2022 region results pages link to them); the VEC's 2026 nominations pages say there are none in 2026; tickets never affected the draw, which orders only the columns, so the input has no place for them; the format can be extended if they return and a real example exists. Cited the 2026 nominations page.

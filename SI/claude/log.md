@@ -106,3 +106,4 @@
 - Pushed the group name change. Updated SI/claude/state.md.
 - Output now writes `name:` for groups without a name; expected results regenerated (only those lines changed), Python check matches; 323 tests pass. Committed, not pushed.
 - Pushed the output change. Updated SI/claude/state.md.
+- Added a note on group voting tickets to the draw readme; region defaults confirmed by the author. Committed, not pushed.
