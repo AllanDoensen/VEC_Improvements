@@ -88,3 +88,4 @@
 - Author raised that Council regions draw groups, not candidates; proposed a design and asked 5 questions (SI/discussions.md). No code changed.
 - Checked the VEC page: region draws have 2 parts (groups, then ungrouped candidates); put this to the author. No code changed.
 - VerifiableDraw: Council regions drawn as two parts (groups, then ungrouped), new input format, group order rule, output, tests (317 pass), docs. BuildCandidates: groups from VEC votes received spreadsheets (2018, 2022) and nominations pages (2026); CSV gains group and group_name. Test vectors regenerated and matched by an independent Python check. Committed, not pushed.
+- Pushed the Council region change. Updated SI/state.md at session end.

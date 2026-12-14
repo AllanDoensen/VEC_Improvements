@@ -663,3 +663,11 @@ Questions 1, 2, 4 and 5 from the previous exchange remain open.
 - Draw: the input file lists each region's groups (each with its candidates in lodged order) and its ungrouped candidates. Each region has two seeds, with a fifth line, `groups` or `ungrouped`. The groups are shuffled and lettered A, B, C… (after Z: AA, AB…); the ungrouped candidates are shuffled separately. District seeds and results are unchanged. The method label stays "VerifiableDraw v1", because the region draw was corrected before any real use; flagged for the author.
 - Data: group letters, names and members now come from the VEC: each region's "votes received" spreadsheet for 2018 and 2022, and its 2026 "nominations" page. The 2026 nominations pages also say "There are no group voting tickets in the 2026 state election." BuildCandidates checks that each listing has exactly the same candidates, with the grouped ones in the same order. One difference was found: 2018 Western Metropolitan's two ungrouped candidates are in opposite orders in the two VEC sources. The results page's order is kept and the difference documented. The CSVs gain `group` and `group_name` columns; districts and all existing values are unchanged.
 - Checks: an independent Python version (in the scratchpad, not the repo) gave identical results for all 96 seats in 2018, 2022 and 2026. Added region tests with known answers worked out separately; every planted fault in the new code is caught. 317 tests pass. Docs updated.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
+
+**Author:** Save state.
+
+**Claude:** Updated SI/state.md.

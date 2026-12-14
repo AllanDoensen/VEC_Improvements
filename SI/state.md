@@ -33,7 +33,7 @@ Where the work stands, for picking up in the next session. Updated at the end of
 
 ## Session end, 2026-12-15
 
-All work is committed and pushed (drand and Ethereum at `fe8e2ed`, SI log at `763e66c`), apart from this state update.
+All work is committed and pushed (Council regions at `2b1c464`), apart from this state update. Waiting on the author: whether to keep the method label at v1 after the region fix; whether the remaining region questions (group naming, group order in the input, group tickets) are settled by the defaults used.
 
 ## Working rules
 
