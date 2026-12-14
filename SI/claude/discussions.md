@@ -807,3 +807,9 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Yes. We don't appear to have a real example of group tickets, and they are now mostly a thing of history. Place a note about them somewhere in the readme. There's not much more we can do without concrete (future) examples.
 
 **Claude:** Took the "yes" as confirming the region defaults (group order in the input; group tickets not recorded). Added a note under "Group order" in the draw program's readme: at earlier elections such as 2018 and 2022 groups could lodge voting tickets (the VEC's 2018 and 2022 region results pages link to them); the VEC's 2026 nominations pages say there are none in 2026; tickets never affected the draw, which orders only the columns, so the input has no place for them; the format can be extended if they return and a real example exists. Cited the 2026 nominations page.
+
+---
+
+**Author:** FYI, the law changed in 2026 (?) to remove group tickets. Please verify, and correct the docs where needed.
+
+**Claude:** Verified. The *Electoral Amendment (Miscellaneous Matters) Act 2026* (No. 28 of 2026) removed group voting tickets from Legislative Council elections. Its Bill passed the Legislative Assembly on 29 July 2026 and the Legislative Council on 11 August 2026, and received royal assent on 18 August 2026 (Parliament's bill page). The VEC's "2026 legislation amendments" page says "Group voting tickets have been removed from Legislative Council elections" and that voters number at least 5 boxes, above or below the line. Rewrote the tickets note in the draw readme to say the law removed them (it had only said the VEC's 2026 pages report none), and added the bill page and the VEC page as reference [10]. No other doc mentions tickets. Neither source says anything about the ballot draw, so the draw is unaffected.

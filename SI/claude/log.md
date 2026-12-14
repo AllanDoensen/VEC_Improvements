@@ -107,3 +107,4 @@
 - Output now writes `name:` for groups without a name; expected results regenerated (only those lines changed), Python check matches; 323 tests pass. Committed, not pushed.
 - Pushed the output change. Updated SI/claude/state.md.
 - Added a note on group voting tickets to the draw readme; region defaults confirmed by the author. Committed, not pushed.
+- Verified that the Electoral Amendment (Miscellaneous Matters) Act 2026 (No. 28/2026, assent 18 Aug 2026) removed group voting tickets; corrected the draw readme note and added reference [10]. Committed, not pushed.

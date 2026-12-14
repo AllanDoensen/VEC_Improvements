@@ -328,7 +328,7 @@ Within each region, groups must be listed in this order. Like the candidate orde
 
 A group's name is the name printed above its column, such as "Liberal / The Nationals". A group without one (for example, a group of independents) has `name:` with nothing after it.
 
-**Group voting tickets aren't recorded.** At earlier elections, such as 2018 and 2022, a group could lodge voting tickets: preference orders used for votes cast above the line for that group. The VEC's 2026 region nominations pages say there are no group voting tickets in the 2026 state election. [9] Tickets never affected the draw, which orders only the groups' columns, so the input file has no place for them. If tickets come back in a future election and the draw needs them, the format can be extended once there's a real example to work from.
+**Group voting tickets aren't recorded.** Up to and including the 2022 election, a group in a region could lodge voting tickets: preference orders that were applied to votes cast for the group above the line. The *Electoral Amendment (Miscellaneous Matters) Act 2026* (No. 28 of 2026; passed on 11 August 2026, royal assent on 18 August 2026) removed group voting tickets from Legislative Council elections. Instead, voters number at least 5 boxes, either above or below the line. [10] So the 2026 state election had none: the VEC's 2026 nominations pages say "There are no group voting tickets in the 2026 state election." [9] Tickets never affected the draw, which orders only the groups' columns, so the input file has no place for them. If the law changes back and the draw needs them, the format can be extended once there's a real example to work from.
 
 ## How the draw works
 
@@ -405,6 +405,8 @@ A ballot draw must give the same result for anyone who re-checks it, on any vers
 [8] Victorian Electoral Commission, [Become a state election candidate](https://www.vec.vic.gov.au/candidates-and-parties/become-a-state-election-candidate), section "Ballot paper order": "The ballot draw for each region election is drawn randomly in 2 parts: the order of groups above the line; the order of ungrouped candidates." Read 15 December 2026.
 
 [9] Victorian Electoral Commission, nominations page for each region, for example [Eastern Victoria Region](https://www.vec.vic.gov.au/electoral-boundaries/state-regions/eastern-victoria-region/nominations): "There are no group voting tickets in the 2026 state election." Read 15 December 2026.
+
+[10] Parliament of Victoria, [Electoral Amendment (Miscellaneous Matters) Bill 2026](https://www.legislation.vic.gov.au/bills/electoral-amendment-miscellaneous-matters-bill-2026): Legislative Council third reading 11 August 2026, royal assent 18 August 2026, Act number 28/2026. Victorian Electoral Commission, [2026 legislation amendments](https://www.vec.vic.gov.au/about-us/legislation/electoral-act-amendments-2026): "Group voting tickets have been removed from Legislative Council elections" and "Voters will need to number at least 5 boxes in order of preference, either above or below the line." Both read 15 December 2026.
 
 ## Input file
 
