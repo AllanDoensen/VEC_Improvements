@@ -33,7 +33,7 @@ Where the work stands, for picking up in the next session. Updated at the end of
 
 ## Session end, 2026-12-15
 
-All work is committed and pushed (Council regions at `2b1c464`), apart from this state update. Since then: method label changed to v2. Waiting on the author: whether the remaining region questions (group naming, group order in the input, group tickets) are settled by the defaults used.
+All work is committed and pushed (Council regions at `2b1c464`, method label v2 at `e369f17`), apart from this state update. Waiting on the author: whether the remaining region questions (group naming, group order in the input, group tickets) are settled by the defaults used.
 
 ## Working rules
 

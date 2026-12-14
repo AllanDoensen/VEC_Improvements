@@ -90,3 +90,4 @@
 - VerifiableDraw: Council regions drawn as two parts (groups, then ungrouped), new input format, group order rule, output, tests (317 pass), docs. BuildCandidates: groups from VEC votes received spreadsheets (2018, 2022) and nominations pages (2026); CSV gains group and group_name. Test vectors regenerated and matched by an independent Python check. Committed, not pushed.
 - Pushed the Council region change. Updated SI/state.md at session end.
 - VerifiableDraw: method label changed to v2 (regions fix). Known answers recomputed independently, test vectors regenerated and verified, 317 tests pass, readme updated. Seed-combining label stays "VerifiableDraw seed v1". Committed, not pushed.
+- Pushed the v2 label change. Updated SI/state.md.

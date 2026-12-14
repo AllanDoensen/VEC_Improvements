@@ -675,3 +675,11 @@ Questions 1, 2, 4 and 5 from the previous exchange remain open.
 **Author:** Make v2.
 
 **Claude:** Changed the method label to "VerifiableDraw v2". Every seed changes, districts included, so no v1 result can be mistaken for a v2 one. Recomputed the known answers in the tests with `sha256sum` and the separate Python version, regenerated all five test-vector results, and checked each against the Python version. All match, and all 317 tests pass. Updated the readme, including its real output example. The seed-combining label, "VerifiableDraw seed v1", is a separate format that hasn't changed, so it stays v1.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
+
+**Author:** Save state.
+
+**Claude:** Updated SI/state.md.
