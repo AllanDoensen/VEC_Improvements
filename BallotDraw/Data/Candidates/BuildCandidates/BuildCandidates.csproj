@@ -5,6 +5,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- The tests are in Tests/, a project of their own: don't compile them into the program. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,7 +17,7 @@
   <ItemGroup>
     <!-- The draw program's sort rule and input checks, so the files built
          here are in exactly the order the draw requires, and pass its checks. -->
-    <ProjectReference Include="../../../BallotDraw/Code/VerifiableDraw/VerifiableDraw.csproj" />
+    <ProjectReference Include="../../../Code/VerifiableDraw/VerifiableDraw.csproj" />
   </ItemGroup>
 
 </Project>

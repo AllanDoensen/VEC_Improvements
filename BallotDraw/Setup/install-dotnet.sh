@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Install the .NET SDK on Ubuntu, so the C# code in this repository can be run.
 #
-# Usage:   ./Setup/install-dotnet.sh [version]
-# Example: ./Setup/install-dotnet.sh        (installs .NET 10, the default)
-#          ./Setup/install-dotnet.sh 8.0    (installs .NET 8 instead)
+# Usage:   ./BallotDraw/Setup/install-dotnet.sh [version]
+# Example: ./BallotDraw/Setup/install-dotnet.sh        (installs .NET 10, the default)
+#          ./BallotDraw/Setup/install-dotnet.sh 8.0    (installs .NET 8 instead)
 #
 # Installs from Ubuntu's own package repositories. Needs sudo.
-# See Setup/ReadMe.md for details.
+# See BallotDraw/Setup/ReadMe.md for details.
 
 set -euo pipefail
 

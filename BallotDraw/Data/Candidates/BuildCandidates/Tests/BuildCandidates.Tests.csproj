@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../BuildCandidates/BuildCandidates.csproj" />
+    <ProjectReference Include="../BuildCandidates.csproj" />
   </ItemGroup>
 
   <ItemGroup>

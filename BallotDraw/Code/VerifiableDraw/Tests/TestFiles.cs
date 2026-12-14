@@ -17,7 +17,7 @@ static class TestFiles
 
     public static string TestData => Path.Combine(RepoRoot, "BallotDraw", "Code", "VerifiableDraw", "Tests", "TestData");
 
-    public static string Candidates(int year) => Path.Combine(RepoRoot, "Data", "Candidates", $"candidates_{year}.yaml");
+    public static string Candidates(int year) => Path.Combine(RepoRoot, "BallotDraw", "Data", "Candidates", $"candidates_{year}.yaml");
 
     // A seed made from any text, for tests that need many different seeds.
     public static byte[] SeedFrom(string text) => SHA256.HashData(Encoding.UTF8.GetBytes(text));
@@ -33,8 +33,7 @@ static class TestFiles
     static string FindRepoRoot()
     {
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d != null; d = d.Parent)
-            if (Directory.Exists(Path.Combine(d.FullName, "Data", "Candidates"))
-                && Directory.Exists(Path.Combine(d.FullName, "BallotDraw")))
+            if (Directory.Exists(Path.Combine(d.FullName, "BallotDraw", "Data", "Candidates")))
                 return d.FullName;
         throw new DirectoryNotFoundException("Can't find the repository folder.");
     }

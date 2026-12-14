@@ -1,7 +1,7 @@
-// Builds the candidate lists in Data/Candidates from the VEC's published data.
+// Builds the candidate lists in BallotDraw/Data/Candidates from the VEC's published data.
 //
 // Usage:
-//     dotnet run --project Data/Candidates/BuildCandidates -- CACHE_DIR
+//     dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- CACHE_DIR
 //
 // CACHE_DIR is a working folder for the downloaded VEC files. It must be
 // outside this repository: the VEC's 2026 candidate file and nominations
@@ -10,7 +10,7 @@
 // party and group from them.
 //
 // Writes candidates_YEAR.yaml and candidates_YEAR.csv for each year into
-// Data/Candidates. See ../ReadMe.md.
+// BallotDraw/Data/Candidates. See ../ReadMe.md.
 
 using System.Globalization;
 using System.Net;
@@ -46,11 +46,11 @@ var notes = new Dictionary<(int, string), string>
 
 if (args.Length != 1)
 {
-    Console.Error.WriteLine("Usage: dotnet run --project Data/Candidates/BuildCandidates -- CACHE_DIR");
+    Console.Error.WriteLine("Usage: dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- CACHE_DIR");
     return 1;
 }
 
-// The data files go in Data/Candidates, the folder above this project.
+// The data files go in BallotDraw/Data/Candidates, the folder above this project.
 var projectDir = FindUp(AppContext.BaseDirectory, d => File.Exists(Path.Combine(d, "BuildCandidates.csproj")))
     ?? throw new InvalidOperationException("Can't find the BuildCandidates project folder.");
 var outDir = Path.GetDirectoryName(projectDir)!;

@@ -4,7 +4,7 @@ Scripts that set up a machine to reproduce the work in this repository.
 
 ## `install-dotnet.sh`
 
-Installs the .NET SDK, which is needed to build and run the C# code in this repository, such as the VEC's ballot draw code in [`BallotDraw/Code/`](../BallotDraw/Code/).
+Installs the .NET SDK, which is needed to build and run the C# code in this repository, such as the VEC's ballot draw code in [`BallotDraw/Code/`](../Code/).
 
 ### Requirements
 
@@ -16,13 +16,13 @@ Installs the .NET SDK, which is needed to build and run the C# code in this repo
 From the top of the repository:
 
 ```bash
-./Setup/install-dotnet.sh
+./BallotDraw/Setup/install-dotnet.sh
 ```
 
 This installs .NET 10, the current long-term-support version. To install a different version, give it as an argument:
 
 ```bash
-./Setup/install-dotnet.sh 8.0
+./BallotDraw/Setup/install-dotnet.sh 8.0
 ```
 
 ### What it does

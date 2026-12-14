@@ -34,7 +34,7 @@ From these, produce the ballot order. It must:
 
 ## Usage
 
-You need the .NET SDK first: see [`Setup/`](../../../Setup/). Then:
+You need the .NET SDK first: see [`Setup/`](../../Setup/). Then:
 
 ```bash
 cd BallotDraw/Code/VerifiableDraw
@@ -59,10 +59,10 @@ All exit with code 0 on success and 1 on any problem.
 For example, with the 2026 candidates and a test seed:
 
 ```bash
-dotnet run -- check ../../../Data/Candidates/candidates_2026.yaml
+dotnet run -- check ../../Data/Candidates/candidates_2026.yaml
 SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
-dotnet run -- draw ../../../Data/Candidates/candidates_2026.yaml result.yaml --seed $SEED \
-    --input-sha256 34c6e7c18ab8bf5abd1643f89e9cadf6e02d3926c767a9455f53a457ee2868ac
+dotnet run -- draw ../../Data/Candidates/candidates_2026.yaml result.yaml --seed $SEED \
+    --input-sha256 7fe98c35c4222d3c4bfd67ef35413db4d077c102c0efb2e6dc6042897a797fb7
 ```
 
 Run it again with the same input and seed and you get exactly the same file.
@@ -116,7 +116,7 @@ The first of these that differs decides. Text is compared by Unicode code point.
 
 The **sort key** of a piece of text is made by decomposing it (Unicode NFKD), removing every non-spacing mark (Unicode general category Mn), and lowercasing every character (Unicode simple lowercase mapping). So case and accents don't matter: "McLEAN" sorts as "mclean", "DOLEJŠÍ" as "dolejsi", and "de BONO" comes before "DOLAN".
 
-The code is in `CandidateOrder.cs`. The candidate files in [`Data/Candidates/`](../../../Data/Candidates/) are built with the same code.
+The code is in `CandidateOrder.cs`. The candidate files in [`Data/Candidates/`](../../Data/Candidates/) are built with the same code.
 
 ## Seed sources
 
@@ -404,7 +404,7 @@ A ballot draw must give the same result for anyone who re-checks it, on any vers
 
 ## Input file
 
-The candidate lists, in the YAML format described in [`Data/Candidates/`](../../../Data/Candidates/): for each district, the candidates' names and parties, in alphabetical order; for each region, its groups (each with its candidates in lodged order) and its ungrouped candidates. For example:
+The candidate lists, in the YAML format described in [`Data/Candidates/`](../../Data/Candidates/): for each district, the candidates' names and parties, in alphabetical order; for each region, its groups (each with its candidates in lodged order) and its ungrouped candidates. For example:
 
 ```yaml
 council:
@@ -525,7 +525,7 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
 | `Sources/Drand.cs` | Gets the drand quicknet round for a time, and checks its BLS signature. |
 | `Sources/Ethereum.cs` | Gets the Ethereum RANDAO value for a time from two providers, and checks the block headers. |
 | `Sources/Keccak.cs` | Keccak-256 and RLP encoding, which Ethereum uses for block hashes. |
-| `CandidateOrder.cs` | The candidate order rule. Also used by `Data/Candidates/BuildCandidates`. |
+| `CandidateOrder.cs` | The candidate order rule. Also used by `BallotDraw/Data/Candidates/BuildCandidates`. |
 | `Draw.cs` | Seat seeds, the ballot order for a seat, and writing the output file. |
 | `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), kept as close to the VEC's original as possible. |
 | `SeededRandom.cs` | The seeded random number stream (`SeededRandom`): SHA-256 in counter mode, with the bias rule. It also checks that a seed is given. |

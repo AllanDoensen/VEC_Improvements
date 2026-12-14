@@ -23,23 +23,25 @@ These ideas come from the authors' own experience working on the 2026 Victorian 
 | --- | --- |
 | `ReadMe.md` | This overview. |
 | `BallotDraw/` | The ballot draw that sets candidate order on ballot papers: why it isn't provably fair, what it costs, and better alternatives. |
-| `Data/` | Data used by the project, such as candidate lists from past elections. |
-| `Setup/` | Scripts to set up a machine to reproduce this work, such as installing .NET. |
+| `BallotDraw/Code/` | The VEC's 2022 draw code, and the proposed verifiable draw program with its tests. |
+| `BallotDraw/Data/` | Data used by the ballot draw work, such as candidate lists from past elections. |
+| `BallotDraw/History/` | The VEC's 2022 audit of its draw. |
+| `BallotDraw/Setup/` | Scripts to set up a machine to reproduce this work, such as installing .NET. |
+| `BallotDraw/BallotDraw.slnx` | The .NET solution: lists every C# project, so one command builds or tests them all. |
 | `SI/` | Records kept by Claude, the AI assistant helping with this project. See `SI/ReadMe.md`. |
-| `VEC_Improvements.slnx` | The .NET solution: lists every C# project, so one command builds or tests them all. |
 | `.gitattributes` | Keeps YAML files with `\n` line endings on every system, so their SHA-256 fingerprints match everywhere. |
-| `global.json` | .NET settings for the repository: tells `dotnet test` to use the Microsoft Testing Platform runner. |
+| `global.json` | .NET settings for the repository: tells `dotnet test` to use the Microsoft Testing Platform runner. It's at the top so that it applies wherever a `dotnet` command is run. |
 
 ## Code and tests
 
-All code is C#. It needs the .NET 10 SDK (see `Setup/`). From the repository root:
+All code is C#. It needs the .NET 10 SDK (see `BallotDraw/Setup/`). From `BallotDraw/`:
 
 ```bash
 dotnet build      # build every project
 dotnet test       # run every test
 ```
 
-The tests use xUnit. Each program has a test project next to it, named after it with `.Tests` on the end.
+The tests use xUnit. Each program's tests are a project of their own in a `Tests/` folder inside the program's folder, named after it with `.Tests` on the end. The program's project file leaves `Tests/` out of its own build.
 
 ## Status
 

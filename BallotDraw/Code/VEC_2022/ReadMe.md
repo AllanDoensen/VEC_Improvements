@@ -30,7 +30,7 @@ The published file has no date or version number, so it doesn't show by itself w
 
 ## Usage
 
-You need the .NET SDK first: see [`Setup/`](../../../Setup/). Then:
+You need the .NET SDK first: see [`Setup/`](../../Setup/). Then:
 
 ```bash
 cd BallotDraw/Code/VEC_2022

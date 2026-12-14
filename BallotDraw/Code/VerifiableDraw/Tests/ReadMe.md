@@ -4,7 +4,7 @@ Tests for [`VerifiableDraw`](../), using xUnit.
 
 ## Running the tests
 
-From the repository root, `dotnet test` runs every test in the repository. To run only these:
+From `BallotDraw/`, `dotnet test` runs every test in the repository (it uses `BallotDraw.slnx`). To run only these, from the top of the repository:
 
 ```bash
 dotnet test --project BallotDraw/Code/VerifiableDraw/Tests
@@ -18,7 +18,7 @@ dotnet test --project BallotDraw/Code/VerifiableDraw/Tests
 | `BallotDrawHelperTests.cs` | The shuffle. Its order for 5 candidates and the test seed matches one worked out by hand. Every position is used exactly once, the same seed gives the same order, and bad arguments are rejected. Over 24,000 seeds, all 24 orders of 4 candidates come up about equally often. |
 | `DrawTests.cs` | Seat seeds (checked against `sha256sum`), the ballot order for a seat, seed checking, and quoting. |
 | `InputCheckTests.cs` | Every input check: each kind of mistake gives the right error on the right line, a good file gives none, and the same name with different parties gives a note. |
-| `CandidateOrderTests.cs` | The candidate order rule, including case, accents, ties and code point order. The candidate files in `Data/Candidates/` are in this order and pass every check. |
+| `CandidateOrderTests.cs` | The candidate order rule, including case, accents, ties and code point order. The candidate files in `BallotDraw/Data/Candidates/` are in this order and pass every check. |
 | `CliTests.cs` | The `check` and `draw` commands: exit codes, messages, refusing a file that isn't the published one, and bad arguments, files and output paths. |
 | `TestVectorTests.cs` | Runs every input in `TestData/` and checks the result matches the expected file. Also checks that one seat drawn on its own matches the same seat in the full draw. |
 | `RegionTests.cs` | Council regions: reading groups and ungrouped candidates, every region check (group order, groups without a name, a name or candidate used twice, a region listing plain candidates), the two seeds (checked against `sha256sum`), the group and ungrouped draws for a test seed (worked out separately), group letters past Z, the output, and the real 2026 Eastern Victoria Region with its joint Liberal / The Nationals group and its group without a name. |
@@ -53,9 +53,9 @@ That's the SHA-256 of the text `test seed`, so anyone can recreate it with `prin
 | --- | --- | --- |
 | `TestData/input/candidates_2018_AlbertPark.yaml` | `TestData/expected/candidates_2018_AlbertPark.result.yaml` | One seat on its own. Its seed and ballot must match Albert Park District in the full 2018 result. |
 | `TestData/input/candidates_2018_Altona.yaml` | `TestData/expected/candidates_2018_Altona.result.yaml` | The same, for Altona District. |
-| `Data/Candidates/candidates_2018.yaml` | `TestData/expected/candidates_2018.result.yaml` | A full draw: 96 seats, 887 candidates. |
-| `Data/Candidates/candidates_2022.yaml` | `TestData/expected/candidates_2022.result.yaml` | A full draw: 96 seats, 1,196 candidates. |
-| `Data/Candidates/candidates_2026.yaml` | `TestData/expected/candidates_2026.result.yaml` | A full draw: 96 seats, 1,037 candidates. |
+| `BallotDraw/Data/Candidates/candidates_2018.yaml` | `TestData/expected/candidates_2018.result.yaml` | A full draw: 96 seats, 887 candidates. |
+| `BallotDraw/Data/Candidates/candidates_2022.yaml` | `TestData/expected/candidates_2022.result.yaml` | A full draw: 96 seats, 1,196 candidates. |
+| `BallotDraw/Data/Candidates/candidates_2026.yaml` | `TestData/expected/candidates_2026.result.yaml` | A full draw: 96 seats, 1,037 candidates. |
 
 The single-seat inputs were made by hand by copying one seat from the 2018 file. They show that a party can draw or check just the seats it cares about: a seat's result depends only on the shared seed, the house, the seat name and its candidates, not on any other seat.
 
@@ -65,7 +65,7 @@ The full-draw results were also produced by a separate implementation of the met
 
 Compare everything except the `version:` line. It records the git commit the program was built from, so it changes with every commit even when the draw doesn't. Everything else must match exactly, byte for byte.
 
-The full-draw inputs live in `Data/Candidates/`. If those files are ever rebuilt and change, their expected results here must be regenerated, and the change explained.
+The full-draw inputs live in `BallotDraw/Data/Candidates/`. If those files are ever rebuilt and change, their expected results here must be regenerated, and the change explained.
 
 ### Regenerating the expected results
 
@@ -74,7 +74,7 @@ Only do this when the inputs change on purpose. A change to the code must never 
 ```bash
 SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
 T=BallotDraw/Code/VerifiableDraw/Tests/TestData
-for i in $T/input/*.yaml Data/Candidates/candidates_20{18,22,26}.yaml; do
+for i in $T/input/*.yaml BallotDraw/Data/Candidates/candidates_20{18,22,26}.yaml; do
   dotnet run --project BallotDraw/Code/VerifiableDraw -- draw "$i" "$T/expected/$(basename "$i" .yaml).result.yaml" --seed "$SEED"
 done
 ```

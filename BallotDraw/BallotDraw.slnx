@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Code/">
+    <Project Path="Code/VEC_2022/VEC_2022.csproj" />
+    <Project Path="Code/VerifiableDraw/Tests/VerifiableDraw.Tests.csproj" />
+    <Project Path="Code/VerifiableDraw/VerifiableDraw.csproj" />
+  </Folder>
+  <Folder Name="/Data/" />
+  <Folder Name="/Data/Candidates/">
+    <Project Path="Data/Candidates/BuildCandidates/BuildCandidates.csproj" />
+    <Project Path="Data/Candidates/BuildCandidates/Tests/BuildCandidates.Tests.csproj" />
+  </Folder>
+</Solution>

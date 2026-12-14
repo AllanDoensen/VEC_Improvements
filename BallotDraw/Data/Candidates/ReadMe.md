@@ -17,9 +17,9 @@ There are two kinds of file for each year:
 
 The C# program in [`BuildCandidates/`](BuildCandidates/) builds both from the VEC's data, so they always list the same candidates. Don't edit the data files by hand: change the program and rebuild.
 
-In both, seats are in alphabetical order. In the CSV, and in each district in the YAML, **candidates are in alphabetical order** (ignoring case and accents; the exact rule is the draw program's [candidate order](../../BallotDraw/Code/VerifiableDraw/ReadMe.md#candidate-order)). For a draw input, a fixed order like this matters: a draw program numbers what it draws in the order it reads it, so everyone must start from the same list to get the same result.
+In both, seats are in alphabetical order. In the CSV, and in each district in the YAML, **candidates are in alphabetical order** (ignoring case and accents; the exact rule is the draw program's [candidate order](../../Code/VerifiableDraw/ReadMe.md#candidate-order)). For a draw input, a fixed order like this matters: a draw program numbers what it draws in the order it reads it, so everyone must start from the same list to get the same result.
 
-A region's draw is of its **groups** (the columns above the line), then of its **ungrouped candidates**, so the YAML lists each region that way: its groups in the draw program's [group order](../../BallotDraw/Code/VerifiableDraw/ReadMe.md#group-order) (alphabetical by name, groups without a name last), each with its candidates in the order the group lodged them, then its ungrouped candidates in alphabetical order. A group's own order isn't drawn, so it's taken from the actual ballot paper.
+A region's draw is of its **groups** (the columns above the line), then of its **ungrouped candidates**, so the YAML lists each region that way: its groups in the draw program's [group order](../../Code/VerifiableDraw/ReadMe.md#group-order) (alphabetical by name, groups without a name last), each with its candidates in the order the group lodged them, then its ungrouped candidates in alphabetical order. A group's own order isn't drawn, so it's taken from the actual ballot paper.
 
 ## YAML structure
 
@@ -87,10 +87,10 @@ The 2026 spreadsheet and nominations pages also list each candidate's contact pe
 - **Narracan, 2022.** The 2022 election in Narracan District failed after a candidate died, and a supplementary election was held on 28 January 2023. The 2022 file has the candidates from that supplementary election. That's why its Assembly count (742) differs from the 740 the VEC reports for the November 2022 election.
 ## Rebuilding the files
 
-The program downloads the VEC's pages and files and rebuilds the YAML and CSV files. It checks that the 2022 order matches the VEC's ballot order, and that each 2026 seat has the number of candidates the VEC's file states. It sorts candidates with the draw program's own [candidate order](../../BallotDraw/Code/VerifiableDraw/ReadMe.md#candidate-order) code, and runs the draw program's [input checks](../../BallotDraw/Code/VerifiableDraw/ReadMe.md#checking-the-input-file) on every YAML file before writing it, so the files are always ready to draw.
+The program downloads the VEC's pages and files and rebuilds the YAML and CSV files. It checks that the 2022 order matches the VEC's ballot order, and that each 2026 seat has the number of candidates the VEC's file states. It sorts candidates with the draw program's own [candidate order](../../Code/VerifiableDraw/ReadMe.md#candidate-order) code, and runs the draw program's [input checks](../../Code/VerifiableDraw/ReadMe.md#checking-the-input-file) on every YAML file before writing it, so the files are always ready to draw.
 
 ```bash
-dotnet run --project Data/Candidates/BuildCandidates -- ~/vec-cache
+dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- ~/vec-cache
 ```
 
 It needs the .NET SDK (see [`Setup/`](../../Setup/)) and uses the ExcelDataReader package to read the VEC's spreadsheets; `dotnet run` fetches the package automatically. Files already in the cache folder aren't downloaded again.
@@ -105,4 +105,4 @@ The program was first written in Python and then rewritten in C#, so that the re
 | `BuildCandidates/CandidateText.cs` | Text rules: matching names between sources, and writing CSV and YAML values. |
 | `BuildCandidates/Html.cs` | Just enough HTML reading to get the candidate tables and headings from the VEC's results pages. |
 | `BuildCandidates/BuildCandidates.csproj` | The .NET project file (targets .NET 10, uses ExcelDataReader 3.9.0). |
-| `BuildCandidates.Tests/` | xUnit tests for the text rules and HTML reading. They use small made-up examples and don't download anything. Run them with `dotnet test --project Data/Candidates/BuildCandidates.Tests`. |
+| `BuildCandidates/Tests/` | xUnit tests for the text rules and HTML reading. They use small made-up examples and don't download anything. Run them with `dotnet test --project BallotDraw/Data/Candidates/BuildCandidates/Tests`. |
