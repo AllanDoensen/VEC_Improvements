@@ -79,3 +79,4 @@
 - Decisions: Bitcoin uses a fixed block height, with 2 blocks on top. Window explained; awaiting confirmation. No code changed.
 - VerifiableDraw: Bitcoin by fixed block height (2 blocks on top, no window); check warns online if the block is mined. Tests and docs. Committed and pushed.
 - Updated SI/state.md at session end.
+- Pushed the state update.
