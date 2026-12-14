@@ -463,3 +463,15 @@ Offered to fix them.
 **Author:** Push it.
 
 **Claude:** Committed and pushed to GitHub `main`.
+
+---
+
+**Author:** Add the VEC published-code note to the VEC_2022 readme.
+
+**Claude:** Added it to `BallotDraw/Code/VEC_2022/ReadMe.md`: the VEC publishes the code at vec.vic.gov.au/files/ballot-draw-helper (linked as "View the software component"); it was compared on 14 December 2026 and is identical to the transcribed copy apart from spacing, line endings and a byte order mark; recorded the published file's SHA-256, and noted that the file carries no date or version. Not pushed.
+
+---
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.

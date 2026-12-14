@@ -64,3 +64,5 @@
 - SeedSources.md: drand threshold described as nodes, not members. Committed and pushed.
 - Fact-check fixes: TattsLotto, Inmetro details, third person throughout, sort key handles characters above U+FFFF. Not pushed.
 - Committed and pushed the fact-check fixes.
+- VEC_2022 readme: noted the VEC's published copy of the code, which matches. Not pushed.
+- Committed and pushed the VEC_2022 published-code note.

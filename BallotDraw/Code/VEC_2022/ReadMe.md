@@ -8,6 +8,16 @@ The VEC's ballot draw code, as reviewed in the 2022 audit, with a small project 
 
 The code is word-for-word as printed in the report. Only the indentation has been tidied, because text copied out of a PDF doesn't keep exact spacing.
 
+The VEC also publishes this code itself, as a plain text file linked as "View the software component" from its [Become a state election candidate](https://www.vec.vic.gov.au/candidates-and-parties/become-a-state-election-candidate) page, at <https://vec.vic.gov.au/files/ballot-draw-helper>. The published file was compared with the copy here on 14 December 2026. They're identical apart from spacing, line endings (the VEC's file uses Windows line endings) and a byte order mark at the start of the VEC's file. So the code transcribed from the audit is the same as the code the VEC publishes.
+
+| | |
+| --- | --- |
+| Published file | <https://vec.vic.gov.au/files/ballot-draw-helper> |
+| Checked | 14 December 2026 |
+| SHA-256 of the published file | `9b78afc2ee656991e7c7cfc0df42bb96dee67c30b84e3225d4af6b31bd03614f` |
+
+The published file has no date or version number, so it doesn't show by itself which version of the software ran at a given election.
+
 ## What it does
 
 `GenerateRandomPositions(count)` returns the numbers 1 to `count` in a random order. It starts with the list 1 to `count`, and repeatedly picks one remaining number at random (using .NET's `RandomNumberGenerator.GetInt32`), moves it to the result and removes it from the list, until none are left. This is a standard unbiased shuffle.
