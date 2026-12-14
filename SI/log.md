@@ -66,3 +66,4 @@
 - Committed and pushed the fact-check fixes.
 - VEC_2022 readme: noted the VEC's published copy of the code, which matches. Not pushed.
 - Committed and pushed the VEC_2022 published-code note.
+- VEC_2022 readme: .NET Core 3.1 end-of-support note. Committed and pushed.

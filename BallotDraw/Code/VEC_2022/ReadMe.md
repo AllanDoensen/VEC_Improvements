@@ -25,6 +25,7 @@ The published file has no date or version number, so it doesn't show by itself w
 ## Why it matters
 
 - **No seed is used.** `RandomNumberGenerator` takes its randomness from the operating system. Nothing is passed in, nothing is recorded and nothing is published. So running the same draw again gives a different result, and nobody can check afterwards that a particular result came from this code.
+- **It ran on a framework that is no longer supported.** The audit says the draw service ran on Microsoft .NET (ASP.NET) Core 3.1, in a Docker container on a Linux server. Microsoft ended support for .NET Core 3.1 on 13 December 2022, five months after the audit, with no security fixes since. [1] The VEC says it certified that the software hadn't changed for the 2026 election. If "unchanged" includes the framework it runs on, the 2026 draws ran on a version of .NET that hadn't had security fixes for almost four years. The audit and the VEC's statement don't say which, so this is a question to ask the VEC, not a known fact.
 - **This is only part of the system.** It's the core shuffle. The report doesn't include the code that calls it, matches the numbers to candidates, or displays the result, so those parts weren't covered by this review.
 
 ## Usage
@@ -55,6 +56,10 @@ Each line is the list returned by `GenerateRandomPositions`. Because the report 
 | `Program.cs` | Runs it for 3 to 15 candidates. Written for this repository. |
 | `VEC_2022.csproj` | The .NET project file (targets .NET 10). |
 | `.gitignore` | Keeps build output (`bin/`, `obj/`) out of git. |
+
+## References
+
+1. Microsoft, [".NET Core 3.1 will reach End of Support on December 13, 2022"](https://devblogs.microsoft.com/dotnet/net-core-3-1-will-reach-end-of-support-on-december-13-2022/), 12 July 2022. See also the [.NET and .NET Core support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core).
 
 ## Copyright
 
