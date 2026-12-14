@@ -744,3 +744,11 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** In the top-level readme, the discussion of C# and the code should move to BallotDraw.
 
 **Claude:** Moved the "Code and tests" section (C#, the .NET SDK, building and testing, the test layout) to a new "Code and tests" section in `BallotDraw/ReadMe.md`, with a table of BallotDraw's folders and its solution and `global.json`. Removed the solution and `global.json` rows from the top readme's layout table, and left a one-line pointer to the new section.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
+
+**Author:** Save state.
+
+**Claude:** Updated SI/claude/state.md.
