@@ -813,3 +813,11 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** FYI, the law changed in 2026 (?) to remove group tickets. Please verify, and correct the docs where needed.
 
 **Claude:** Verified. The *Electoral Amendment (Miscellaneous Matters) Act 2026* (No. 28 of 2026) removed group voting tickets from Legislative Council elections. Its Bill passed the Legislative Assembly on 29 July 2026 and the Legislative Council on 11 August 2026, and received royal assent on 18 August 2026 (Parliament's bill page). The VEC's "2026 legislation amendments" page says "Group voting tickets have been removed from Legislative Council elections" and that voters number at least 5 boxes, above or below the line. Rewrote the tickets note in the draw readme to say the law removed them (it had only said the VEC's 2026 pages report none), and added the bill page and the VEC page as reference [10]. No other doc mentions tickets. Neither source says anything about the ballot draw, so the draw is unaffected.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
+
+**Author:** Save state.
+
+**Claude:** Updated SI/claude/state.md.
