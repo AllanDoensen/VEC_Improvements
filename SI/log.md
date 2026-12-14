@@ -95,3 +95,4 @@
 - Moved BuildCandidates.Tests into BuildCandidates/Tests, Data/ and Setup/ into BallotDraw/, solution to BallotDraw/BallotDraw.slnx (global.json kept at top). Paths and docs updated; 317 tests pass; data rebuild identical. Committed, not pushed.
 - Tested global.json inside BallotDraw/: tests work from there but `dotnet test --project` fails from the top. Recommended keeping it at the top; asked the author.
 - Moved global.json to BallotDraw/; test commands in docs now run from BallotDraw/. 317 tests pass. Committed, not pushed.
+- Pushed the layout housekeeping. Updated SI/state.md.

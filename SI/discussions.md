@@ -710,3 +710,11 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Move it to BallotDraw and update the docs and paths.
 
 **Claude:** Moved `global.json` to `BallotDraw/global.json`. Changed every test command in the docs and code comments to run from `BallotDraw/` (for example, `dotnet test --project Code/VerifiableDraw/Tests`), noted in the tests readme why tests must be run from there, and updated the top readme's layout table. `dotnet run` commands from the top still work, since the setting only affects tests. Ran the documented commands: all 317 tests pass.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
+
+**Author:** Save state.
+
+**Claude:** Updated SI/state.md.
