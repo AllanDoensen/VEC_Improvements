@@ -2,7 +2,7 @@
   <Folder Name="/BallotDraw/" />
   <Folder Name="/BallotDraw/Code/">
     <Project Path="BallotDraw/Code/VEC_2022/VEC_2022.csproj" />
-    <Project Path="BallotDraw/Code/VerifiableDraw.Tests/VerifiableDraw.Tests.csproj" />
+    <Project Path="BallotDraw/Code/VerifiableDraw/Tests/VerifiableDraw.Tests.csproj" />
     <Project Path="BallotDraw/Code/VerifiableDraw/VerifiableDraw.csproj" />
   </Folder>
   <Folder Name="/Data/" />

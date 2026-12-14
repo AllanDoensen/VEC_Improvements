@@ -375,7 +375,7 @@ Number the seat's candidates 1 to *n* in the order the input file lists them. St
 
 ### Checks
 
-- Known inputs and the results they must give (test vectors) are in [`../VerifiableDraw.Tests/`](../VerifiableDraw.Tests/).
+- Known inputs and the results they must give (test vectors) are in [`Tests/`](Tests/).
 - A separate version of the whole method, written in Python from this description alone (a one-off check, not kept in this repository), produced output files **byte-identical** to the C# program's for the 2018, 2022 and 2026 candidate lists (96 seats each).
 - A seat seed calculated with `printf ... | sha256sum` matched the seed in the program's output.
 - Over 60,000 different seeds, all 24 possible orders of 4 candidates came up about equally often (2,422 to 2,600 times each, against an expected 2,500).
@@ -530,6 +530,7 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
 | `BallotDrawHelper.cs` | The shuffle (`BallotDrawHelper`), kept as close to the VEC's original as possible. |
 | `SeededRandom.cs` | The seeded random number stream (`SeededRandom`): SHA-256 in counter mode, with the bias rule. It also checks that a seed is given. |
 | `VerifiableDraw.csproj` | The .NET project file (targets .NET 10, uses the YamlDotNet package to read YAML and Nethermind.Crypto.Bls to check drand's signatures). |
+| `Tests/` | The tests and test vectors: a project of its own, left out of the program's build. See [`Tests/ReadMe.md`](Tests/ReadMe.md). |
 | `.gitignore` | Keeps build output (`bin/`, `obj/`) out of git. |
 
 ## Copyright

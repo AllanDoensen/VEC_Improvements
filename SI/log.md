@@ -91,3 +91,4 @@
 - Pushed the Council region change. Updated SI/state.md at session end.
 - VerifiableDraw: method label changed to v2 (regions fix). Known answers recomputed independently, test vectors regenerated and verified, 317 tests pass, readme updated. Seed-combining label stays "VerifiableDraw seed v1". Committed, not pushed.
 - Pushed the v2 label change. Updated SI/state.md.
+- Moved VerifiableDraw.Tests into BallotDraw/Code/VerifiableDraw/Tests/ (git mv), excluded Tests/** from the program build; paths, solution and docs updated; 317 tests pass. Committed, not pushed.

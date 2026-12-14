@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../VerifiableDraw/VerifiableDraw.csproj" />
+    <ProjectReference Include="../VerifiableDraw.csproj" />
   </ItemGroup>
 
   <ItemGroup>

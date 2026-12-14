@@ -15,7 +15,7 @@ static class TestFiles
     // The repository's top folder, found by walking up from the test program.
     public static string RepoRoot { get; } = FindRepoRoot();
 
-    public static string TestData => Path.Combine(RepoRoot, "BallotDraw", "Code", "VerifiableDraw.Tests", "TestData");
+    public static string TestData => Path.Combine(RepoRoot, "BallotDraw", "Code", "VerifiableDraw", "Tests", "TestData");
 
     public static string Candidates(int year) => Path.Combine(RepoRoot, "Data", "Candidates", $"candidates_{year}.yaml");
 

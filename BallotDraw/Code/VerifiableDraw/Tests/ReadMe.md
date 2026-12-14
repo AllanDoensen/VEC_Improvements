@@ -1,13 +1,13 @@
 # VerifiableDraw tests
 
-Tests for [`../VerifiableDraw/`](../VerifiableDraw/), using xUnit.
+Tests for [`VerifiableDraw`](../), using xUnit.
 
 ## Running the tests
 
 From the repository root, `dotnet test` runs every test in the repository. To run only these:
 
 ```bash
-dotnet test --project BallotDraw/Code/VerifiableDraw.Tests
+dotnet test --project BallotDraw/Code/VerifiableDraw/Tests
 ```
 
 ## Unit tests
@@ -29,12 +29,12 @@ dotnet test --project BallotDraw/Code/VerifiableDraw.Tests
 | `EthereumTests.cs` | The Ethereum module, using five real consecutive blocks saved in `TestData/ethereum/` and two fake providers. Covers Keccak-256 and RLP against known values, recomputing real block hashes, refusing unknown header fields, choosing the first block at or after the time (including a block exactly at it), waiting for finality, and refusing changed blocks, broken links, a provider that's behind, providers that disagree, and a provider that changes its answers during the search. |
 | `TestFiles.cs` | The test seed and the locations of the test files, shared by the tests. |
 
-The known answers in the tests were worked out without the program, so they check that the code does what [`../VerifiableDraw/ReadMe.md`](../VerifiableDraw/ReadMe.md) says, not just that it does the same as last time. If the program's code changes but these tests still pass, the draw method is unchanged.
+The known answers in the tests were worked out without the program, so they check that the code does what [`../ReadMe.md`](../ReadMe.md) says, not just that it does the same as last time. If the program's code changes but these tests still pass, the draw method is unchanged.
 
 The tests that talk to NIST's real beacon and the real Bitcoin, drand and Ethereum providers are left out of normal runs, because they need the internet. To run them:
 
 ```bash
-dotnet test --project BallotDraw/Code/VerifiableDraw.Tests -- --explicit only
+dotnet test --project BallotDraw/Code/VerifiableDraw/Tests -- --explicit only
 ```
 
 ## Test data
@@ -57,11 +57,9 @@ That's the SHA-256 of the text `test seed`, so anyone can recreate it with `prin
 | `Data/Candidates/candidates_2022.yaml` | `TestData/expected/candidates_2022.result.yaml` | A full draw: 96 seats, 1,196 candidates. |
 | `Data/Candidates/candidates_2026.yaml` | `TestData/expected/candidates_2026.result.yaml` | A full draw: 96 seats, 1,037 candidates. |
 
-The three full-draw results were also produced by a separate implementation, written from the description in the readme (in Python, outside this repository), and matched it exactly, districts and regions alike.
-
 The single-seat inputs were made by hand by copying one seat from the 2018 file. They show that a party can draw or check just the seats it cares about: a seat's result depends only on the shared seed, the house, the seat name and its candidates, not on any other seat.
 
-The full-draw results were also produced by a separate implementation of the method, written from the description in [`../VerifiableDraw/ReadMe.md`](../VerifiableDraw/ReadMe.md), and every seat matched.
+The full-draw results were also produced by a separate implementation of the method, written from the description in [`../ReadMe.md`](../ReadMe.md), and every seat matched, districts and regions alike.
 
 ### Comparing results
 
@@ -75,7 +73,7 @@ Only do this when the inputs change on purpose. A change to the code must never 
 
 ```bash
 SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
-T=BallotDraw/Code/VerifiableDraw.Tests/TestData
+T=BallotDraw/Code/VerifiableDraw/Tests/TestData
 for i in $T/input/*.yaml Data/Candidates/candidates_20{18,22,26}.yaml; do
   dotnet run --project BallotDraw/Code/VerifiableDraw -- draw "$i" "$T/expected/$(basename "$i" .yaml).result.yaml" --seed "$SEED"
 done

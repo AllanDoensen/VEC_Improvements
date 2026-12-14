@@ -683,3 +683,9 @@ Questions 1, 2, 4 and 5 from the previous exchange remain open.
 **Author:** Save state.
 
 **Claude:** Updated SI/state.md.
+
+---
+
+**Author:** Let's do a little housekeeping. I prefer to have test code in a subdirectory of what is tested, so can you move VerifiableDraw.Tests to a subdirectory in VerifiableDraw/? Or discuss why we should not do it.
+
+**Claude:** Explained the one reason it was put alongside: a .NET project compiles every `.cs` file under its folder, so the tests would be built into the program. One line in `VerifiableDraw.csproj` (`DefaultItemExcludes` with `Tests/**`) prevents that, so there's no real reason not to. Moved it to `BallotDraw/Code/VerifiableDraw/Tests/` with `git mv`, so history is kept. Updated the project reference, the solution file, the test data path, the readmes and the live-test commands. Everything builds, all 317 tests pass, and the program's DLL contains no test code. Offered to do the same for `BuildCandidates.Tests`.
