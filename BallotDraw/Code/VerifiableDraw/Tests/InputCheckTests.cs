@@ -27,7 +27,8 @@ public class InputCheckTests
         council:
           "Beta Region":
             groups:
-              - candidates:
+              - name:
+                candidates:
                   - name: "BEE, Bob"
                     party: "Party B"
 

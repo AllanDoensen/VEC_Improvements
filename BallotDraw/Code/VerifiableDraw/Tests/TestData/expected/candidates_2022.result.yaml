@@ -2,10 +2,10 @@
 # program on the same input file with the same seed.
 draw:
   method: "VerifiableDraw v2"
-  version: "1.0.0+27f15ecd8142cb4c8d75650119159eb18487cfe3"
+  version: "1.0.0+3c79cd4cdf45b958c78688df4ab7b1ed5ac45b8b"
   input:
     file: "candidates_2022.yaml"
-    sha256: "c5fbbad62cd7bbc863aa089cd3a1b0c5e301ab3d2374aa3bb1241ef54dfb4b9a"
+    sha256: "12f971a0fd68dad74ace063975a05083e905d788862d1e26579a17ebaa22cf11"
   seed:
     combined: "235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363"
 assembly:

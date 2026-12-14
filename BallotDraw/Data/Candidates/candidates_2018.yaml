@@ -1762,7 +1762,8 @@ council:
             party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
           - name: "HILL, Mardi"
             party: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
-      - candidates:
+      - name:
+        candidates:
           - name: "CHAWLA, Tarang"
           - name: "LEE, Nicole"
     ungrouped:

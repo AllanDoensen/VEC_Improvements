@@ -1645,7 +1645,8 @@ council:
             party: "Victorian Socialists"
           - name: "EDWARDS, Dylan"
             party: "Victorian Socialists"
-      - candidates:
+      - name:
+        candidates:
           - name: "PITT, Ant"
           - name: "COXALL, Kate"
   "North-Eastern Metropolitan Region":
@@ -1744,7 +1745,8 @@ council:
             party: "Victorian Socialists"
           - name: "MALTBY, Heather"
             party: "Victorian Socialists"
-      - candidates:
+      - name:
+        candidates:
           - name: "CHOW, Wai Man Raymond"
           - name: "CHOW, Yeung Yee Big Lily"
   "Northern Metropolitan Region":
@@ -1843,12 +1845,14 @@ council:
             party: "Victorian Socialists"
           - name: "BEIRAGHI, Bella"
             party: "Victorian Socialists"
-      - candidates:
+      - name:
+        candidates:
           - name: "HAWLI, Bassima"
           - name: "DRAPANIOTIS, Anastasia"
           - name: "DANDACH, Abir"
           - name: "GUNGORMUS, Selin"
-      - candidates:
+      - name:
+        candidates:
           - name: "PEACH, Morgan"
           - name: "BYRNE, Peter"
     ungrouped:
@@ -1947,7 +1951,8 @@ council:
             party: "Victorian Socialists"
           - name: "TYLER, Rohan"
             party: "Victorian Socialists"
-      - candidates:
+      - name:
+        candidates:
           - name: "WHITE, Kate"
           - name: "GREEN, Alex"
     ungrouped:
@@ -2128,7 +2133,8 @@ council:
             party: "Victorian Socialists"
           - name: "WORSLEY, April"
             party: "Victorian Socialists"
-      - candidates:
+      - name:
+        candidates:
           - name: "LOWE, Melissa"
           - name: "NESS, Jess"
   "Western Metropolitan Region":
@@ -2355,7 +2361,8 @@ council:
             party: "Victorian Socialists"
           - name: "HOUZET, Dominique"
             party: "Victorian Socialists"
-      - candidates:
+      - name:
+        candidates:
           - name: "MORIARTY, Aleta"
           - name: "DENTON, Timothy"
     ungrouped:

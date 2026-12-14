@@ -752,3 +752,32 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Save state.
 
 **Claude:** Updated SI/claude/state.md.
+
+---
+
+**Author:** I would prefer this form of YAML naming. I edited candidates_2026.yaml to show it. Discuss.
+
+```yaml
+      - name: "Victorian Socialists"
+        candidates:
+          - name: "NUNQUAM, Ben"
+            party: "Victorian Socialists"
+          - name: "HOUZET, Dominique"
+            party: "Victorian Socialists"
+      - name:
+        candidates:
+          - name: "MORIARTY, Aleta"
+          - name: "DENTON, Timothy"
+    ungrouped:
+      - name: "FISHER, Eve"
+```
+
+**Claude:** Agreed it reads better: every group starts with `- name:`, so a group without a name is visible at a glance. Noted that `check` currently rejects it ("The group's name must be in double quotes"), because plain YAML reads `name:`, `~` and `null` as "nothing"; but for a group's name "nothing" is the intended meaning, so a narrow exception is safe. Recommended also making `name` required on every group, to keep one exact form of the file (otherwise the same groups could be written two ways with two different SHA-256 fingerprints). Changes needed: the input check, BuildCandidates (the file is generated, so a hand edit would be overwritten) and a rebuild of all three years, the expected test results (only the input SHA-256 lines change), and the docs. Left the author's edit in place. Asked:
+
+1. Your form, required on every group: `name:` with nothing after it means no name; any other way of writing "no name" is an error. (Recommended)
+2. Your form, optional: allow both `name:` and leaving `name` out. (Two ways to write the same file.)
+3. Keep the current form: leave `name` out for a group without one.
+
+**Author:** Do 1.
+
+**Claude:** Done. Every group now needs a `name` line; `name:` with nothing after it means no name, and `name: ~`, `name: null` and `name: ""` are errors with a message saying how to write it. BuildCandidates writes the new form, and a rebuild changed only the ten unnamed groups across the three years (matching the author's hand edit exactly). In the expected test results only the input SHA-256 lines changed: no draw result moved. Added tests for the rule; all four planted faults are caught; 323 tests pass. Updated the readmes, including the input example and the 2026 fingerprint in the usage example. The output file still leaves `name` out for a group without one.

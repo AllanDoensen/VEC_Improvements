@@ -475,16 +475,17 @@ namespace VerifiableDraw
         {
             if (node is not YamlMappingNode fields)
             {
-                Error(node, $"Each group in \"{seat}\" must have a candidates list, and a name if it has one.");
+                Error(node, $"Each group in \"{seat}\" must have a name line and a candidates list.");
                 return null;
             }
             string name = null;
+            bool hasName = false;
             YamlNode list = null;
             foreach (var (keyNode, value) in fields.Children)
             {
                 switch (Key(keyNode))
                 {
-                    case "name": name = Text(value, "The group's name"); break;
+                    case "name": hasName = true; name = GroupName(value, seat); break;
                     case "candidates": list = value; break;
                     case null: break;
                     default:
@@ -492,6 +493,8 @@ namespace VerifiableDraw
                         break;
                 }
             }
+            if (!hasName)
+                Error(node, $"Each group in \"{seat}\" needs a name line. For a group without a name, write name: with nothing after it.");
             if (list is not YamlSequenceNode items || items.Children.Count == 0)
             {
                 Error(list ?? node, $"Each group in \"{seat}\" must list at least one candidate.");
@@ -509,7 +512,31 @@ namespace VerifiableDraw
             }
             // A group's candidates stay in the order the group lodged them:
             // that order isn't drawn, so it isn't checked.
-            return candidates.Count == 0 ? null : new Group(name == "" ? null : name, candidates);
+            return candidates.Count == 0 ? null : new Group(name, candidates);
+        }
+
+        // A group's name: text in double quotes, or nothing at all (name: with
+        // nothing after it) for a group without a name. That's the one way to
+        // write "no name": ~, null and "" are errors, so the file has one form.
+        string GroupName(YamlNode node, string seat)
+        {
+            const string NoName = "For a group without a name, write name: with nothing after it.";
+            if (node is YamlScalarNode s)
+            {
+                if (s.Style == ScalarStyle.Plain && s.Value == "")
+                    return null;
+                if (s.Style == ScalarStyle.Plain && (s.Value == "~" || s.Value.Equals("null", StringComparison.OrdinalIgnoreCase)))
+                {
+                    Error(node, $"A group in \"{seat}\" has name: {s.Value}. {NoName}");
+                    return null;
+                }
+                if (s.Style == ScalarStyle.DoubleQuoted && s.Value == "")
+                {
+                    Error(node, $"A group in \"{seat}\" has an empty name in quotes. {NoName}");
+                    return null;
+                }
+            }
+            return Text(node, "The group's name");
         }
 
         Candidate ReadCandidate(YamlNode node, string seat)

@@ -39,7 +39,8 @@ public class RegionTests
                 candidates:
                   - name: "GEE, Gil"
                     party: "Gamma Party"
-              - candidates:
+              - name:
+                candidates:
                   - name: "MOSS, Mia"
                   - name: "KING, Kai"
             ungrouped:
@@ -70,7 +71,7 @@ public class RegionTests
     [Fact]
     public void A_region_may_have_only_groups_or_only_ungrouped_candidates()
     {
-        Assert.True(Check("council:\n  \"Test Region\":\n    groups:\n      - candidates:\n          - name: \"BEE, Bob\"\n").Ok);
+        Assert.True(Check("council:\n  \"Test Region\":\n    groups:\n      - name:\n        candidates:\n          - name: \"BEE, Bob\"\n").Ok);
         Assert.True(Check("council:\n  \"Test Region\":\n    ungrouped:\n      - name: \"BEE, Bob\"\n").Ok);
     }
 
@@ -85,7 +86,7 @@ public class RegionTests
     [Fact]
     public void A_district_still_lists_candidates()
     {
-        var check = Check("assembly:\n  \"Test District\":\n    groups:\n      - candidates:\n          - name: \"BEE, Bob\"\n");
+        var check = Check("assembly:\n  \"Test District\":\n    groups:\n      - name:\n        candidates:\n          - name: \"BEE, Bob\"\n");
         Assert.Contains(check.Errors, e => e.Message.Contains("Unknown key \"groups\""));
     }
 
@@ -96,7 +97,7 @@ public class RegionTests
     [Fact]
     public void A_group_without_a_name_before_a_named_group_is_an_error() =>
         OneError("council:\n  \"Test Region\":\n    groups:\n"
-            + "      - candidates:\n          - name: \"MOSS, Mia\"\n"
+            + "      - name:\n        candidates:\n          - name: \"MOSS, Mia\"\n"
             + "      - name: \"Gamma Party\"\n        candidates:\n          - name: \"GEE, Gil\"\n",
             "\"Gamma Party\" must come before the group without a name led by \"MOSS, Mia\"");
 
@@ -105,10 +106,39 @@ public class RegionTests
     {
         string two(string first, string second) =>
             "council:\n  \"Test Region\":\n    groups:\n"
-            + $"      - candidates:\n          - name: \"{first}\"\n"
-            + $"      - candidates:\n          - name: \"{second}\"\n";
+            + $"      - name:\n        candidates:\n          - name: \"{first}\"\n"
+            + $"      - name:\n        candidates:\n          - name: \"{second}\"\n";
         Assert.True(Check(two("ABLE, Amy", "ZED, Zoe")).Ok);
         OneError(two("ZED, Zoe", "ABLE, Amy"), "the group without a name led by \"ABLE, Amy\" must come before");
+    }
+
+    // A group without a name is written "name:" with nothing after it. That's
+    // the only way: every group has a name line, and ~, null and "" are errors.
+    const string NoNameGroup = "council:\n  \"Test Region\":\n    groups:\n      - NAME\n        candidates:\n          - name: \"BEE, Bob\"\n";
+
+    [Fact]
+    public void A_group_without_a_name_has_name_with_nothing_after_it()
+    {
+        var check = Check(NoNameGroup.Replace("NAME", "name:"));
+        Assert.Empty(check.Problems);
+        Assert.Null(Assert.Single(Assert.Single(check.Seats).Groups).Name);
+    }
+
+    [Fact]
+    public void A_group_without_a_name_line_is_an_error() =>
+        OneError("council:\n  \"Test Region\":\n    groups:\n      - candidates:\n          - name: \"BEE, Bob\"\n",
+            "needs a name line. For a group without a name, write name: with nothing after it.");
+
+    [Theory]
+    [InlineData("name: ~", "has name: ~")]
+    [InlineData("name: null", "has name: null")]
+    [InlineData("name: Null", "has name: Null")]
+    [InlineData("name: \"\"", "empty name in quotes")]
+    [InlineData("name: Alpha Party", "must be in double quotes")]
+    public void Other_ways_of_writing_no_name_are_errors(string line, string message)
+    {
+        var error = Assert.Single(Check(NoNameGroup.Replace("NAME", line)).Errors);
+        Assert.Contains(message, error.Message);
     }
 
     [Fact]
@@ -131,10 +161,6 @@ public class RegionTests
     [Fact]
     public void A_group_with_no_candidates_is_an_error() =>
         OneError("council:\n  \"Test Region\":\n    groups:\n      - name: \"Alpha Party\"\n        candidates: []\n", "must list at least one candidate");
-
-    [Fact]
-    public void An_empty_group_name_is_an_error() =>
-        OneError("council:\n  \"Test Region\":\n    groups:\n      - name: \"\"\n        candidates:\n          - name: \"BEE, Bob\"\n", "is empty");
 
     [Fact]
     public void An_unknown_key_in_a_group_is_an_error() =>
@@ -238,7 +264,7 @@ public class RegionTests
     [Fact]
     public void A_part_with_nothing_in_it_is_left_out_of_the_output()
     {
-        var check = Check("council:\n  \"Test Region\":\n    groups:\n      - candidates:\n          - name: \"BEE, Bob\"\n");
+        var check = Check("council:\n  \"Test Region\":\n    groups:\n      - name:\n        candidates:\n          - name: \"BEE, Bob\"\n");
         var output = Draw.WriteOutput("in.yaml", check.Sha256, TestFiles.TestSeedHex, "test", check.Seats);
         Assert.Contains("groups:", output);
         Assert.DoesNotContain("ungrouped:", output);

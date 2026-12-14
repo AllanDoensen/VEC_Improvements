@@ -2655,10 +2655,12 @@ council:
             party: "Victorian Socialists"
           - name: "MYLVAGANAM, Aran"
             party: "Victorian Socialists"
-      - candidates:
+      - name:
+        candidates:
           - name: "ACKERMAN, Fred"
           - name: "BARROW, Mark"
-      - candidates:
+      - name:
+        candidates:
           - name: "VILLAGONZALO, Walter"
           - name: "ALCORDO, Sam"
     ungrouped:

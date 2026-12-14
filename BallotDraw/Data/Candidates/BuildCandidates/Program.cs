@@ -419,9 +419,9 @@ void WriteYaml(string path, int year, List<Row> rows)
                 lines.Add("    groups:");
                 foreach (var (group, members) in groups)
                 {
-                    if (group.Name != null)
-                        lines.Add($"      - name: {CandidateText.YamlQuote(group.Name)}");
-                    lines.Add(group.Name != null ? "        candidates:" : "      - candidates:");
+                    // A group without a name has "name:" with nothing after it.
+                    lines.Add(group.Name != null ? $"      - name: {CandidateText.YamlQuote(group.Name)}" : "      - name:");
+                    lines.Add("        candidates:");
                     AddCandidates(lines, members, "          ");
                 }
             }

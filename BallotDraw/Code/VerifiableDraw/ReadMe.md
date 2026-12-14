@@ -62,7 +62,7 @@ For example, with the 2026 candidates and a test seed:
 dotnet run -- check ../../Data/Candidates/candidates_2026.yaml
 SEED=$(printf 'test seed' | sha256sum | cut -d' ' -f1)
 dotnet run -- draw ../../Data/Candidates/candidates_2026.yaml result.yaml --seed $SEED \
-    --input-sha256 7fe98c35c4222d3c4bfd67ef35413db4d077c102c0efb2e6dc6042897a797fb7
+    --input-sha256 f1e145196c26d9b9dc71bc07ff910d9a264bfd578600a290647436c324b76042
 ```
 
 Run it again with the same input and seed and you get exactly the same file.
@@ -93,9 +93,9 @@ Errors stop the draw. All of them are reported at once, with line and column num
   - at the top: `year`, `source`, `assembly` and `council`, with at least one of `assembly` and `council`
   - for each district: `candidates` (required) and `note`
   - for each region: `groups`, `ungrouped` (at least one of them) and `note`
-  - for each group: `name` (left out for a group without one) and `candidates` (required)
+  - for each group: `name` and `candidates` (both required)
   - for each candidate: `name` (required) and `party`
-- **Values:** every seat name, group name, candidate name, party, note and source is text in double quotes. This stops YAML reading `~`, `null` or an empty value as "nothing", or `NO` as "false". `year` is a four-digit number.
+- **Values:** every seat name, group name, candidate name, party, note and source is text in double quotes. This stops YAML reading `~`, `null` or an empty value as "nothing", or `NO` as "false". The one exception is a group without a name, which has `name:` with nothing after it. That's the only way to write it: `name: ~`, `name: null` and `name: ""` are errors, so the file has one form. `year` is a four-digit number.
 - **Tidy text:** no empty text, no spaces at the start or end, no two spaces in a row, no tabs, line breaks or unusual spaces, and Unicode in normal form C (NFC), so text that looks the same is stored the same.
 - **Seats:** each house lists at least one seat, and each seat at least one candidate. A region's `groups` and `ungrouped`, when given, each list at least one, and each group has at least one candidate. Seat names end in " District" under `assembly` and " Region" under `council`. No seat is listed twice.
 - **Order:** a district's candidates, and a region's ungrouped candidates, are in the [candidate order](#candidate-order). A region's groups are in the [group order](#group-order). A group's own candidates are in the order the group lodged them, which isn't checked. The program doesn't sort anything itself: the published file must be exactly what's drawn.
@@ -326,7 +326,7 @@ Random UChile, the University of Chile's randomness beacon, follows the same sta
 
 Within each region, groups must be listed in this order. Like the candidate order, it's part of the method. Groups with a name come first, ordered by the sort key of their names, then by their names exactly as written. Then come groups without a name, ordered by their first candidate, in the candidate order.
 
-A group's name is the name printed above its column, such as "Liberal / The Nationals". A group without one (for example, a group of independents) has no `name` key.
+A group's name is the name printed above its column, such as "Liberal / The Nationals". A group without one (for example, a group of independents) has `name:` with nothing after it.
 
 ## How the draw works
 
@@ -417,7 +417,8 @@ council:
           - name: "BATH, Melina"
             party: "National Party of Australia - Victoria"
           ...
-      - candidates:            # a group without a name
+      - name:                  # a group without a name
+        candidates:
           - name: "PITT, Ant"
           - name: "COXALL, Kate"
     ungrouped:                 # left out when there are none
@@ -439,7 +440,7 @@ draw:
   version: "1.0.0+27f15ecd8142cb4c8d75650119159eb18487cfe3"
   input:
     file: "candidates_2026.yaml"
-    sha256: "7fe98c35c4222d3c4bfd67ef35413db4d077c102c0efb2e6dc6042897a797fb7"
+    sha256: "f1e145196c26d9b9dc71bc07ff910d9a264bfd578600a290647436c324b76042"
   seed:
     combined: "235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363"
 assembly:

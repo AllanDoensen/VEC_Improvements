@@ -101,3 +101,5 @@
 - Pushed the SI split. Updated SI/claude/state.md.
 - Moved the code and tests section from the top readme to BallotDraw/ReadMe.md. Committed, not pushed.
 - Pushed the readme change. Updated SI/claude/state.md.
+- Discussed the author's proposed `name:` form for unnamed groups; asked 3 options. No code changed.
+- Group name line now required; bare `name:` means no name. BuildCandidates writes it; data rebuilt (10 groups changed); expected results only changed input SHA-256; tests added (323 pass); docs updated. Committed, not pushed.

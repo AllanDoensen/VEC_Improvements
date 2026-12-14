@@ -40,7 +40,8 @@ council:                           # Legislative Council (upper house)
           - name: "HEATH, Renee"
             party: "Liberal Party of Australia - Victorian Division"
           ...
-      - candidates:                  # a group without a name: no name field
+      - name:                        # a group without a name: nothing after name:
+        candidates:
           ...
     ungrouped:                       # only if the region has any
       ...
@@ -51,7 +52,7 @@ council:                           # Legislative Council (upper house)
 | `year` | Election year. |
 | `source` | Where the data came from. |
 | `assembly`, `council` | The two houses. Each maps electorate names (as the VEC writes them, e.g. `Albert Park District`) to that seat's details. |
-| `groups` | A region's groups. `name` is the name printed above the group's column, as the VEC writes it; it's left out for a group without one. |
+| `groups` | A region's groups. `name` is the name printed above the group's column, as the VEC writes it. A group without one has `name:` with nothing after it. |
 | `ungrouped` | A region's candidates who aren't in a group. |
 | `note` | Present only where something about a seat needs explaining (Narracan, 2022). |
 | `name` | Name as the VEC writes it: `SURNAME, Given names`. |
