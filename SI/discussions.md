@@ -631,3 +631,7 @@ Worth adding: the VEC publishes its draw code at vec.vic.gov.au/files/ballot-dra
 - Noted Ethereum's known weakness: the proposer of that one block can withhold it, at a cost, giving a choice between two values.
 - Random UChile wasn't implemented: its service returned only server errors (500 and 502) throughout, so there was nothing to test against. Documented this.
 - Added tests, with real saved rounds and blocks, and live tests. All planted faults are caught. Updated the readmes.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
