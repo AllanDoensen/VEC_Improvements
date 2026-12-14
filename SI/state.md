@@ -2,7 +2,7 @@
 
 Where the work stands, for picking up in the next session. Updated at the end of each session.
 
-## Last updated: 2026-12-14
+## Last updated: 2026-12-15
 
 ## Done
 
@@ -17,11 +17,12 @@ Where the work stands, for picking up in the next session. Updated at the end of
 - **Code audit (2026-12-14):** finding 1 (input order) and the input-file crashes fixed by the input checks. The rest are listed under open items.
 - **Fact-check of the docs (2026-12-14):** claims checked against online sources; fixes made for ballot-order wording in `Data/ReadMe.md`, drand nodes vs members, TattsLotto, Inmetro, third person throughout, and the sort key for characters above U+FFFF. The author chose to leave two: "draws held at the same time" (the VEC page says "the same afternoon") and the vague Random UChile/CACM reference.
 - **Seed sources (2026-12-14):** `Sources/NistBeacon.cs` (first pulse at or after a time; checks output value, chain link, certificate trust and RSA/SHA-512 signature; pulses 1925734–1996050 fail by NIST's own notice), `Sources/BitcoinBlock.cs` (fixed block height, 2 blocks on top, headers' hashes, links and proof of work, two providers: blockstream.info and mempool.space), `Sources/SharedSeed.cs` (input `seed` section, NIST window, SHA-256 combining of "VerifiableDraw seed v1" plus one line per source, evidence written into the output). Commands: `seed nist TIME`, `seed bitcoin HEIGHT`. Decisions by the author: sources named in the input file; hash, not XOR; NIST left out if no valid pulse in its window (default 15 minutes); Bitcoin by fixed height with no window (a time-based rule lets miners steer it); 2 blocks on top; `--seed HEX` kept; `check` keeps time-based warnings, which never make it fail, and looks up the Bitcoin height online.
-- **Tests:** xUnit test projects next to each program (`VerifiableDraw.Tests/`, `BuildCandidates.Tests/`), 253 tests, plus 2 live tests that run only with `-- --explicit only`. Saved real NIST pulses and Bitcoin headers in `TestData/nist/` and `TestData/bitcoin/`. `VerifiableDraw.Tests/TestData/` holds test vectors (test seed SHA-256("test seed")). `dotnet test` at the repo root runs everything (`VEC_Improvements.slnx`, `global.json`).
+- **More seed sources (2026-12-15):** `Sources/Drand.cs` (quicknet, first round at or after a time; BLS signature checked against the built-in group key via the `Nethermind.Crypto.Bls` package (blst); randomness = SHA-256(signature); relays api.drand.sh, drand.cloudflare.com, api2.drand.sh). `Sources/Ethereum.cs` and `Sources/Keccak.cs` (RANDAO value after the first block at or after a time, i.e. the next block's prevRandao, once finalized; three headers' Keccak-256/RLP hashes and links recomputed; providers ethereum-rpc.publicnode.com and eth-pokt.nodies.app must agree; eth.drpc.org and 1rpc.io proved unreliable; unknown header fields refused, so a future Ethereum upgrade needs a code update). Both named by `time`, no window. Seed lines `drand <time> <value>` and `ethereum <time> <value>`. Commands `seed drand TIME`, `seed ethereum TIME`. Known weakness documented: the Ethereum block's proposer can withhold it (choice of two values, at a cost). **Random UChile not implemented:** its API (random.uchile.cl/beacon/2.1-beta, beacon.clcert.cl/beacon/2.0) returned only 500/502 throughout; documented as down.
+- **Tests:** xUnit test projects next to each program (`VerifiableDraw.Tests/`, `BuildCandidates.Tests/`), 287 tests, plus 4 live tests that run only with `-- --explicit only`. Saved real NIST pulses, Bitcoin headers, drand rounds and Ethereum blocks in `TestData/nist/`, `TestData/bitcoin/`, `TestData/drand/` and `TestData/ethereum/`. Every planted fault in the source checks is caught. `VerifiableDraw.Tests/TestData/` holds test vectors (test seed SHA-256("test seed")). `dotnet test` at the repo root runs everything (`VEC_Improvements.slnx`, `global.json`).
 
 ## Open items
 
-1. **Next for seed sources:** a `verify` command that re-checks a published output file's evidence offline (the tests already show the evidence is enough), and perhaps drand as a third source. Perhaps a `seed status` helper for whoever prepares the file.
+1. **Next for seed sources:** a `verify` command that re-checks a published output file's evidence offline (the tests already show the evidence is enough); the author deferred it until the sources were complete. Random UChile, once its service is back (its format is NIST-like; cipher suite 0 = SHA-512 + RSA PKCS#1, see clcert/beacon-verifier). `check` doesn't yet warn online for drand/Ethereum beyond "time has passed". Perhaps a `seed status` helper for whoever prepares the file.
 2. **Council groups.** Region draws are really of groups above the line, then ungrouped candidates. This needs group data (which candidates formed which group, and their order within the group) that the current input files don't have.
 3. **Cost evidence.** The cost concern in `BallotDraw/ReadMe.md` has the authors' first-hand account (96 staff, 96 laptops) but no figures yet.
 4. **Offered, not yet decided:**
@@ -29,9 +30,9 @@ Where the work stands, for picking up in the next session. Updated at the end of
 5. **Rest of the code audit (2026-12-14), not yet fixed:** seed length (any even-length hex is accepted, even `00`); BuildCandidates doesn't insist on 88 districts and 8 regions; BuildCandidates reads every 2026 column into memory although its comment says contact columns aren't read; unguarded crashes and culture-sensitive string comparisons in BuildCandidates; cache files not written atomically; no NuGet lock files; no tests for BuildCandidates' year parsers.
 6. **To confirm:** whether s 74(1) of the Electoral Act already allows the proposed method without a law change (needs a legal view).
 
-## Session end, 2026-12-14
+## Session end, 2026-12-15
 
-All work is committed and pushed. Working tree clean.
+All work is committed and pushed (drand and Ethereum at `fe8e2ed`, SI log at `763e66c`), apart from this state update.
 
 ## Working rules
 
