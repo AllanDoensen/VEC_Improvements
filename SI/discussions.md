@@ -718,3 +718,9 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Save state.
 
 **Claude:** Updated SI/state.md.
+
+---
+
+**Author:** I made some minor changes to the top-level readme. Clean them up.
+
+**Claude:** The author had changed the Background paragraph to say the ideas come from the authors' experience as a candidate at the 2026 and 2018 elections, and from discussions with other candidates and party volunteers. Fixed the spelling and grammar without changing the meaning: "as candidates at the 2018 and 2026 Victorian state elections" (years in order, plural "elections" and "candidates" to match "the authors"), and corrected "volunteerrs". Updated the matching note in SI/state.md.

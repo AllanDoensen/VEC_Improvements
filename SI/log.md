@@ -96,3 +96,4 @@
 - Tested global.json inside BallotDraw/: tests work from there but `dotnet test --project` fails from the top. Recommended keeping it at the top; asked the author.
 - Moved global.json to BallotDraw/; test commands in docs now run from BallotDraw/. 317 tests pass. Committed, not pushed.
 - Pushed the layout housekeeping. Updated SI/state.md.
+- Cleaned up the author's edit to the top readme (Background paragraph). Committed, not pushed.

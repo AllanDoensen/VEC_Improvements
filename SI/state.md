@@ -6,7 +6,7 @@ Where the work stands, for picking up in the next session. Updated at the end of
 
 ## Done
 
-- **Project readme:** purpose (improving VEC processes and electoral law, from the authors' experience of the 2026 election), goals, scope, layout.
+- **Project readme:** purpose (improving VEC processes and electoral law, from the authors' experience as candidates at the 2018 and 2026 elections, and from other candidates and party volunteers), goals, scope, layout.
 - **`BallotDraw/`:** the issue (not provably fair, costly), the verifiable-draw proposal, open questions, and sources. `SeedSources.md` compares nine public random sources.
 - **`BallotDraw/History/`:** the VEC's 2022 audit (BMM, VEC.1009.01), with its fingerprint.
 - **`BallotDraw/Code/VEC_2022/`:** the VEC's draw code from the audit, runnable. Kept unchanged for the record. The VEC also publishes the code at vec.vic.gov.au/files/ballot-draw-helper; it matches (checked 2026-12-14, SHA-256 recorded in the readme). The readme notes that the audited service ran on .NET Core 3.1 (unsupported since 13 Dec 2022), as a question for the VEC.
