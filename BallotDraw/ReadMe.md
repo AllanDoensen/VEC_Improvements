@@ -50,6 +50,26 @@ This makes the draw provably fair: nobody can know or choose the seed before the
 - The proposed method in full, including the software, the seed source and a worked example.
 - Answers to the open questions above.
 
+## Code and tests
+
+All code is C#. It needs the .NET 10 SDK (see [`Setup/`](Setup/)). From this directory:
+
+```bash
+dotnet build      # build every project
+dotnet test       # run every test
+```
+
+| Path | What it is |
+| --- | --- |
+| [`Code/`](Code/) | The VEC's 2022 draw code, and the proposed verifiable draw program with its tests. |
+| [`Data/`](Data/) | Data used by the code, such as candidate lists from past elections, and the program that builds them. |
+| [`History/`](History/) | The VEC's 2022 audit of its draw. |
+| [`Setup/`](Setup/) | Scripts to set up a machine to build and run the code, such as installing .NET. |
+| `BallotDraw.slnx` | The .NET solution: lists every C# project, so one command builds or tests them all. |
+| `global.json` | .NET settings: tells `dotnet test` to use the Microsoft Testing Platform runner. It applies to commands run in this directory or below, so run tests from here. |
+
+The tests use xUnit. Each program's tests are a project of their own in a `Tests/` folder inside the program's folder, named after it with `.Tests` on the end. The program's project file leaves `Tests/` out of its own build.
+
 ## Status
 
 Early. The background and the fairness concern are sourced. The cost concern is based on the authors' experience and still needs figures. The proposal is outlined but not yet worked through.

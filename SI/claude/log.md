@@ -99,3 +99,4 @@
 - Cleaned up the author's edit to the top readme (Background paragraph). Committed, not pushed.
 - Moved Claude's SI records into SI/claude/ (git mv); new SI/ReadMe.md index for one folder per assistant; paths updated in state, top readme and memory. Committed, not pushed.
 - Pushed the SI split. Updated SI/claude/state.md.
+- Moved the code and tests section from the top readme to BallotDraw/ReadMe.md. Committed, not pushed.

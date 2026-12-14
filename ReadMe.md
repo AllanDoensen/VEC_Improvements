@@ -27,21 +27,10 @@ These ideas come from the authors' own experience as candidates at the 2018 and 
 | `BallotDraw/Data/` | Data used by the ballot draw work, such as candidate lists from past elections. |
 | `BallotDraw/History/` | The VEC's 2022 audit of its draw. |
 | `BallotDraw/Setup/` | Scripts to set up a machine to reproduce this work, such as installing .NET. |
-| `BallotDraw/BallotDraw.slnx` | The .NET solution: lists every C# project, so one command builds or tests them all. |
-| `BallotDraw/global.json` | .NET settings: tells `dotnet test` to use the Microsoft Testing Platform runner. It applies to commands run in `BallotDraw/` or below, so run tests from there. |
 | `SI/` | Records kept by the AI assistants on this project, one folder each: `SI/claude/` for Claude, which helped do the work. Others may be added for independent audits. See `SI/ReadMe.md`. |
 | `.gitattributes` | Keeps YAML files with `\n` line endings on every system, so their SHA-256 fingerprints match everywhere. |
 
-## Code and tests
-
-All code is C#. It needs the .NET 10 SDK (see `BallotDraw/Setup/`). From `BallotDraw/`:
-
-```bash
-dotnet build      # build every project
-dotnet test       # run every test
-```
-
-The tests use xUnit. Each program's tests are a project of their own in a `Tests/` folder inside the program's folder, named after it with `.Tests` on the end. The program's project file leaves `Tests/` out of its own build.
+The code (all C#), and how to build and test it, are described in [`BallotDraw/ReadMe.md`](BallotDraw/ReadMe.md#code-and-tests).
 
 ## Status
 
