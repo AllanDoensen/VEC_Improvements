@@ -793,3 +793,11 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Yes, make the output use name: too.
 
 **Claude:** Done. The output now writes `name:` with nothing after it for a group without a name, as the input does. Regenerated the expected results: the only change is the new `name:` lines (1, 2 and 7 groups in 2018, 2022 and 2026), and the separate Python check still matches every seat. 323 tests pass. Updated the readme's description of the output.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
+
+**Author:** Save state.
+
+**Claude:** Updated SI/claude/state.md.
