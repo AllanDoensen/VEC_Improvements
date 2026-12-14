@@ -33,7 +33,7 @@ Where the work stands, for picking up in the next session. Updated at the end of
 
 ## Session end, 2026-12-15
 
-All work is committed and pushed (Council regions at `2b1c464`, method label v2 at `e369f17`, layout housekeeping at `033f85e`), apart from this state update. Layout now: everything for the ballot draw is under `BallotDraw/` (`Code/`, `Data/`, `History/`, `Setup/`, `BallotDraw.slnx`, `global.json`); each program's tests are in a `Tests/` folder inside it; run `dotnet test` from `BallotDraw/`. Waiting on the author: whether the remaining region questions (group naming, group order in the input, group tickets) are settled by the defaults used.
+All work is committed and pushed (Council regions at `2b1c464`, method label v2 at `e369f17`, layout housekeeping at `033f85e`, SI split at `13b6c27`), apart from this state update. Claude's records are now in `SI/claude/`; `SI/` holds one folder per AI assistant, and the author may add others (e.g. Grok, ChatGPT) for an independent audit. Don't write in their folders. Layout now: everything for the ballot draw is under `BallotDraw/` (`Code/`, `Data/`, `History/`, `Setup/`, `BallotDraw.slnx`, `global.json`); each program's tests are in a `Tests/` folder inside it; run `dotnet test` from `BallotDraw/`. Waiting on the author: whether the remaining region questions (group naming, group order in the input, group tickets) are settled by the defaults used.
 
 ## Working rules
 

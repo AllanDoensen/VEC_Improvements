@@ -98,3 +98,4 @@
 - Pushed the layout housekeeping. Updated SI/state.md.
 - Cleaned up the author's edit to the top readme (Background paragraph). Committed, not pushed.
 - Moved Claude's SI records into SI/claude/ (git mv); new SI/ReadMe.md index for one folder per assistant; paths updated in state, top readme and memory. Committed, not pushed.
+- Pushed the SI split. Updated SI/claude/state.md.

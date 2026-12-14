@@ -730,3 +730,11 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** In the SI directory, I would like you to make a subdirectory called claude and move your stuff into it. I will probably create a grok or chatgpt subdirectory as well, so that I can get an independent audit of the things we have done. Their discussions would go in those subdirectories.
 
 **Claude:** Moved Claude's files (`ReadMe.md`, `discussions.md`, `environment.md`, `log.md`, `state.md`) into `SI/claude/` with `git mv`, so history is kept. Wrote a new `SI/ReadMe.md` as a short index: one folder per assistant, with room for others to audit the work independently, each keeping its own discussions. Updated the paths in `SI/claude/state.md`, the top readme's layout table, and Claude's own memory notes, so future sessions read `SI/claude/state.md` first. Claude won't write in other assistants' folders.
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
+
+**Author:** Save state.
+
+**Claude:** Updated SI/claude/state.md.
