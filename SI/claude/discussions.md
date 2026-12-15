@@ -821,3 +821,19 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Save state.
 
 **Claude:** Updated SI/claude/state.md.
+
+---
+
+**Author:** We had a power outage and you went down. Check this repo and see if anything was lost.
+
+**Claude:** Nothing was lost. The git store is intact, the working tree matches the last commit (`4499d0c`, the state save), which is also on GitHub, and all 319 tests pass (4 live tests skipped). The last session had ended with everything committed, pushed and saved.
+
+---
+
+**Author:** What should we do next?
+
+**Claude:** Suggested, from the open items: (1) the `verify` command, which lets anyone re-check a published output offline; (2) first, the small code audit fix for seed length, since `--seed 00` is accepted; (3) the rest of the code audit, mostly in BuildCandidates. Items needing the author: cost figures, asking the VEC for its 2020 audit, and a legal view on s 74(1).
+
+**Author:** Do 2.
+
+**Claude:** `--seed` now needs exactly 64 hexadecimal digits (32 bytes, the size of the SHA-256 hash that combines the seed sources), in any case, with spaces around it trimmed. Shorter or longer seeds, such as `00`, are refused with a message saying so. Tests cover too short, too long, 63, 65 and 66 digits, a prefix and a space inside; `draw` refuses a bad seed. The draw readme says so. 326 tests pass (4 live tests skipped). No expected results changed, since the test seed is already 64 digits.

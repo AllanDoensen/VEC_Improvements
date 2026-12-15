@@ -28,7 +28,7 @@ Where the work stands, for picking up in the next session. Updated at the end of
 3. **Cost evidence.** The cost concern in `BallotDraw/ReadMe.md` has the authors' first-hand account (96 staff, 96 laptops) but no figures yet.
 4. **Offered, not yet decided:**
    - Ask the VEC for its 2020 audit (VEC.1007.01).
-5. **Rest of the code audit (2026-12-14), not yet fixed:** seed length (any even-length hex is accepted, even `00`); BuildCandidates doesn't insist on 88 districts and 8 regions; BuildCandidates reads every 2026 column into memory although its comment says contact columns aren't read; unguarded crashes and culture-sensitive string comparisons in BuildCandidates; cache files not written atomically; no NuGet lock files; no tests for BuildCandidates' year parsers.
+5. **Rest of the code audit (2026-12-14), not yet fixed** (seed length fixed 2026-12-15: `--seed` must be exactly 64 hex digits): BuildCandidates doesn't insist on 88 districts and 8 regions; BuildCandidates reads every 2026 column into memory although its comment says contact columns aren't read; unguarded crashes and culture-sensitive string comparisons in BuildCandidates; cache files not written atomically; no NuGet lock files; no tests for BuildCandidates' year parsers.
 6. **To confirm:** whether s 74(1) of the Electoral Act already allows the proposed method without a law change (needs a legal view).
 
 ## Session end, 2026-12-15

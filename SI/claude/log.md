@@ -109,3 +109,5 @@
 - Added a note on group voting tickets to the draw readme; region defaults confirmed by the author. Committed, not pushed.
 - Verified that the Electoral Amendment (Miscellaneous Matters) Act 2026 (No. 28/2026, assent 18 Aug 2026) removed group voting tickets; corrected the draw readme note and added reference [10]. Committed, not pushed.
 - Pushed the tickets note. Updated SI/claude/state.md.
+- After a power outage: checked the repo (git fsck clean, working tree matches the last commit, in step with GitHub, 319 tests pass, 4 live tests skipped). Nothing lost.
+- Seed length (code audit): `--seed` now needs exactly 64 hex digits (32 bytes); tests updated and added (326 pass, 4 live skipped); draw readme updated. Committed, not pushed.

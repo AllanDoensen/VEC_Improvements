@@ -46,7 +46,7 @@ dotnet run -- draw INPUT.yaml [OUTPUT.yaml] [--seed HEX] [--input-sha256 HEX]
 - `draw`: checks the input file again, gets the shared seed, then draws every seat.
   - `INPUT.yaml`: the candidate lists, and the seed sources. See [Input file](#input-file).
   - `OUTPUT.yaml`: where to write the result. If left out, the result is printed.
-  - `--seed HEX`: gives the shared seed directly, as hexadecimal (an even number of digits, any case), instead of getting it from the seed sources in the input file. For tests and re-runs. The output then has no sources or evidence.
+  - `--seed HEX`: gives the shared seed directly, as exactly 64 hexadecimal digits in any case (32 bytes, the size of the SHA-256 hash that combines the seed sources; a short seed such as `00` is refused, since it could be guessed), instead of getting it from the seed sources in the input file. For tests and re-runs. The output then has no sources or evidence.
   - `--input-sha256 HEX`: the SHA-256 published for the input file. If given, the draw refuses any other file.
 
 - `seed nist TIME`: gets and checks the NIST Randomness Beacon's value for a time. See [Seed sources](#seed-sources).

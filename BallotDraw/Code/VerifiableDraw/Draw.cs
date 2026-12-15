@@ -200,12 +200,16 @@ namespace VerifiableDraw
             return b.Append('"').ToString();
         }
 
+        // A shared seed is 32 bytes, the size of a SHA-256 hash, as the seed sources give it.
+        public const int SeedHexDigits = 64;
+
         // Checks a seed given as hex and returns it in lowercase.
         public static string NormaliseSeed(string hex)
         {
             hex = hex.Trim().ToLowerInvariant();
-            if (hex.Length == 0 || hex.Length % 2 != 0 || !hex.All(Uri.IsHexDigit))
-                throw new ArgumentException("The seed must be hexadecimal, with an even number of digits.");
+            if (hex.Length != SeedHexDigits || !hex.All(Uri.IsHexDigit))
+                throw new ArgumentException(
+                    $"The seed must be {SeedHexDigits} hexadecimal digits (32 bytes, the size of a SHA-256 hash).");
             return hex;
         }
     }

@@ -52,22 +52,30 @@ public class DrawTests
 
     // ------------------------------------------------------------ seeds
 
+    const string Seed = TestFiles.TestSeedHex;
+    const string SeedUpper = "235BE5AB8EA6A27A89E1B5C8B98A53EAC4A791F3263C173420ABA8DEA3283363";
+
     [Theory]
-    [InlineData("abcd", "abcd")]
-    [InlineData("ABCD", "abcd")]
-    [InlineData("  0aF9 \n", "0af9")]
-    public void Seed_is_tidied_to_lowercase_hex(string given, string expected)
+    [InlineData(Seed)]
+    [InlineData(SeedUpper)]
+    [InlineData("  " + SeedUpper + " \n")]
+    public void Seed_is_tidied_to_lowercase_hex(string given)
     {
-        Assert.Equal(expected, Draw.NormaliseSeed(given));
+        Assert.Equal(Seed, Draw.NormaliseSeed(given));
     }
 
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
-    [InlineData("abc")]       // odd number of digits
-    [InlineData("xyz1")]      // not hexadecimal
-    [InlineData("0x1234")]    // no prefixes
-    [InlineData("12 34")]     // no spaces inside
+    [InlineData("00")]                                    // too short, though even
+    [InlineData("abcd")]
+    [InlineData("235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea328336")]   // 63 digits
+    [InlineData(Seed + "0")]                              // 65 digits
+    [InlineData(Seed + "00")]                             // 66 digits (33 bytes)
+    [InlineData(Seed + Seed)]                             // 128 digits (64 bytes)
+    [InlineData("x35be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363")]   // not hexadecimal
+    [InlineData("0x" + Seed)]                             // no prefixes
+    [InlineData("235be5ab8ea6a27a89e1b5c8b98a53ea c4a791f3263c173420aba8dea3283363")]  // no spaces inside
     public void Bad_seeds_are_rejected(string given)
     {
         Assert.Throws<ArgumentException>(() => Draw.NormaliseSeed(given));

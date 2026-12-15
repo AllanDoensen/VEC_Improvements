@@ -129,13 +129,16 @@ public class CliTests
         finally { File.Delete(path); }
     }
 
-    [Fact]
-    public void Draw_rejects_a_bad_seed()
+    [Theory]
+    [InlineData("xyz")]
+    [InlineData("00")]                               // short seeds could be guessed
+    [InlineData(TestFiles.TestSeedHex + "00")]       // one byte too long
+    public void Draw_rejects_a_bad_seed(string seed)
     {
-        var (exit, output, errors) = Run("draw", Input, "--seed", "xyz");
+        var (exit, output, errors) = Run("draw", Input, "--seed", seed);
         Assert.Equal(1, exit);
         Assert.Equal("", output);
-        Assert.Contains("hexadecimal", errors);
+        Assert.Contains("64 hexadecimal digits", errors);
     }
 
     [Fact]
