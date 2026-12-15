@@ -113,3 +113,5 @@
 - Seed length (code audit): `--seed` now needs exactly 64 hex digits (32 bytes); tests updated and added (326 pass, 4 live skipped); draw readme updated. Committed, not pushed.
 - Pushed the seed length change.
 - Built the `verify` command (Verify.cs, CLI, 37 tests in VerifyTests.cs, readmes). 363 tests pass, 4 live skipped. Committed, not pushed.
+- Pushed the verify command.
+- Updated SI/claude/state.md.

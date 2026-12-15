@@ -847,3 +847,11 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Build the verify.
 
 **Claude:** Added `verify INPUT.yaml OUTPUT.yaml [--input-sha256 HEX]`. It checks the input file (as `check` does) and that its SHA-256 is the one the output records; checks each seed value from the evidence alone (NIST by replaying the draw's own NIST code against only the pulses and certificates in the evidence, so the same rules pick the pulse; Bitcoin headers, links and proof of work; drand's round and signature; Ethereum's headers, links and first block at or after the time); checks each written value is the one its evidence gives; then combines the seed, draws again and writes the whole output again, which must match the published file byte for byte. It ends with what the evidence can't show (Bitcoin block still in the main chain, Ethereum finality, NIST certificate trust being computer-dependent, NIST publishing nothing more when left out, where a `--seed` seed came from). An output drawn with `--seed` fails when the input names seed sources. Tests: every source, NIST left out and an invalid pulse skipped, and a change to any value, any evidence, the hashed text, the combined seed, a seat seed or a ballot is caught. Readme has a new "Verifying a result" section and step 7 in the publishing table. 363 tests pass (4 live skipped).
+
+**Author:** Push it.
+
+**Claude:** Committed and pushed to GitHub `main`.
+
+**Author:** Save state.
+
+**Claude:** Updated SI/claude/state.md.
