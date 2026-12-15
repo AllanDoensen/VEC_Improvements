@@ -16,16 +16,16 @@ public class SharedSeedTests
     // ------------------------------------------------ the fake NIST server
 
     static string Nist(string file) => File.ReadAllText(Path.Combine(TestFiles.TestData, "nist", file));
-    static readonly string P40 = Nist("pulse-2062982.json"); // 2026-12-14T09:40:00Z
-    static readonly string P41 = Nist("pulse-2062983.json"); // 09:41
-    static readonly string P42 = Nist("pulse-2062984.json"); // 09:42
+    internal static readonly string P40 = Nist("pulse-2062982.json"); // 2026-12-14T09:40:00Z
+    internal static readonly string P41 = Nist("pulse-2062983.json"); // 09:41
+    internal static readonly string P42 = Nist("pulse-2062984.json"); // 09:42
     static readonly string Pem = Nist("certificate.pem");
     static DateTimeOffset T(string hhmmss) => DateTimeOffset.Parse($"2026-12-14T{hhmmss}Z");
     const string Value42 = "4811afffa9f593cfd8bdc510772830824db5dd7d2d2d91b26854d1e7798dd33802ea71c3325b8a08b22026534d4dd8a3ac3087c619788ce68cb6654153cead84";
 
     // The 09:41 pulse with its signature changed, so it isn't valid. The
     // next pulse still links to it, because its output value is unchanged.
-    static string Broken41()
+    internal static string Broken41()
     {
         string sig = NistPulse.Parse(P41).SignatureValue;
         return P41.Replace(sig, (sig[0] == '0' ? "1" : "0") + sig[1..]);
@@ -63,7 +63,7 @@ public class SharedSeedTests
     static NistBeacon Beacon(params string[] pulses) =>
         new(new HttpClient(new FakeNist(pulses)), NistBeacon.DefaultBaseUrl, (_, _) => null);
 
-    static readonly DateTimeOffset Later = DateTimeOffset.Parse("2027-01-01T00:00:00Z");
+    internal static readonly DateTimeOffset Later = DateTimeOffset.Parse("2027-01-01T00:00:00Z");
 
     // ------------------------------------------------------ NIST's window
 
@@ -192,9 +192,11 @@ public class SharedSeedTests
     }
 
     // Every source, from fake servers at the real addresses.
-    static HttpClient Internet() => new(new DrandTests.ByHost(new()
+    internal static HttpClient Internet() => Internet(P40, P41, P42);
+
+    internal static HttpClient Internet(params string[] nistPulses) => new(new DrandTests.ByHost(new()
     {
-        ["beacon.nist.gov"] = new FakeNist(P40, P41, P42),
+        ["beacon.nist.gov"] = new FakeNist(nistPulses),
         ["blockstream.info"] = new BitcoinBlockTests.FakeProvider { Base = BitcoinBlock.BlockstreamUrl },
         ["mempool.space"] = new BitcoinBlockTests.FakeProvider { Base = BitcoinBlock.MempoolUrl },
         ["api.drand.sh"] = new DrandTests.FakeRelay(),
@@ -333,7 +335,7 @@ public class SharedSeedTests
 
     // -------------------------------------------------- command line
 
-    static string InputWithSeed(string seedSection) =>
+    internal static string InputWithSeed(string seedSection) =>
         TestFiles.TempFile(File.ReadAllText(Path.Combine(TestFiles.TestData, "input", "candidates_2018_Altona.yaml"))
             .Replace("assembly:", seedSection + "assembly:"));
 
@@ -370,7 +372,7 @@ public class SharedSeedTests
         finally { File.Delete(path); }
     }
 
-    const string AllSources =
+    internal const string AllSources =
         "seed:\n"
         + "  - type: \"nist\"\n    time: \"2026-12-14T20:41:30+11:00\"\n"
         + "  - type: \"bitcoin\"\n    height: 980062\n"

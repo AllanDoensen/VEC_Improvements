@@ -15,7 +15,7 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 
 5. **Council regions drawn as the VEC draws them.** A region's draw is of its groups (the columns above the line), then, separately, of its ungrouped candidates. Version 1 of the method wrongly drew each region as one list of individual candidates. This is version 2, labelled `VerifiableDraw v2`. The input file now lists each region's groups, with their candidates in the order each group lodged them.
 
-Still to do: a `verify` command that re-checks a published output file's evidence without the internet.
+6. **Verifying a published result.** The `verify` command checks a published output file against its input file without any seed source's website: the evidence for every value, the shared seed, and every ballot. See [Verifying a result](#verifying-a-result).
 
 ## What the program must do
 
@@ -40,6 +40,7 @@ You need the .NET SDK first: see [`Setup/`](../../Setup/). Then:
 cd BallotDraw/Code/VerifiableDraw
 dotnet run -- check INPUT.yaml
 dotnet run -- draw INPUT.yaml [OUTPUT.yaml] [--seed HEX] [--input-sha256 HEX]
+dotnet run -- verify INPUT.yaml OUTPUT.yaml [--input-sha256 HEX]
 ```
 
 - `check`: checks the input file before the seed is known. It lists every problem it finds, with line numbers, or prints the file's SHA-256 if there are none.
@@ -48,6 +49,7 @@ dotnet run -- draw INPUT.yaml [OUTPUT.yaml] [--seed HEX] [--input-sha256 HEX]
   - `OUTPUT.yaml`: where to write the result. If left out, the result is printed.
   - `--seed HEX`: gives the shared seed directly, as exactly 64 hexadecimal digits in any case (32 bytes, the size of the SHA-256 hash that combines the seed sources; a short seed such as `00` is refused, since it could be guessed), instead of getting it from the seed sources in the input file. For tests and re-runs. The output then has no sources or evidence.
   - `--input-sha256 HEX`: the SHA-256 published for the input file. If given, the draw refuses any other file.
+- `verify`: checks a published output file against its input file, without any seed source's website. See [Verifying a result](#verifying-a-result).
 
 - `seed nist TIME`: gets and checks the NIST Randomness Beacon's value for a time. See [Seed sources](#seed-sources).
 - `seed bitcoin HEIGHT`: gets and checks the hash of Bitcoin block HEIGHT. See [Seed sources](#seed-sources).
@@ -79,6 +81,7 @@ Who controls the input file could control the result. A seat's seed fixes the sh
 | 4 | Parties and the public | `check` the file themselves, and check their own candidates' names. There's time to object. |
 | 5 | | The seed becomes known. |
 | 6 | Anyone | `draw` with `--input-sha256` set to the published SHA-256. It runs the same checks again, refuses any file but the published one, and draws. |
+| 7 | Anyone, at any time | `verify` the published output against the published input. See [Verifying a result](#verifying-a-result). |
 
 `check` and `draw` use the same code for the checks (`InputCheck.cs`), so a file that passes one passes the other. The published SHA-256 fixes every byte of the file: no candidate can be moved and no name changed once the seed is known.
 
@@ -117,6 +120,34 @@ The first of these that differs decides. Text is compared by Unicode code point.
 The **sort key** of a piece of text is made by decomposing it (Unicode NFKD), removing every non-spacing mark (Unicode general category Mn), and lowercasing every character (Unicode simple lowercase mapping). So case and accents don't matter: "McLEAN" sorts as "mclean", "DOLEJŠÍ" as "dolejsi", and "de BONO" comes before "DOLAN".
 
 The code is in `CandidateOrder.cs`. The candidate files in [`Data/Candidates/`](../../Data/Candidates/) are built with the same code.
+
+## Verifying a result
+
+```bash
+dotnet run -- verify INPUT.yaml OUTPUT.yaml [--input-sha256 HEX]
+```
+
+`verify` checks a published result without any seed source's website. Anyone can run it, at any time, even after a source's website has gone. It:
+
+1. checks the input file, as `check` does, and that its SHA-256 is the one the output records (and the published one, if `--input-sha256` is given)
+2. checks each seed source's value from the evidence in the output alone:
+   - **NIST:** runs the draw's own NIST code against the pulses and certificates in the evidence, as if they were NIST's website. So the same rules decide again which pulse is used, which are skipped as invalid, or whether NIST is left out. Each pulse must link to the one before it, so the evidence can't leave a pulse out in between. The output values, the chain and NIST's signatures are checked, and the certificate is checked against this computer's trusted certificate authorities.
+   - **Bitcoin:** the headers of the block before, the block and the 2 on top: their hashes, links and proof of work.
+   - **drand:** that the round is the first at or after the time, the League of Entropy's signature on it, and that the randomness is the SHA-256 of the signature.
+   - **Ethereum:** that the block is the first at or after the time, and the three headers' hashes and links. The value is the next block's prevRandao.
+3. checks that each source's written value is the one its evidence gives
+4. combines the values into the shared seed, draws every seat again, and writes the whole output file again. The result must be the published file, byte for byte.
+
+It prints what it checked, then what the evidence can't show, which anyone can look up:
+
+- that the Bitcoin block is still in Bitcoin's main chain (any block explorer shows its hash)
+- that the Ethereum block was finalized (any Ethereum block explorer shows it)
+- when NIST is left out with no pulse after its window in the evidence, that NIST published nothing more (NIST's beacon shows what it published)
+- for an output drawn with `--seed`, where the seed came from
+
+An output drawn with `--seed` from an input file that names seed sources isn't the draw the input file sets out, so it fails. A different method label fails too: check the output with the version of the program that made it.
+
+The last line is `Verified.`, with exit code 0, or `NOT VERIFIED:` and the reason, with exit code 1.
 
 ## Seed sources
 
@@ -517,15 +548,16 @@ This is real output, from the 2026 candidate lists with the test seed SHA-256("t
   - `\n` line endings
 
   Two people can then compare their results by comparing the SHA-256 fingerprints of their output files.
-- **The output never feeds back in.** To check a draw, re-run it from the input file (which gets the same values from the sources), and compare the new output with the published one. The evidence in the output lets the values be checked even if a source's website is gone.
+- **The output never feeds back in.** No draw starts from an output file. To check a draw, `verify` it: that checks the evidence in the output, then draws again from the input file and compares the result with the published file, byte for byte. Or re-run `draw` from the input file (which gets the same values from the sources) and compare the two files. The evidence lets the values be checked even if a source's website is gone.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `Program.cs` | Starts the program. |
-| `Cli.cs` | The `check`, `draw` and `seed` commands: reads the arguments and the input file, reports problems, and writes the output. |
-| `InputCheck.cs` | Reads the input file and runs every check on it. Used by both commands. |
+| `Cli.cs` | The `check`, `draw`, `verify` and `seed` commands: reads the arguments and the input file, reports problems, and writes the output. |
+| `InputCheck.cs` | Reads the input file and runs every check on it. Used by `check`, `draw` and `verify`. |
+| `Verify.cs` | Checks a published output file: rebuilds each source's result from its evidence and checks it, then writes the output again and compares it with the published file. |
 | `Sources/SharedSeed.cs` | The input file's seed sources, the window rule, combining the values into the shared seed, and writing the evidence into the output. |
 | `Sources/NistBeacon.cs` | Gets a NIST Randomness Beacon pulse for a time (or for a window), and checks it. |
 | `Sources/BitcoinBlock.cs` | Gets the Bitcoin block at a height from two providers, and checks it. |

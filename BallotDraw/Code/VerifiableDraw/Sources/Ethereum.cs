@@ -60,7 +60,9 @@ namespace VerifiableDraw.Sources
             };
         }
 
-        public static EthereumHeader FromFields(List<(string Name, string Value)> fields) => new() { Fields = fields };
+        // A header from its fields, as written in an output file, with the hash given for it.
+        public static EthereumHeader FromFields(List<(string Name, string Value)> fields, string givenHash = null) =>
+            new() { Fields = fields, GivenHash = givenHash };
 
         // The block's hash, worked out from its fields: Keccak-256 of the
         // fields, RLP-encoded.

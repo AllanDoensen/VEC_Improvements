@@ -22,6 +22,10 @@ namespace VerifiableDraw
             "      names, and draws every seat. The output file records the evidence for each value.\n" +
             "      --seed gives the seed directly instead (for tests and re-runs). With --input-sha256,\n" +
             "      refuses any input file but the published one. Without OUTPUT.yaml, prints the result.\n" +
+            "  VerifiableDraw verify INPUT.yaml OUTPUT.yaml [--input-sha256 HEX]\n" +
+            "      Checks a published result without the seed sources' websites: the input file, the\n" +
+            "      evidence for each seed value, the shared seed and every ballot. The output file must\n" +
+            "      be exactly what this program writes. Lists anything the evidence can't show.\n" +
             "  VerifiableDraw seed nist TIME\n" +
             "      Gets and checks the NIST Randomness Beacon pulse for TIME: the first pulse at or\n" +
             "      after it. TIME is ISO 8601 with a time zone, e.g. 2026-11-09T14:00:00+11:00.\n" +
@@ -50,6 +54,7 @@ namespace VerifiableDraw
                 case "check": return Check(args.Skip(1).ToList(), output, clock(), http);
                 case "draw": return DrawCommand(args.Skip(1).ToList(), output, errors, version ?? Version, http, clock());
                 case "seed": return SeedCommand(args.Skip(1).ToList(), output, errors, http, clock());
+                case "verify": return VerifyCommand(args.Skip(1).ToList(), output, errors);
                 default:
                     errors.WriteLine(Usage);
                     return 1;
@@ -130,17 +135,9 @@ namespace VerifiableDraw
                                HttpClient http, DateTimeOffset now)
         {
             if (!TakeOption(args, "--input-sha256", "the published SHA-256", errors, out string expectedSha256)
-                || !TakeOption(args, "--seed", "the seed in hexadecimal", errors, out string seedOption))
+                || !TakeOption(args, "--seed", "the seed in hexadecimal", errors, out string seedOption)
+                || !TidySha256(ref expectedSha256, errors))
                 return 1;
-            if (expectedSha256 != null)
-            {
-                expectedSha256 = expectedSha256.Trim().ToLowerInvariant();
-                if (expectedSha256.Length != 64 || !expectedSha256.All(Uri.IsHexDigit))
-                {
-                    errors.WriteLine("--input-sha256 must be 64 hexadecimal digits.");
-                    return 1;
-                }
-            }
             if (args.Count < 1 || args.Count > 2 || args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
             {
                 errors.WriteLine(Usage);
@@ -235,6 +232,64 @@ namespace VerifiableDraw
             {
                 output.Write(result);
             }
+            return 0;
+        }
+
+        // Checks a --input-sha256 value, if given, and makes it lowercase.
+        static bool TidySha256(ref string sha256, TextWriter errors)
+        {
+            if (sha256 == null)
+                return true;
+            sha256 = sha256.Trim().ToLowerInvariant();
+            if (sha256.Length == 64 && sha256.All(Uri.IsHexDigit))
+                return true;
+            errors.WriteLine("--input-sha256 must be 64 hexadecimal digits.");
+            return false;
+        }
+
+        static int VerifyCommand(List<string> args, TextWriter output, TextWriter errors)
+        {
+            if (!TakeOption(args, "--input-sha256", "the published SHA-256", errors, out string expectedSha256)
+                || !TidySha256(ref expectedSha256, errors))
+                return 1;
+            if (args.Count != 2 || args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
+            {
+                errors.WriteLine(Usage);
+                return 1;
+            }
+            byte[] input, result;
+            try
+            {
+                input = File.ReadAllBytes(args[0]);
+                result = File.ReadAllBytes(args[1]);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                errors.WriteLine($"Can't read the file: {e.Message}");
+                return 1;
+            }
+
+            var report = Verify.Run(input, result);
+            foreach (var line in report.Checked)
+                output.WriteLine(line);
+            if (report.Verified && expectedSha256 != null)
+            {
+                if (expectedSha256 == Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(input)))
+                    output.WriteLine("Input: its SHA-256 is the published one given with --input-sha256.");
+                else
+                    report.Failure = $"The input file's SHA-256 isn't {expectedSha256}, the one given with --input-sha256. "
+                        + "This isn't the published input file.";
+            }
+            if (!report.Verified)
+            {
+                output.WriteLine($"NOT VERIFIED: {report.Failure}");
+                return 1;
+            }
+            foreach (var line in report.NotChecked)
+                output.WriteLine($"Not shown by the output file: {line}");
+            if (report.OutputVersion != Version)
+                output.WriteLine($"Note: the output was made by version {report.OutputVersion}; this is version {Version}.");
+            output.WriteLine("Verified.");
             return 0;
         }
 

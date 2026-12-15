@@ -2,7 +2,8 @@
 // ReadMe.md for how the draw works.
 //
 //   dotnet run -- check INPUT.yaml
-//   dotnet run -- draw INPUT.yaml SEED [OUTPUT.yaml] [--input-sha256 HEX]
+//   dotnet run -- draw INPUT.yaml [OUTPUT.yaml] [--seed HEX] [--input-sha256 HEX]
+//   dotnet run -- verify INPUT.yaml OUTPUT.yaml [--input-sha256 HEX]
 
 using System;
 using VerifiableDraw;
