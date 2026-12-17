@@ -855,3 +855,23 @@ Fixed every path that changed: project references, the solution, test data paths
 **Author:** Save state.
 
 **Claude:** Updated SI/claude/state.md.
+
+---
+
+**Author:** What should we do next?
+
+**Claude:** Suggested: (1) a worked example drawn from real, already-published seed values (clearly labelled as a demonstration), then verified; (2) working through the proposal itself, which needs the author for cost figures and a legal view on s 74(1); (3) the rest of the code audit, starting with NuGet lock files.
+
+**Author:** Docker image. Discuss options.
+
+**Claude:** Discussed options for a Docker image of the draw program: what goes in it (a runtime image built in stages, a chiseled image with fewer parts, or a single native binary); how others can trust it (base images pinned by digest, NuGet lock files, tests run during the build, the git commit passed in so the version stays exact, and a deterministic build so anyone can rebuild it and compare); how to share it (a Dockerfile in the repo first, a public registry later); and running `verify` with no network as a demonstration (the NIST certificate chain check may need its intermediate certificate offline). Docker is not installed on this machine, so nothing can be tested here yet. Recommended: VerifiableDraw only, a Dockerfile in the repo, and lock files first.
+
+---
+
+**Author:** Audit the code.
+
+**Claude:** Audited the draw program, focusing on the new `verify` command and what a publisher of a false output could get past it. Findings: (1) high: a NIST pulse whose output value does not match is skipped as invalid, but links are checked only against the claimed output value, so changing any field of a real pulse makes it skippable; whoever publishes the output can choose a later pulse in the window (the Broken41 test already shows verify accepting this). (2) high: the pulse after the window is never checked, so a made-up one leaves NIST out at will. (3) high: Ethereum evidence is not authenticated: anyone can make three headers with any prevRandao that pass every offline check, so the combined seed can be anything; verify's note understates it. (4) medium: NIST can be left out with no evidence ("no pulse", "nothing after"), and the draw decides the window is over from the local clock. (5) medium: NIST's certificate chain needs DigiCert's intermediate certificate, fetched from the internet, so verify is not offline for NIST. (6) low: the output's quoting doesn't escape YAML line-break characters (U+0085, U+2028, U+2029), which can only reach it through the file name or version. (7) low: a build without `.git` has no commit in its version. Still open from 2026-12-14: lock files, BuildCandidates items, non-atomic writes. A re-run of `draw` from the live sources is not affected by 1 to 3; the risk is `verify` saying "Verified." to a forged output.
+
+**Author:** I am not certain 1, 2 and 3 are real issues. This software will be run in many places; you would have to forge them all. A weird generals problem, that one.
+
+**Claude:** Agreed for the draw: each independent run of `draw` gets its values from the sources themselves, so a forged output disagrees with everyone else's, and 1 to 3 are not attacks on the system as designed. What remains is how much `verify` claims: it shows an output is consistent with its evidence, not that the evidence is real (for Ethereum, not at all), so its "Verified." should not suggest it replaces a re-run. Suggested: reword `verify`'s output and the readme (a small change); treat 1 and 2 as optional hardening. Item 4 matters more under this model, since honest runs in different places should agree: a left-out reason can differ between runs (different output bytes, same ballots), and a clock running 15 minutes or more fast could leave NIST out when others use it. Item 5 still matters for running `verify` with no network.

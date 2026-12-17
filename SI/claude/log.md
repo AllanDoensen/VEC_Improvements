@@ -115,3 +115,5 @@
 - Built the `verify` command (Verify.cs, CLI, 37 tests in VerifyTests.cs, readmes). 363 tests pass, 4 live skipped. Committed, not pushed.
 - Pushed the verify command.
 - Updated SI/claude/state.md.
+- Discussed Docker image options (no code changed). Docker is not installed on this machine.
+- Code audit of the draw program (verify focus): 3 high, 2 medium, 2 low findings; none fixed yet.
