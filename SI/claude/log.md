@@ -137,3 +137,8 @@
 - Updated SI/claude/state.md; committed and pushed at the author's request.
 - Moved the appendices from guide 02 to the style guide; links updated in 01, 02 and 03. Not committed.
 - Updated SI/claude/state.md; committed and pushed at the author's request.
+- Decisions recorded (author): each draw's seed from method label, shared seed and draw name only; no per-draw fingerprint. No files changed apart from SI records.
+- Decision (author): each draw has a published draw_seed = SHA-256 of method label and draw name; draw's final seed from shared seed and draw seed. Example shown; no repo files changed apart from SI records.
+- Wrote BallotDraw/UserDoc/04-The-published-draw-file.md. Not committed; other guides not yet updated, as asked.
+- Guide 04: section 5.1, the exact sort rule with examples. Not committed.
+- Updated SI/claude/state.md; committed and pushed at the author's request.

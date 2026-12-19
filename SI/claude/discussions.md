@@ -1041,3 +1041,75 @@ Questions on the draw request doc:
 **Author:** Save state, commit and push.
 
 **Claude:** Updated `SI/claude/state.md`, then committed and pushed.
+
+**Author:** I'd now like you to tell me what the published output file looks like. Discuss.
+
+**Claude:** Described both files of the new model. The published draw file: the draw request in one fixed, exact form (method label added, exact times with offset, NIST window written out, every value quoted, draws and entries sorted, comments dropped), with a Nepean sketch. The draw result: method, program version, the published draw file's name and fingerprint, election, draws with positions and entries, then the seed and its evidence last; no group letters or per-draw seeds; byte-identical every time. Asked:
+1. Did you mean the published draw file, the draw result, or both?
+2. Comments: should the published draw file carry notes (e.g. an optional `note` on a draw, carried through to the draw result), or should comments simply be dropped?
+3. Program version: in the published draw file too, fixing in advance which program will be used, or only in the draw result?
+4. Results before evidence in the draw result, or the evidence in a separate file?
+5. Should each draw's seed be left out of the draw result?
+6. Should the program also write the fingerprint as a small file in the standard form common tools (such as `sha256sum`) can check?
+
+**Author:** Let's just work on the published draw file. Forget the other for the moment.
+
+**Claude:** Described the published draw file in detail with a Nepean sketch: method label, exact times with offset, defaults written out, a fixed order (sources in method order, draws and entries sorted), tidied quoted text, fixed format and a fixed header comment. Asked:
+1. Notes: should a draw be able to have an optional `note` kept in the published draw file (free text, fingerprinted, no effect on the draw)?
+2. Program version: should the file name the program version (recommended: no; the method label fixes the rules)?
+3. Fingerprint file: should the program also write the fingerprint beside the file in a form standard tools can check (recommended: yes)?
+4. Order of the sources: a fixed method order (recommended) or the request's order?
+5. Header comment: a short fixed comment, or no comments at all?
+6. Sorting the draws: sorted by name, or kept in the request's order?
+
+**Author:** I would think you would need a hash on each draw name.
+
+**Claude:** Took it to mean a fingerprint of each draw's name and entries, in the published draw file. Benefits: one draw can be checked on its own; a correction changes only that draw's fingerprint; if each draw's seed came from its fingerprint, it would cover the entries too; the draw result could name each draw by fingerprint. A fingerprint inside the file proves nothing unless also published outside it. Asked:
+1. Do you mean a fingerprint of each draw's name and entries?
+2. Should each draw's seed come from its fingerprint, rather than its name alone?
+3. Should each draw's fingerprint also be published outside the file, e.g. in the fingerprint file beside it?
+
+**Author:** The hash of the draw's name makes more sense, as it's generally known well in advance of the candidate selection. How does the current code do it? Discuss.
+
+**Claude:** Explained the current code: each seat's seed is SHA-256 of "VerifiableDraw v2", the shared seed (hex), the house and the seat name, one per line, plus a fifth line `groups` or `ungrouped` for a region (`SeatSeed` in `Draw.cs`); candidates are deliberately left out (no added protection, as the lists are published before the seed; a corrected list needs only that seat re-drawn). In the new model: SHA-256 of "VerifiableDraw v3", the shared seed and the draw name, since the name already carries the house and part. Draw names are known well before nominations, so each draw's seed depends only on things fixed long before the candidates, plus the shared seed. Withdrew the suggestion to base the seed on the entries; a per-draw fingerprint would only help to check one draw alone or show where corrections are. Asked:
+1. Should each draw's seed use just the method label, the shared seed and the draw name?
+2. Should there be a fingerprint for each draw in the published draw file, or keep it plain?
+
+**Author:** Seed from the name only; no per-draw fingerprint.
+
+**Author:** Show me what it would look like with an example file.
+
+**Claude:** Showed a complete published draw file for the 2026 Nepean by-election (built in the scratchpad, with a real fingerprint checked by `sha256sum -c`), its `.sha256` fingerprint file, and an excerpt from 2022 with Narracan's `note`, a region's two draws and the sorting. Recommended options applied: notes allowed, no program version, a fingerprint file, sources in a fixed method order, a fixed header comment, draws sorted. Raised: every draw now has `entries:` (because of `note`), so should the request keep its simpler form or always use `entries:`; sorting puts regions among the districts (the VEC can control this through its draw names); sources in method order; a one-entry draw.
+
+**Author:** Old file; note the `seed`. I was expecting this: [pasted the start of an old draw output for Albert Park District 2018: `draw` with method, version, input file and SHA-256, combined seed; then `assembly`, with "Albert Park District" having its own `seed` and its `ballot` positions.]
+
+**Claude:** Explained that the pasted file is the old draw output, made after the seed is known; each seat's `seed` there comes from the shared seed, so it can't appear in the published draw file. Option A: no per-draw values in the published draw file; the draw result shows each draw's seed as in the old file. Option B: a hash of the method label and the draw name in the published draw file (fixed identifier before the draw, two checkable steps; adds no security, as anyone can work it out from the name). Recommended A. Asked: did you mean Option A or Option B?
+
+**Author:** I believe a published seed removes any doubt. With text, there's always the argument over encoding, whitespace and so on. That removes doubt.
+
+**Claude:** Agreed: a value worked out from the name in advance moves any argument over encoding, composed accents, spaces or look-alike characters to before the draw, when it's harmless; at draw time the draw uses hex, and the program re-derives the value and refuses a mismatch. Proposed: in the published draw file, each draw's own seed = SHA-256 of "VerifiableDraw v3" and the tidied draw name, one per line; in the draw result, the seed used = SHA-256 of "VerifiableDraw v3", the shared seed (hex) and the draw's published seed (hex). Proposed naming `draw_seed` in the published draw file and `seed` in the draw result; "draw seed" added to the key terms. Asked:
+1. Should each draw carry a published `draw_seed` worked out from the method label and the draw name, with the draw's final seed made from the shared seed and the draw seed?
+2. Is `draw_seed` the right name for the published value?
+
+**Author:** Yes, use `draw_seed`. Show me the example file.
+
+**Claude:** Rebuilt the Nepean example with `draw_seed` (in the scratchpad; real values checked with `sha256sum`), and showed draw seeds for part of the 2022 excerpt.
+Asked:
+1. Order of the lines in a draw: `draw_seed`, then `note`, then `entries`?
+2. Update the guides now with what's been agreed for the published draw file, or carry on settling its design first?
+
+**Author:** Write a new guide discussing the above. Don't update other files yet. Let's get this doc right first.
+
+**Claude:** Wrote `BallotDraw/UserDoc/04-The-published-draw-file.md` (not committed): what it is; how it's made; the Nepean example and fingerprint file; a table of its parts; the one exact form; draw seeds (why, how to work one out on Linux, macOS and Windows, how it's used, known early); the fingerprint and how to check it; notes; a general election excerpt; checking the file. Other files unchanged.
+
+**Author:** Are draw entries sorted alphabetically?
+
+**Claude:** Close to alphabetical, by an exact rule (`CandidateOrder.cs`): compare sort keys (NFKD, non-spacing marks removed, simple lower case) by Unicode code point, then the exact text if the keys are equal. With free-text entries it would compare the whole entry. Differences from dictionary order: space before punctuation before digits before letters; an apostrophe before letters ("O'BRIEN" before "OAKES"); mixed capitals ignored; a shorter entry first when it starts a longer one; other scripts by code point. Fairness doesn't need a "nice" order, only an exact one; locale-dependent sorting would differ between computers. Asked: should guide 04 state the exact rule with examples, or leave it to the method description and say only that the order is fixed and close to alphabetical?
+
+**Author:** State the exact sort rule in guide 04.
+
+**Claude:** Added section 5.1, "The sort order", to guide 04: why an exact rule (not a spreadsheet sort), that it's part of the method and doesn't affect fairness, the two-step rule with the three steps of the sort key, comparison by Unicode number, a table of five examples, and general notes (space, punctuation, digits, letters; the en dash after the basic Latin letters; other scripts). The bullet in section 5 now points to 5.1.
+
+**Author:** Save state, commit and push.
+
+**Claude:** Updated `SI/claude/state.md`, then committed and pushed.
