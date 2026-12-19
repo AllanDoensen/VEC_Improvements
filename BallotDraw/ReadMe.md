@@ -65,6 +65,7 @@ dotnet test       # run every test
 | [`Data/`](Data/) | Data used by the code, such as candidate lists from past elections, and the program that builds them. |
 | [`History/`](History/) | The VEC's 2022 audit of its draw. |
 | [`Setup/`](Setup/) | Scripts to set up a machine to build and run the code, such as installing .NET. |
+| [`UserDoc/`](UserDoc/) | Guides for the people who use the verifiable draw, starting with [the overview](UserDoc/01-Overview.md). |
 | `BallotDraw.slnx` | The .NET solution: lists every C# project, so one command builds or tests them all. |
 | `global.json` | .NET settings: tells `dotnet test` to use the Microsoft Testing Platform runner. It applies to commands run in this directory or below, so run tests from here. |
 

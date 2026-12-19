@@ -117,3 +117,18 @@
 - Updated SI/claude/state.md.
 - Discussed Docker image options (no code changed). Docker is not installed on this machine.
 - Code audit of the draw program (verify focus): 3 high, 2 medium, 2 low findings; none fixed yet.
+- Discussed a set of user docs for BallotDraw/UserDoc/ (no files changed).
+- Wrote BallotDraw/UserDoc/01-Overview.md; added UserDoc/ to the layout tables in both readmes. Committed, not pushed.
+- UserDoc overview: steps table now separates the human steps (export from nominations, choosing seed sources) from the program's (checking, fingerprint); file published unchanged beside its fingerprint. Committed, not pushed.
+- Discussed the published-file process for the overview (no files changed).
+- Undid this session's two local commits at the author's request; changes kept uncommitted.
+- Working rules in SI/claude/state.md: commit needs the author's go-ahead too; discuss before changing; C# only, with the author's reason. Not committed.
+- Working rules: commit/push rule marked as a hard rule, with the author's reason (reviews Claude's changes through git). Not committed.
+- Wrote BallotDraw/UserDoc/02-Writing-the-draw-request.md (draw request YAML, for VEC staff). Not committed.
+- Draw request guide: spelled out that party is optional, for independents. Not committed.
+- Draw request guide: numbered all section headings. Not committed.
+- Draw request guide: Appendices A (2022) and B (2026), full example requests converted from Data/Candidates with illustrative seed sources; sources cited. Not committed.
+- Rewrote the draw request guide to the free-text named-draws model; appendices regenerated (101 draws each for 2022 and 2026). Not committed.
+- Draw request guide: Appendix C, the 2026 Nepean District by-election, from VEC pages; sources added. Not committed.
+- New BallotDraw/UserDoc/03-Style-guide.md from the draw request guide's section 7 (guide only; VEC defines the style); draw request guide renumbered and cross-references updated. Not committed.
+- Updated SI/claude/state.md; committed and pushed at the author's request.

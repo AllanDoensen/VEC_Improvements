@@ -27,6 +27,7 @@ These ideas come from the authors' own experience as candidates at the 2018 and 
 | `BallotDraw/Data/` | Data used by the ballot draw work, such as candidate lists from past elections. |
 | `BallotDraw/History/` | The VEC's 2022 audit of its draw. |
 | `BallotDraw/Setup/` | Scripts to set up a machine to reproduce this work, such as installing .NET. |
+| `BallotDraw/UserDoc/` | Guides for the people who use the verifiable draw: what it is, and how to run and check it. No implementation details. |
 | `SI/` | Records kept by the AI assistants on this project, one folder each: `SI/claude/` for Claude, which helped do the work. Others may be added for independent audits. See `SI/ReadMe.md`. |
 | `.gitattributes` | Keeps YAML files with `\n` line endings on every system, so their SHA-256 fingerprints match everywhere. |
 

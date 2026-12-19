@@ -2,7 +2,7 @@
 
 Where the work stands, for picking up in the next session. Updated at the end of each session.
 
-## Last updated: 2026-12-15
+## Last updated: 2026-12-19
 
 ## Done
 
@@ -22,6 +22,8 @@ Where the work stands, for picking up in the next session. Updated at the end of
 - **`verify` command (2026-12-15):** `verify INPUT OUTPUT [--input-sha256 HEX]` (`Verify.cs`). Checks the input (as `check`) and its SHA-256 against the output; rebuilds each source from the evidence: NIST by replaying the draw's own `GetForWindowAsync` against a fake beacon serving only the evidence pulses and certificates (pulse links stop gaps); Bitcoin headers (`CheckChain`, heights h-1..h+2); drand (round = `RoundAt(time)`, `Problem`); Ethereum (field order, `ComputeHash`, links, first block at or after the time). Each written value must equal what its evidence gives. Then rewrites the whole output with `WriteOutput` and requires it byte-identical. Lists what the evidence can't show (Bitcoin main chain, Ethereum finality, NIST certificate trust depends on the computer, NIST publishing nothing more, origin of a `--seed` seed). A `--seed` output fails if the input names sources. Refuses CRLF, BOM, other method labels. `EthereumHeader.FromFields` gained a `givenHash` parameter; `draw` and `verify` share `TidySha256`.
 - **Tests:** xUnit test projects: `BallotDraw/Code/VerifiableDraw/Tests/` (inside the program's folder, which the author prefers; the program's project file leaves `Tests/**` out of its build) and `BallotDraw/Data/Candidates/BuildCandidates/Tests/` (same arrangement), 363 tests, plus 4 live tests that run only with `-- --explicit only`. Saved real NIST pulses, Bitcoin headers, drand rounds and Ethereum blocks in `TestData/nist/`, `TestData/bitcoin/`, `TestData/drand/` and `TestData/ethereum/`. Every planted fault in the source checks is caught. `BallotDraw/Code/VerifiableDraw/Tests/TestData/` holds test vectors (test seed SHA-256("test seed")). `dotnet test` in `BallotDraw/` runs everything (`BallotDraw/BallotDraw.slnx`). `global.json` is in `BallotDraw/` (the author's choice), so tests must be run from `BallotDraw/` or below; from the top, `dotnet test --project` fails.
 
+- **User docs (2026-12-19), `BallotDraw/UserDoc/`:** formal, task-focused guides for VEC staff and the public, with no implementation details, and numbered headings. `02-Writing-the-draw-request.md`: the draw request (the YAML a person writes) for a **new model agreed with the author**: a request has `election`, `prepared_from`, `seed` and `draws`; a draw is a free-text name plus a list of free-text entries; the program doesn't interpret them (as the VEC's code shuffles only a count). Seed times are written in Melbourne local time (the program converts them; the changeover hours are rejected); a Bitcoin source needs a block number written by the person. Totals printed for a person to confirm (by-elections have one draw). Appendices A (2022), B (2026) and C (2026 Nepean by-election), full example requests with illustrative seed sources, all sourced. `03-Style-guide.md`: suggested style for Victorian state elections (party in brackets, independents and ungrouped candidates by name only, a region as two draws `<region>, groups` and `<region>, ungrouped candidates`, unnamed groups as `Unnamed group (candidates)`), stated as a guide only: the VEC should define the style for each election. `01-Overview.md` was written, then removed by the author; links to it remain in 02, 03 and `BallotDraw/ReadMe.md`. **The code still uses the old structured format**; the guides describe the new model ahead of the code.
+
 ## Open items
 
 1. **Next for seed sources:** Random UChile, once its service is back (its format is NIST-like; cipher suite 0 = SHA-512 + RSA PKCS#1, see clcert/beacon-verifier). `check` doesn't yet warn online for drand/Ethereum beyond "time has passed". Perhaps a `seed status` helper for whoever prepares the file.
@@ -31,6 +33,7 @@ Where the work stands, for picking up in the next session. Updated at the end of
    - Ask the VEC for its 2020 audit (VEC.1007.01).
 5. **Rest of the code audit (2026-12-14), not yet fixed** (seed length fixed 2026-12-15: `--seed` must be exactly 64 hex digits): BuildCandidates doesn't insist on 88 districts and 8 regions; BuildCandidates reads every 2026 column into memory although its comment says contact columns aren't read; unguarded crashes and culture-sensitive string comparisons in BuildCandidates; cache files not written atomically; no NuGet lock files; no tests for BuildCandidates' year parsers.
 6. **To confirm:** whether s 74(1) of the Electoral Act already allows the proposed method without a law change (needs a legal view).
+7. **User docs and new model (2026-12-19), from the review at session end:** (a) the whole process (who writes the request, how it becomes the published draw file, what is published when) is undocumented since the overview went; the author to say what replaces it; (b) consistent terms and a glossary; (c) move planning content (guide 02 sections 5.2, 5.3) to a planning guide; (d) perhaps move the appendices to example files usable as test inputs; (e) replace the made-up Werribee example with Nepean; (f) 6.4 "first on the ballot paper" is electoral wording; (g) 6.3 rule that entries differing only in capitals or accents are duplicates was Claude's invention: needs the author's decision; (h) agree the format, then change the code (method v3: seed per draw from its name; free-text entries sorted; request converted to a published draw file), then revise the guides; (i) a `UserDoc/ReadMe.md` index; the check should list every draw name. Open questions to the author: what replaces the overview; appendices as files; the 6.3 rule; what to do next.
 
 ## Session end, 2026-12-15
 
@@ -38,10 +41,15 @@ Later on 2026-12-15, after a power outage: checked the repo (git fsck clean, tre
 
 All work is committed and pushed (Council regions at `2b1c464`, method label v2 at `e369f17`, layout housekeeping at `033f85e`, SI split at `13b6c27`, code section moved to `BallotDraw/ReadMe.md` at `cd988d0`, group `name:` form at `fe5ab3f`, same form in the output at `b9f7ec9`, group voting tickets note at `53a6686`), apart from this state update. The output file also writes `name:` with nothing after it for a group without a name (the author's choice). Claude's records are now in `SI/claude/`; `SI/` holds one folder per AI assistant, and the author may add others (e.g. Grok, ChatGPT) for an independent audit. Don't write in their folders. Layout now: everything for the ballot draw is under `BallotDraw/` (`Code/`, `Data/`, `History/`, `Setup/`, `BallotDraw.slnx`, `global.json`); each program's tests are in a `Tests/` folder inside it; run `dotnet test` from `BallotDraw/`. The author confirmed the region defaults (2026-12-15); group voting tickets are noted in the draw readme as not recorded: the Electoral Amendment (Miscellaneous Matters) Act 2026 (No. 28/2026, royal assent 18 August 2026) removed them from Council elections, verified and cited as reference [10].
 
+## Session end, 2026-12-19
+
+Worked on user docs and the draw request format (above). This session's first two commits were undone at the author's request (the author reviews changes through git; see working rules). Everything from the session was then committed and pushed when the author asked. Next: the author's answers to the open questions in item 7.
+
 ## Working rules
 
-- Push only when the author says to push.
-- Repo code is C# only. No Python or other languages.
+- **Hard rule:** never commit or push unless the author says to; each commit and each push needs its own go-ahead. Reason (the author, 2026-12-19): the author uses git to view everything Claude has changed. If Claude commits on its own, the author can no longer check those changes. (Push rule 2026-12-13; commit rule and reason 2026-12-19.)
+- When the author raises a problem, discuss and agree the fix before changing files (2026-12-19).
+- Repo code is C# only. No Python, TypeScript, JavaScript or any other language, with no exceptions. Reason (the author, 2026-12-19): the VEC's own draw code is C#, so the VEC likely knows C#; the less the proposal moves the VEC's cheese, the easier it is to get through. The author would otherwise choose TypeScript, JavaScript or Python, so C# is chosen for the VEC's sake, not by taste.
 - Don't name the author in the repo: use "the authors" in readmes, "the author" in SI records, and "Author:" as the speaker label in `SI/claude/discussions.md`. Write in the third person.
 - The repo is public: no personal details, contact details, local paths or secrets.
 - Keep `SI/claude/log.md` (actions) and `SI/claude/discussions.md` (cleaned-up conversation) up to date.
