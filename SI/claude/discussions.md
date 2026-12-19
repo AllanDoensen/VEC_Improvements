@@ -1019,3 +1019,17 @@ Questions on the draw request doc:
 **Author:** Save your state, then commit and push.
 
 **Claude:** Updated `SI/claude/state.md`, then committed and pushed.
+
+---
+
+**Author:** I removed the overview because I didn't like it. I guess it's time to redo it. Do that first and let's see how it looks.
+
+**Claude:** Wrote a new `BallotDraw/UserDoc/01-Overview.md` (not committed) for the new model, with numbered headings: 1 what it is; 2 why it matters; 3 what changes from today's draw (same shuffle as the VEC's audited software; the randomness and publishing change); 4 key terms (draw, entry, draw request, published draw file, fingerprint, seed source, seed, draw result); 5 the steps with a "Who" column separating VEC, VEC staff, the draw program, candidates and the public, and the seed sources; 6 seed sources; 7 why the result can be trusted; 8 what it doesn't do; 9 the guides. No electoral structure beyond examples.
+
+**Author:** Bring guides 02 and 03 into line with the terms.
+
+**Claude:** Aligned guide 02 with the overview's key terms (draw request, published draw file, fingerprint, seed sources, draw result): the intro links to the key terms; "the result" became "the draw result"; 6.4 is now "The draw result" and no longer says position 1 is the first on the ballot paper (what a position means depends on the draw); "the file" became "the published draw file" where that's meant; headings 7 and 8 say "draw request". Guide 03 already used the terms; it now links to them and says "draw request" and "draw result" in section 1.
+
+**Author:** Save state, commit and push.
+
+**Claude:** Updated `SI/claude/state.md`, then committed and pushed.

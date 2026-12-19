@@ -132,3 +132,6 @@
 - Draw request guide: Appendix C, the 2026 Nepean District by-election, from VEC pages; sources added. Not committed.
 - New BallotDraw/UserDoc/03-Style-guide.md from the draw request guide's section 7 (guide only; VEC defines the style); draw request guide renumbered and cross-references updated. Not committed.
 - Updated SI/claude/state.md; committed and pushed at the author's request.
+- Rewrote BallotDraw/UserDoc/01-Overview.md for the named-draws model. Not committed.
+- Guides 02 and 03 aligned with the overview's key terms. Not committed.
+- Updated SI/claude/state.md; committed and pushed at the author's request.

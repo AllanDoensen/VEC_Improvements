@@ -1,6 +1,6 @@
 # Writing the draw request
 
-This guide is for the staff who prepare a ballot draw. It explains how to write the **draw request**: the file that lists every draw to be made, with what is to be drawn in each, and names the seed sources for the draw.
+This guide is for the staff who prepare a ballot draw. It explains how to write the **draw request**: the file you write, which names the election, the draws and their entries, and the seed sources. The terms used here are defined in the [overview](01-Overview.md#4-key-terms).
 
 For how the draw works as a whole, see the [overview](01-Overview.md).
 
@@ -12,9 +12,9 @@ The draw request is a plain text file that you write, or that is exported from t
 - which seed sources will be used, and when their values will be taken
 - the **draws** to be made: each with a name, and a list of the **entries** to be put in order
 
-An entry is any line of text: a candidate's name, a candidate's name with their party, a group's name, or anything else to be drawn. The draw program does not interpret it. It puts the entries of each draw in a random order, and that order is the result.
+An entry is any line of text: a candidate's name, a candidate's name with their party, a group's name, or anything else to be drawn. The draw program does not interpret it. It puts the entries of each draw in a random order, and records that order in the **draw result**.
 
-You don't need to put anything in order, and you don't calculate anything. The draw program checks your request and turns it into the **published draw file**, which is the file that is published before the draw. You never edit the published draw file yourself.
+You don't need to put anything in order, and you don't calculate anything. The draw program checks your draw request and turns it into the **published draw file**, and works out its **fingerprint**. The VEC publishes both before the draw. You never edit the published draw file yourself.
 
 ## 2. The format
 
@@ -77,7 +77,7 @@ prepared_from: Nominations at the close of nominations, 9 November 2026, 12 noon
 
 ## 5. Seed sources
 
-The `seed` section names the public sources of randomness that the draw will use, and when each value will be taken. List each source on its own line. Include at least one source. Using several is recommended, because the seed then stays unpredictable as long as any one of them does.
+The `seed` section names the **seed sources** that the draw will use, and when each value will be taken. List each source on its own line. Include at least one source. Using several is recommended, because the seed then stays unpredictable as long as any one of them does.
 
 ```yaml
 seed:
@@ -97,7 +97,7 @@ seed:
 
 Leave out any source you aren't using. Each source can be listed only once.
 
-All the draws in a request share the same seed sources. Each draw still gets its own, independent result.
+All the draws in a request share the same seed sources. Each draw still gets its own, independent order.
 
 ### 5.1 Dates and times
 
@@ -114,7 +114,7 @@ The program rejects these times.
 
 ### 5.2 Choosing the times
 
-Every time must be **after** the published draw file will be published. If a value already exists when the file is published, someone could have known it in advance, and the draw could not be shown to be fair. Allow enough time to prepare, check and publish the file, and for candidates and parties to check their entries.
+Every time must be **after** the published draw file will be published. If a value already exists when the published draw file is published, someone could have known it in advance, and the draw could not be shown to be fair. Allow enough time to prepare, check and publish the published draw file, and for candidates and parties to check their entries.
 
 ### 5.3 Choosing the Bitcoin block number
 
@@ -146,14 +146,14 @@ draws:
 
 - A draw's name is free text: write whatever identifies the draw clearly, such as `Albert Park District`.
 - Each draw name must be different from every other draw name in the request.
-- The name is part of what makes each draw's result, so it can't be changed once the published draw file is published.
+- The name is part of what decides the draw's order, so it can't be changed once the published draw file is published.
 
 ### 6.2 Entries
 
-- An entry is free text, on one line. Write it exactly as it should appear in the result, which is usually as it will appear on the ballot paper. The program doesn't interpret it.
+- An entry is free text, on one line. Write it exactly as it should appear in the draw result, which is usually as it will appear on the ballot paper. The program doesn't interpret it.
 - What an entry contains, such as whether it includes a party, is for the VEC to decide for each election. For suggestions, see the [style guide](03-Style-guide.md).
-- Entries can be in any order. The program sorts them into a fixed order before the draw, so the order you write them in makes no difference to the result.
-- Each draw must have at least one entry. A draw with one entry is allowed: its result is that entry in position 1.
+- Entries can be in any order. The program sorts them into a fixed order before the draw, so the order you write them in makes no difference to the draw result.
+- Each draw must have at least one entry. A draw with one entry is allowed: the draw result shows that entry in position 1.
 
 ### 6.3 Entries that look the same
 
@@ -164,15 +164,15 @@ Within a draw, every entry must be different. If two entries would be the same t
     - SMITH, John (Sebastopol)
 ```
 
-Otherwise nobody could tell from the result which of them came first.
+Otherwise nobody could tell from the draw result which of them came first.
 
 Entries are compared after tidying (see section 7), and without regard to capitals or accents. So `SMITH, John` and `Smith, John` count as the same entry.
 
-### 6.4 What the result looks like
+### 6.4 The draw result
 
-For each draw, the published result lists its entries in the order drawn, numbered from 1. Position 1 is the first on the ballot paper.
+For each draw, the draw result lists its entries in the order drawn, numbered from 1. What each position means, such as a place on the ballot paper or a group letter, depends on the draw.
 
-## 7. How the program tidies your request
+## 7. How the program tidies your draw request
 
 When it makes the published draw file, the program:
 
@@ -184,9 +184,9 @@ When it makes the published draw file, the program:
 
 It never changes the spelling of an entry or a draw name. Tabs and line breaks inside a value are errors, not tidied.
 
-## 8. Checking your request
+## 8. Checking your draw request
 
-Run the draw program's check on your request before you publish anything. It reports every problem at once, each with its line number, so you can fix them all in one pass. A request with any error can't be used.
+Run the draw program's check on your draw request before anything is published. It reports every problem at once, each with its line number, so you can fix them all in one pass. A draw request with any error can't be used.
 
 The check also shows:
 
@@ -224,9 +224,9 @@ Before you hand over a draw request, confirm that:
 
 - [ ] `election` and `prepared_from` are filled in
 - [ ] every seed time is in Melbourne local time and after the planned publishing time
-- [ ] any Bitcoin block number is for a block that won't exist when the file is published
+- [ ] any Bitcoin block number is for a block that won't exist when the published draw file is published
 - [ ] every draw needed is listed, with a clear name
-- [ ] every entry is in the right draw, written as it is to appear in the result
+- [ ] every entry is in the right draw, written as it is to appear in the draw result
 - [ ] no two entries in a draw are the same
 - [ ] the program's check reports no errors, and its totals match what you expect
 

@@ -1,6 +1,6 @@
 # Style guide for draw requests
 
-This guide suggests how to name the draws and write the entries in a draw request for a Victorian state election. For how to write the draw request itself, see [Writing the draw request](02-Writing-the-draw-request.md).
+This guide suggests how to name the draws and write the entries in a draw request for a Victorian state election. For how to write the draw request itself, see [Writing the draw request](02-Writing-the-draw-request.md). The terms used here, such as draw, entry and published draw file, are defined in the [overview](01-Overview.md#4-key-terms).
 
 ## 1. About this guide
 
@@ -8,7 +8,7 @@ This guide suggests how to name the draws and write the entries in a draw reques
 
 The draw program doesn't check anything in this guide. To the program, a draw name and an entry are just text: it puts the entries of each draw in a random order, whatever they say.
 
-What matters is that the VEC decides the style before it prepares the request, and uses it the same way throughout. Then candidates, parties and the public can read the published draw file easily, and requests look the same from one election to the next.
+What matters is that the VEC decides the style before its staff write the draw request, and uses it the same way throughout. Then candidates, parties and the public can read the published draw file and the draw result easily, and draw requests look the same from one election to the next.
 
 The suggestions here follow the VEC's practice at the 2018, 2022 and 2026 state elections. The examples in the appendices of [Writing the draw request](02-Writing-the-draw-request.md) use them.
 
