@@ -1129,3 +1129,35 @@ Decisions asked:
 **Author:** Save state, commit and push.
 
 **Claude:** Updated `SI/claude/state.md`, then committed and pushed.
+
+**Author:** Overview, 5.2: the draw request is published.
+
+**Claude:** Raised what that touches: overview step 4 and guide 04 §2 (publish three files); the key term "Draw request"; guide 02 §2.1 (comments are public); a new check in guide 04 §10 (remake the file from the published request); corrections republish all three. Questions:
+1. Is the draw request published at the same time as the published draw file, before any seed value exists, or could it be published later?
+2. Does the draw request need its own fingerprint file? (Recommended no: the published draw file is the binding record, and anyone can remake it from the request.)
+3. Is the published draw file still the binding record, with the request supporting it, or is the request the primary record?
+
+**Author:** Same time.
+
+**Claude:** Applied (not committed), taking the recommendations on 2 (no fingerprint for the request) and 3 (the published draw file stays the record the draw is run from).
+
+**Author:** Undo recent changes.
+
+**Claude:** Restored guides 01, 02 and 04 to the last commit.
+
+**Author:** Discuss the draw result file format.
+
+**Claude:** Proposed a draw result in the published draw file's form: header, `method`, `election`, `published_draw_file` (name and fingerprint), `seed` (combined, hashed_text, sources with used/value or left_out, and evidence), `draws` in the published file's order, each with `draw_seed`, `seed` and `order` (`position`, `entry`). Questions:
+1. Keep a left-out source in the file, marked `used: false` with the reason, or drop it?
+2. Repeat the notes in the draw result, or leave them in the published draw file only?
+3. Should the draw result have its own fingerprint file?
+4. Is `order` with `position`/`entry` right, or keep the old `ballot` label?
+5. Follow guide 04's form exactly and write it up as guide 05?
+
+**Author:** Keep left-out sources, no notes, add a fingerprint, add software versions to all generated files, write guide 05.
+
+**Claude:** Wrote guide 05 (not committed), with `order`/`position`/`entry` as proposed (question 4 unanswered). Its Nepean example uses the real values the four sources published at the example's times (fetched with the program's seed commands), and the real order they give under the v3 rule (computed with the VEC's shuffle); the program version is illustrative. Added a `version` line to the published draw file in guide 04 (example fingerprint recomputed; "same request gives the same file" now says "with the same version of the program"), the version to guide 02 section 7's list, and guide 05 to the overview (guides table, step 8, fingerprint term).
+
+**Author:** Save state, commit and push.
+
+**Claude:** Updated `SI/claude/state.md`, then committed and pushed.

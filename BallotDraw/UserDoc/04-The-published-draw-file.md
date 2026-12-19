@@ -23,11 +23,11 @@ VEC staff never write the published draw file. The draw program makes it from th
 
 Nobody edits the published draw file. To change anything in it, staff correct the draw request and the program makes a new published draw file, with a new fingerprint. As with the first, every seed time in it must still be in the future when it is published.
 
-The same draw request always gives exactly the same published draw file, on any computer.
+The same draw request, with the same version of the draw program, always gives exactly the same published draw file, on any computer.
 
 ## 3. A complete example
 
-This is the published draw file for the 2026 Nepean District by-election. The seed sources are illustrative: no verifiable draw was held. The draw request it was made from is in Appendix C of the [style guide](03-Style-guide.md#appendix-c-full-example-the-2026-nepean-district-by-election).
+This is the published draw file for the 2026 Nepean District by-election. The seed sources and the program version are illustrative: no verifiable draw was held. The draw request it was made from is in Appendix C of the [style guide](03-Style-guide.md#appendix-c-full-example-the-2026-nepean-district-by-election).
 
 The file `nepean-2026.draw.yaml`:
 
@@ -35,6 +35,7 @@ The file `nepean-2026.draw.yaml`:
 # Published draw file, made by the draw program from a draw request.
 # Don't edit it: any change gives a different fingerprint.
 method: "VerifiableDraw v3"
+version: "3.0.0+0123456789abcdef0123456789abcdef01234567"
 election: "2026 Nepean District By-election"
 prepared_from: "VEC Nepean District by-election results page, first preference results"
 seed:
@@ -64,7 +65,7 @@ draws:
 Its fingerprint file, `nepean-2026.draw.yaml.sha256`:
 
 ```
-f30f89d8f328d581899084b84c214cd9712bb328fc9ebcb1b534d70fcb9aeaa1  nepean-2026.draw.yaml
+f2d84a320e38552c057aa422d9911f9fe64f312a5b93b63ffaaae93abf4c3afc  nepean-2026.draw.yaml
 ```
 
 ## 4. What is in it
@@ -73,6 +74,7 @@ f30f89d8f328d581899084b84c214cd9712bb328fc9ebcb1b534d70fcb9aeaa1  nepean-2026.dr
 | --- | --- |
 | Header comment | Two fixed lines saying what the file is. They are the same in every published draw file. |
 | `method` | The name and version of the draw method. It fixes the rules the draw will follow: how the seed sources are combined, how each draw's seed is made, and how the entries are put in order. |
+| `version` | The version of the draw program that made the file: its release number, then the identifier of the exact program code it was built from. It shows which program made the file. It doesn't affect the draw: any version of the program that uses the same method gives the same result. |
 | `election` | The name of the election, from the draw request. |
 | `prepared_from` | Where the entries came from, from the draw request. |
 | `seed` | The seed sources, in a fixed order, each with the exact time its value will be taken or, for Bitcoin, the block number. |
@@ -84,7 +86,7 @@ f30f89d8f328d581899084b84c214cd9712bb328fc9ebcb1b534d70fcb9aeaa1  nepean-2026.dr
 
 ## 5. One exact form
 
-The draw program writes everything in one exact form, so that a draw request can only ever give one published draw file. Compared with the draw request:
+The draw program writes everything in one exact form, so that a draw request, with a given version of the program, can only ever give one published draw file. Compared with the draw request:
 
 - **Times are exact.** Each time is written with its offset from Coordinated Universal Time: `+10:00` when Melbourne is on standard time, and `+11:00` during daylight saving. Nobody needs to know whether daylight saving applied in order to read it.
 - **Nothing is left implied.** Settings that have a default, such as how long to wait for a NIST value, are written out. The NIST window, written `nist_window_minutes` in the draw request, is written `window_minutes` under the NIST source here.

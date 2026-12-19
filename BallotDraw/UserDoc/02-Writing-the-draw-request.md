@@ -199,7 +199,7 @@ When it makes the published draw file, the program:
 - puts the seed sources in a fixed order
 - converts the seed times to an exact form that includes the offset from Coordinated Universal Time
 - writes out every setting that has a default, such as the NIST window
-- adds the method, and each draw's draw seed
+- adds the method, the version of the draw program, and each draw's draw seed
 - leaves out your comments, but keeps your notes
 
 It also writes the fingerprint file. It never changes the spelling of an entry, a draw name or a note. Tabs and line breaks inside a value are errors, not tidied.

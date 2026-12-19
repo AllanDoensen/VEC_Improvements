@@ -40,7 +40,7 @@ The draw itself is unchanged: the program uses the same method as the VEC's audi
 | **Entry** | One thing to be put in order in a draw, written as a line of text. For example, a candidate's name, or a group's name. |
 | **Draw request** | The file VEC staff write. It names the election, the draws and their entries, and the seed sources. |
 | **Published draw file** | The file the draw program makes from the draw request, and the VEC publishes. Nobody edits it by hand. |
-| **Fingerprint** | A code the draw program works out from the published draw file, and writes to a fingerprint file published with it. Any change to the file, even one letter, gives a different fingerprint. Anyone can check it with standard tools. |
+| **Fingerprint** | A code the draw program works out from a file it makes, the published draw file or the draw result, and writes to a fingerprint file published with it. Any change to the file, even one letter, gives a different fingerprint. Anyone can check it with standard tools. |
 | **Seed source** | A public service that publishes new random values at regular times, for everyone. |
 | **Seed** | The value made by combining the seed sources' values. Together with each draw's draw seed, it decides the result of every draw. |
 | **Draw result** | The file the draw program makes when it runs the draw. It lists every draw's entries in the order drawn, with the evidence for the seed. |
@@ -56,7 +56,7 @@ The draw itself is unchanged: the program uses the same method as the VEC's audi
 | 5 | Candidates, parties and the public | They check their own entries in the published draw file. Anyone can check its fingerprint with standard tools, which shows they have the same file. |
 | 6 | Seed sources | At the named times, each seed source publishes its new random value, as it does all the time, for everyone. |
 | 7 | Draw program | The draw is run. The program combines the seed sources' values into the seed and makes the draw result. Anyone can run it, and everyone gets the same result. |
-| 8 | VEC | The VEC publishes the draw result. Anyone can check it at any time afterwards. |
+| 8 | VEC | The VEC publishes the draw result and its fingerprint file. Anyone can check it at any time afterwards. |
 
 The order of these steps is what makes the draw fair. Everything to be drawn is fixed and published before anyone can know the seed. Once the seed is known, the fingerprint means nothing in the published draw file can be changed without everyone being able to tell.
 
@@ -100,6 +100,7 @@ The draw result records every seed value and the evidence for it, so the result 
 | [Writing the draw request](02-Writing-the-draw-request.md) | VEC staff | How to write the draw request. |
 | [Style guide](03-Style-guide.md) | VEC staff | Suggested ways to name draws and write entries for a Victorian state election, with full examples from the 2022 and 2026 elections and the 2026 Nepean by-election. A guide only: the VEC defines the style for each election. |
 | [The published draw file](04-The-published-draw-file.md) | VEC staff, candidates, parties and the public | What the published draw file contains, how draw seeds work, and how to check the file and its fingerprint. |
+| [The draw result](05-The-draw-result.md) | VEC staff, candidates, parties and the public | What the draw result contains, how the seed and each draw's order are made, and how to check the result. |
 
 ## Sources
 

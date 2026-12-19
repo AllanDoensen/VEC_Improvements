@@ -144,3 +144,7 @@
 - Updated SI/claude/state.md; committed and pushed at the author's request.
 - Consistency fixes across the user docs (notes in the draw request, capitals/accents duplicates an error, overview and 02 aligned with 04, Bitcoin examples, Nepean example). Not committed.
 - Updated SI/claude/state.md; committed and pushed at the author's request.
+- The draw request is published with the published draw file, at the same time (guides 01, 02, 04). Not committed.
+- Undid the draw-request-is-published edits to guides 01, 02, 04 at the author's request.
+- Guide 05 (the draw result) written; version line added to the published draw file (guides 02, 04); overview updated. Not committed.
+- Updated SI/claude/state.md; committed and pushed at the author's request.
