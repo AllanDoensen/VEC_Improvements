@@ -135,3 +135,5 @@
 - Rewrote BallotDraw/UserDoc/01-Overview.md for the named-draws model. Not committed.
 - Guides 02 and 03 aligned with the overview's key terms. Not committed.
 - Updated SI/claude/state.md; committed and pushed at the author's request.
+- Moved the appendices from guide 02 to the style guide; links updated in 01, 02 and 03. Not committed.
+- Updated SI/claude/state.md; committed and pushed at the author's request.

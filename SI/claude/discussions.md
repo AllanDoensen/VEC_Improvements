@@ -1033,3 +1033,11 @@ Questions on the draw request doc:
 **Author:** Save state, commit and push.
 
 **Claude:** Updated `SI/claude/state.md`, then committed and pushed.
+
+**Author:** Move the appendices into the style guide.
+
+**Claude:** Moved Appendices A, B and C and their sources from guide 02 to the end of the style guide (not committed). In the moved text, "the style suggested in the style guide" became "this guide", and section references point within the style guide, or to guide 02 for Melbourne local time. Guide 02's section 9 now links to the appendices in the style guide; the style guide's section 1 refers to "the full examples in the appendices"; the overview's table of guides lists the examples under the style guide. Guide 02 is now 231 lines; the style guide is about 2,140.
+
+**Author:** Save state, commit and push.
+
+**Claude:** Updated `SI/claude/state.md`, then committed and pushed.

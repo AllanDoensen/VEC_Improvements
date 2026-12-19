@@ -96,8 +96,8 @@ The draw result records every seed value and the evidence for it, so the result 
 
 | Guide | For | What it covers |
 | --- | --- | --- |
-| [Writing the draw request](02-Writing-the-draw-request.md) | VEC staff | How to write the draw request, with full examples from the 2022 and 2026 elections and a by-election. |
-| [Style guide](03-Style-guide.md) | VEC staff | Suggested ways to name draws and write entries for a Victorian state election. A guide only: the VEC defines the style for each election. |
+| [Writing the draw request](02-Writing-the-draw-request.md) | VEC staff | How to write the draw request. |
+| [Style guide](03-Style-guide.md) | VEC staff | Suggested ways to name draws and write entries for a Victorian state election, with full examples from the 2022 and 2026 elections and the 2026 Nepean by-election. A guide only: the VEC defines the style for each election. |
 
 ## Sources
 
