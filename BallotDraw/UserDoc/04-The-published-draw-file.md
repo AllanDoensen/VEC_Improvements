@@ -21,7 +21,7 @@ VEC staff never write the published draw file. The draw program makes it from th
 3. Once the draw request passes, the draw program writes the published draw file and its fingerprint file.
 4. The VEC publishes both files, before any of the seed values exist.
 
-Nobody edits the published draw file. To change anything in it, staff correct the draw request and the program makes a new published draw file, with a new fingerprint.
+Nobody edits the published draw file. To change anything in it, staff correct the draw request and the program makes a new published draw file, with a new fingerprint. As with the first, every seed time in it must still be in the future when it is published.
 
 The same draw request always gives exactly the same published draw file, on any computer.
 
@@ -87,7 +87,7 @@ f30f89d8f328d581899084b84c214cd9712bb328fc9ebcb1b534d70fcb9aeaa1  nepean-2026.dr
 The draw program writes everything in one exact form, so that a draw request can only ever give one published draw file. Compared with the draw request:
 
 - **Times are exact.** Each time is written with its offset from Coordinated Universal Time: `+10:00` when Melbourne is on standard time, and `+11:00` during daylight saving. Nobody needs to know whether daylight saving applied in order to read it.
-- **Nothing is left implied.** Settings that have a default, such as how long to wait for a NIST value, are written out.
+- **Nothing is left implied.** Settings that have a default, such as how long to wait for a NIST value, are written out. The NIST window, written `nist_window_minutes` in the draw request, is written `window_minutes` under the NIST source here.
 - **The seed sources are in a fixed order:** NIST, Bitcoin, drand, Ethereum. The method combines their values in this order, whatever order the draw request lists them in.
 - **The draws are sorted by name, and the entries within each draw are sorted.** The order of the entries affects the result, so it must be one that nobody chose. The exact rule is in section 5.1.
 - **All text is tidied and quoted.** Extra spaces are removed, letters with accents are stored in one standard way, and every value is in double quotes.
@@ -100,15 +100,15 @@ The draws, and the entries within each draw, are put in a fixed sort order. It i
 
 The sort order is part of the method. It doesn't make the draw any more or less fair: any fixed order would do, because it is settled before the seed exists. What matters is that it is exact, and the same for everyone.
 
-**The rule.** Two pieces of text, such as two entries, are compared in two steps:
+**The rule.** Two pieces of text, such as two entries, are put in order by their **sort keys**. The sort key of a piece of text is made in three steps:
 
-1. **Compare their sort keys.** The sort key of a piece of text is made in three steps:
-   1. Decompose the text into its basic characters (Unicode normalisation form NFKD). This separates each accented letter into its letter and its accent, and replaces special forms of characters, such as the single-character "ﬁ" ligature, with their ordinary equivalents.
-   2. Remove every accent and other non-spacing mark (Unicode general category Mn).
-   3. Make every letter lower case (the Unicode simple lower case mapping).
-2. **If the sort keys are the same, compare the text exactly as written.** This only happens when two pieces of text differ only in capitals or accents, and it still puts them in a fixed order.
+1. Decompose the text into its basic characters (Unicode normalisation form NFKD). This separates each accented letter into its letter and its accent, and replaces special forms of characters, such as the single-character "ﬁ" ligature, with their ordinary equivalents.
+2. Remove every accent and other non-spacing mark (Unicode general category Mn).
+3. Make every letter lower case (the Unicode simple lower case mapping).
 
-In each step, the two are compared character by character, by each character's Unicode number, and the first difference decides. If one is the start of the other, the shorter comes first.
+Two sort keys are compared character by character, by each character's Unicode number, and the first difference decides. If one is the start of the other, the shorter comes first.
+
+Two entries in the same draw can never have the same sort key, and neither can two draw names: the draw program treats either as an error in the draw request (see [Writing the draw request](02-Writing-the-draw-request.md#63-entries-that-look-the-same), section 6.3). So the sort keys alone always decide the order.
 
 **What this means in practice.**
 
@@ -215,7 +215,7 @@ A draw can have a `note`: free text for anything a reader of the published draw 
       - "BLACKWELL, Leonie (Freedom Party of Victoria)"
 ```
 
-A note is part of the published draw file, so it is covered by the fingerprint. It has no effect on the draw.
+A note is part of the published draw file, so it is covered by the fingerprint. It has no effect on the draw. Notes are written in the draw request (see [Writing the draw request](02-Writing-the-draw-request.md#65-notes), section 6.5).
 
 ## 9. A general election
 

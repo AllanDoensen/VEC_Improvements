@@ -142,3 +142,5 @@
 - Wrote BallotDraw/UserDoc/04-The-published-draw-file.md. Not committed; other guides not yet updated, as asked.
 - Guide 04: section 5.1, the exact sort rule with examples. Not committed.
 - Updated SI/claude/state.md; committed and pushed at the author's request.
+- Consistency fixes across the user docs (notes in the draw request, capitals/accents duplicates an error, overview and 02 aligned with 04, Bitcoin examples, Nepean example). Not committed.
+- Updated SI/claude/state.md; committed and pushed at the author's request.

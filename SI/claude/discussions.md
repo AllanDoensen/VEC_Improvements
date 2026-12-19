@@ -1113,3 +1113,19 @@ Asked:
 **Author:** Save state, commit and push.
 
 **Claude:** Updated `SI/claude/state.md`, then committed and pushed.
+
+**Author:** Cross-check the user docs for consistency.
+
+**Claude:** Cross-checked guides 01 to 04 (no files changed). Contradictions: (1) notes: guide 04 has a `note` on a draw, but guide 02 has no way to write one, and comments are dropped (Appendix A uses a comment for Narracan; guide 04's excerpt shows a `note`); (2) duplicates: guide 02 6.3 says entries differing only in capitals or accents are the same entry, but guide 04 5.1 step 2 orders such entries, implying they can coexist; (3) checking the fingerprint: the overview says run the program, guide 04 says standard tools; (4) the Bitcoin block numbers in guide 02's examples don't fit their dates (980200 for 9 November 2026 is about five weeks too high, given Appendix B's 975134; 990500 for 3 March 2027 is roughly 1,000 blocks too low). Gaps where 01 to 03 lag guide 04: the overview's guides table and key terms (no guide 04, no draw seed); guide 02 section 7 doesn't mention draw seeds, written-out defaults, the fixed source order, dropped comments or the fingerprint file; the overview's steps don't mention the fingerprint file. Smaller: guide 02's intro links the overview twice; `nist_window_minutes` in the request is `window_minutes` in the published file; the overview's line on corrections is still unagreed; the made-up Werribee example is redundant beside Appendix C. Asked the author to decide the notes and duplicates questions, then whether to apply the rest.
+Decisions asked:
+1. Notes: add `note` to the draw request, or drop notes from guide 04?
+2. Capitals and accents: do entries that differ only in capitals or accents count as the same entry?
+3. The rest: apply fixes 3 to 14 as proposed, with Nepean replacing the Werribee example?
+
+**Author:** 1. Add note. 2. Same, and it should cause an error. 3. Fix them.
+
+**Claude:** Applied (not committed). Guide 02: new 6.5 Notes (`note:` and `entries:` under the draw name; a draw without a note can be written either way); comments don't appear in the published draw file; entries, and draw names, that differ only in capitals or accents are an error; section 7 lists everything the program adds (fixed source order, written-out defaults, method and draw seeds, comments dropped, notes kept, fingerprint file) and links guide 04; Bitcoin examples fixed (975140, consistent with Appendix B); sources can be in any order; the made-up Werribee example replaced by Nepean (matches Appendix C); duplicate overview link removed. Style guide: Narracan's comment in Appendix A became a note. Guide 04: 5.1 now orders by sort keys alone, with equal sort keys an error; the NIST window labels explained; notes point to guide 02; a corrected file's seed times must again be in the future. Overview: "draw seed" in the key terms; fingerprint file and standard tools in the terms and steps; the corrections line matches guide 04; guide 04 in the table of guides.
+
+**Author:** Save state, commit and push.
+
+**Claude:** Updated `SI/claude/state.md`, then committed and pushed.

@@ -80,7 +80,7 @@ This is a complete draw request for the 2022 Victorian state election, written i
 
 - **Entries** are as the VEC published them, listed in alphabetical order. A request can be in any order.
 - **Two groups have no name.** Each is written as `Unnamed group`, with its candidates in brackets (section 4.2).
-- **Narracan District** lists the candidates at the supplementary election held on 28 January 2023, because the 2022 election there failed after a candidate died. A comment in the file says so.
+- **Narracan District** lists the candidates at the supplementary election held on 28 January 2023, because the 2022 election there failed after a candidate died. A note on the draw says so (see [Writing the draw request](02-Writing-the-draw-request.md#65-notes), section 6.5).
 - **The seed sources are illustrative.** No verifiable draw was held in 2022. The times are 4 pm on Friday 11 November 2022, the afternoon the VEC held its ballot draws, after nominations closed at noon. [1] The Bitcoin block is the first one mined after that time. drand is left out, because the drand service this method uses started in August 2023.
 
 ### A.2 The draw request
@@ -610,19 +610,20 @@ draws:
     - MacPHERSON, Cameron (Family First Victoria)
     - OTTO, Andrea
     - WALSH, Peter (The Nationals)
-  # The 2022 election failed after a candidate died. These are the candidates at the supplementary election on 28 January 2023.
   Narracan District:
-    - ABELMAN, Michael (Liberal Democrats)
-    - BLACKWELL, Leonie (Freedom Party of Victoria)
-    - CLARKE, Brendan (Family First Victoria)
-    - CRAM, Austin (Animal Justice Party)
-    - DE WIT, Sophia Camille (Labour DLP)
-    - FARNHAM, Wayne (Liberal)
-    - HONEY, Ian
-    - McCABE, Annemarie
-    - MURPHY, Casey (Pauline Hanson's One Nation)
-    - WEAVER, Alyssa (Australian Greens)
-    - WOLFE, Tony
+    note: The 2022 election failed after a candidate died. These are the candidates at the supplementary election on 28 January 2023.
+    entries:
+      - ABELMAN, Michael (Liberal Democrats)
+      - BLACKWELL, Leonie (Freedom Party of Victoria)
+      - CLARKE, Brendan (Family First Victoria)
+      - CRAM, Austin (Animal Justice Party)
+      - DE WIT, Sophia Camille (Labour DLP)
+      - FARNHAM, Wayne (Liberal)
+      - HONEY, Ian
+      - McCABE, Annemarie
+      - MURPHY, Casey (Pauline Hanson's One Nation)
+      - WEAVER, Alyssa (Australian Greens)
+      - WOLFE, Tony
   Narre Warren North District:
     - CAPON, Stephen
     - DRAGAN, Timothy (Liberal)

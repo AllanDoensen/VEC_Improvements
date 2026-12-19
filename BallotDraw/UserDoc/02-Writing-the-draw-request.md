@@ -2,8 +2,6 @@
 
 This guide is for the staff who prepare a ballot draw. It explains how to write the **draw request**: the file you write, which names the election, the draws and their entries, and the seed sources. The terms used here are defined in the [overview](01-Overview.md#4-key-terms).
 
-For how the draw works as a whole, see the [overview](01-Overview.md).
-
 ## 1. What the draw request is
 
 The draw request is a plain text file that you write, or that is exported from the nominations records and then completed by hand. It holds only facts and decisions:
@@ -14,7 +12,7 @@ The draw request is a plain text file that you write, or that is exported from t
 
 An entry is any line of text: a candidate's name, a candidate's name with their party, a group's name, or anything else to be drawn. The draw program does not interpret it. It puts the entries of each draw in a random order, and records that order in the **draw result**.
 
-You don't need to put anything in order, and you don't calculate anything. The draw program checks your draw request and turns it into the **published draw file**, and works out its **fingerprint**. The VEC publishes both before the draw. You never edit the published draw file yourself.
+You don't need to put anything in order, and you don't calculate anything. The draw program checks your draw request and turns it into the **published draw file**, and writes its **fingerprint** to a fingerprint file. The VEC publishes both before the draw. You never edit the published draw file yourself.
 
 ## 2. The format
 
@@ -27,7 +25,7 @@ Save the file with a name ending in `.yaml`, in UTF-8 encoding. Most editors do 
 - A **label** is followed by a colon and a space, then its value: `election: 2026 Victorian State Election`
 - An item in a **list** starts with a hyphen and a space: `- SMITH, Jane`
 - **Indentation** shows what belongs to what. Use spaces, never tabs. Two spaces for each level is the convention used in this guide.
-- A **comment** starts with `#` and runs to the end of the line. The program ignores comments, so you can use them for your own notes.
+- A **comment** starts with `#` and runs to the end of the line. Comments are for your own use: the program ignores them, and they don't appear in the published draw file. For anything readers should see, use a note (section 6.5).
 
 ### 2.2 When to use quotes
 
@@ -84,7 +82,7 @@ seed:
   nist: 2026-11-09 16:00
   drand: 2026-11-09 16:00
   ethereum: 2026-11-09 16:00
-  bitcoin: 980200
+  bitcoin: 975140
 ```
 
 | Label | Source | What to write |
@@ -95,7 +93,7 @@ seed:
 | `ethereum` | Ethereum | The date and time at which the value is taken. |
 | `bitcoin` | Bitcoin | The number of the Bitcoin block whose value is used. |
 
-Leave out any source you aren't using. Each source can be listed only once.
+Leave out any source you aren't using. Each source can be listed only once, and the sources can be in any order.
 
 All the draws in a request share the same seed sources. Each draw still gets its own, independent order.
 
@@ -120,7 +118,7 @@ Every time must be **after** the published draw file will be published. If a val
 
 Bitcoin blocks are numbered in order, and a new block is added about every 10 minutes. Choose the number of a block that **will not yet exist** when the published draw file is published.
 
-To choose it, find the current block number on any public Bitcoin block explorer, then add the number of 10-minute periods until the time you want, plus a margin. For example, if the current block is 980,150 and the draw is planned for about eight hours from now, add about 48 blocks, giving 980,198, and round up to 980,200. Write the number without commas.
+To choose it, find the current block number on any public Bitcoin block explorer, then add the number of 10-minute periods until the time you want, plus a margin. For example, if the current block is 975,090 and the draw is planned for about eight hours from now, add about 48 blocks, giving 975,138, and round up to 975,140. Write the number without commas.
 
 The time at which a given block appears can't be predicted exactly. It may arrive earlier or later than planned, so allow some margin either way.
 
@@ -128,7 +126,7 @@ The program warns you if the block already exists when it checks your request.
 
 ## 6. Draws
 
-Under `draws`, list each draw by name, with its entries as a list beneath it.
+Under `draws`, list each draw by name, with its entries as a list beneath it. A draw that has a note is written slightly differently (section 6.5).
 
 ```yaml
 draws:
@@ -145,7 +143,7 @@ draws:
 ### 6.1 Draw names
 
 - A draw's name is free text: write whatever identifies the draw clearly, such as `Albert Park District`.
-- Each draw name must be different from every other draw name in the request.
+- Each draw name must be different from every other draw name in the draw request. Names are compared as entries are (section 6.3), so two names that differ only in capitals or accents count as the same, and the program reports an error.
 - The name is part of what decides the draw's order, so it can't be changed once the published draw file is published.
 
 ### 6.2 Entries
@@ -166,11 +164,30 @@ Within a draw, every entry must be different. If two entries would be the same t
 
 Otherwise nobody could tell from the draw result which of them came first.
 
-Entries are compared after tidying (see section 7), and without regard to capitals or accents. So `SMITH, John` and `Smith, John` count as the same entry.
+Entries are compared after tidying (see section 7), and without regard to capitals or accents. So `SMITH, John` and `Smith, John` count as the same entry. If two entries in a draw are the same in this sense, the program reports an error, and the draw request can't be used until one of them is changed.
 
 ### 6.4 The draw result
 
 For each draw, the draw result lists its entries in the order drawn, numbered from 1. What each position means, such as a place on the ballot paper or a group letter, depends on the draw.
+
+### 6.5 Notes
+
+A draw can have a **note**: free text for anything a reader of the published draw file should know about the draw. A note has no effect on the draw.
+
+To add a note, write `note:` and `entries:` under the draw's name, with the entries listed under `entries:`:
+
+```yaml
+draws:
+  Narracan District:
+    note: The 2022 election failed after a candidate died. These are the candidates at the supplementary election on 28 January 2023.
+    entries:
+      - ABELMAN, Michael (Liberal Democrats)
+      - BLACKWELL, Leonie (Freedom Party of Victoria)
+```
+
+A draw without a note can be written either way: with its entries directly under its name, as in the other examples in this guide, or under `entries:`.
+
+A note is one line of text. It appears in the published draw file exactly as written, after tidying.
 
 ## 7. How the program tidies your draw request
 
@@ -179,10 +196,15 @@ When it makes the published draw file, the program:
 - removes spaces at the start and end of every value, and replaces two or more spaces in a row with one
 - stores letters with accents in one standard way, so text that looks the same is the same
 - sorts the draws, and the entries in each draw, into a fixed order
-- converts the seed times to an exact form that includes the time zone
-- adds the version of the draw method
+- puts the seed sources in a fixed order
+- converts the seed times to an exact form that includes the offset from Coordinated Universal Time
+- writes out every setting that has a default, such as the NIST window
+- adds the method, and each draw's draw seed
+- leaves out your comments, but keeps your notes
 
-It never changes the spelling of an entry or a draw name. Tabs and line breaks inside a value are errors, not tidied.
+It also writes the fingerprint file. It never changes the spelling of an entry, a draw name or a note. Tabs and line breaks inside a value are errors, not tidied.
+
+For exactly what the published draw file contains, see [The published draw file](04-The-published-draw-file.md).
 
 ## 8. Checking your draw request
 
@@ -197,26 +219,33 @@ The program can't tell whether an entry is spelt correctly, or whether it is in 
 
 ## 9. A complete example
 
-For complete requests for a general election, see Appendices [A](03-Style-guide.md#appendix-a-full-example-the-2022-state-election) (2022) and [B](03-Style-guide.md#appendix-b-full-example-the-2026-state-election) (2026) of the style guide. For a real by-election, see [Appendix C](03-Style-guide.md#appendix-c-full-example-the-2026-nepean-district-by-election) (Nepean, 2026). The short example below is for a made-up by-election.
+This is the draw request for the 2026 Nepean District by-election, with illustrative seed sources. It is Appendix C of the [style guide](03-Style-guide.md#appendix-c-full-example-the-2026-nepean-district-by-election), which explains where it came from. The published draw file made from it is shown in [The published draw file](04-The-published-draw-file.md#3-a-complete-example).
 
 ```yaml
-# Draw request for the 2027 Werribee District by-election.
-election: 2027 Werribee District By-election
-prepared_from: Nominations at the close of nominations, 3 March 2027, 12 noon
+# Draw request for the 2026 Nepean District by-election.
+# Example only: the seed sources are illustrative.
+election: 2026 Nepean District By-election
+prepared_from: VEC Nepean District by-election results page, first preference results
 
 seed:
-  nist: 2027-03-03 16:00
-  drand: 2027-03-03 16:00
-  bitcoin: 990500
+  nist: 2026-04-10 13:00
+  drand: 2026-04-10 13:00
+  ethereum: 2026-04-10 13:00
+  bitcoin: 944417
 
 draws:
-  Werribee District:
-    - NGUYEN, Linh (Example Party)
-    - BROWN, Sam
-    - O'CONNOR, Aoife (Another Example Party)
+  Nepean District:
+    - ANGELICO, Peter (Libertarian)
+    - HEALY, Sianan (The Greens)
+    - HERCUS, Darren (Pauline Hanson's One Nation)
+    - HUTCHISON, Tracee
+    - MARSH, Anthony (Liberal)
+    - SMITH, Reade (Affordable Housing Now – Sustainable Australia Party)
+    - THOMPSON, Renee (Legalise Cannabis)
+    - WILDE, Milton (End Mass Immigration – Reform AU)
 ```
 
-This by-election, and the names, parties and block number in it, are made up.
+For complete draw requests for a general election, see Appendices [A](03-Style-guide.md#appendix-a-full-example-the-2022-state-election) (2022) and [B](03-Style-guide.md#appendix-b-full-example-the-2026-state-election) (2026) of the style guide.
 
 ## 10. Checklist
 
