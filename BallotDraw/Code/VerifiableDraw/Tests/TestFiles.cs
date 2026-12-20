@@ -20,18 +20,19 @@ static class TestFiles
 
     public static string TestData => Path.Combine(RepoRoot, "BallotDraw", "Code", "VerifiableDraw", "Tests", "TestData");
 
+    // The user guides' examples: each a draw request, its published draw
+    // file and its draw result, with their fingerprint files.
+    public static string Examples => Path.Combine(RepoRoot, "BallotDraw", "UserDoc", "Examples");
+
     // A file of the Nepean example: ending is ".request.yaml", ".draw.yaml",
     // ".draw.yaml.sha256", ".result.yaml" or ".result.yaml.sha256".
-    public static string Nepean(string ending) => Path.Combine(TestData, "nepean-2026", "nepean-2026" + ending);
+    public static string Nepean(string ending) => Path.Combine(Examples, "nepean-2026", "nepean-2026" + ending);
 
-    // A file of a full state election example: ending is ".draw.yaml",
-    // ".draw.yaml.sha256", ".result.yaml" or ".result.yaml.sha256". The draw
-    // request is the one in BallotDraw/Data/Candidates (StateRequest).
+    // A file of a full state election example, with the same endings.
     public static string State(int year, string ending) =>
-        Path.Combine(TestData, $"state-{year}", $"candidates_{year}" + ending);
+        Path.Combine(Examples, $"state-{year}", $"candidates_{year}" + ending);
 
-    public static string StateRequest(int year) =>
-        Path.Combine(RepoRoot, "BallotDraw", "Data", "Candidates", $"candidates_{year}.request.yaml");
+    public static string StateRequest(int year) => State(year, ".request.yaml");
 
     // The certificates that issued NIST's test certificate (TestData/nist/
     // certificate.pem): DigiCert's intermediate, then its root.

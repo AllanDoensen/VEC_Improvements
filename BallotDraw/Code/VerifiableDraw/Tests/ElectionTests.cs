@@ -2,7 +2,7 @@ using System.Text;
 
 namespace VerifiableDraw.Tests;
 
-// Full state elections: the draw requests in BallotDraw/Data/Candidates,
+// Full state elections: the examples in BallotDraw/UserDoc/Examples,
 // published and drawn with the example version. 2026 was drawn from the real
 // internet seed sources; 2018 and 2022 from a public manual draw, with
 // numbers made up for the example. See ReadMe.md.

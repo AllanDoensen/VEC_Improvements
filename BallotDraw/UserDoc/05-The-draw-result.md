@@ -27,7 +27,7 @@ Nobody edits the draw result. Anyone who runs the draw on the same published dra
 
 ## 3. A complete example
 
-This is the draw result for the 2026 Nepean District by-election, run from the published draw file in [The published draw file](04-The-published-draw-file.md#3-a-complete-example). No verifiable draw was held, so this is not the real ballot order. But the seed values are the real values the four seed sources published at the times named, and the order shown is the one they give. The program version is illustrative.
+This is the draw result for the 2026 Nepean District by-election, from the [Nepean example](Examples/nepean-2026/), run from the published draw file in [The published draw file](04-The-published-draw-file.md#3-a-complete-example). No verifiable draw was held, so this is not the real ballot order. But the seed values are the real values the four seed sources published at the times named, and the order shown is the one they give. The program version is illustrative.
 
 Some evidence is long: the NIST evidence alone includes NIST's certificate and the certificates that issued it. Lines marked `# …` show where parts have been left out of this guide; they are not in the file.
 

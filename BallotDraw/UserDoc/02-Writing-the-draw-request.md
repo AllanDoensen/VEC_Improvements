@@ -247,7 +247,7 @@ The program can't tell whether an entry is spelt correctly, or whether it is in 
 
 ## 9. A complete example
 
-This is the draw request for the 2026 Nepean District by-election, with illustrative seed sources. It is Appendix C of the [style guide](03-Style-guide.md#appendix-c-full-example-the-2026-nepean-district-by-election), which explains where it came from. The published draw file made from it is shown in [The published draw file](04-The-published-draw-file.md#3-a-complete-example).
+This is the draw request for the 2026 Nepean District by-election, with illustrative seed sources. It is the [Nepean example](Examples/nepean-2026/), which explains where it came from and goes through the whole draw. The published draw file made from it is shown in [The published draw file](04-The-published-draw-file.md#3-a-complete-example).
 
 ```yaml
 # Draw request for the 2026 Nepean District by-election.
@@ -273,7 +273,7 @@ draws:
     - WILDE, Milton (End Mass Immigration – Reform AU)
 ```
 
-For complete draw requests for a general election, see Appendices [A](03-Style-guide.md#appendix-a-full-example-the-2022-state-election) (2022) and [B](03-Style-guide.md#appendix-b-full-example-the-2026-state-election) (2026) of the style guide.
+For complete draw requests for a general election, see the [examples](Examples/) for the [2018](Examples/state-2018/), [2022](Examples/state-2022/) and [2026](Examples/state-2026/) state elections.
 
 ## 10. Checklist
 

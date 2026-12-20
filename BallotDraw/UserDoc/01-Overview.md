@@ -101,10 +101,11 @@ The draw result records every seed value and the evidence for it, so the result 
 | Guide | For | What it covers |
 | --- | --- | --- |
 | [Writing the draw request](02-Writing-the-draw-request.md) | VEC staff | How to write the draw request. |
-| [Style guide](03-Style-guide.md) | VEC staff | Suggested ways to name draws and write entries for a Victorian state election, with full examples from the 2022 and 2026 elections and the 2026 Nepean by-election. A guide only: the VEC defines the style for each election. |
+| [Style guide](03-Style-guide.md) | VEC staff | Suggested ways to name draws and write entries for a Victorian state election. A guide only: the VEC defines the style for each election. |
 | [The published draw file](04-The-published-draw-file.md) | VEC staff, candidates, parties and the public | What the published draw file contains, how draw seeds work, and how to check the file and its fingerprint. |
 | [The draw result](05-The-draw-result.md) | VEC staff, candidates, parties and the public | What the draw result contains, how the seed and each draw's order are made, and how to check the result. |
 | [Running the draw](06-Running-the-draw.md) | VEC staff, and anyone who checks a draw | How to get the draw program, and how to use it to check a draw request, make the published draw file, run the draw and check a draw result. |
+| [Examples](Examples/) | Everyone | Complete draws for the 2018, 2022 and 2026 state elections and the 2026 Nepean by-election: every file, and the process step by step. |
 
 ## Sources
 

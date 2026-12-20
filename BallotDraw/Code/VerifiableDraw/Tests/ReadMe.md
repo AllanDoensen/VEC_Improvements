@@ -29,7 +29,7 @@ dotnet test --project Code/VerifiableDraw/Tests
 | `DrandTests.cs` | The drand module, using two real quicknet rounds saved in `TestData/drand/` and fake relays. Covers working out the round for a time, the BLS signature check (a changed signature, or one for a different round, fails), the randomness check, a round not out yet, falling back to another relay, and a relay giving a forged value or the wrong round. |
 | `EthereumTests.cs` | The Ethereum module, using five real consecutive blocks saved in `TestData/ethereum/` and two fake providers. Covers Keccak-256 and RLP against known values, recomputing real block hashes, refusing unknown header fields, choosing the first block at or after the time (including a block exactly at it), waiting for finality, and refusing changed blocks, broken links, a provider that's behind, providers that disagree, and a provider that changes its answers during the search. |
 | `ManualDrawTests.cs` | The public manual draw: numbers written one way however they're typed, and anything but whole numbers separated by commas refused; naming it in a draw request with its form, and the mistakes (no form, a form with no manual draw, a bad time); `check` listing it with no timing warning; the numbers hashed into the seed and recorded, last after the other sources; `draw` stopping without good numbers, and refusing numbers when no manual draw is named; `verify` checking how the numbers are written and saying it can't show they were drawn, and catching changed numbers or a changed form. |
-| `ElectionTests.cs` | Full state elections, 2018, 2022 and 2026: publishing each draw request in `BallotDraw/Data/Candidates` gives the published draw file byte for byte, the fingerprint files are right, each draw result verifies with its seed (with the real check of NIST's certificate for 2026), the 2018 and 2022 results record their manual draw's numbers and no internet source, and a changed order is caught. |
+| `ElectionTests.cs` | Full state elections, 2018, 2022 and 2026: publishing each example's draw request in `BallotDraw/UserDoc/Examples` gives the published draw file byte for byte, the fingerprint files are right, each draw result verifies with its seed (with the real check of NIST's certificate for 2026), the 2018 and 2022 results record their manual draw's numbers and no internet source, and a changed order is caught. |
 | `TestFiles.cs` | The test seed, the Nepean example version, and the locations of the test files, shared by the tests. |
 
 The known answers in the unit tests were worked out without the program, so they check that the code does what [`../ReadMe.md`](../ReadMe.md) says, not just that it does the same as last time. The Nepean example files (below) were made by the program; their draw seed, seed and draw's seed were checked separately with `sha256sum`. If the program's code changes but these tests still pass, the draw method is unchanged.
@@ -42,29 +42,26 @@ dotnet test --project Code/VerifiableDraw/Tests -- --explicit only
 
 ## Test data
 
-[`TestData/`](TestData/) holds saved data from the seed sources (`nist/`, `bitcoin/`, `drand/`, `ethereum/`), used by the fake servers, and one complete example draw, in [`TestData/nepean-2026/`](TestData/nepean-2026/):
+[`TestData/`](TestData/) holds saved data from the seed sources (`nist/`, `bitcoin/`, `drand/`, `ethereum/`), used by the fake servers.
 
-| File | What it is |
-| --- | --- |
-| `nepean-2026.request.yaml` | The draw request for the 2026 Nepean District by-election: Appendix C of the [style guide](../../../UserDoc/03-Style-guide.md). The seed sources are illustrative. |
-| `nepean-2026.draw.yaml`, `.sha256` | The published draw file made from it, and its fingerprint file: the example in [guide 04](../../../UserDoc/04-The-published-draw-file.md). |
-| `nepean-2026.result.yaml`, `.sha256` | The draw result, and its fingerprint file: the example in [guide 05](../../../UserDoc/05-The-draw-result.md). |
+The tests also use the four complete example draws in [`UserDoc/Examples/`](../../../UserDoc/Examples/), each with its draw request, published draw file, draw result and fingerprint files. They are kept there only, so the user guides' examples are always exactly what the program makes. The tests check that publishing each draw request gives its published draw file byte for byte, that the fingerprint files are right, that each draw result verifies, and that a changed order is caught.
 
-`TestData/state-2018/`, `state-2022/` and `state-2026/` hold the same for three whole state elections: the published draw file made from each year's draw request in [`Data/Candidates`](../../../Data/Candidates/), the draw result, and their fingerprint files. They were made the same way as the Nepean files (below), with `publish` given the draw request in `Data/Candidates` and the output name `state-YEAR/candidates_YEAR.draw.yaml`.
-
-| Year | Draws | Seed source | Seed |
+| Example | Draws | Seed source | Seed |
 | --- | --- | --- | --- |
-| 2018 | 100 | Public manual draw, numbers `12, 31, 7, 25, 3, 38, 19, 6, 33, 21` | `c8e377796c65192f1692e0eccefb49f645713c1662ca8e228f803c7d0e786251` |
-| 2022 | 101 | Public manual draw, numbers `27, 4, 15, 36, 9, 22, 1, 30, 18, 11` | `542012cd1ebd4e16e6bf4f3aa1f2938fae7c4f1f3ee4e5e144d7ec1451b2780b` |
-| 2026 | 101 | The real NIST, Bitcoin, drand and Ethereum values | `7cb3f649165843e5f5a0469542f0dc076892410000f3107d14085312b8d87d4d` |
+| `nepean-2026` | 1 | The real NIST, Bitcoin, drand and Ethereum values | `4699b123c69407847590700791c1ff886de938872d15594164ed5aafae781dd4` |
+| `state-2018` | 100 | Public manual draw, numbers `12, 31, 7, 25, 3, 38, 19, 6, 33, 21` | `c8e377796c65192f1692e0eccefb49f645713c1662ca8e228f803c7d0e786251` |
+| `state-2022` | 101 | Public manual draw, numbers `27, 4, 15, 36, 9, 22, 1, 30, 18, 11` | `542012cd1ebd4e16e6bf4f3aa1f2938fae7c4f1f3ee4e5e144d7ec1451b2780b` |
+| `state-2026` | 101 | The real NIST, Bitcoin, drand and Ethereum values | `7cb3f649165843e5f5a0469542f0dc076892410000f3107d14085312b8d87d4d` |
 
-The manual draws' numbers were made up for the example, and given to `draw` with `--manual`. Their seeds were checked separately, for example:
+The state election draw requests are those in [`Data/Candidates`](../../../Data/Candidates/), less the comment line saying which program made them; a BuildCandidates test checks this.
+
+The internet values are the real values the sources published at the times in each request, with all their evidence. The manual draws' numbers were made up for the example, and given to `draw` with `--manual`. Their seeds were checked separately, for example:
 
 ```bash
 printf 'VerifiableDraw seed v1\nmanual 2018-11-09T16:00:00+11:00 12,31,7,25,3,38,19,6,33,21' | sha256sum
 ```
 
-They're test vectors: anyone who builds or rewrites the draw can check that they get exactly these files. The draw result was drawn from the **real** seed sources: the values NIST, Bitcoin, drand and Ethereum published at the times in the request (10 April 2026, 1 pm, Melbourne time, and Bitcoin block 944417), with all their evidence. No verifiable draw was held for that by-election, so the order is not the real ballot order.
+They're test vectors: anyone who builds or rewrites the draw can check that they get exactly these files. No verifiable draw was held at any of these elections, so the orders are not the real ballot orders.
 
 The files' `version` is `3.0.0+0123456789abcdef0123456789abcdef01234567`, the illustrative version the user guides show, so that the guides' examples and fingerprints are exactly the program's output. They were made with:
 
@@ -73,12 +70,14 @@ cd BallotDraw
 dotnet build Code/VerifiableDraw -o /tmp/vd \
     -p:IncludeSourceRevisionInInformationalVersion=false \
     -p:InformationalVersion=3.0.0+0123456789abcdef0123456789abcdef01234567
-cd Code/VerifiableDraw/Tests/TestData/nepean-2026
+cd UserDoc/Examples/nepean-2026
 dotnet /tmp/vd/VerifiableDraw.dll publish nepean-2026.request.yaml
 dotnet /tmp/vd/VerifiableDraw.dll draw nepean-2026.draw.yaml
 # a manual draw's numbers are given with --manual, for example:
 # dotnet /tmp/vd/VerifiableDraw.dll draw candidates_2018.draw.yaml --manual "12, 31, 7, 25, 3, 38, 19, 6, 33, 21"
 ```
+
+Each example's ReadMe shows every step, with the program's output.
 
 Only remake them if the method changes on purpose: a change to the code must never need new files, because that would mean the method itself had changed. Remaking the draw result gets the values from the sources again, and needs the internet. (The Nepean and 2026 draw results were remade once, on 20 December 2026, when NIST's certificate chain was added to the evidence: every seed and order stayed the same.)
 

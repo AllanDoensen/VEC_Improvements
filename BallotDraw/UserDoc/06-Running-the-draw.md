@@ -34,7 +34,7 @@ dotnet run -- check nepean-2026.request.yaml
 
 The first run takes a little longer, while the program is built. Give each file's name with its path from the program's folder, or its full path.
 
-The examples in this guide use the 2026 Nepean District by-election, as in the other guides. The program version in them is illustrative, as in guides [04](04-The-published-draw-file.md#3-a-complete-example) and [05](05-The-draw-result.md#3-a-complete-example).
+The examples in this guide use the [2026 Nepean District by-election](Examples/nepean-2026/), as in the other guides. Each of the [examples](Examples/) goes through the whole process, with the program's output at each step. The program version in them is illustrative, as in guides [04](04-The-published-draw-file.md#3-a-complete-example) and [05](05-The-draw-result.md#3-a-complete-example).
 
 ## 3. File names
 
@@ -155,7 +155,7 @@ If the published draw file names a public manual draw, give the numbers drawn wi
 dotnet run -- draw candidates_2022.draw.yaml --fingerprint 7c0e3dfeb11067d157c089a00fb776cc8d219bcf54f95614a2db7ccf17987ed3 --manual "27, 4, 15, 36, 9, 22, 1, 30, 18, 11"
 ```
 
-This example is the 2022 state election from the style guide, [Appendix A](03-Style-guide.md#appendix-a-full-example-the-2022-state-election). Its numbers are made up: no such draw was held.
+This is the [2022 state election example](Examples/state-2022/). Its numbers are made up: no such draw was held.
 
 Spaces and zeros in front don't matter: `09` and `9` are the same number. The program lists the numbers as it will record them:
 

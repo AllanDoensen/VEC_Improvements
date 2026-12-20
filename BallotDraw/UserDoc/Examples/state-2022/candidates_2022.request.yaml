@@ -1,0 +1,1038 @@
+# Draw request for the 2022 Victorian state election.
+# Example only: the seed sources are illustrative.
+election: 2022 Victorian State Election
+prepared_from: VEC 2022 results pages (first preference tables), checked against the VEC's 2022 district results spreadsheet; groups from each region's votes received spreadsheet
+
+seed:
+  manual: 2022-11-11 16:00
+  manual_form: 10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn
+
+draws:
+  Albert Park District:
+    - ANTUNOVIC, Elizabeth (Freedom Party of Victoria)
+    - BRADEA, Viorel (Family First Victoria)
+    - DRAGWIDGE, Georgie
+    - SAMIOTIS, Kim (Australian Greens)
+    - SHERSON, Lauren (Liberal)
+    - SMART, Lance (Liberal Democrats)
+    - TAYLOR, Nina (Australian Labor Party - Victorian Branch)
+    - WESTWOOD, Cassandra (Animal Justice Party)
+  Ashwood District:
+    - BAKER, Norman F. (Freedom Party of Victoria)
+    - DOYLE, Michael
+    - FREGON, Matt (Australian Labor Party - Victorian Branch)
+    - GEYER, Keith (Family First Victoria)
+    - GRIFFITHS, Milton (Animal Justice Party)
+    - JUDAH, Asher (Liberal)
+    - MORGAN, Peter (Australian Greens)
+    - SALOUMI, Lynnette
+  Bass District:
+    - BROWN, Aaron (Liberal)
+    - BUGBIRD, Callum (Australian Greens)
+    - CRUGNALE, Jordan (Australian Labor Party - Victorian Branch)
+    - EDWARDS, Meg
+    - JOBE, Jeni
+    - MOUSELLIS, Elly (Animal Justice Party)
+    - MUNDAY, Marcus (Freedom Party of Victoria)
+    - O'NEILL, Mark (Labour DLP)
+    - TESSARI, Brett (The Nationals)
+    - VERHAGEN, Martin (Family First Victoria)
+  Bayswater District:
+    - COOMBES, Gary (Family First Victoria)
+    - DOLAN, Thomas (Labour DLP)
+    - FIELD, Chris (Freedom Party of Victoria)
+    - HEAP, Ashley (Legalise Cannabis Victoria)
+    - MACKALLAH, Chloe
+    - SIRNINGER RANKIN, Nadia (Australian Greens)
+    - TAYLOR, Jackson (Australian Labor Party - Victorian Branch)
+    - WAKELING, Nick (Liberal)
+    - WORMALD, Alyssa (Animal Justice Party)
+  Bellarine District:
+    - CARDILINI, Adam (Animal Justice Party)
+    - FENTON, Sarah
+    - GRIGAU, Donnie (Liberal)
+    - MANUELL, Guy (Family First Victoria)
+    - MARCHANT, Alison (Australian Labor Party - Victorian Branch)
+    - MUSE, Kylee (Freedom Party of Victoria)
+    - RITCHIE, Brett Anthony (Derryn Hinch's Justice Party)
+    - SEMMENS, Rachel (Australian Greens)
+    - TAYLOR, Brendan (Angry Victorians Party)
+  Benambra District:
+    - BRADY, Luke (Australian Greens)
+    - FUERY, Mike (Animal Justice Party)
+    - HAWKINS, Jacqui
+    - O'BRIEN, Adrian James (Freedom Party of Victoria)
+    - ROSSITER, Dean (Liberal Democrats)
+    - STRATTON, Janelle (Family First Victoria)
+    - TAIT, Mark (Australian Labor Party - Victorian Branch)
+    - TILLEY, Bill (Liberal)
+  Bendigo East District:
+    - ALLAN, Jacinta (Australian Labor Party - Victorian Branch)
+    - KEETELAAR, Evelyn (Family First Victoria)
+    - LAURIE, James
+    - McLELLAND-HOWE, Vyonne (Animal Justice Party)
+    - MIHAIL, Ben (Pauline Hanson's One Nation)
+    - SCHADE, Darin (Liberal)
+    - TOLHURST, Michael James (Australian Greens)
+  Bendigo West District:
+    - BANSEMER, Matt
+    - EDWARDS, Maree (Australian Labor Party - Victorian Branch)
+    - MAXWELL, Victoria (Animal Justice Party)
+    - NUSKE, Marilyn
+    - PRICE, Ken (Liberal)
+    - SEARLE, James (Australian Greens)
+    - SERPELL, Steve (Family First Victoria)
+    - TAYLOR, Wayne (Legalise Cannabis Victoria)
+    - WOOLLEY, Richard James (Freedom Party of Victoria)
+  Bentleigh District:
+    - GALLI-MCROSTIE, Alana (Australian Greens)
+    - GNIESLAW, Simon
+    - HARRIS, David (Animal Justice Party)
+    - RYAN, Paul (Family First Victoria)
+    - STAIKOS, Nick (Australian Labor Party - Victorian Branch)
+    - TAYLOR-HAYNES, Debbie (Liberal)
+  Berwick District:
+    - BATTIN, Brad (Liberal)
+    - DOLHEGUY, Katherine (Animal Justice Party)
+    - HAUPT, Kerry (Freedom Party of Victoria)
+    - PERRY, Hayley (Australian Greens)
+    - van der HORST, Joel (Family First Victoria)
+    - ZAVEER, Malik (Australian Labor Party - Victorian Branch)
+  Box Hill District:
+    - DEAN, Paul (Labour DLP)
+    - FOLLONI, Sebastian (Animal Justice Party)
+    - HAMER, Paul (Australian Labor Party - Victorian Branch)
+    - LISTON, Cameron
+    - ONG, Gary (Family First Victoria)
+    - RIERA, Alicia (Freedom Party of Victoria)
+    - SHAN, Joanne (Australian Greens)
+    - TSENG, Wayne
+    - WERNER, Nicole Ta-Ei (Liberal)
+  Brighton District:
+    - CASLEY, John Tiger
+    - CRAWFORD, Louise (Australian Labor Party - Victorian Branch)
+    - DEKIERE, Sarah (Australian Greens)
+    - FREDERICO, Felicity
+    - GIBSON, Sally
+    - NEWBURY, James (Liberal)
+    - SCIOLA, Nick (Family First Victoria)
+    - TIMMS, Allan L.
+    - WALKER, Alicia (Animal Justice Party)
+  Broadmeadows District:
+    - AGUILUS, Joe (Australian Greens)
+    - DUZOVA, Baris (Liberal)
+    - ELMUSTAPHA, Mohamad
+    - FEILD, Candace (Animal Justice Party)
+    - HASSAN, Omar (Victorian Socialists)
+    - HUYBREGTS, Arie
+    - MATTHEWS-WARD, Kathleen (Australian Labor Party - Victorian Branch)
+    - SUTTER, Ben (Fiona Patten's Reason Party)
+    - TAM, Bienne (Family First Victoria)
+  Brunswick District:
+    - EVANS, Shea (Fiona Patten's Reason Party)
+    - HELOU, Anthony
+    - JIMENEZ, Nahui (Victorian Socialists)
+    - LAMARCHE-BEAUCHESNE, Rachel (Animal Justice Party)
+    - NGUYEN, Minh Quan (Liberal)
+    - READ, Tim (Australian Greens)
+    - SHAKER, Lilian Sabry (Family First Victoria)
+    - TAYLOR, Kenneth Charles
+    - WILLIAMS, Mike (Australian Labor Party - Victorian Branch)
+  Bulleen District:
+    - GUY, Matthew (Liberal)
+    - JAFARI, Elnaz (Animal Justice Party)
+    - PATRIKIOS, Voula (Freedom Party of Victoria)
+    - ROGERS, Ian (Australian Labor Party - Victorian Branch)
+    - SABHLOK, Sanjeev
+    - STAFFORD, Kellie (Australian Greens)
+    - STOKES, Jason (Family First Victoria)
+    - VINCENT, David
+  Bundoora District:
+    - BROOKS, Colin (Australian Labor Party - Victorian Branch)
+    - HOLGATE, Bella (Animal Justice Party)
+    - JONES, Ethan (Family First Victoria)
+    - KOELMEYER, Eric
+    - LU, Andrew (Freedom Party of Victoria)
+    - O'BRIEN, Julie (Australian Greens)
+    - TOMAR, Sahil (Liberal)
+  Carrum District:
+    - BUCHANAN, Bec (Liberal)
+    - CAMERON, Jeremy (Family First Victoria)
+    - EREVNIDIS, Georgia (Freedom Party of Victoria)
+    - KILKENNY, Sonya (Australian Labor Party - Victorian Branch)
+    - LILLICO, Jayde (Australian Greens)
+    - MACGREGOR OWEN, Taylor (Animal Justice Party)
+    - WILLIS, Damian
+  Caulfield District:
+    - ABELMAN, Michael (Liberal Democrats)
+    - EDWELL, Lynne (Family First Victoria)
+    - HAREL, Lior (Australian Labor Party - Victorian Branch)
+    - IAMPOLSKI, Rachel (Australian Greens)
+    - KALTMANN, Nomi
+    - MYERSON, Asher (Animal Justice Party)
+    - SOUTHWICK, David (Liberal)
+  Clarinda District:
+    - HASTINGS, Karen (Family First Victoria)
+    - LITCHFIELD, Sue (Animal Justice Party)
+    - MOFFETT, Jessamine (Australian Greens)
+    - RICHARDSON, Anthony (Liberal)
+    - TAK, Meng Heang (Australian Labor Party - Victorian Branch)
+    - VO, Hung
+    - WHITE, Caroline
+    - WOLFE, Steve (Freedom Party of Victoria)
+  Cranbourne District:
+    - BRENNAN, Gwynne (Animal Justice Party)
+    - HANSEN, Gerardine Frances (Freedom Party of Victoria)
+    - HARVEY, Bradley (Family First Victoria)
+    - NORTON, Chris (Labour DLP)
+    - PHILPOTT, Peter Bernard (Derryn Hinch's Justice Party)
+    - RAGUPATHY, Ravi
+    - RICHARDS, Pauline (Australian Labor Party - Victorian Branch)
+    - SINGH, Jagdeep (Liberal)
+    - VEMPATI, Kiran (Australian Greens)
+  Croydon District:
+    - de WIT, Sophia (Labour DLP)
+    - GRASSO, Sorina (Australian Labor Party - Victorian Branch)
+    - HODGETT, David (Liberal)
+    - McDONALD-ECKERSALL, Harley (Animal Justice Party)
+    - NEBAUER, Dan (Family First Victoria)
+    - POWELL, Brendan (Australian Greens)
+  Dandenong District:
+    - BROADLEY, Karen (Liberal)
+    - HARMSE, Audrey (Family First Victoria)
+    - KIRWAN, Matthew (Australian Greens)
+    - KLOP, Andrew (Animal Justice Party)
+    - LEVCHENKO, Anthony (Freedom Party of Victoria)
+    - TURNER, Tham (Liberal Democrats)
+    - WILLIAMS, Gabrielle (Australian Labor Party - Victorian Branch)
+  Eildon District:
+    - BOND, Chloe (Animal Justice Party)
+    - CORDNER HUNT, Kammy
+    - JUDD, Jane (Australian Labor Party - Victorian Branch)
+    - LACEY, Tim (Family First Victoria)
+    - McLEISH, Cindy (Liberal)
+    - MIKELSONS, Wil (Australian Greens)
+    - RUSIC, Joshua (Freedom Party of Victoria)
+    - THORNTON, Robert
+  Eltham District:
+    - GRIMES, Alex (Australian Greens)
+    - KARIMI, Leila (Labour DLP)
+    - MARSHALL, Catriona (Animal Justice Party)
+    - McCLINTOCK, Jason (Liberal)
+    - STUBLEY, Hugh (Family First Victoria)
+    - WARD, Vicki (Australian Labor Party - Victorian Branch)
+  Essendon District:
+    - BARONESSA, Angelo (Liberal)
+    - DADICH, Daniel Nair (Victorian Socialists)
+    - HOPE, Nicholas (Fiona Patten's Reason Party)
+    - MUIR, Margaret (Family First Victoria)
+    - PEARSON, Danny (Australian Labor Party - Victorian Branch)
+    - PRENTIS, Jared (Australian Greens)
+    - WILLIAMS, Gayle (Animal Justice Party)
+    - WRIGHT, David (Freedom Party of Victoria)
+  Eureka District:
+    - BANWELL, Mark William
+    - GARCIA, Adrian (Family First Victoria)
+    - GIAMPAOLO, Anthony Joseph (Freedom Party of Victoria)
+    - McCOLL, Sam (Australian Greens)
+    - MORRISON, Wendy (Animal Justice Party)
+    - RAY, Michael
+    - REID, Nicola
+    - RICKARD, Tabitha (Labour DLP)
+    - SETTLE, Michaela (Australian Labor Party - Victorian Branch)
+    - TATCHELL, Paul (Liberal)
+  Euroa District:
+    - BACHELOR, Paul (Family First Victoria)
+    - BENNETT, James (Australian Greens)
+    - CLEELAND, Annabelle (The Nationals)
+    - HADDOCK, Elaine (Animal Justice Party)
+    - HEARN, Brad (Liberal)
+    - ROWBOTHAM, Raymond Mark (Freedom Party of Victoria)
+    - TOUGH, Angela (Australian Labor Party - Victorian Branch)
+  Evelyn District:
+    - DE FRANCESCO, Nat
+    - DE FRANCESCO, Rosalie
+    - DENT, Lorna (Australian Labor Party - Victorian Branch)
+    - DOBSON, Jeanette (Family First Victoria)
+    - HEALD, Jan (Animal Justice Party)
+    - HENLEY, Andrew (Australian Greens)
+    - VALLENCE, Bridget (Liberal)
+  Footscray District:
+    - HALL, Katie (Australian Labor Party - Victorian Branch)
+    - JOESIKA, Emete (Liberal)
+    - JORQUERA, Jorge (Victorian Socialists)
+    - MANSOURI JAJAEE, Shohre (Animal Justice Party)
+    - MUIR, Russell (Family First Victoria)
+    - PEREYRA, Elena (Australian Greens)
+    - WILLIAMS, Alan (Labour DLP)
+  Frankston District:
+    - ABRAHAM, Chrysten (Liberal Democrats)
+    - BERGWERF, Darren Paul
+    - BROWN, Richard (Family First Victoria)
+    - EDBROOKE, Paul (Australian Labor Party - Victorian Branch)
+    - GREEN, Emily (Australian Greens)
+    - JOHNSTON, Elizabeth (Animal Justice Party)
+    - KELSALL, Henry
+    - O'REILLY, Michael (Liberal)
+    - SURIC, Dragan (Freedom Party of Victoria)
+  Geelong District:
+    - BENNETT-HULLIN, James (Liberal)
+    - CARR, Angela
+    - COUZENS, Christine (Australian Labor Party - Victorian Branch)
+    - JUHASZ, Stephen
+    - MOTTA, Bob (Animal Justice Party)
+    - PARKER-HILL, Madeleine (Family First Victoria)
+    - SMITH, Aleisha (Australian Greens)
+  Gippsland East District:
+    - BARNES, Ed (Freedom Party of Victoria)
+    - BULL, Tim (The Nationals)
+    - COURT, Sally (Animal Justice Party)
+    - FECHNER, Carl John (Family First Victoria)
+    - LING, Nissa (Australian Greens)
+    - MUIR, Ricky (Shooters, Fishers & Farmers Vic)
+    - RICHARDSON, Stephen (Australian Labor Party - Victorian Branch)
+  Gippsland South District:
+    - ESLER, Clay
+    - FURLONG, Paul (Family First Victoria)
+    - JEGES, Helen (Animal Justice Party)
+    - NEWNHAM, Angela (Freedom Party of Victoria)
+    - O'BRIEN, Danny (The Nationals)
+    - RYAN, Denise (Australian Labor Party - Victorian Branch)
+    - TIZIANI-SIMPSON, Jay (Australian Greens)
+  Glen Waverley District:
+    - ANGUS, Neil (Liberal)
+    - HANCE, Maddy (Animal Justice Party)
+    - HARRIS, Joyce Maree (Freedom Party of Victoria)
+    - HUISMAN, Kristeen (Family First Victoria)
+    - MARSH, Scott (Labour DLP)
+    - MULLAHY, John (Australian Labor Party - Victorian Branch)
+    - PARTRIDGE, Steph (Australian Greens)
+  Greenvale District:
+    - BENGTSSON, Maria (Family First Victoria)
+    - ERCIYAS, Fatma
+    - FURINA, Rosanna (Animal Justice Party)
+    - GHANI, Usman (Liberal)
+    - SANTA-ISABEL, Cristina (Australian Greens)
+    - STYLES, Lauren (Freedom Party of Victoria)
+    - WALTERS, Iwan (Australian Labor Party - Victorian Branch)
+    - YOLBULAN, Mutullah Can (Victorian Socialists)
+  Hastings District:
+    - BENSON, Janet Felicity (Freedom Party of Victoria)
+    - de WIT, Camille (Labour DLP)
+    - HUTTON, Briony (Liberal)
+    - JACK, Tyson (Animal Justice Party)
+    - MERCURIO, Paul (Australian Labor Party - Victorian Branch)
+    - SABO, Tom (Family First Victoria)
+    - SAUNDERS, Paul (Australian Greens)
+    - WHITEHILL, Robert
+  Hawthorn District:
+    - BELL, Stratton (Labour DLP)
+    - FUHRER, Faith (Animal Justice Party)
+    - KENNEDY, John (Australian Labor Party - Victorian Branch)
+    - LOWE, Melissa
+    - PEPPARD, Richard (Liberal Democrats)
+    - PESUTTO, John (Liberal)
+    - SAVAGE, Nick (Australian Greens)
+    - TRIANTAFILLIS, Ken (Family First Victoria)
+  Ivanhoe District:
+    - BIEBER, Emily (Australian Greens)
+    - CARBINES, Anthony (Australian Labor Party - Victorian Branch)
+    - HAYWARD, Sarah (Family First Victoria)
+    - KHOURY, Bernadette (Liberal)
+    - LANGDON, Craig
+    - RISTEVSKI, Sonja (Animal Justice Party)
+  Kalkallo District:
+    - FRENCH, Callum John
+    - LOWE, Frances (Animal Justice Party)
+    - MONSALVE TOBON, Sergio (Victorian Socialists)
+    - PAREL, Jimmy George
+    - SANDHU, Smiley (New Democrats)
+    - SAYER, Das (Family First Victoria)
+    - SINGH, Bikram (Liberal)
+    - SPENCE, Ros (Australian Labor Party - Victorian Branch)
+    - UL MURTAZA, Muhammad Nisar (Australian Greens)
+  Kew District:
+    - CARTER, Jackie (Australian Greens)
+    - DAVIS, Finlay
+    - SCHOFIELD, Ruby (Animal Justice Party)
+    - SEELEY, Ann (Family First Victoria)
+    - SKELTON, Lucy (Australian Labor Party - Victorian Branch)
+    - SULLIVAN, Kym
+    - TORNEY, Sophie
+    - WILSON, Jess (Liberal)
+  Kororoit District:
+    - BAUCH, Joh
+    - BROWN, Zuzanna (Labour DLP)
+    - CHANDOK, Jaz (New Democrats)
+    - CHESTER, Ben (Australian Greens)
+    - DIVITA, Katherine (Animal Justice Party)
+    - FLETCHER, John (Liberal)
+    - GIBSON, Belle (Victorian Socialists)
+    - GRIGOROVITCH, Luba (Australian Labor Party - Victorian Branch)
+    - MILUTINOVIC, Melanie (Family First Victoria)
+  Lara District:
+    - GARDNER, Courtney (Australian Greens)
+    - GEORGE, Ella (Australian Labor Party - Victorian Branch)
+    - HATHWAY, Sarah
+    - KELLY, Peter (Animal Justice Party)
+    - KREIN, Ralph (Liberal)
+    - PAYNE, Max (Liberal Democrats)
+    - RANKINE, Steve (Family First Victoria)
+    - TAYLOR, Ash (Angry Victorians Party)
+  Laverton District:
+    - BAGHERI, Pouya (Animal Justice Party)
+    - CONNOLLY, Sarah (Australian Labor Party - Victorian Branch)
+    - DURZADA, Braishna (Australian Greens)
+    - FRY, David (Family First Victoria)
+    - PAREDES, Rufo
+    - RAYMOND, Trent (Freedom Party of Victoria)
+    - REDDY, Raja (Liberal)
+    - ROBERTSON, Catherine (Victorian Socialists)
+    - SONI, Gurneet (New Democrats)
+    - WIRTH, Michael (Labour DLP)
+  Lowan District:
+    - COLEMAN, Robert (Family First Victoria)
+    - ETHERTON, Richard (Angry Victorians Party)
+    - KEALY, Emma (The Nationals)
+    - LANE, Richard (Australian Greens)
+    - MEAD, Amanda
+    - MONAGHAN, Mick (Australian Labor Party - Victorian Branch)
+    - RAMSAY, Tamasin (Animal Justice Party)
+  Macedon District:
+    - BARTON, Huntly
+    - BERGMANN, Iris (Animal Justice Party)
+    - BONANNO, Dominic (Liberal)
+    - EVEZARD, Amanda (Pauline Hanson's One Nation)
+    - McCORMACK, Chris (Family First Victoria)
+    - McRAE McLEOD, Marley (Australian Greens)
+    - SEDGMAN, Kerryn P. (Freedom Party of Victoria)
+    - THOMAS, Mary-Anne (Australian Labor Party - Victorian Branch)
+  Malvern District:
+    - FULLER, Mitchell (Australian Greens)
+    - NATALE, Darren (Australian Labor Party - Victorian Branch)
+    - NATOLI, Amelia (Animal Justice Party)
+    - O'BRIEN, Michael (Liberal)
+    - SCHMIDT, Judy (Family First Victoria)
+    - STEFANOPOULOS, Steve
+  Melbourne District:
+    - AL-SAIMARY, Laylah
+    - BANGAAR, Rabin (Animal Justice Party)
+    - BOLGER, Colleen (Victorian Socialists)
+    - FOXWORTHY, Nicola (Fiona Patten's Reason Party)
+    - JANSON, Michael (Family First Victoria)
+    - PALACKALODY, George (Liberal)
+    - SANDELL, Ellen (Australian Greens)
+    - SMITH, Steven J. (Freedom Party of Victoria)
+    - THISTLETON, Rebecca (Australian Labor Party - Victorian Branch)
+  Melton District:
+    - ADIN-JAMES, Fiona (Animal Justice Party)
+    - ALP, Ashley (Labour DLP)
+    - BINGHAM, Jarrod James
+    - BIRCHALL, Ian
+    - BLACKBORROW, Paul (Shooters, Fishers & Farmers Vic)
+    - BRUNT, Richard (Family First Victoria)
+    - CIAPPARA, Lucienne (Health Australia Party)
+    - DOBRAN, Tony (Freedom Party of Victoria)
+    - DONALD, Samantha Jane (Derryn Hinch's Justice Party)
+    - KAUR, Jasleen (New Democrats)
+    - McGHIE, Steve (Australian Labor Party - Victorian Branch)
+    - MORRIS, Praise (Australian Greens)
+    - PERERA, Jason Spencer
+    - WATT, Graham (Liberal)
+  Mildura District:
+    - BENHAM, Jade (The Nationals)
+    - BROUGHAM, Philippe John (Freedom Party of Victoria)
+    - BRYMER, Sonia
+    - CLEMENTS, Katie (Australian Greens)
+    - CUPPER, Ali
+    - MATHESON, Paul (Liberal)
+    - MILNE, Glenn
+    - SHARPE, Felicity (Labour DLP)
+    - STRATTON, Brad (Family First Victoria)
+    - ZAYN, Angylina (Animal Justice Party)
+    - ZIGOURAS, Stella (Australian Labor Party - Victorian Branch)
+  Mill Park District:
+    - ANDERSON, Craig (Family First Victoria)
+    - D'AMBROSIO, Lily (Australian Labor Party - Victorian Branch)
+    - FILIPPOPOULOS, Andrew (Freedom Party of Victoria)
+    - KEARNEY, Chris (Australian Greens)
+    - SIMONS, Marcia (Animal Justice Party)
+    - YAP, Paige (Liberal)
+  Monbulk District:
+    - BARNES, Veronica (Freedom Party of Victoria)
+    - COLE, Craig
+    - DE MARTINO, Daniela (Australian Labor Party - Victorian Branch)
+    - FOLLONI, Leah (Animal Justice Party)
+    - HIGGINS, David (Family First Victoria)
+    - ORMSBY, Michael (Australian Greens)
+    - SKELTON, Johanna
+    - WARD, Gareth (Liberal)
+  Mordialloc District:
+    - ALBRECHT, Deborah (Freedom Party of Victoria)
+    - LESSA, Daniel (Australian Greens)
+    - LUM, Patrick (Family First Victoria)
+    - O'DONNELL, Sarah
+    - PEASE, Phillip (Liberal)
+    - REID, Phil
+    - RICHARDSON, Tim (Australian Labor Party - Victorian Branch)
+    - VO, Chi (Animal Justice Party)
+  Mornington District:
+    - AGIRTAN, Jane
+    - CREWTHER, Chris (Liberal)
+    - FOWLER, Georgia (Australian Labor Party - Victorian Branch)
+    - HAYWARD, Ross (Family First Victoria)
+    - LARDNER, Kate
+    - PETTITT, Paul (Freedom Party of Victoria)
+    - SCHWEEN, Leonie (Animal Justice Party)
+    - SINCLAIR, Harry (Australian Greens)
+  Morwell District:
+    - CAMERON, Martin (The Nationals)
+    - CLARKE, Brendan (Family First Victoria)
+    - GIBSON, Sharon
+    - HARRIMAN, Dale (Liberal)
+    - HICKEN, Allan (Pauline Hanson's One Nation)
+    - HINE, Rochelle (Australian Greens)
+    - LUND, Tracie
+    - MAIDANA, Alex (Freedom Party of Victoria)
+    - MAXFIELD, Kate (Australian Labor Party - Victorian Branch)
+    - McAULIFFE, Jessica (Animal Justice Party)
+    - PROCTOR, Lisa
+    - SNELLING, David (Shooters, Fishers & Farmers Vic)
+  Mulgrave District:
+    - ANDREWS, Daniel (Australian Labor Party - Victorian Branch)
+    - COOK, Ian
+    - FOREMAN, Jane (Family First Victoria)
+    - ISMA, Ezra J. D.
+    - KING, Andrew
+    - LEE, Howard
+    - LIM, Robert (Australian Greens)
+    - McLINDON, Aidan (Freedom Party of Victoria)
+    - MOODY, Anne
+    - MOULD, David (Animal Justice Party)
+    - PIASTRINO, Michael (Liberal)
+    - THEODOSSOPOULOU, Fotini
+    - TOSCANO, Joseph
+    - WOOD, Maree (Labour DLP)
+  Murray Plains District:
+    - BISH, Katia (Freedom Party of Victoria)
+    - BROWNSTEIN, John (Australian Greens)
+    - HURRELL, Damien (Australian Labor Party - Victorian Branch)
+    - LEUNG, Glenys (Animal Justice Party)
+    - MacPHERSON, Cameron (Family First Victoria)
+    - OTTO, Andrea
+    - WALSH, Peter (The Nationals)
+  Narracan District:
+    note: The 2022 election failed after a candidate died. These are the candidates at the supplementary election on 28 January 2023.
+    entries:
+      - ABELMAN, Michael (Liberal Democrats)
+      - BLACKWELL, Leonie (Freedom Party of Victoria)
+      - CLARKE, Brendan (Family First Victoria)
+      - CRAM, Austin (Animal Justice Party)
+      - DE WIT, Sophia Camille (Labour DLP)
+      - FARNHAM, Wayne (Liberal)
+      - HONEY, Ian
+      - McCABE, Annemarie
+      - MURPHY, Casey (Pauline Hanson's One Nation)
+      - WEAVER, Alyssa (Australian Greens)
+      - WOLFE, Tony
+  Narre Warren North District:
+    - CAPON, Stephen
+    - DRAGAN, Timothy (Liberal)
+    - ELKINS, Christine (Family First Victoria)
+    - GARDNER, Sheree (Animal Justice Party)
+    - MATULEC, Stephen (Liberal Democrats)
+    - McLEAN, Laura (Australian Greens)
+    - PARKER, Craig (Freedom Party of Victoria)
+    - RUYTER, Monique (Shooters, Fishers & Farmers Vic)
+    - WILSON, Belinda (Australian Labor Party - Victorian Branch)
+    - ZMEGAC, Andrew (Labour DLP)
+  Narre Warren South District:
+    - BAKER-PEARCE, Tylere
+    - GALLAGHER, Michael (Animal Justice Party)
+    - HANSEN, Geoff (Freedom Party of Victoria)
+    - HARVEY, Jacqueline (Family First Victoria)
+    - MAAS, Gary (Australian Labor Party - Victorian Branch)
+    - MOORE, Susanna (Australian Greens)
+    - SAMUEL, Annette (Liberal)
+    - SKROBO, Christine (Liberal Democrats)
+  Nepean District:
+    - AINSLIE, Charelle
+    - ANGER, Steve
+    - BRAYNE, Chris (Australian Labor Party - Victorian Branch)
+    - DIJKMAN, Janny (Family First Victoria)
+    - ENGELANDER, Pamela (Animal Justice Party)
+    - GLEIXNER, Esther (Australian Greens)
+    - GROTH, Sam (Liberal)
+    - LEINE, Hank (Freedom Party of Victoria)
+    - MILLER, Jay (Companions and Pets Party)
+    - SKRUZNY, Cynthia (Labour DLP)
+    - WOOLCOCK, Elizabeth
+  Niddrie District:
+    - CARROLL, Ben (Australian Labor Party - Victorian Branch)
+    - GARCIA, Joanne (Family First Victoria)
+    - GRAMMENOS, Georgia (New Democrats)
+    - KRUSE, Holly (Labour DLP)
+    - MAUGERI, Frank (Freedom Party of Victoria)
+    - McGINNESS, Declan (Australian Greens)
+    - MEILAK, Shannon (Animal Justice Party)
+    - REICH, Brad (Victorian Socialists)
+    - YOUHANA, Alan (Liberal)
+  Northcote District:
+    - ASHTON, Kathrine (Family First Victoria)
+    - CAVE, Anthony (Liberal Democrats)
+    - CLARKE, April (Fiona Patten's Reason Party)
+    - GOME, Campbell (Australian Greens)
+    - LARKIN, Kath (Victorian Socialists)
+    - NTOUNI, Anastacia (Freedom Party of Victoria)
+    - OSECKAS, Tim (Animal Justice Party)
+    - THEOPHANOUS, Kat (Australian Labor Party - Victorian Branch)
+    - TODHUNTER, Stewart (Liberal)
+    - VERMA, Ashish
+    - WHITEHEAD, Adrian
+  Oakleigh District:
+    - DIMOPOULOS, Steve (Australian Labor Party - Victorian Branch)
+    - FABB, Loraine (Animal Justice Party)
+    - GRIVOKOSTOPOULOS, Jim (Liberal)
+    - HSIEH, Hsiang-Han (Australian Greens)
+    - JACOBS, Anthony Charles (Freedom Party of Victoria)
+    - KIOUPELIS, Parashos
+    - MURPHY, Dominique
+    - SOK, Edward (Family First Victoria)
+  Ovens Valley District:
+    - BUGGE, Mark (Freedom Party of Victoria)
+    - FIDGE, Julian (Liberal Democrats)
+    - KROMAR, Zoe (Australian Greens)
+    - LESCHEN, Zuvele (Australian Labor Party - Victorian Branch)
+    - McCURDY, Tim (The Nationals)
+    - SLATER, Aisha (Animal Justice Party)
+    - WISE, Anna (Family First Victoria)
+  Pakenham District:
+    - CLARKE, Sammi (Freedom Party of Victoria)
+    - FARRELLY, David (Liberal)
+    - GORE, Christopher (Family First Victoria)
+    - MAIBAUM, Michelle (Australian Greens)
+    - OWEN, Brett
+    - PLEDGER-FIRTH, Hannah (Animal Justice Party)
+    - SAGOO, Rajvir Singh
+    - SARKESHIK, Sarasadat (Labour DLP)
+    - SILADJI, Angela (Pauline Hanson's One Nation)
+    - SMITH, Elissa (Legalise Cannabis Victoria)
+    - VULIN, Emma (Australian Labor Party - Victorian Branch)
+  Pascoe Vale District:
+    - ADAMS, Elizabeth (Animal Justice Party)
+    - BOLTON, Sue
+    - CIANFLONE, Anthony (Australian Labor Party - Victorian Branch)
+    - CIMBARO, Richard (Family First Victoria)
+    - GLOVER, Margee (Fiona Patten's Reason Party)
+    - HAH, Madaleine (Victorian Socialists)
+    - PANOPOULOS, Angelica (Australian Greens)
+    - WRIGHT, Tom (Liberal)
+  Point Cook District:
+    - ABDULOVSKI, Adrian (Freedom Party of Victoria)
+    - BEECH, Terri (Animal Justice Party)
+    - CHAUDHARY, Rakhi P. (New Democrats)
+    - CRONKWRIGHT, Carolyn (Family First Victoria)
+    - GARRA, Joe
+    - GATTI, Lisa Jane (Transport Matters)
+    - GRIMLEY, Scott (Derryn Hinch's Justice Party)
+    - HAMMAN, Daniel (Labour DLP)
+    - HILAKARI, Mathew (Australian Labor Party - Victorian Branch)
+    - KHAN, Shamsher (Australian Greens)
+    - LAW, Emma (Health Australia Party)
+    - McAULAY, Alex (Victorian Socialists)
+    - NEWHOUSE, Angela (Liberal)
+    - SAWANT, Shwetali
+    - ZHAO, Larry
+  Polwarth District:
+    - ATCHISON, Elisha (Animal Justice Party)
+    - BORSOS, Denes C.
+    - HUNTER, Hollie (Family First Victoria)
+    - HUSSEIN, Hutch (Australian Labor Party - Victorian Branch)
+    - McALLISTER, Hilary (Australian Greens)
+    - REMENYI, Joseph Vincent (Derryn Hinch's Justice Party)
+    - RIORDAN, Richard (Liberal)
+  Prahran District:
+    - CHAU, Wesa (Australian Labor Party - Victorian Branch)
+    - EMILSEN, Ronald (Family First Victoria)
+    - HIBBINS, Sam (Australian Greens)
+    - LE HURAY, Alice (Animal Justice Party)
+    - LUCAS, Matthew (Liberal)
+    - MENADUE, Alan
+  Preston District:
+    - GRECO, Gaetano
+    - LAHIFF-JENKINS, Carmen (Fiona Patten's Reason Party)
+    - LAMBERT, Nathan (Australian Labor Party - Victorian Branch)
+    - MATIAS, Angelique (Freedom Party of Victoria)
+    - PALIOURAS, Amanda (Liberal)
+    - PATERSON, Patchouli (Australian Greens)
+    - PRICE, Steph (Victorian Socialists)
+    - SANAGHAN, Brian
+    - SOLIMAN, Raouf (Family First Victoria)
+    - UNICOMB, Rachel (Animal Justice Party)
+  Richmond District:
+    - COWEN, Jeremy (Fiona Patten's Reason Party)
+    - DE VIETRI, Gabrielle (Australian Greens)
+    - FREIVERTS, Markus (Family First Victoria)
+    - HO, Meca
+    - MOON, Lucas (Liberal)
+    - O'DWYER, Lauren (Australian Labor Party - Victorian Branch)
+    - VIGGERS, Lis (Animal Justice Party)
+    - WARD, Roz (Victorian Socialists)
+  Ringwood District:
+    - FOWLES, Will (Australian Labor Party - Victorian Branch)
+    - GRIFFITH-JONES, Richard (Family First Victoria)
+    - ROWE, Nick (Animal Justice Party)
+    - RYAN, Gary (Labour DLP)
+    - SIEMER, Robyn M. (Freedom Party of Victoria)
+    - STEEN, Reuben (Australian Greens)
+    - WATSON, Cynthia (Liberal)
+  Ripon District:
+    - GEORGE, Craig (Family First Victoria)
+    - HAYLETT, Martha (Australian Labor Party - Victorian Branch)
+    - JAMES, Earl (Australian Greens)
+    - QUINCE, Bernard
+    - RIGG, Wayne
+    - SITTERS, Holly (Animal Justice Party)
+    - SMITH, Luke (Shooters, Fishers & Farmers Vic)
+    - STALEY, Louise (Liberal)
+    - WILSON, Wren Louise (Derryn Hinch's Justice Party)
+  Rowville District:
+    - BURGESS, Stephen (Family First Victoria)
+    - DI CAMILLO, Angelica (Australian Greens)
+    - GLENANE, Diane (Animal Justice Party)
+    - SEYMOUR, Nicole
+    - SMULDERS, Peterine Elizabeth (Freedom Party of Victoria)
+    - VERMA, Mannie Kaur (Australian Labor Party - Victorian Branch)
+    - WELLS, Kim (Liberal)
+  Sandringham District:
+    - CAMPBELL, Rodney
+    - CHALMERS, Jill (Family First Victoria)
+    - EPPINGSTALL, Barbara (Animal Justice Party)
+    - MARTIN, Clarke
+    - PRESCOTT, Bettina (Australian Labor Party - Victorian Branch)
+    - REGAN, Alysia (Australian Greens)
+    - ROWSWELL, Brad (Liberal)
+    - ZMEGAC, Karla (Labour DLP)
+  Shepparton District:
+    - CHRISTOE, Ian (Australian Greens)
+    - COWAN, Liam (Australian Labor Party - Victorian Branch)
+    - HAMMER, Cheryl (Liberal)
+    - McGRATH, Sueie (Labour DLP)
+    - O'KEEFFE, Kim (The Nationals)
+    - SHEED, Suzanna
+    - TAYLOR, Katherine (Animal Justice Party)
+    - TEASDALE, Diane M. (Freedom Party of Victoria)
+    - WHITE, Alison (Family First Victoria)
+  South Barwon District:
+    - ADAMS, Naomi (Animal Justice Party)
+    - BARRON, Alan (Family First Victoria)
+    - BATES, Leone (Labour DLP)
+    - CHEESEMAN, Darren (Australian Labor Party - Victorian Branch)
+    - DAWSON-SCOTT, Genevieve Frances (Australian Greens)
+    - DEAN, Jeynelle Marie (Derryn Hinch's Justice Party)
+    - KATOS, Andrew (Liberal)
+    - TOMLINSON, Simone (Freedom Party of Victoria)
+  South-West Coast District:
+    - ALTMANN, Carol
+    - ANDERSON, Jacinta (Animal Justice Party)
+    - BRITNELL, Roma (Liberal)
+    - BRUNT, Chris (Family First Victoria)
+    - CAMPBELL, Thomas (Australian Greens)
+    - DOUKAS, Jim
+    - GASTON, Kylie (Australian Labor Party - Victorian Branch)
+    - GRIMLEY, James Brash (Derryn Hinch's Justice Party)
+    - McCLUSKEY, Michael
+    - PURCELL, James
+  St Albans District:
+    - BENTLEY, Joel (Australian Greens)
+    - CARACASSIS, Jason (Animal Justice Party)
+    - CULLEN, Kim J. (Freedom Party of Victoria)
+    - HOBART, Mark (Labour DLP)
+    - KERR, Maria (Liberal)
+    - MANNAN, Zaffer (New Democrats)
+    - RUDD, Van Thanh (Victorian Socialists)
+    - SULEYMAN, Natalie (Australian Labor Party - Victorian Branch)
+    - TACHOS, Virginia
+    - WALTON, Russell (Family First Victoria)
+  Sunbury District:
+    - BAYLISS, Peter (Labour DLP)
+    - BULL, Josh (Australian Labor Party - Victorian Branch)
+    - BURKE, Richard (Australian Greens)
+    - COTTOM, Simmone (Liberal)
+    - GALLAGHER, James (Victorian Socialists)
+    - MOHR, Rohanna (Animal Justice Party)
+    - PACE, Charles (Family First Victoria)
+    - PATEL, Rushi Vijaykumar (New Democrats)
+    - PINCINI, Laurence
+  Sydenham District:
+    - CHLIHI, Hajar (Victorian Socialists)
+    - CULLIA, Joseph (Liberal)
+    - HUTCHINS, Natalie (Australian Labor Party - Victorian Branch)
+    - LEUNG, Karina (Animal Justice Party)
+    - RADOVANI, Jakueline (Labour DLP)
+    - RALPH, Maggie (Australian Greens)
+    - RAMOS, Alejandro (Freedom Party of Victoria)
+    - TAWADROS, Marvet (Family First Victoria)
+  Tarneit District:
+    - JEFFREY, Thomas (Family First Victoria)
+    - MAQSOOD, Erum (Freedom Party of Victoria)
+    - MILLER, Clare (Australian Greens)
+    - MOINUDDIN, Aijaz
+    - PATEL, Jaydeep (New Democrats)
+    - RAHN, Maurita (Animal Justice Party)
+    - SINGH, Preet (Liberal)
+    - URIBE, Claudio (Victorian Socialists)
+    - WIGHT, Dylan (Australian Labor Party - Victorian Branch)
+  Thomastown District:
+    - CVETKOVA, Kelly (Victorian Socialists)
+    - HALFPENNY, Bronwyn (Australian Labor Party - Victorian Branch)
+    - LEVENS, Evie (Animal Justice Party)
+    - McNAMARA, Colleen (Family First Victoria)
+    - SINAPI, Matt (Australian Greens)
+    - SINGH, Gurdawar (Liberal)
+  Warrandyte District:
+    - JOSHI, Deepak (Australian Greens)
+    - OAKLEY, Naomi (Australian Labor Party - Victorian Branch)
+    - PILLI, Cynthia
+    - RAE, Nicola (Animal Justice Party)
+    - SMITH, Ryan (Liberal)
+    - VERNAY, Richard (Family First Victoria)
+  Wendouree District:
+    - ADDISON, Juliana (Australian Labor Party - Victorian Branch)
+    - BURNS, Ellen (Australian Greens)
+    - COLBERT, Dianne (Labour DLP)
+    - ECKEL, Bren
+    - HARKNESS, Ian (Family First Victoria)
+    - HILLS, Bryn (Animal Justice Party)
+    - McINTOSH, Samantha (Liberal)
+  Werribee District:
+    - BARCATTA, Patrizia
+    - BODDEKE, Jack (Australian Greens)
+    - BREAKWELL, Kathryn (Labour DLP)
+    - COLLINS, Trevor Russell (Transport Matters)
+    - EMERSON, Matthew (Family First Victoria)
+    - HOGAN, Karen (Health Australia Party)
+    - HOPPER, Paul
+    - KWAN, Heni Cazlynn
+    - MUNRO, Sue (Victorian Socialists)
+    - PALLAS, Tim (Australian Labor Party - Victorian Branch)
+    - SEGRAVE, Josh (Animal Justice Party)
+    - SHAW, Mia (Liberal)
+    - STROTHER, Mark (Freedom Party of Victoria)
+    - TANDON, Prashant (New Democrats)
+    - WICKS, Patricia Anne (Derryn Hinch's Justice Party)
+  Williamstown District:
+    - ANSALONE, Alexander (Freedom Party of Victoria)
+    - FISHER, Rochelle (Labour DLP)
+    - HORNE, Melissa (Australian Labor Party - Victorian Branch)
+    - KELLANDER, Daria (Liberal)
+    - MACANDILI, Julien Q. (Victorian Socialists)
+    - MACKEVICIUS, Patricia (Animal Justice Party)
+    - MOSELY, Joshua (Family First Victoria)
+    - RODOREDA, Suzette (Australian Greens)
+  Yan Yean District:
+    - BOUROUTZIS, Con (Freedom Party of Victoria)
+    - GRIMLEY, Mandy Anne (Derryn Hinch's Justice Party)
+    - HALL, James (Family First Victoria)
+    - KATHAGE, Lauren (Australian Labor Party - Victorian Branch)
+    - KRSTIC, Alexandar (Shooters, Fishers & Farmers Vic)
+    - MASON, Samantha (Australian Greens)
+    - PARRAMORE, Ruth (Animal Justice Party)
+    - WELCH, Richard (Liberal)
+    - WOOLDRIDGE, Jack (Labour DLP)
+  Eastern Victoria Region, groups:
+    - Angry Victorians Party
+    - Animal Justice Party
+    - Australian Greens
+    - Australian Labor Party - Victorian Branch
+    - Companions and Pets Party
+    - Derryn Hinch's Justice Party
+    - Family First Victoria
+    - Fiona Patten's Reason Party
+    - Freedom Party of Victoria
+    - Health Australia Party
+    - Labour DLP
+    - Legalise Cannabis Victoria
+    - Liberal / The Nationals
+    - Liberal Democrats
+    - New Democrats
+    - Pauline Hanson's One Nation
+    - Sack Dan Andrews Restore Democracy
+    - Shooters, Fishers & Farmers Vic
+    - Sustainable Australia Party – Stop Overdevelopment / Corruption
+    - Transport Matters
+    - United Australia Party
+    - Victorian Socialists
+  Eastern Victoria Region, ungrouped candidates:
+    - O'BRIEN, John
+  North-Eastern Metropolitan Region, groups:
+    - Angry Victorians Party
+    - Animal Justice Party
+    - Australian Greens
+    - Australian Labor Party - Victorian Branch
+    - Companions and Pets Party
+    - Derryn Hinch's Justice Party
+    - Family First Victoria
+    - Fiona Patten's Reason Party
+    - Freedom Party of Victoria
+    - Health Australia Party
+    - Labour DLP
+    - Legalise Cannabis Victoria
+    - Liberal
+    - Liberal Democrats
+    - New Democrats
+    - Pauline Hanson's One Nation
+    - Sack Dan Andrews Restore Democracy
+    - Shooters, Fishers & Farmers Vic
+    - Sustainable Australia Party – Stop Overdevelopment / Corruption
+    - Transport Matters
+    - United Australia Party
+    - Victorian Socialists
+  Northern Metropolitan Region, groups:
+    - Angry Victorians Party
+    - Animal Justice Party
+    - Australian Greens
+    - Australian Labor Party - Victorian Branch
+    - Companions and Pets Party
+    - Derryn Hinch's Justice Party
+    - Family First Victoria
+    - Fiona Patten's Reason Party
+    - Freedom Party of Victoria
+    - Health Australia Party
+    - Labour DLP
+    - Legalise Cannabis Victoria
+    - Liberal
+    - Liberal Democrats
+    - New Democrats
+    - Pauline Hanson's One Nation
+    - Sack Dan Andrews Restore Democracy
+    - Shooters, Fishers & Farmers Vic
+    - Sustainable Australia Party – Stop Overdevelopment / Corruption
+    - Transport Matters
+    - United Australia Party
+    - Victorian Socialists
+  Northern Metropolitan Region, ungrouped candidates:
+    - MANCELL, Colin John
+  Northern Victoria Region, groups:
+    - Angry Victorians Party
+    - Animal Justice Party
+    - Australian Greens
+    - Australian Labor Party - Victorian Branch
+    - Companions and Pets Party
+    - Derryn Hinch's Justice Party
+    - Family First Victoria
+    - Fiona Patten's Reason Party
+    - Freedom Party of Victoria
+    - Health Australia Party
+    - Labour DLP
+    - Legalise Cannabis Victoria
+    - Liberal / The Nationals
+    - Liberal Democrats
+    - New Democrats
+    - Pauline Hanson's One Nation
+    - Sack Dan Andrews Restore Democracy
+    - Shooters, Fishers & Farmers Vic
+    - Sustainable Australia Party – Stop Overdevelopment / Corruption
+    - Transport Matters
+    - United Australia Party
+    - Victorian Socialists
+  South-Eastern Metropolitan Region, groups:
+    - Angry Victorians Party
+    - Animal Justice Party
+    - Australian Greens
+    - Australian Labor Party - Victorian Branch
+    - Companions and Pets Party
+    - Derryn Hinch's Justice Party
+    - Family First Victoria
+    - Fiona Patten's Reason Party
+    - Freedom Party of Victoria
+    - Health Australia Party
+    - Labour DLP
+    - Legalise Cannabis Victoria
+    - Liberal
+    - Liberal Democrats
+    - New Democrats
+    - Pauline Hanson's One Nation
+    - Sack Dan Andrews Restore Democracy
+    - Shooters, Fishers & Farmers Vic
+    - Sustainable Australia Party – Stop Overdevelopment / Corruption
+    - Transport Matters
+    - United Australia Party
+    - Victorian Socialists
+  South-Eastern Metropolitan Region, ungrouped candidates:
+    - SAYED, Mehdi
+  Southern Metropolitan Region, groups:
+    - Angry Victorians Party
+    - Animal Justice Party
+    - Australian Greens
+    - Australian Labor Party - Victorian Branch
+    - Companions and Pets Party
+    - Derryn Hinch's Justice Party
+    - Family First Victoria
+    - Fiona Patten's Reason Party
+    - Freedom Party of Victoria
+    - Health Australia Party
+    - Labour DLP
+    - Legalise Cannabis Victoria
+    - Liberal
+    - Liberal Democrats
+    - New Democrats
+    - Pauline Hanson's One Nation
+    - Sack Dan Andrews Restore Democracy
+    - Shooters, Fishers & Farmers Vic
+    - Sustainable Australia Party – Stop Overdevelopment / Corruption
+    - Transport Matters
+    - United Australia Party
+    - Victorian Socialists
+  Western Metropolitan Region, groups:
+    - Angry Victorians Party
+    - Animal Justice Party
+    - Australian Greens
+    - Australian Labor Party - Victorian Branch
+    - Companions and Pets Party
+    - Derryn Hinch's Justice Party
+    - Family First Victoria
+    - Fiona Patten's Reason Party
+    - Freedom Party of Victoria
+    - Health Australia Party
+    - Labour DLP
+    - Legalise Cannabis Victoria
+    - Liberal
+    - Liberal Democrats
+    - New Democrats
+    - Pauline Hanson's One Nation
+    - Sack Dan Andrews Restore Democracy
+    - Shooters, Fishers & Farmers Vic
+    - Sustainable Australia Party – Stop Overdevelopment / Corruption
+    - Transport Matters
+    - United Australia Party
+    - Victorian Socialists
+    - Unnamed group (ACKERMAN, Fred; BARROW, Mark)
+    - Unnamed group (VILLAGONZALO, Walter; ALCORDO, Sam)
+  Western Metropolitan Region, ungrouped candidates:
+    - DEMIAN, Esther
+  Western Victoria Region, groups:
+    - Angry Victorians Party
+    - Animal Justice Party
+    - Australian Greens
+    - Australian Labor Party - Victorian Branch
+    - Companions and Pets Party
+    - Derryn Hinch's Justice Party
+    - Family First Victoria
+    - Fiona Patten's Reason Party
+    - Freedom Party of Victoria
+    - Health Australia Party
+    - Labour DLP
+    - Legalise Cannabis Victoria
+    - Liberal / The Nationals
+    - Liberal Democrats
+    - New Democrats
+    - Pauline Hanson's One Nation
+    - Sack Dan Andrews Restore Democracy
+    - Shooters, Fishers & Farmers Vic
+    - Sustainable Australia Party – Stop Overdevelopment / Corruption
+    - Transport Matters
+    - United Australia Party
+    - Victorian Socialists
+  Western Victoria Region, ungrouped candidates:
+    - HELLMUTH, Storm

@@ -153,17 +153,16 @@ public class CandidateTextTests
         Assert.Equal(expected, request.Plan.EntryCount);
     }
 
-    // The style guide's full examples are these files, less the line that
-    // says they were made by BuildCandidates.
+    // The user guides' state election examples are these files, less the
+    // line that says they were made by BuildCandidates.
     [Theory]
-    [InlineData(2022, "A.2")]
-    [InlineData(2026, "B.2")]
-    public void The_style_guide_examples_are_the_data_files(int year, string section)
+    [InlineData(2018)]
+    [InlineData(2022)]
+    [InlineData(2026)]
+    public void The_example_draw_requests_are_the_data_files(int year)
     {
-        var guide = File.ReadAllText(RepoFile("BallotDraw", "UserDoc", "03-Style-guide.md")).Replace("\r\n", "\n");
-        var after = guide[guide.IndexOf($"### {section} ")..];
-        var start = after.IndexOf("```yaml\n") + "```yaml\n".Length;
-        var example = after[start..after.IndexOf("```\n", start)];
+        var example = File.ReadAllText(RepoFile("BallotDraw", "UserDoc", "Examples", $"state-{year}", $"candidates_{year}.request.yaml"))
+            .Replace("\r\n", "\n");
         var lines = File.ReadAllText(DataFile($"candidates_{year}.request.yaml")).Split('\n').ToList();
         Assert.StartsWith("# Made by BuildCandidates", lines[2]);
         lines.RemoveAt(2);

@@ -49,17 +49,17 @@ dotnet run -- verify PUBLISHED.draw.yaml RESULT.result.yaml [--fingerprint HEX]
 
 `publish` and `draw` never replace a file that exists. All exit with code 0 on success and 1 on any problem.
 
-For example, with the Nepean example in the tests (its seed times have passed, so `check` warns about them):
+For example, with the [Nepean example](../../UserDoc/Examples/nepean-2026/) (its seed times have passed, so `check` warns about them):
 
 ```bash
-T=Tests/TestData/nepean-2026
+T=../../UserDoc/Examples/nepean-2026
 dotnet run -- check $T/nepean-2026.request.yaml
 dotnet run -- publish $T/nepean-2026.request.yaml /tmp/nepean.draw.yaml
 dotnet run -- draw /tmp/nepean.draw.yaml /tmp/nepean.result.yaml
 dotnet run -- verify $T/nepean-2026.draw.yaml $T/nepean-2026.result.yaml
 ```
 
-The published draw file and draw result made this way differ from those in `Tests/TestData/` only in their `version` line, and the draw result in the name of the published draw file (and so in their fingerprints). Every draw's seed and order is the same.
+The published draw file and draw result made this way differ from those in the example only in their `version` line, and the draw result in the name of the published draw file (and so in their fingerprints). Every draw's seed and order is the same.
 
 ## The process
 
@@ -133,7 +133,7 @@ To the program, a region is just draws named by the VEC: the [style guide](../..
 
 ## The published draw file
 
-The exact, final statement of the draws, made by `publish` and described for readers in [The published draw file](../../UserDoc/04-The-published-draw-file.md). For example, from [`Tests/TestData/nepean-2026/`](Tests/TestData/nepean-2026/):
+The exact, final statement of the draws, made by `publish` and described for readers in [The published draw file](../../UserDoc/04-The-published-draw-file.md). For example, from the [Nepean example](../../UserDoc/Examples/nepean-2026/):
 
 ```yaml
 # Published draw file, made by the draw program from a draw request.
@@ -467,7 +467,7 @@ The last line is `Verified.`, with exit code 0, or `NOT VERIFIED:` and the reaso
 
 ## The draw result
 
-The outcome of the draw, with the evidence to check it, made by `draw` and described for readers in [The draw result](../../UserDoc/05-The-draw-result.md). For example, from [`Tests/TestData/nepean-2026/`](Tests/TestData/nepean-2026/), with most of the evidence left out here:
+The outcome of the draw, with the evidence to check it, made by `draw` and described for readers in [The draw result](../../UserDoc/05-The-draw-result.md). For example, from the [Nepean example](../../UserDoc/Examples/nepean-2026/), with most of the evidence left out here:
 
 ```yaml
 # Draw result, made by the draw program from a published draw file.

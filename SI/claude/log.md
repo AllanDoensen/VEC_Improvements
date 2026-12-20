@@ -158,3 +158,4 @@
 - NIST: the whole certificate chain is kept in the evidence and verify checks it from the evidence alone; Nepean and 2026 results remade. 412 tests (408 pass, 4 internet skipped). Saved, committed and pushed at the author's request.
 - Reviewed the user docs (guides 01 to 05) against the program: 14 points raised.
 - Small edits to guides 01 to 05 (manual draw in the overview, refused characters, checker's list, quoting, A.1 corrected); new guide 06, Running the draw, with real program output. Links checked; 412 tests (408 pass, 4 internet skipped). Saved, committed and pushed at the author's request.
+- Style guide appendices moved out: UserDoc/Examples/ (nepean-2026, state-2018, state-2022, state-2026) as the single copy of the example files, each with a step-by-step ReadMe; tests read from there. 413 tests (409 pass, 4 skipped). Saved, committed and pushed at the author's request.

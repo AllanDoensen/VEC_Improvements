@@ -1262,3 +1262,13 @@ Recommended the small edits first, then a new guide 06, "Running the draw".
 **Claude (done):** Made the small edits (points 1, 2, 5, 6, 7 and 9 to 13) to guides 01 to 05, and wrote guide 06, *Running the draw*. Guide 06 covers getting the program, file names, `check`, `publish`, `draw` (with `--fingerprint` and `--manual`), when each source is ready, "Can't draw yet", a source that never gives a value (point 4: the VEC's procedure), `verify` and `seed`. Its examples are real program output. Points 8 and 14 are still open.
 
 **Author:** Save state and push.
+
+**Author:** In the style guide doc, take out the examples, move them to a subdirectory, and document the process for each of them.
+
+**Claude:** Proposed `UserDoc/Examples/<example>/` folders, each with the full file set and a ReadMe that goes through the process step by step, and the style guide cut to sections 1 to 5 plus a list of the examples. Asked: (a) one copy, in the examples folder, with the tests reading from there, or (b) copies kept in step by a test; and whether to add 2018.
+
+**Author:** One copy in the examples folder, and add 2018 too.
+
+**Claude (done):** Moved the Nepean, 2018, 2022 and 2026 test sets from `Tests/TestData/` to `UserDoc/Examples/` (git mv), and added each state election's draw request (the Data/Candidates file less its BuildCandidates line; identical to the old appendices). Each example has a ReadMe: where the entries came from, why those seed sources and times, then check, publish, publishing, the manual draw (2018, 2022), draw, verify (and what to check by hand) and the fingerprints, with the program's real output. Re-running every step with the illustrative version gave identical files for all four, including fresh internet draws for Nepean and 2026. The style guide is now 84 lines, with section 6 listing the examples. Tests read from the examples folder; the BuildCandidates appendix test now checks the three example requests against Data/Candidates. Links updated in guides 01, 02, 04, 05, 06 and in the program, Tests and Data ReadMes. 413 tests (409 pass, 4 internet skipped).
+
+**Author:** Save state and push.

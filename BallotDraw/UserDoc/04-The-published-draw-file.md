@@ -27,7 +27,7 @@ The same draw request, with the same version of the draw program, always gives e
 
 ## 3. A complete example
 
-This is the published draw file for the 2026 Nepean District by-election. The seed sources and the program version are illustrative: no verifiable draw was held. The draw request it was made from is in Appendix C of the [style guide](03-Style-guide.md#appendix-c-full-example-the-2026-nepean-district-by-election).
+This is the published draw file for the 2026 Nepean District by-election. The seed sources and the program version are illustrative: no verifiable draw was held. It is the [Nepean example](Examples/nepean-2026/), which has the draw request it was made from.
 
 The file `nepean-2026.draw.yaml`:
 
@@ -206,7 +206,7 @@ Check the fingerprint against the one the VEC published, not only against a fing
 
 ## 8. Notes
 
-A draw can have a `note`: free text for anything a reader of the published draw file should know. For example, from the 2022 state election:
+A draw can have a `note`: free text for anything a reader of the published draw file should know. For example, from the [2022 state election example](Examples/state-2022/):
 
 ```yaml
   "Narracan District":
@@ -221,7 +221,7 @@ A note is part of the published draw file, so it is covered by the fingerprint. 
 
 ## 9. A general election
 
-At a general election, the published draw file has every draw for the election, sorted by name. This excerpt from the 2022 state election shows a district and a region's two draws. Lines marked `# …` show where parts have been left out of this guide; they are not in the file.
+At a general election, the published draw file has every draw for the election, sorted by name. This excerpt from the [2022 state election example](Examples/state-2022/) shows a district and a region's two draws. Lines marked `# …` show where parts have been left out of this guide; they are not in the file.
 
 ```yaml
 draws:

@@ -51,13 +51,13 @@ draws:
 
 | Year | Seed sources | Why |
 | --- | --- | --- |
-| 2018 | A [public manual draw](../../UserDoc/02-Writing-the-draw-request.md#54-a-public-manual-draw), 9 November 2018, 4 pm | Nominations closed on Friday 9 November 2018 [1], and the draw is held "as soon as practicable after noon on the final nomination day" [2]. The program can't use the internet sources as they were then: drand's quicknet chain began in August 2023 and Ethereum's random value in September 2022, NIST's 2018 pulses are in an older form, and Bitcoin blocks then had less proof of work than the program requires. |
-| 2022 | A public manual draw, 11 November 2022, 4 pm | See the [style guide](../../UserDoc/03-Style-guide.md), Appendix A. drand's chain didn't exist yet, and NIST's 2022 certificate chains to a root certificate authority that is no longer trusted, so the program can't check it. |
-| 2026 | NIST, drand and Ethereum 9 November 2026, 4 pm; Bitcoin block 975134 | See the [style guide](../../UserDoc/03-Style-guide.md), Appendix B. The Bitcoin block is the first one mined after that time. |
+| 2018 | A [public manual draw](../../UserDoc/02-Writing-the-draw-request.md#54-a-public-manual-draw), 9 November 2018, 4 pm | See the [2018 example](../../UserDoc/Examples/state-2018/). Nominations closed on Friday 9 November 2018 [1], and the draw is held "as soon as practicable after noon on the final nomination day" [2]. The program can't use the internet sources as they were then: drand's quicknet chain began in August 2023 and Ethereum's random value in September 2022, NIST's 2018 pulses are in an older form, and Bitcoin blocks then had less proof of work than the program requires. |
+| 2022 | A public manual draw, 11 November 2022, 4 pm | See the [2022 example](../../UserDoc/Examples/state-2022/). drand's chain didn't exist yet, and NIST's 2022 certificate chains to a root certificate authority that is no longer trusted, so the program can't check it. |
+| 2026 | NIST, drand and Ethereum 9 November 2026, 4 pm; Bitcoin block 975134 | See the [2026 example](../../UserDoc/Examples/state-2026/). The Bitcoin block is the first one mined after that time. |
 
 Each public manual draw is described as `10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn`. The numbers used to make the test files in [`Code/VerifiableDraw/Tests/TestData/`](../../Code/VerifiableDraw/Tests/TestData/) were made up for the example: no such draw was held.
 
-The 2022 and 2026 draw requests are the style guide's full examples, Appendices A and B, apart from the line saying they were made by BuildCandidates. A test checks that they stay the same.
+The draw requests are also the user guides' state election [examples](../../UserDoc/Examples/), apart from the line saying they were made by BuildCandidates. Each example adds the published draw file and the draw result made from it. A test checks that the requests stay the same.
 
 ## CSV columns
 
@@ -111,7 +111,7 @@ The program was first written in Python and then rewritten in C#, so that the re
 | `BuildCandidates/CandidateText.cs` | Text rules: matching names between sources, reading and writing CSV, the order of the lists, and writing entries and values in a draw request. |
 | `BuildCandidates/Html.cs` | Just enough HTML reading to get the candidate tables and headings from the VEC's results pages. |
 | `BuildCandidates/BuildCandidates.csproj` | The .NET project file (targets .NET 10, uses ExcelDataReader 3.9.0, and the draw program for its text rules and checks). |
-| `BuildCandidates/Tests/` | xUnit tests for the text rules and HTML reading, using small made-up examples, and for the data files: each draw request passes the draw program's checks and has every candidate, the 2022 and 2026 requests are the style guide's examples, and the CSV files are in order. They don't download anything. Run them from `BallotDraw/` with `dotnet test --project Data/Candidates/BuildCandidates/Tests`. |
+| `BuildCandidates/Tests/` | xUnit tests for the text rules and HTML reading, using small made-up examples, and for the data files: each draw request passes the draw program's checks and has every candidate, the requests are the user guides' examples, and the CSV files are in order. They don't download anything. Run them from `BallotDraw/` with `dotnet test --project Data/Candidates/BuildCandidates/Tests`. |
 
 ## References
 
