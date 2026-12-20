@@ -107,6 +107,11 @@ namespace VerifiableDraw
                 SourceOutcome outcome;
                 try
                 {
+                    if (spec.Type == "manual")
+                    {
+                        outcomes.Add(CheckManual(spec, nodes[i], report));
+                        continue;
+                    }
                     var evidence = Child(nodes[i], "evidence");
                     outcome = spec.Type switch
                     {
@@ -137,6 +142,24 @@ namespace VerifiableDraw
                 throw new VerifyException(Yaml.FirstDifference("draw result", text, expected));
             report.Checked.Add($"Draws: drew {Count(plan.Draws.Count, "draw")} again. The draw result is exactly what the "
                 + "program writes, byte for byte: every value, every piece of evidence, every draw's seed and every order.");
+        }
+
+        // ---------------------------------------------------- manual draw
+
+        // A public manual draw's numbers can't be checked from the draw
+        // result: only the VEC's record of the draw shows them. What can be
+        // checked is that they are written as the program writes them.
+        static SourceOutcome CheckManual(SeedSourceSpec spec, YamlNode node, VerifyReport report)
+        {
+            string written = Text(node, "value");
+            string standard = ManualDraw.Standard(written, out string problem);
+            if (problem != null || standard != written)
+                throw new VerifyException($"Seed: {spec.Name}: the numbers \"{written}\" aren't written as the program "
+                    + "writes them: whole numbers separated by commas, with no spaces and no zeros in front.");
+            report.Checked.Add($"Seed: {spec.Name}: used, {written}. Checked: written as the program writes them.");
+            report.NotChecked.Add($"{spec.Name}: that {written} are the numbers drawn ({spec.Form}). "
+                + "The VEC's record of the draw shows them.");
+            return new SourceOutcome(spec, written, null);
         }
 
         // ------------------------------------------------------------ NIST

@@ -185,6 +185,7 @@ The seed is the SHA-256 hash of the `hashed_text`: the line `VerifiableDraw seed
 | Bitcoin | `bitcoin`, the block number, the block's hash |
 | drand | `drand`, the time, the value |
 | Ethereum | `ethereum`, the time, the value |
+| Public manual draw | `manual`, the time, the numbers drawn |
 
 Anyone can check the seed with standard tools. On Linux, using the example (each `\n` starts a new line):
 
@@ -196,7 +197,7 @@ On macOS, use `shasum -a 256` in place of `sha256sum`. Either gives `4699b123c69
 
 ### 6.2 Left-out sources
 
-A NIST source is left out of the seed if NIST publishes no valid value within its window. The seed is then made from the other sources. Bitcoin, drand and Ethereum are never left out: their values always arrive, so the draw waits for them. At least one source must give a value, or there is no draw.
+A NIST source is left out of the seed if NIST publishes no valid value within its window. The seed is then made from the other sources. Bitcoin, drand and Ethereum are never left out: their values always arrive, so the draw waits for them. A public manual draw is never left out either: the draw can't be run without its numbers. At least one source must give a value, or there is no draw.
 
 A left-out source stays in the draw result, so that everyone can see it was named, and why it wasn't used. It is marked `used: false`, with the reason, and its evidence:
 
@@ -228,6 +229,9 @@ For each source, the evidence is enough to check its value without the source's 
 | Bitcoin | The block's number, hash and time, and the block headers of the block before, the block, and the 2 blocks on top of it, so that the hashes, the links between blocks and the proof of work can be checked. The two providers the block was checked against. |
 | drand | The round, its time and signature, and the details of the drand chain, so that the League of Entropy's signature can be checked. The relay the round came from. |
 | Ethereum | Every field of the block headers of the first block at or after the time, the block before and the block after, so that the hashes, the links and the value can be checked. The two providers they were checked against. |
+| Public manual draw | None. The draw result records the numbers typed in and the VEC's description of the draw (`form`). Check the numbers against the VEC's record of the draw. |
+
+The numbers of a public manual draw are written one way, whatever way they were typed in: whole numbers separated by commas, with no spaces and no zeros in front. So `07, 23, 31` is written `7,23,31`, and everyone who types in the same numbers gets the same seed.
 
 ## 7. Each draw's seed and order
 

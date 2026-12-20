@@ -1208,3 +1208,23 @@ Decisions asked:
 **Claude:** Done: the 2018 request names Bitcoin only. But Bitcoin block 549348 is then refused: 2018 blocks have about 1/18 of block 900000's work, below the program's deliberate floor of a quarter. Offered (a) a floor by era, (b) a lower floor, (c) keep the 2018 request but no result (recommended). Repeated the open NIST trust question.
 
 **Author:** Save state and push it.
+
+**Author:** For seed sources you have options such as "single public physical draw" or "lottery result". I would guess that seed would need to be manually entered, as you cannot get it from the internet. How would you propose to implement that?
+
+**Claude:** Proposed naming it in advance with a fixed form (count, range, repeats), entering the value with a `--value` option, hashing it like the other sources, a pointer as evidence, a rule that it comes before the internet sources, never leaving it out, a minimum of randomness when used alone, and entering it twice.
+
+**Author:** I'm not certain there is much difference between a barrel draw and a physical draw. Just say a public manual draw and specify 10 or so random numbers separated by commas. The number of numbers should be specified before the draw, etc. But there are limits. Discuss.
+
+**Claude:** Discussed the limits: the range must be fixed as well as the count; enough randomness (a table of bits); the program can't check the value, so people must; timing; a failed ceremony; typing errors; one manual draw per request; lotteries fit the same form.
+
+**Author:** It is a public draw, numbers separated by commas. The VEC will specify the form of the draw and justify the bits etc. I would not try to place hard rules here. It will just cause other secondary issues and failures. Discuss.
+
+**Claude:** Agreed. The program's job shrinks to: a time and a free-text `manual_form` in the request (recorded, not read); `--manual "numbers"` at the draw; check only that they're numbers separated by commas; write them in one standard form before hashing (so `07, 23` and `7,23` give the same seed); record them in the result; `verify` lists them as not shown; `draw` stops if they're missing. No count, range, repeats, bits, double entry or alone/combined rules. Asked whether timing should be a warning from `check`.
+
+**Author:** Timing is again the VEC's problem.
+
+**Author:** Yes.
+
+**Claude (done):** Implemented the public manual draw as agreed, as one uncommitted diff: `manual` and `manual_form` in the draw request; `form` in the published draw file and draw result; `draw --manual "numbers"`; numbers written one way (no spaces, no leading zeros); never left out; no timing warning; `verify` checks the written form and lists the numbers as not shown. `manual` is last in the fixed source order, so no existing seed changed. Tests and docs (guides 01, 02, 04, 05, program and tests ReadMes, SeedSources) updated.
+
+**Author:** Save state and push.

@@ -254,7 +254,8 @@ public class SharedSeedTests
     // fake servers. Returns the published draw file, the draw result, and
     // what draw printed.
     internal static (string Published, string Result, string Output) PublishAndDraw(string seedLines, HttpClient? http = null,
-                                                                                 Func<string, string>? edit = null)
+                                                                                 Func<string, string>? edit = null,
+                                                                                 params string[] drawOptions)
     {
         var dir = TestFiles.TempDir();
         try
@@ -268,7 +269,8 @@ public class SharedSeedTests
                 string published = Path.Combine(dir, "test.draw.yaml");
                 File.WriteAllText(published, edit(File.ReadAllText(published)));
             }
-            (exit, output, errors) = Run(http ?? Internet(), () => Later, "draw", Path.Combine(dir, "test.draw.yaml"));
+            (exit, output, errors) = Run(http ?? Internet(), () => Later,
+                new[] { "draw", Path.Combine(dir, "test.draw.yaml") }.Concat(drawOptions).ToArray());
             Assert.True(exit == 0, output + errors);
             return (File.ReadAllText(Path.Combine(dir, "test.draw.yaml")), File.ReadAllText(Path.Combine(dir, "test.result.yaml")), output);
         }

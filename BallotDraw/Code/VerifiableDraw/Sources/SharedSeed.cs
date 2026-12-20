@@ -10,11 +10,14 @@ using System.Threading.Tasks;
 
 namespace VerifiableDraw.Sources
 {
-    // One seed source as named in the published draw file. NIST, drand and
-    // Ethereum are named by a time (TimeText, as written in the published
-    // draw file: ISO 8601 with its offset, such as 2026-04-10T13:00:00+10:00);
-    // only NIST has a window. Bitcoin is named by a block height.
-    public record SeedSourceSpec(string Type, string TimeText, DateTimeOffset Time, int WindowMinutes, int Height = 0)
+    // One seed source as named in the published draw file. NIST, drand,
+    // Ethereum and a public manual draw are named by a time (TimeText, as
+    // written in the published draw file: ISO 8601 with its offset, such as
+    // 2026-04-10T13:00:00+10:00); only NIST has a window. Bitcoin is named by
+    // a block height. A manual draw also has Form: the VEC's description of
+    // the draw, recorded but not read by the program.
+    public record SeedSourceSpec(string Type, string TimeText, DateTimeOffset Time, int WindowMinutes, int Height = 0,
+                                 string Form = null)
     {
         public static SeedSourceSpec Nist(string timeText, DateTimeOffset time, int windowMinutes = DefaultWindowMinutes) =>
             new("nist", timeText, time, windowMinutes);
@@ -25,7 +28,12 @@ namespace VerifiableDraw.Sources
             new(type, timeText, time, 0);
 
         // How the source is described in messages, e.g. "nist at 2026-11-09T12:30:00+11:00".
-        public string Name => Type == "bitcoin" ? $"bitcoin block {Height}" : $"{Type} at {TimeText}";
+        public string Name => Type switch
+        {
+            "bitcoin" => $"bitcoin block {Height}",
+            "manual" => $"manual draw at {TimeText}",
+            _ => $"{Type} at {TimeText}",
+        };
 
         // The source's line in the text that is hashed into the shared seed.
         public string HashedLine(string value) => Type switch
@@ -42,7 +50,9 @@ namespace VerifiableDraw.Sources
         public static string FormatTime(DateTimeOffset time) =>
             time.ToString("yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture);
 
-        public static readonly string[] Types = { "nist", "bitcoin", "drand", "ethereum" };
+        // The fixed order of the sources. manual is last, so adding it changed
+        // no seed made without it.
+        public static readonly string[] Types = { "nist", "bitcoin", "drand", "ethereum", "manual" };
 
         // ISO 8601, to the second, with "Z" or an offset such as "+11:00". A
         // time without a zone is refused: it would mean different times on
@@ -57,6 +67,33 @@ namespace VerifiableDraw.Sources
         }
     }
 
+    // A public manual draw's numbers, as typed in after the draw: whole
+    // numbers separated by commas. The VEC decides the form of the draw (how
+    // many numbers, from what range) and the program doesn't check it. The
+    // program only writes the numbers one way, so that the same numbers
+    // always give the same seed however they were typed: no spaces, and no
+    // zeros in front ("07, 23" is written "7,23").
+    public static class ManualDraw
+    {
+        public static string Standard(string text, out string problem)
+        {
+            problem = null;
+            var numbers = new List<string>();
+            foreach (var part in (text ?? "").Split(','))
+            {
+                var n = part.Trim(' ');
+                if (n.Length == 0 || !n.All(c => c >= '0' && c <= '9'))
+                {
+                    problem = $"\"{text}\" isn't whole numbers separated by commas, such as 7, 23, 31.";
+                    return null;
+                }
+                n = n.TrimStart('0');
+                numbers.Add(n.Length == 0 ? "0" : n);
+            }
+            return string.Join(",", numbers);
+        }
+    }
+
     // What one source gave: its value, or the reason it was left out, and
     // the evidence either way.
     public record SourceOutcome(SeedSourceSpec Spec, string Value, string LeftOutReason,
@@ -68,7 +105,9 @@ namespace VerifiableDraw.Sources
 
     // The seed for a draw, made from the sources named in the published draw file.
     //
-    // Each source gives a value. A NIST source with no valid value within
+    // Each source gives a value. A public manual draw's numbers are typed in
+    // by the person running the draw; the draw can't go ahead without them.
+    // A NIST source with no valid value within
     // its window (15 minutes after its time, unless the draw request says otherwise)
     // is left out, and the seed is made from the rest. Bitcoin has no window:
     // its block always comes, so the draw waits for it. drand and Ethereum
@@ -83,6 +122,7 @@ namespace VerifiableDraw.Sources
     //   bitcoin <block height> <block hash>
     //   drand <time as in the published draw file> <randomness>
     //   ethereum <time as in the published draw file> <RANDAO value>
+    //   manual <time as in the published draw file> <the numbers, as ManualDraw writes them>
     //   ... one line per source, in this fixed order; at most one of each
     //
     // Anyone can check it with a standard tool, for example:
@@ -107,8 +147,10 @@ namespace VerifiableDraw.Sources
 
         // Gets and checks every source's value, then combines them. now is
         // the current time, which decides whether a NIST window is over.
+        // manualNumbers are a public manual draw's numbers, as typed in.
         public static async Task<SharedSeed> GetAsync(List<SeedSourceSpec> specs, NistBeacon nist, BitcoinBlock bitcoin,
-                                                      DateTimeOffset now, Drand drand = null, Ethereum ethereum = null)
+                                                      DateTimeOffset now, Drand drand = null, Ethereum ethereum = null,
+                                                      string manualNumbers = null)
         {
             var outcomes = new List<SourceOutcome>();
             foreach (var spec in specs)
@@ -131,6 +173,15 @@ namespace VerifiableDraw.Sources
                         var e = await (ethereum ?? throw new ArgumentNullException(nameof(ethereum))).GetAtOrAfterAsync(spec.Time);
                         outcomes.Add(new SourceOutcome(spec, e.Value, null, Ethereum: e));
                         break;
+                    case "manual":
+                        if (manualNumbers == null)
+                            throw new SeedSourceException("The published draw file names a public manual draw, so its numbers "
+                                + "are needed: give them with --manual, as announced at the draw, separated by commas.");
+                        var numbers = ManualDraw.Standard(manualNumbers, out string problem);
+                        if (problem != null)
+                            throw new SeedSourceException($"The manual draw's numbers {problem}");
+                        outcomes.Add(new SourceOutcome(spec, numbers, null));
+                        break;
                     default:
                         throw new ArgumentException($"Unknown seed source type \"{spec.Type}\".");
                 }
@@ -141,7 +192,9 @@ namespace VerifiableDraw.Sources
         // Writes the seed and the evidence for every source into the draw
         // result, under seed. Everything a person needs to check each value
         // without the source's website is here: NIST's pulses and certificates,
-        // and Bitcoin's block headers.
+        // Bitcoin's block headers, drand's round and Ethereum's blocks. A manual
+        // draw has no evidence here: its numbers are checked against the VEC's
+        // record of the draw.
         public void WriteEvidence(Action<string> line)
         {
             line($"  combined: {TextRules.Q(Combined)}");
@@ -159,6 +212,8 @@ namespace VerifiableDraw.Sources
                     line($"      time: {TextRules.Q(s.Spec.TimeText)}");
                     if (s.Spec.Type == "nist")
                         line($"      window_minutes: {s.Spec.WindowMinutes}");
+                    if (s.Spec.Type == "manual")
+                        line($"      form: {TextRules.Q(s.Spec.Form)}");
                 }
                 line($"      used: {(s.Used ? "true" : "false")}");
                 if (s.Used)

@@ -77,7 +77,7 @@ f2d84a320e38552c057aa422d9911f9fe64f312a5b93b63ffaaae93abf4c3afc  nepean-2026.dr
 | `version` | The version of the draw program that made the file: its release number, then the identifier of the exact program code it was built from. It shows which program made the file. It doesn't affect the draw: any version of the program that uses the same method gives the same result. |
 | `election` | The name of the election, from the draw request. |
 | `prepared_from` | Where the entries came from, from the draw request. |
-| `seed` | The seed sources, in a fixed order, each with the exact time its value will be taken or, for Bitcoin, the block number. |
+| `seed` | The seed sources, in a fixed order, each with the exact time its value will be taken or, for Bitcoin, the block number. A public manual draw also has its `form`: the VEC's description of the draw, from `manual_form` in the draw request. |
 | `draws` | Every draw, in a fixed order. |
 | Draw name | The name of each draw, such as `Nepean District`. |
 | `draw_seed` | The draw's own seed, worked out from the method and the draw's name. See section 6. |
@@ -90,7 +90,7 @@ The draw program writes everything in one exact form, so that a draw request, wi
 
 - **Times are exact.** Each time is written with its offset from Coordinated Universal Time: `+10:00` when Melbourne is on standard time, and `+11:00` during daylight saving. Nobody needs to know whether daylight saving applied in order to read it.
 - **Nothing is left implied.** Settings that have a default, such as how long to wait for a NIST value, are written out. The NIST window, written `nist_window_minutes` in the draw request, is written `window_minutes` under the NIST source here.
-- **The seed sources are in a fixed order:** NIST, Bitcoin, drand, Ethereum. The method combines their values in this order, whatever order the draw request lists them in.
+- **The seed sources are in a fixed order:** NIST, Bitcoin, drand, Ethereum, then a public manual draw. The method combines their values in this order, whatever order the draw request lists them in.
 - **The draws are sorted by name, and the entries within each draw are sorted.** The order of the entries affects the result, so it must be one that nobody chose. The exact rule is in section 5.1.
 - **All text is tidied and quoted.** Extra spaces are removed, letters with accents are stored in one standard way, and every value is in double quotes.
 - **The file itself has one form:** UTF-8 text, with each line ending in a single line feed character.

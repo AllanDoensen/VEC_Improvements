@@ -32,6 +32,8 @@ namespace VerifiableDraw
     //     bitcoin: 944417               a block number
     //     drand: 2026-04-10 13:00
     //     ethereum: 2026-04-10 13:00
+    //     manual: 2026-04-10 12:30      a public manual draw: its time, and
+    //     manual_form: 10 balls ...     the VEC's description of it (required)
     //   draws:
     //     Nepean District:              a draw name, then its entries
     //       - ANGELICO, Peter (Libertarian)
@@ -54,7 +56,7 @@ namespace VerifiableDraw
         public DrawPlan Plan { get; private set; }
 
         static readonly string[] TopKeys = { "election", "prepared_from", "seed", "draws" };
-        static readonly string[] SeedKeys = { "nist", "nist_window_minutes", "bitcoin", "drand", "ethereum" };
+        static readonly string[] SeedKeys = { "nist", "nist_window_minutes", "bitcoin", "drand", "ethereum", "manual", "manual_form" };
         static readonly string[] DrawKeys = { "note", "entries" };
 
         // melbourne is the time zone the request's times are in. Leave it
@@ -187,7 +189,8 @@ namespace VerifiableDraw
                 return sources;
             }
             int? window = null;
-            YamlNode windowNode = null;
+            YamlNode windowNode = null, manualNode = null, formNode = null;
+            string form = null;
             bool hasNist = false;
             foreach (var (keyNode, value) in fields.Children)
             {
@@ -197,7 +200,10 @@ namespace VerifiableDraw
                     case "nist":
                     case "drand":
                     case "ethereum":
+                    case "manual":
                         hasNist |= key == "nist";
+                        if (key == "manual")
+                            manualNode = keyNode;
                         var time = Time(value, key, ref melbourne);
                         if (time != null)
                             sources.Add(new SeedSourceSpec(key, SeedSourceSpec.FormatTime(time.Value), time.Value, 0));
@@ -205,6 +211,10 @@ namespace VerifiableDraw
                     case "nist_window_minutes":
                         windowNode = value;
                         window = Number(value, 1, 1440, "nist_window_minutes must be a whole number of minutes from 1 to 1440, such as 15.");
+                        break;
+                    case "manual_form":
+                        formNode = keyNode;
+                        form = Value(value, "manual_form");
                         break;
                     case "bitcoin":
                         int? height = Number(value, 1, int.MaxValue, "bitcoin must be the number of a Bitcoin block, "
@@ -221,8 +231,19 @@ namespace VerifiableDraw
             }
             if (windowNode != null && !hasNist)
                 Error(windowNode, "nist_window_minutes is for a nist source, but seed names no nist source.");
-            return sources.Select(s => s.Type == "nist"
-                ? s with { WindowMinutes = window ?? SeedSourceSpec.DefaultWindowMinutes } : s).ToList();
+            // A public manual draw needs the VEC's description of it, so the
+            // published draw file says in advance what will be drawn.
+            if (manualNode != null && formNode == null)
+                Error(manualNode, "A manual draw needs manual_form: the VEC's description of the draw, "
+                    + "such as: manual_form: 10 balls drawn from 40, numbered 1 to 40, in the order drawn");
+            if (formNode != null && manualNode == null)
+                Error(formNode, "manual_form is for a manual draw, but seed names no manual draw.");
+            return sources.Select(s => s.Type switch
+            {
+                "nist" => s with { WindowMinutes = window ?? SeedSourceSpec.DefaultWindowMinutes },
+                "manual" => s with { Form = form },
+                _ => s,
+            }).ToList();
         }
 
         static readonly Regex TimeForm = new(@"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$");

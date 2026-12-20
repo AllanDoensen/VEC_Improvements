@@ -23,11 +23,14 @@ namespace VerifiableDraw
             "      after the request: nepean-2026.yaml or nepean-2026.request.yaml give\n" +
             "      nepean-2026.draw.yaml. Never replaces a file that exists.\n" +
             "  VerifiableDraw draw PUBLISHED.draw.yaml [RESULT.result.yaml] [--fingerprint HEX]\n" +
+            "                     [--manual NUMBERS]\n" +
             "      Checks the published draw file, gets and checks each seed source's value, and draws\n" +
             "      every draw. Writes the draw result, with the evidence for each value, and its\n" +
             "      fingerprint file. Without a name, nepean-2026.draw.yaml gives\n" +
             "      nepean-2026.result.yaml. With --fingerprint, refuses any published draw file but the\n" +
-            "      one with that fingerprint. Never replaces a file that exists.\n" +
+            "      one with that fingerprint. If it names a public manual draw, give the numbers drawn\n" +
+            "      with --manual, separated by commas, e.g. --manual \"7, 23, 31\". Never replaces a\n" +
+            "      file that exists.\n" +
             "  VerifiableDraw verify PUBLISHED.draw.yaml RESULT.result.yaml [--fingerprint HEX]\n" +
             "      Checks a draw result without the seed sources' websites: the published draw file,\n" +
             "      the evidence for each seed value, the seed and every draw. The draw result must be\n" +
@@ -147,8 +150,10 @@ namespace VerifiableDraw
                 }
                 string melbourne = s.Time.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
                 output.WriteLine($"Seed: {s.Name} (Melbourne time {melbourne})"
-                    + (s.Type == "nist" ? $", window {Count(s.WindowMinutes, "minute")}" : ""));
-                if (s.Time <= now)
+                    + (s.Type == "nist" ? $", window {Count(s.WindowMinutes, "minute")}" : "")
+                    + (s.Type == "manual" ? $": {s.Form}" : ""));
+                // The timing of a manual draw is for the VEC to manage.
+                if (s.Type != "manual" && s.Time <= now)
                     output.WriteLine("  Warning: this time has already passed, so this value may already be public.");
             }
             output.WriteLine($"Draws: {Count(plan.Draws.Count, "draw")}, {Count(plan.EntryCount, "entry", "entries")}");
@@ -193,7 +198,8 @@ namespace VerifiableDraw
                                HttpClient http, DateTimeOffset now)
         {
             if (!TakeOption(args, "--fingerprint", "the published fingerprint", errors, out string expected)
-                || !TidyFingerprint(ref expected, errors))
+                || !TidyFingerprint(ref expected, errors)
+                || !TakeOption(args, "--manual", "the numbers drawn, separated by commas", errors, out string manual))
                 return 1;
             if (args.Count < 1 || args.Count > 2 || args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
             {
@@ -229,6 +235,11 @@ namespace VerifiableDraw
                     + $"but {expected} was expected. This isn't the published file.");
                 return 1;
             }
+            if (manual != null && !published.Plan.Sources.Any(s => s.Type == "manual"))
+            {
+                errors.WriteLine("Can't draw: --manual is given, but the published draw file names no manual draw.");
+                return 1;
+            }
             output.WriteLine($"Published draw file: {path}, fingerprint {published.Fingerprint}");
 
             SharedSeed seed;
@@ -237,7 +248,7 @@ namespace VerifiableDraw
             try
             {
                 seed = SharedSeed.GetAsync(published.Plan.Sources, new NistBeacon(http), new BitcoinBlock(http), now,
-                        new Drand(http), new Ethereum(http))
+                        new Drand(http), new Ethereum(http), manual)
                     .GetAwaiter().GetResult();
             }
             catch (SeedSourceException e)

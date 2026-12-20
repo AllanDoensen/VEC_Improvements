@@ -73,7 +73,7 @@ Each seed source is run by someone other than the VEC, and publishes its values 
 | Bitcoin | The Bitcoin network | About every 10 minutes |
 | Ethereum | The Ethereum network | Every 12 seconds |
 
-The draw request names which of these to use. Their values are combined, so no single organisation decides the seed, and the seed stays unpredictable as long as any one of the sources does.
+The draw request names which of these to use. It can also name a **public manual draw**: numbers drawn by hand in public, such as balls from a barrel, which the person running the draw types in. The VEC decides the form of such a draw and runs it. Their values are combined, so no single organisation decides the seed, and the seed stays unpredictable as long as any one of the sources does.
 
 The draw result records every seed value and the evidence for it, so the result can still be checked if a source's website later closes.
 

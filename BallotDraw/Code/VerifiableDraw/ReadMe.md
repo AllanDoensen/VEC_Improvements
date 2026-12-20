@@ -11,7 +11,8 @@ Started from an exact copy of the VEC's 2022 code in [`../VEC_2022/`](../VEC_202
 1. **`GenerateRandomPositions` takes a seed.** It's now `GenerateRandomPositions(int count, byte[] seed)`. All its random numbers come from the seed, so the same count and seed always give the same result. The shuffle itself is unchanged. The seeded random number stream is in its own file, `SeededRandom.cs`, so `BallotDrawHelper.cs` stays as close to the VEC's original as possible: it differs by three lines (the new `seed` parameter, creating the `SeededRandom`, and calling it in place of `RandomNumberGenerator`). Run `diff ../VEC_2022/BallotDrawHelper.cs BallotDrawHelper.cs` to see them.
 2. **Seed sources: the NIST Randomness Beacon, Bitcoin, drand and Ethereum.** The draw gets and checks each source's value, combines them into the seed, and records every value and the evidence for it in the draw result. A NIST source with no valid value within its window is left out. See [Seed sources](#seed-sources).
 3. **Verifying a published result.** The `verify` command checks a draw result against its published draw file without any seed source's website: the evidence for every value, the seed, and every draw. See [Verifying a draw result](#verifying-a-draw-result).
-4. **Version 3: named draws of free text.** Versions 1 and 2 read a structured file of districts, regions, groups and candidates, and drew each seat from a seed made from its house and name. Version 3 has no electoral structure built in, like the VEC's own code, which shuffles a count: a draw is a name and a list of entries, each a line of text. VEC staff write a forgiving [draw request](#the-draw-request); the program turns it into the [published draw file](#the-published-draw-file), in one exact form, with a draw seed for each draw; after the seed times, the draw makes the [draw result](#the-draw-result). Every file the program makes has its own fingerprint file and records the program's version. The v2 input and output formats, and the code for them, are gone.
+4. **A public manual draw as a seed source.** Numbers drawn by hand in public, typed in with `--manual`. The VEC decides the form of the draw; the program records it, checks only that the numbers are whole numbers separated by commas, and writes them one way. See [Public manual draw](#public-manual-draw).
+5. **Version 3: named draws of free text.** Versions 1 and 2 read a structured file of districts, regions, groups and candidates, and drew each seat from a seed made from its house and name. Version 3 has no electoral structure built in, like the VEC's own code, which shuffles a count: a draw is a name and a list of entries, each a line of text. VEC staff write a forgiving [draw request](#the-draw-request); the program turns it into the [published draw file](#the-published-draw-file), in one exact form, with a draw seed for each draw; after the seed times, the draw makes the [draw result](#the-draw-result). Every file the program makes has its own fingerprint file and records the program's version. The v2 input and output formats, and the code for them, are gone.
 
 ## What the program must do
 
@@ -36,13 +37,13 @@ You need the .NET SDK first: see [`Setup/`](../../Setup/). Then:
 cd BallotDraw/Code/VerifiableDraw
 dotnet run -- check REQUEST.yaml
 dotnet run -- publish REQUEST.yaml [PUBLISHED.draw.yaml]
-dotnet run -- draw PUBLISHED.draw.yaml [RESULT.result.yaml] [--fingerprint HEX]
+dotnet run -- draw PUBLISHED.draw.yaml [RESULT.result.yaml] [--fingerprint HEX] [--manual NUMBERS]
 dotnet run -- verify PUBLISHED.draw.yaml RESULT.result.yaml [--fingerprint HEX]
 ```
 
 - `check`: checks a draw request. It lists every problem, with its line and column, or lists what the request sets out: the election, each seed source with its exact time, and every draw with its number of entries, for a person to confirm. It warns about a time that has passed or a Bitcoin block already mined.
 - `publish`: checks the draw request as `check` does, then writes the published draw file and its fingerprint file (the name with `.sha256` added). Without a name, the published draw file is named after the request: `nepean-2026.yaml` or `nepean-2026.request.yaml` give `nepean-2026.draw.yaml`, in the same folder.
-- `draw`: reads the published draw file (refusing anything but the program's exact form), gets and checks each seed source's value, combines them into the seed, and draws every draw. Writes the draw result and its fingerprint file. Without a name, `nepean-2026.draw.yaml` gives `nepean-2026.result.yaml`. With `--fingerprint`, refuses any published draw file but the one with that fingerprint (64 hexadecimal digits, in any case).
+- `draw`: reads the published draw file (refusing anything but the program's exact form), gets and checks each seed source's value, combines them into the seed, and draws every draw. Writes the draw result and its fingerprint file. Without a name, `nepean-2026.draw.yaml` gives `nepean-2026.result.yaml`. With `--fingerprint`, refuses any published draw file but the one with that fingerprint (64 hexadecimal digits, in any case). If the published draw file names a [public manual draw](#public-manual-draw), `--manual` gives its numbers, separated by commas, such as `--manual "7, 23, 31"`.
 - `verify`: checks a draw result against its published draw file, without any seed source's website. See [Verifying a draw result](#verifying-a-draw-result).
 - `seed nist TIME`, `seed bitcoin HEIGHT`, `seed drand TIME`, `seed ethereum TIME`: get and check one source's value, for a time (ISO 8601 with a time zone) or a block height. See [Seed sources](#seed-sources).
 
@@ -107,7 +108,7 @@ The code is in `DrawRequest.cs`. All problems are reported at once, each with it
 - **The file:** UTF-8. A byte order mark and Windows line endings are accepted. One YAML document, with no anchors, aliases or tags.
 - **Sections:** `election`, `prepared_from`, `seed` and `draws`, all required, in any order. No others.
 - **Values:** every value is text, read as written: YAML's other types don't apply, so `NO` is the text "NO". A value must be on one line. A value written without quotes must start with a letter or a digit, so that YAML can't read it as something else (a value starting with `(`, `-`, `*` or `'`, for example, must be in double quotes). Every value is then [tidied](#text-tidying-and-order).
-- **Seed sources:** `seed` names at least one of `nist`, `drand` and `ethereum` (each with a time) and `bitcoin` (with a block number), each at most once, in any order. `nist_window_minutes` is optional, from 1 to 1440, 15 if left out, and only with `nist`.
+- **Seed sources:** `seed` names at least one of `nist`, `drand`, `ethereum` and `manual` (each with a time) and `bitcoin` (with a block number), each at most once, in any order. `nist_window_minutes` is optional, from 1 to 1440, 15 if left out, and only with `nist`. `manual_form` is required with `manual`, and only with it: any tidy text.
 - **Times:** Melbourne local time, `YYYY-MM-DD HH:MM`, 24-hour clock, no time zone. The program converts each to an exact time with its offset from UTC, using **this computer's time zone data** for Melbourne (`Australia/Melbourne`): no daylight saving rules are built into the program. A time that doesn't exist (the hour skipped when the clocks go forward) or happens twice (the hour repeated when they go back) is an error. Whoever publishes checks the converted times, which `check` lists and the published draw file records. Anyone reading the published draw file needs no time zone data.
 - **Draws:** at least one. Each has a name and at least one entry, written either as a list under its name, or as `entries:` (a list) and an optional `note:` under its name.
 - **Duplicates:** no two draw names, and no two entries in one draw, may have the same [sort key](#text-tidying-and-order): text that differs only in capitals or accents counts as the same, and is an error. This is so the sort key alone decides the order, and nobody can tell two entries apart only by their capitals.
@@ -120,7 +121,7 @@ Both are part of the method, so any other implementation must follow them exactl
 
 **Tidying.** Spaces at the start and end are removed, and two or more spaces in a row become one. The text is put in Unicode normal form C (NFC), so that text which looks the same is stored the same. A tab, a line break, any other control character, a space character other than the ordinary space, an invisible formatting character (Unicode general category Cf, such as a zero-width space), or an invalid Unicode character is an error, not tidied. Empty text is an error.
 
-**Order.** The seed sources go in the fixed order NIST, Bitcoin, drand, Ethereum. Draws, and the entries in each draw, are ordered by their **sort keys**. The sort key of a piece of text is made by decomposing it (Unicode NFKD), removing every non-spacing mark (Unicode general category Mn), and lowercasing every character (Unicode simple lowercase mapping). Sort keys are compared by Unicode code point, and the first difference decides; if one is the start of the other, the shorter comes first. So case and accents don't matter: "McLEAN" sorts as "mclean", "DOLEJŠÍ" as "dolejsi", and "de BONO" comes before "DOLAN". Since no two can share a sort key, nothing else is needed. Guide 04, section 5.1, gives examples.
+**Order.** The seed sources go in the fixed order NIST, Bitcoin, drand, Ethereum, manual. Draws, and the entries in each draw, are ordered by their **sort keys**. The sort key of a piece of text is made by decomposing it (Unicode NFKD), removing every non-spacing mark (Unicode general category Mn), and lowercasing every character (Unicode simple lowercase mapping). Sort keys are compared by Unicode code point, and the first difference decides; if one is the start of the other, the shorter comes first. So case and accents don't matter: "McLEAN" sorts as "mclean", "DOLEJŠÍ" as "dolejsi", and "de BONO" comes before "DOLAN". Since no two can share a sort key, nothing else is needed. Guide 04, section 5.1, gives examples.
 
 **Unicode versions.** .NET takes its Unicode data from the operating system's Unicode library, which may differ between versions of Windows, Linux and macOS. For the letters, accents and punctuation in names, every current system gives the same results. A character added in a very recent version of Unicode could be decomposed or lowercased differently on an older system. This only matters if an entry uses such a character; a published draw file is checked on whatever computer reads it (below), so any difference would show.
 
@@ -162,7 +163,7 @@ draws:
 The code is in `PublishedDrawFile.cs`. It has one exact form:
 
 - the two header lines, then `method`, `version`, `election`, `prepared_from`, `seed` and `draws`, in that order
-- the seed sources in the fixed order, each with `source`, then `time` (and `window_minutes` for NIST, always written) or `height`
+- the seed sources in the fixed order, each with `source`, then `time` (and `window_minutes` for NIST, always written, or `form` for a manual draw) or `height`
 - times as ISO 8601, to the second, with the offset from UTC (`+10:00`, never `Z`)
 - the draws in [order](#text-tidying-and-order), each with `draw_seed`, then `note` if it has one, then `entries` in order
 - every text value tidy and in double quotes, with only `\` and `"` escaped (and any control character as `\uXXXX`)
@@ -246,10 +247,11 @@ The draw request names the sources (see [The draw request](#the-draw-request)), 
 - **NIST:** a time, and a window in minutes, from 1 to 1440 (15 unless the draw request says otherwise).
 - **Bitcoin:** a block height: the number of a block that won't have been mined when the published draw file is published. No time and no window (see below).
 - **drand and Ethereum:** a time. No window (see below).
+- **Public manual draw:** a time, and the VEC's description of the draw (`form`). No window: the draw can't be run without its numbers.
 
 Each source can be named once. The published draw file is published, with its fingerprint, before any of the values exist. So the sources are fixed in advance, and nobody can switch to a source after seeing what it gave.
 
-`check` and `publish` list the sources, and warn about a value that may already be public: a NIST, drand or Ethereum time that has already passed, or a Bitcoin block that has already been mined. The Bitcoin warning needs the internet to find the current height; offline, it's left out. These are only warnings. To confirm the values were unknown when the file was fixed, compare when its fingerprint was published with the sources' times and with when the Bitcoin block was mined.
+`check` and `publish` list the sources, and warn about a value that may already be public: a NIST, drand or Ethereum time that has already passed (not a manual draw's: its timing is for the VEC), or a Bitcoin block that has already been mined. The Bitcoin warning needs the internet to find the current height; offline, it's left out. These are only warnings. To confirm the values were unknown when the file was fixed, compare when its fingerprint was published with the sources' times and with when the Bitcoin block was mined.
 
 ### The window: when a NIST source is left out
 
@@ -273,6 +275,7 @@ nist <time as in the published draw file> <window in minutes> <value, or none if
 bitcoin <block height> <block hash>
 drand <time as in the published draw file> <randomness>
 ethereum <time as in the published draw file> <RANDAO value>
+manual <time as in the published draw file> <the numbers drawn, written as below>
 ...one line per source named, in this order (each source at most once)
 ```
 
@@ -414,6 +417,20 @@ The program doesn't check validators' signatures, which would need an Ethereum n
 
 If Ethereum changes its block format in a future upgrade, the program refuses blocks with fields it doesn't know, rather than guessing, and needs updating.
 
+### Public manual draw
+
+Numbers drawn by hand in public: balls from a barrel, dice, cards, or a lottery's published result. The program can't get them from the internet, so the person running the draw types them in:
+
+```bash
+dotnet run -- draw state.draw.yaml --manual "7, 23, 31, 2, 40, 18, 9, 26, 14, 33"
+```
+
+- **Named in advance:** the draw request gives `manual`, the time of the draw, and `manual_form`, the VEC's description of it (such as "10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn"). The published draw file records both, so its fingerprint fixes them.
+- **What the program checks:** only that the numbers are whole numbers (digits 0 to 9) separated by commas. It doesn't read the description, or check the count, the range, repeats, how much randomness the draw gives, or when it was held. These are for the VEC to decide and justify, in its own procedure, as is what happens if the draw can't be completed.
+- **The value:** the numbers, written one way: no spaces, and no zeros in front, so `07, 23, 31` is `7,23,31`. So everyone who types in the same numbers gets the same seed.
+- **Never left out:** without `--manual`, `draw` stops.
+- **Evidence:** none in the draw result beyond the numbers and the description. `verify` checks that the numbers are written as the program writes them, and lists, as something the draw result can't show, that they are the numbers drawn, which the VEC's record of the draw shows.
+
 ### Random UChile
 
 Random UChile, the University of Chile's randomness beacon, follows the same standard as NIST's. It isn't supported yet: in December 2026 its service returned only server errors.
@@ -432,6 +449,7 @@ dotnet run -- verify PUBLISHED.draw.yaml RESULT.result.yaml [--fingerprint HEX]
    - **Bitcoin:** the headers of the block before, the block and the 2 on top: their hashes, links and proof of work.
    - **drand:** that the round is the first at or after the time, the League of Entropy's signature on it, and that the randomness is the SHA-256 of the signature.
    - **Ethereum:** that the block is the first at or after the time, and the three headers' hashes and links. The value is the next block's prevRandao.
+   - **Public manual draw:** that the numbers are written as the program writes them. There is no other evidence.
 3. checks that each source's written value is the one its evidence gives
 4. combines the values into the seed, draws every draw again, and writes the whole draw result again, with the version the draw result names. The result must be the draw result given, byte for byte. So a draw result made by another version of the program, with the same method, verifies too.
 
@@ -439,6 +457,7 @@ It prints what it checked, then what the evidence can't show, which anyone can l
 
 - that the Bitcoin block is still in Bitcoin's main chain (any block explorer shows its hash)
 - that the Ethereum block was finalized (any Ethereum block explorer shows it)
+- that a public manual draw's numbers are the ones drawn (the VEC's record of the draw shows them)
 - when NIST is left out with no pulse after its window in the evidence, that NIST published nothing more (NIST's beacon shows what it published)
 
 A different method label fails: check the draw result with the version of the program that made it. A different version is noted, not failed.
@@ -501,7 +520,7 @@ The seed values are the real values the four sources published at those times. N
 | `published_draw_file` | The `name` of the published draw file the draw was run from, and its `fingerprint`. The fingerprint proves which draws and entries were used. |
 | `seed.combined` | The seed. |
 | `seed.hashed_text` | The text whose SHA-256 is the seed (see [Combining the sources](#combining-the-sources)). |
-| `seed.sources` | For each source, in the published draw file's order: its `source`, and its `time` and `window_minutes` (NIST), `height` (Bitcoin) or `time` (drand, Ethereum), whether it was `used`, and its `value` or the reason it was `left_out`. A source left out stays in the list. Then its `evidence`, below. |
+| `seed.sources` | For each source, in the published draw file's order: its `source`, and its `time` and `window_minutes` (NIST), `height` (Bitcoin), `time` (drand, Ethereum) or `time` and `form` (public manual draw), whether it was `used`, and its `value` or the reason it was `left_out`. A source left out stays in the list. Then its `evidence`, below (none for a manual draw). |
 | `evidence` (NIST) | Every field of each NIST pulse involved, exactly as NIST published it: the `previous` pulse (showing the one used is the first at or after the time), any `skipped` invalid pulses with the reason, the `pulse` used, the first pulse `after_window` when none was valid, and NIST's `certificates` in PEM form. Enough to check the output value and NIST's signature without NIST. |
 | `evidence` (Bitcoin) | The `block` (height, hash, and the time its miner gave it), the number of `blocks_on_top`, the two `providers`, and every block header used (the block before, the block, and the 2 on top). Enough to check the hashes, links and proof of work without any provider. |
 | `evidence` (drand) | The quicknet chain's details (chain hash, scheme, public key, start time and period), the `round` and its time, its `signature` and `randomness`, and the `relay` it came from. Enough to check the signature without drand. |

@@ -65,7 +65,7 @@ The draw program can already fetch and check the RANDAO value for a given time: 
 
 ### Lottery results
 
-Results of a scheduled public lottery draw, such as the Saturday night lotto draw (called TattsLotto in Victoria, and Saturday Lotto in most other states). These are already widely trusted, regulated and witnessed. But each draw has relatively few possible outcomes (about 8 million for 6 numbers from 45), and draws happen only on set nights. The seed must be published after nominations close and as soon as practicable afterwards, so a lottery draw is unlikely to fit the timing.
+Results of a scheduled public lottery draw, such as the Saturday night lotto draw (called TattsLotto in Victoria, and Saturday Lotto in most other states). These are already widely trusted, regulated and witnessed. But each draw has relatively few possible outcomes (about 8 million for 6 numbers from 45), and draws happen only on set nights. The seed must be published after nominations close and as soon as practicable afterwards, so a lottery draw is unlikely to fit the timing. The draw program can take a lottery's result as a [public manual draw](Code/VerifiableDraw/ReadMe.md#public-manual-draw).
 
 ### Commit-reveal by the parties
 
@@ -76,11 +76,11 @@ Every party, and any candidate who wants to, picks a secret random number and pu
 
 ### A single public physical draw
 
-The VEC already keeps a lottery barrel with numbered balls as its fallback method. [7] One public, recorded draw of a few balls, held once for the whole state, could produce the seed for all 96 draws. That keeps a ceremony that people already understand, at a fraction of the current cost.
+The VEC already keeps a lottery barrel with numbered balls as its fallback method. [7] One public, recorded draw of a few balls, held once for the whole state, could produce the seed for all 96 draws. That keeps a ceremony that people already understand, at a fraction of the current cost. The draw program supports this as a [public manual draw](Code/VerifiableDraw/ReadMe.md#public-manual-draw): the draw request names its time and the VEC's description of it, and the numbers drawn are typed in when the draw is run. The VEC decides the form of the draw and justifies it.
 
 ## Combining sources
 
-The seed can be made by hashing several sources together, for example a Bitcoin block hash, a drand round and a NIST pulse. The result is unpredictable as long as any one of them is. This guards against any single source failing or being compromised.
+The seed can be made by hashing several sources torgether, for example a Bitcoin block hash, a drand round and a NIST pulse. The result is unpredictable as long as any one of them is. This guards against any single source failing or being compromised.
 
 All the sources and their exact times must be named in advance, and all must be published after the candidate lists are fixed. Otherwise whoever controls the last source to be published could see the others first and choose a value that suits them.
 

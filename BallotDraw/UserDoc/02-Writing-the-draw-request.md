@@ -92,6 +92,8 @@ seed:
 | `drand` | drand | The date and time at which the value is taken. |
 | `ethereum` | Ethereum | The date and time at which the value is taken. |
 | `bitcoin` | Bitcoin | The number of the Bitcoin block whose value is used. |
+| `manual` | A public manual draw | The date and time of the draw. See section 5.4. |
+| `manual_form` | A public manual draw | Required with `manual`. The VEC's description of the draw. See section 5.4. |
 
 Leave out any source you aren't using. Each source can be listed only once, and the sources can be in any order.
 
@@ -123,6 +125,22 @@ To choose it, find the current block number on any public Bitcoin block explorer
 The time at which a given block appears can't be predicted exactly. It may arrive earlier or later than planned, so allow some margin either way.
 
 The program warns you if the block already exists when it checks your request.
+
+### 5.4 A public manual draw
+
+A seed source can also be a **public manual draw**: numbers drawn by hand in public, for example balls from a barrel, or a lottery's published result. Nobody can get these numbers from the internet, so whoever runs the draw types them in, separated by commas, such as `7, 23, 31`.
+
+```yaml
+seed:
+  manual: 2026-11-09 15:00
+  manual_form: 10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn
+  bitcoin: 975140
+```
+
+- `manual` is the date and time of the draw, written as in section 5.1.
+- `manual_form` is the VEC's description of the draw: what is drawn, how many numbers, and in what order they are written. It is recorded in the published draw file, so everyone knows in advance what will be drawn.
+
+The program doesn't check the description, or whether the numbers fit it. It only checks that the numbers typed in are whole numbers separated by commas. The VEC decides the form of the draw, how much randomness it gives, when it is held, and what happens if it can't be completed, and sets these out in its own procedure.
 
 ## 6. Draws
 

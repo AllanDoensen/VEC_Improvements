@@ -52,6 +52,8 @@ namespace VerifiableDraw
                     Line($"    time: {Q(s.TimeText)}");
                     if (s.Type == "nist")
                         Line($"    window_minutes: {s.WindowMinutes}");
+                    if (s.Type == "manual")
+                        Line($"    form: {Q(s.Form)}");
                 }
             }
             Line("draws:");
@@ -91,7 +93,7 @@ namespace VerifiableDraw
                 SeedSourceSpec spec = type switch
                 {
                     "bitcoin" => SeedSourceSpec.Bitcoin(Yaml.Int(node, "height")),
-                    "nist" or "drand" or "ethereum" => TimeSource(type, node),
+                    "nist" or "drand" or "ethereum" or "manual" => TimeSource(type, node),
                     _ => throw new FileProblemException($"The published draw file names an unknown seed source \"{type}\"."),
                 };
                 if (sources.Any(s => s.Type == type))
@@ -149,6 +151,8 @@ namespace VerifiableDraw
                     throw new FileProblemException($"The nist window of {window} minutes isn't from 1 to 1440.");
                 spec = spec with { WindowMinutes = window };
             }
+            if (type == "manual")
+                spec = spec with { Form = Tidy(Yaml.Str(node, "form"), "manual draw's form") };
             return spec;
         }
 
