@@ -10,7 +10,7 @@ The draw result is the outcome of a ballot draw, with the evidence needed to che
 - the value each seed source gave, with the evidence for it, and how the values were combined into the seed
 - for every draw, its seed and its entries in the order drawn
 
-The draw result can be checked by anyone, at any time, without trusting the VEC or the draw program's operator. Running the draw again from the same published draw file gives the same result.
+The draw result can be checked by anyone, at any time, without trusting the VEC or the draw program's operator. The one exception is a public manual draw: its numbers are checked against the VEC's record of the draw (section 6.3). Running the draw again from the same published draw file gives the same result.
 
 ## 2. How it is made
 
@@ -18,7 +18,7 @@ The draw program makes the draw result from the published draw file, and from no
 
 1. After the last seed time has passed, VEC staff run the draw on the published draw file.
 2. The draw program checks the published draw file, including every draw seed.
-3. It gets each seed source's value, checks it, and keeps the evidence. A source that gives no valid value in time is left out (section 6.2).
+3. It gets each seed source's value, checks it, and keeps the evidence. A source that gives no valid value in time is left out (section 6.2). The numbers of a public manual draw are typed in by the person running the draw.
 4. It combines the values into the seed, works out each draw's seed, and puts each draw's entries in order.
 5. It writes the draw result and its fingerprint file.
 6. The VEC publishes both files.
@@ -167,7 +167,7 @@ The draw result doesn't repeat the published draw file's `prepared_from` or the 
 
 ## 5. One exact form
 
-The draw result is written in the same exact form as the published draw file: UTF-8 text, each line ending in a single line feed character, the parts and draws in a fixed order, and every value in double quotes. The one exception is `hashed_text`, which is written as a block of lines so that it can be read exactly as it was hashed.
+The draw result is written in the same exact form as the published draw file: UTF-8 text, each line ending in a single line feed character, the parts and draws in a fixed order, and every text value in double quotes. Numbers, such as block numbers and positions, and `true` or `false`, are written without quotes. The one exception is `hashed_text`, which is written as a block of lines so that it can be read exactly as it was hashed.
 
 The draw result contains no date or time of the run, and nothing else about the computer it was run on. So everyone who runs the draw on the same published draw file, with the same version of the draw program, gets a byte-for-byte identical file.
 
@@ -255,6 +255,12 @@ After the draw result is published, anyone can check it:
 2. **Check it was run from the right file.** The `published_draw_file` fingerprint must match the fingerprint the VEC published before the draw.
 3. **Check the seed sources.** Each source, time and block number must match the published draw file. If you wish, look up each value on the source's own website, or check it from the evidence.
 4. **Check the seed** from the `hashed_text` (section 6.1), and if you wish, your draw's seed (section 7).
-5. **Run the draw again.** The draw program can check a draw result from its evidence alone, without the seed sources' websites, and draw again from the published draw file. With the same version of the program, the result must match the published draw result byte for byte. With another version, every draw's seed and order must match.
+5. **Run the draw again.** The draw program can check a draw result from its evidence alone, without the seed sources' websites, and draw again from the published draw file (see [Running the draw](06-Running-the-draw.md#7-checking-a-draw-result), section 7). With the same version of the program, the result must match the published draw result byte for byte. With another version, every draw's seed and order must match.
+6. **Check what the evidence can't show.** The draw program lists these, each starting `Not shown by the draw result`. Depending on the sources, they are:
+   - **NIST:** that the root certificate authority NIST's certificate chains to was trusted when the draw was run. Public lists of trusted roots, such as Mozilla's, show which roots were trusted when.
+   - **Bitcoin:** that the block is still in Bitcoin's main chain. Any Bitcoin block explorer shows the block's hash.
+   - **Ethereum:** that the block after the one used was finalized. Any Ethereum block explorer shows this.
+   - **A left-out NIST source:** that NIST published no more pulses in the window. NIST's beacon website shows what was published.
+   - **A public manual draw:** that the numbers in the draw result are the numbers drawn. The VEC's record of the draw shows them.
 
 Report anything that doesn't match to the VEC straight away.

@@ -1236,3 +1236,29 @@ Decisions asked:
 **Author:** Yes, keep the whole NIST certificate chain. Save and push.
 
 **Claude (done):** The draw still checks NIST's certificate against this computer's trusted roots, and now records its issuers (intermediate and root) in the evidence. `verify` checks the chain from the evidence alone, at the pulse's time, without this computer's roots, and lists as not shown that the root (named, with its SHA-256) was trusted when the draw was run. The Nepean and 2026 results were drawn again (same seeds and orders, new fingerprints); guide 05 shows the new Nepean result fingerprint. Saved, committed and pushed, together with the manual-draw years for 2018 and 2022.
+
+**Author:** Review the user docs for gaps and issues.
+
+**Claude:** Reviewed guides 01 to 05 against the program; the examples all match the real files. Found 14 points:
+1. The style guide's Appendix A wrongly says Ethereum's random value didn't exist in November 2022.
+2. Several statements assume every source is run by others ("Nobody chooses the seed", "without trusting the VEC"), which isn't so for a manual draw.
+3. No guide says how to run the program.
+4. Nothing says what happens if a source never gives a value.
+5. The checker's list leaves out what the evidence can't show.
+6. The manual draw is missing from the step tables and the checklist.
+7. Only tabs and line breaks are named among the refused characters.
+8. The s74(1) timing isn't in the user docs.
+9. "Every value is in double quotes" is wrong for numbers.
+10. The escapes in draw names aren't explained.
+11. The Bitcoin warning needs the internet.
+12. `manual_form` is written as `form`.
+13. "Most recent by-election" will date.
+14. The examples folder is still parked.
+
+Recommended the small edits first, then a new guide 06, "Running the draw".
+
+**Author:** Do the small edits, then write the running the draw guide.
+
+**Claude (done):** Made the small edits (points 1, 2, 5, 6, 7 and 9 to 13) to guides 01 to 05, and wrote guide 06, *Running the draw*. Guide 06 covers getting the program, file names, `check`, `publish`, `draw` (with `--fingerprint` and `--manual`), when each source is ready, "Can't draw yet", a source that never gives a value (point 4: the VEC's procedure), `verify` and `seed`. Its examples are real program output. Points 8 and 14 are still open.
+
+**Author:** Save state and push.

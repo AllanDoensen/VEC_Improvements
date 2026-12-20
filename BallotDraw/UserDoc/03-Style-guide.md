@@ -81,7 +81,7 @@ This is a complete draw request for the 2022 Victorian state election, written i
 - **Entries** are as the VEC published them, listed in alphabetical order. A request can be in any order.
 - **Two groups have no name.** Each is written as `Unnamed group`, with its candidates in brackets (section 4.2).
 - **Narracan District** lists the candidates at the supplementary election held on 28 January 2023, because the 2022 election there failed after a candidate died. A note on the draw says so (see [Writing the draw request](02-Writing-the-draw-request.md#65-notes), section 6.5).
-- **The seed source is illustrative.** No verifiable draw was held in 2022. The example uses a public manual draw (see [Writing the draw request](02-Writing-the-draw-request.md#54-a-public-manual-draw), section 5.4) at 4 pm on Friday 11 November 2022, the afternoon the VEC held its ballot draws, after nominations closed at noon. [1] The internet sources aren't used: drand's service and Ethereum's random value didn't exist yet in this form, and the draw program can no longer check NIST's 2022 values as they were then.
+- **The seed source is illustrative.** No verifiable draw was held in 2022. The example uses a public manual draw (see [Writing the draw request](02-Writing-the-draw-request.md#54-a-public-manual-draw), section 5.4) at 4 pm on Friday 11 November 2022, the afternoon the VEC held its ballot draws, after nominations closed at noon. [1] The example uses the public manual draw alone. Of the internet sources, drand's quicknet chain, which the draw program uses, began in 2023, and the draw program can no longer check NIST's 2022 values, because NIST's certificate then chains to a root certificate authority that is no longer trusted.
 
 The same draw request is in [`Data/Candidates/candidates_2022.request.yaml`](../Data/Candidates/candidates_2022.request.yaml), with one more comment line saying which program made it.
 
@@ -2100,7 +2100,7 @@ draws:
 
 ### C.1 About this example
 
-This is a complete draw request for the Nepean District by-election, the most recent Victorian state by-election. Polling day was Saturday 2 May 2026. [3] It has a single draw, written in the style suggested in this guide.
+This is a complete draw request for the Nepean District by-election, the most recent Victorian state by-election as at December 2026. Polling day was Saturday 2 May 2026. [3] It has a single draw, written in the style suggested in this guide.
 
 - **Entries** are the eight candidates and their parties as the VEC published them in the by-election's results. [4] They are listed here in alphabetical order. HUTCHISON, Tracee had no party, so that entry is the name only (section 3).
 - **The seed sources are illustrative.** No verifiable draw was held. The times are 1 pm on Friday 10 April 2026, when the VEC's ballot draw began, after nominations closed at noon. [5] Daylight saving had ended on Sunday 5 April, so this is 1 pm Australian Eastern Standard Time; the request is still written simply as Melbourne local time ([Writing the draw request](02-Writing-the-draw-request.md#51-dates-and-times), section 5.1). The Bitcoin block is the first one mined after that time.

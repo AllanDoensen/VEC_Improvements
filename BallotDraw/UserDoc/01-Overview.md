@@ -41,7 +41,7 @@ The draw itself is unchanged: the program uses the same method as the VEC's audi
 | **Draw request** | The file VEC staff write. It names the election, the draws and their entries, and the seed sources. |
 | **Published draw file** | The file the draw program makes from the draw request, and the VEC publishes. Nobody edits it by hand. |
 | **Fingerprint** | A code the draw program works out from a file it makes, the published draw file or the draw result, and writes to a fingerprint file published with it. Any change to the file, even one letter, gives a different fingerprint. Anyone can check it with standard tools. |
-| **Seed source** | A public service that publishes new random values at regular times, for everyone. |
+| **Seed source** | A public source of random values, named in advance: a public service that publishes new random values at regular times, for everyone, or a public manual draw held by the VEC. |
 | **Seed** | The value made by combining the seed sources' values. Together with each draw's draw seed, it decides the result of every draw. |
 | **Draw result** | The file the draw program makes when it runs the draw. It lists every draw's entries in the order drawn, with the evidence for the seed. |
 
@@ -54,8 +54,8 @@ The draw itself is unchanged: the program uses the same method as the VEC's audi
 | 3 | Draw program | The program checks the draw request and reports any errors. Once it passes, the program makes the published draw file, including each draw's draw seed, and its fingerprint file. |
 | 4 | VEC | The VEC publishes the published draw file and its fingerprint file. This happens before any of the seed values exist. |
 | 5 | Candidates, parties and the public | They check their own entries in the published draw file. Anyone can check its fingerprint with standard tools, which shows they have the same file. |
-| 6 | Seed sources | At the named times, each seed source publishes its new random value, as it does all the time, for everyone. |
-| 7 | Draw program | The draw is run. The program combines the seed sources' values into the seed and makes the draw result. Anyone can run it, and everyone gets the same result. |
+| 6 | Seed sources | At the named times, each seed source publishes its new random value, as it does all the time, for everyone. A public manual draw is held in public, and the VEC publishes the numbers drawn. |
+| 7 | Draw program | The draw is run. The program combines the seed sources' values into the seed and makes the draw result. Anyone can run it, using the numbers the VEC published for a public manual draw, and everyone gets the same result. |
 | 8 | VEC | The VEC publishes the draw result and its fingerprint file. Anyone can check it at any time afterwards. |
 
 The order of these steps is what makes the draw fair. Everything to be drawn is fixed and published before anyone can know the seed. Once the seed is known, the fingerprint means nothing in the published draw file can be changed without everyone being able to tell.
@@ -64,7 +64,7 @@ If an error is found in the published draw file, the VEC corrects the draw reque
 
 ## 6. The seed sources
 
-Each seed source is run by someone other than the VEC, and publishes its values publicly. Nobody, including the VEC, can know a value before it is published.
+The internet seed sources are run by organisations other than the VEC, and publish their values publicly. Nobody, including the VEC, can know a value before it is published.
 
 | Seed source | Run by | How often it publishes a new value |
 | --- | --- | --- |
@@ -72,15 +72,18 @@ Each seed source is run by someone other than the VEC, and publishes its values 
 | drand | The League of Entropy, a group of independent organisations | Every 3 seconds |
 | Bitcoin | The Bitcoin network | About every 10 minutes |
 | Ethereum | The Ethereum network | Every 12 seconds |
+| Public manual draw | The VEC | Once, at the time named |
 
-The draw request names which of these to use. It can also name a **public manual draw**: numbers drawn by hand in public, such as balls from a barrel, which the person running the draw types in. The VEC decides the form of such a draw and runs it. Their values are combined, so no single organisation decides the seed, and the seed stays unpredictable as long as any one of the sources does.
+The draw request names which of these to use. A **public manual draw** is numbers drawn by hand in public, such as balls from a barrel, which the person running the draw types in. The VEC decides the form of such a draw and runs it. It is checked differently from the internet sources: nobody can check its numbers from the draw result, so checking it relies on those who watched the draw and on the VEC's record of the numbers.
+
+When several sources are named, their values are combined, so no single organisation decides the seed, and the seed stays unpredictable as long as any one of the sources does.
 
 The draw result records every seed value and the evidence for it, so the result can still be checked if a source's website later closes.
 
 ## 7. Why the result can be trusted
 
 - **Everything to be drawn is fixed first.** The published draw file and its fingerprint are published before the seed exists. Nobody can rearrange entries after seeing the seed.
-- **Nobody chooses the seed.** It comes from public sources named in advance, at times named in advance.
+- **Nobody chooses the seed.** It comes from public sources named in advance, at times named in advance. A public manual draw is held in public, in a form published in advance.
 - **Every order is equally likely.** The program gives every possible order of a draw's entries the same chance.
 - **Each draw is independent.** The result of one draw tells you nothing about the result of another.
 - **Anyone can repeat it.** The same published draw file and seed always give the same result. A wrong result would disagree with everyone else's.
@@ -101,6 +104,7 @@ The draw result records every seed value and the evidence for it, so the result 
 | [Style guide](03-Style-guide.md) | VEC staff | Suggested ways to name draws and write entries for a Victorian state election, with full examples from the 2022 and 2026 elections and the 2026 Nepean by-election. A guide only: the VEC defines the style for each election. |
 | [The published draw file](04-The-published-draw-file.md) | VEC staff, candidates, parties and the public | What the published draw file contains, how draw seeds work, and how to check the file and its fingerprint. |
 | [The draw result](05-The-draw-result.md) | VEC staff, candidates, parties and the public | What the draw result contains, how the seed and each draw's order are made, and how to check the result. |
+| [Running the draw](06-Running-the-draw.md) | VEC staff, and anyone who checks a draw | How to get the draw program, and how to use it to check a draw request, make the published draw file, run the draw and check a draw result. |
 
 ## Sources
 

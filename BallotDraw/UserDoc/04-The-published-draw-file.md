@@ -92,7 +92,7 @@ The draw program writes everything in one exact form, so that a draw request, wi
 - **Nothing is left implied.** Settings that have a default, such as how long to wait for a NIST value, are written out. The NIST window, written `nist_window_minutes` in the draw request, is written `window_minutes` under the NIST source here.
 - **The seed sources are in a fixed order:** NIST, Bitcoin, drand, Ethereum, then a public manual draw. The method combines their values in this order, whatever order the draw request lists them in.
 - **The draws are sorted by name, and the entries within each draw are sorted.** The order of the entries affects the result, so it must be one that nobody chose. The exact rule is in section 5.1.
-- **All text is tidied and quoted.** Extra spaces are removed, letters with accents are stored in one standard way, and every value is in double quotes.
+- **All text is tidied and quoted.** Extra spaces are removed, letters with accents are stored in one standard way, and every text value is in double quotes. Numbers, such as the NIST window and the Bitcoin block number, are written without quotes.
 - **The file itself has one form:** UTF-8 text, with each line ending in a single line feed character.
 - **Comments in the draw request are left out.** Use a `note` for anything readers should see (section 8).
 
@@ -134,7 +134,7 @@ The draw seed removes that doubt. It is worked out from the draw's name when the
 
 ### 6.2 How a draw seed is worked out
 
-A draw seed is the SHA-256 hash of two lines of text: the method, then the draw's name, exactly as they appear in the published draw file but without the quote marks, with no line break at the end.
+A draw seed is the SHA-256 hash of two lines of text: the method, then the draw's name, exactly as they appear in the published draw file but without the quote marks, with no line break at the end. Inside the quote marks, a double quote is written `\"` and a backslash `\\`: use the character itself, `"` or `\`.
 
 Anyone can work it out with standard tools. On Linux:
 

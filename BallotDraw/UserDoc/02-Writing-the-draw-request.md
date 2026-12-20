@@ -124,7 +124,7 @@ To choose it, find the current block number on any public Bitcoin block explorer
 
 The time at which a given block appears can't be predicted exactly. It may arrive earlier or later than planned, so allow some margin either way.
 
-The program warns you if the block already exists when it checks your request.
+The program warns you if the block already exists when it checks your request. To do so, it asks a Bitcoin provider on the internet for the newest block. If the computer isn't connected, there is no warning, so check the newest block number yourself.
 
 ### 5.4 A public manual draw
 
@@ -217,21 +217,31 @@ When it makes the published draw file, the program:
 - puts the seed sources in a fixed order
 - converts the seed times to an exact form that includes the offset from Coordinated Universal Time
 - writes out every setting that has a default, such as the NIST window
+- writes `nist_window_minutes` as `window_minutes`, and `manual_form` as `form`, under their sources
 - adds the method, the version of the draw program, and each draw's draw seed
 - leaves out your comments, but keeps your notes
 
-It also writes the fingerprint file. It never changes the spelling of an entry, a draw name or a note. Tabs and line breaks inside a value are errors, not tidied.
+It also writes the fingerprint file. It never changes the spelling of an entry, a draw name or a note.
+
+Some characters are errors, not tidied, because they can't be seen or can be mistaken for others:
+
+- tabs and line breaks inside a value
+- other control characters
+- space characters other than the ordinary space, such as the non-breaking space
+- invisible formatting characters, such as the zero-width space
+
+These often come in when text is copied from a spreadsheet, a word processor or a web page. The program gives the line and column of each one. Delete the character and type an ordinary space, or nothing, in its place.
 
 For exactly what the published draw file contains, see [The published draw file](04-The-published-draw-file.md).
 
 ## 8. Checking your draw request
 
-Run the draw program's check on your draw request before anything is published. It reports every problem at once, each with its line number, so you can fix them all in one pass. A draw request with any error can't be used.
+Run the draw program's check on your draw request before anything is published (see [Running the draw](06-Running-the-draw.md#4-checking-the-draw-request), section 4). It reports every problem at once, each with its line number, so you can fix them all in one pass. A draw request with any error can't be used.
 
 The check also shows:
 
 - **Totals:** the number of draws, and the number of entries in each. Compare them with what you expect: for example, 88 district draws at a general election, or one draw at a by-election.
-- **Warnings:** a seed time that has already passed, or a Bitcoin block that already exists. Choose a later time or block number before publishing.
+- **Warnings:** a seed time that has already passed, or a Bitcoin block that already exists. Choose a later time or block number before publishing. There is no warning about the time of a public manual draw: its timing is for the VEC to manage.
 
 The program can't tell whether an entry is spelt correctly, or whether it is in the right draw. Candidates and parties check their own entries once the published draw file is published.
 
@@ -272,6 +282,7 @@ Before you hand over a draw request, confirm that:
 - [ ] `election` and `prepared_from` are filled in
 - [ ] every seed time is in Melbourne local time and after the planned publishing time
 - [ ] any Bitcoin block number is for a block that won't exist when the published draw file is published
+- [ ] any public manual draw has its `manual_form`, as set out in the VEC's procedure for the draw
 - [ ] every draw needed is listed, with a clear name
 - [ ] every entry is in the right draw, written as it is to appear in the draw result
 - [ ] no two entries in a draw are the same
