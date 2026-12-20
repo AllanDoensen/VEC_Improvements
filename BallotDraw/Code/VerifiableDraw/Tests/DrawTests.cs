@@ -1,100 +1,67 @@
 namespace VerifiableDraw.Tests;
 
+// Tests for the draw itself: draw seeds, each draw's seed, and the order.
+// The known values were worked out with sha256sum, as the guides show.
 public class DrawTests
 {
-    // ---------------------------------------------------------- seat seeds
-
-    // Both expected seeds were checked with a standard tool, for example:
-    //   printf 'VerifiableDraw v2\n<test seed>\nAssembly\nAlbert Park District' | sha256sum
+    // printf 'VerifiableDraw v3\nNepean District' | sha256sum
     [Theory]
-    [InlineData("Assembly", "Albert Park District", "275a6ffa767fab524abfaefa1e00f0266f08240ae351bec9f78494e63db9c161")]
-    [InlineData("Council", "Northern Victoria Region", "4f374fdbe782ec683777e4ea5231049de74869addb41667b4bf8c9c3b416b049")]
-    public void Seat_seed_is_the_known_value(string house, string seat, string expected)
+    [InlineData("Nepean District", "a37da5edc44a5841c4807d08a9f6a82601583d921e083efa54399804ee8136fd")]
+    [InlineData("Narracan District", "bd0076509858ec0a5e6d6ae943330e61a0de9d9538727ff28451881fb037f643")]
+    [InlineData("Northcote District", "1cf97b4948e1418f027af2e084ce2eae0cce683ec46d688e1355b24d5982d171")]
+    [InlineData("Northern Metropolitan Region, groups", "3924e8438b186723a160f3cb3f608b59d23ce5d7779aaf3cc707ccc954ff184f")]
+    [InlineData("Northern Metropolitan Region, ungrouped candidates", "c82b4cfd86a29110d33eea0a7207332149c92477de1a784a909570db54a7012f")]
+    public void Draw_seed_is_the_known_value(string name, string expected) => Assert.Equal(expected, Draw.DrawSeed(name));
+
+    // printf 'VerifiableDraw v3\n4699b1...\na37da5...' | sha256sum, as in guide 05.
+    const string NepeanSeed = "4699b123c69407847590700791c1ff886de938872d15594164ed5aafae781dd4";
+
+    [Fact]
+    public void A_draws_seed_is_the_known_value()
     {
-        var seed = Draw.SeatSeed(TestFiles.TestSeedHex, house, seat);
-        Assert.Equal(expected, Convert.ToHexStringLower(seed));
+        Assert.Equal("d916171bc15fa69950b8c2c9aa921bded684e9c5530f41d72220ea1905e421e5",
+            Convert.ToHexStringLower(Draw.SeedFor(NepeanSeed, Draw.DrawSeed("Nepean District"))));
     }
 
     [Fact]
-    public void Seat_seed_changes_with_the_seat_house_and_shared_seed()
+    public void The_Nepean_order_is_the_one_in_guide_05()
     {
-        var baseSeed = Draw.SeatSeed(TestFiles.TestSeedHex, "Assembly", "Albert Park District");
-        Assert.NotEqual(baseSeed, Draw.SeatSeed(TestFiles.TestSeedHex, "Assembly", "Altona District"));
-        Assert.NotEqual(baseSeed, Draw.SeatSeed(TestFiles.TestSeedHex, "Council", "Albert Park District"));
-        Assert.NotEqual(baseSeed, Draw.SeatSeed("00" + TestFiles.TestSeedHex, "Assembly", "Albert Park District"));
-        // The seat name must match exactly.
-        Assert.NotEqual(baseSeed, Draw.SeatSeed(TestFiles.TestSeedHex, "Assembly", "Albert Park"));
-    }
-
-    // ------------------------------------------------------- ballot order
-
-    [Fact]
-    public void Ballot_order_uses_each_candidate_once()
-    {
-        var candidates = Enumerable.Range(1, 9).Select(i => new Candidate($"CANDIDATE {i}", null!)).ToList();
-        var ballot = Draw.BallotOrder(new Seat("Assembly", "Test District", candidates), TestFiles.TestSeedHex);
-        Assert.Equal(candidates.Count, ballot.Count);
-        Assert.Equal(candidates.OrderBy(c => c.Name), ballot.OrderBy(c => c.Name));
+        var entries = new List<string>
+        {
+            "ANGELICO, Peter (Libertarian)", "HEALY, Sianan (The Greens)", "HERCUS, Darren (Pauline Hanson's One Nation)",
+            "HUTCHISON, Tracee", "MARSH, Anthony (Liberal)", "SMITH, Reade (Affordable Housing Now – Sustainable Australia Party)",
+            "THOMPSON, Renee (Legalise Cannabis)", "WILDE, Milton (End Mass Immigration – Reform AU)",
+        };
+        var order = Draw.Order(entries, Draw.SeedFor(NepeanSeed, Draw.DrawSeed("Nepean District")));
+        Assert.Equal(new[] { "WILDE", "HERCUS", "MARSH", "THOMPSON", "HEALY", "ANGELICO", "SMITH", "HUTCHISON" },
+            order.Select(e => e[..e.IndexOf(',')]));
     }
 
     [Fact]
-    public void Ballot_order_uses_the_seat_seed()
+    public void Each_draw_gets_its_own_seed()
     {
-        // The ballot order is the shuffle of the seat's own seed:
-        // candidate n in the input goes where the shuffle puts number n.
-        var candidates = new[] { "A", "B", "C", "D", "E" }.Select(n => new Candidate(n, null!)).ToList();
-        var seat = new Seat("Assembly", "Test District", candidates);
-        var order = new BallotDrawRandNumGen.WebApi.BallotDrawHelper()
-            .GenerateRandomPositions(5, Draw.SeatSeed(TestFiles.TestSeedHex, "Assembly", "Test District"));
-        var expected = order.Select(n => candidates[n - 1]);
-        Assert.Equal(expected, Draw.BallotOrder(seat, TestFiles.TestSeedHex));
+        Assert.NotEqual(Draw.SeedFor(NepeanSeed, Draw.DrawSeed("A")), Draw.SeedFor(NepeanSeed, Draw.DrawSeed("B")));
+        Assert.NotEqual(Draw.SeedFor(NepeanSeed, Draw.DrawSeed("A")), Draw.SeedFor(TestFiles.TestSeedHex, Draw.DrawSeed("A")));
     }
 
-    // ------------------------------------------------------------ seeds
-
-    const string Seed = TestFiles.TestSeedHex;
-    const string SeedUpper = "235BE5AB8EA6A27A89E1B5C8B98A53EAC4A791F3263C173420ABA8DEA3283363";
-
-    [Theory]
-    [InlineData(Seed)]
-    [InlineData(SeedUpper)]
-    [InlineData("  " + SeedUpper + " \n")]
-    public void Seed_is_tidied_to_lowercase_hex(string given)
+    [Fact]
+    public void Every_entry_is_used_once()
     {
-        Assert.Equal(Seed, Draw.NormaliseSeed(given));
+        var entries = Enumerable.Range(1, 30).Select(i => $"E{i:00}").ToList();
+        var order = Draw.Order(entries, TestFiles.TestSeed);
+        Assert.Equal(entries, order.OrderBy(e => e));
+        Assert.NotEqual(entries, order);
     }
 
-    [Theory]
-    [InlineData("")]
-    [InlineData("   ")]
-    [InlineData("00")]                                    // too short, though even
-    [InlineData("abcd")]
-    [InlineData("235be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea328336")]   // 63 digits
-    [InlineData(Seed + "0")]                              // 65 digits
-    [InlineData(Seed + "00")]                             // 66 digits (33 bytes)
-    [InlineData(Seed + Seed)]                             // 128 digits (64 bytes)
-    [InlineData("x35be5ab8ea6a27a89e1b5c8b98a53eac4a791f3263c173420aba8dea3283363")]   // not hexadecimal
-    [InlineData("0x" + Seed)]                             // no prefixes
-    [InlineData("235be5ab8ea6a27a89e1b5c8b98a53ea c4a791f3263c173420aba8dea3283363")]  // no spaces inside
-    public void Bad_seeds_are_rejected(string given)
+    [Fact]
+    public void A_draw_with_one_entry_puts_it_first()
     {
-        Assert.Throws<ArgumentException>(() => Draw.NormaliseSeed(given));
+        Assert.Equal(new[] { "Only" }, Draw.Order(new() { "Only" }, TestFiles.TestSeed));
     }
 
-    // ---------------------------------------------------------- quoting
-
-    [Theory]
-    [InlineData("SMITH, Jo", "\"SMITH, Jo\"")]
-    [InlineData("O'BRIEN", "\"O'BRIEN\"")]
-    [InlineData("a\"b", "\"a\\\"b\"")]
-    [InlineData("a\\b", "\"a\\\\b\"")]
-    [InlineData("a\nb", "\"a\\u000ab\"")]
-    [InlineData("a\tb", "\"a\\u0009b\"")]
-    [InlineData("DOLEJŠÍ", "\"DOLEJŠÍ\"")]
-    [InlineData("NO", "\"NO\"")]
-    [InlineData("", "\"\"")]
-    public void Text_is_quoted_for_yaml(string given, string expected)
+    [Fact]
+    public void A_fingerprint_file_is_in_sha256sum_form()
     {
-        Assert.Equal(expected, Draw.Q(given));
+        Assert.Equal("abc  x.yaml\n", Draw.FingerprintFile("abc", "x.yaml"));
     }
 }

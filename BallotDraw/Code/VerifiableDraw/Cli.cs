@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
-using System.Text.RegularExpressions;
-using VerifiableDraw.Sources;
 using System.Reflection;
 using System.Text;
+using VerifiableDraw.Sources;
 
 namespace VerifiableDraw
 {
@@ -15,17 +14,24 @@ namespace VerifiableDraw
     {
         public const string Usage =
             "Usage:\n" +
-            "  VerifiableDraw check INPUT.yaml\n" +
-            "      Checks an input file before the seed is known, and prints its SHA-256 to publish.\n" +
-            "  VerifiableDraw draw INPUT.yaml [OUTPUT.yaml] [--seed HEX] [--input-sha256 HEX]\n" +
-            "      Checks the input file again, gets and checks the seed from the sources the file\n" +
-            "      names, and draws every seat. The output file records the evidence for each value.\n" +
-            "      --seed gives the seed directly instead (for tests and re-runs). With --input-sha256,\n" +
-            "      refuses any input file but the published one. Without OUTPUT.yaml, prints the result.\n" +
-            "  VerifiableDraw verify INPUT.yaml OUTPUT.yaml [--input-sha256 HEX]\n" +
-            "      Checks a published result without the seed sources' websites: the input file, the\n" +
-            "      evidence for each seed value, the shared seed and every ballot. The output file must\n" +
-            "      be exactly what this program writes. Lists anything the evidence can't show.\n" +
+            "  VerifiableDraw check REQUEST.yaml\n" +
+            "      Checks a draw request and lists what it sets out: the draws, their entries and\n" +
+            "      the seed sources, with the exact time of each. Reports every problem, with its line.\n" +
+            "  VerifiableDraw publish REQUEST.yaml [PUBLISHED.draw.yaml]\n" +
+            "      Checks the draw request, then writes the published draw file and its fingerprint\n" +
+            "      file (PUBLISHED.draw.yaml.sha256). Without a name, the published draw file is named\n" +
+            "      after the request: nepean-2026.yaml or nepean-2026.request.yaml give\n" +
+            "      nepean-2026.draw.yaml. Never replaces a file that exists.\n" +
+            "  VerifiableDraw draw PUBLISHED.draw.yaml [RESULT.result.yaml] [--fingerprint HEX]\n" +
+            "      Checks the published draw file, gets and checks each seed source's value, and draws\n" +
+            "      every draw. Writes the draw result, with the evidence for each value, and its\n" +
+            "      fingerprint file. Without a name, nepean-2026.draw.yaml gives\n" +
+            "      nepean-2026.result.yaml. With --fingerprint, refuses any published draw file but the\n" +
+            "      one with that fingerprint. Never replaces a file that exists.\n" +
+            "  VerifiableDraw verify PUBLISHED.draw.yaml RESULT.result.yaml [--fingerprint HEX]\n" +
+            "      Checks a draw result without the seed sources' websites: the published draw file,\n" +
+            "      the evidence for each seed value, the seed and every draw. The draw result must be\n" +
+            "      exactly what this program writes. Lists anything the evidence can't show.\n" +
             "  VerifiableDraw seed nist TIME\n" +
             "      Gets and checks the NIST Randomness Beacon pulse for TIME: the first pulse at or\n" +
             "      after it. TIME is ISO 8601 with a time zone, e.g. 2026-11-09T14:00:00+11:00.\n" +
@@ -43,53 +49,90 @@ namespace VerifiableDraw
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "unknown";
 
         // Runs a command. Returns the exit code: 0 for success, 1 for any problem.
-        // http is for the seed commands; tests give their own.
+        // version is written into the files made; tests give their own.
+        // http is for the seed sources; tests give their own.
         // clock gives the current time; tests give their own.
         public static int Run(string[] args, TextWriter output, TextWriter errors, string version = null,
                               HttpClient http = null, Func<DateTimeOffset> clock = null)
         {
             clock ??= () => DateTimeOffset.UtcNow;
+            var rest = args.Skip(1).ToList();
             switch (args.FirstOrDefault())
             {
-                case "check": return Check(args.Skip(1).ToList(), output, clock(), http);
-                case "draw": return DrawCommand(args.Skip(1).ToList(), output, errors, version ?? Version, http, clock());
-                case "seed": return SeedCommand(args.Skip(1).ToList(), output, errors, http, clock());
-                case "verify": return VerifyCommand(args.Skip(1).ToList(), output, errors);
+                case "check": return CheckCommand(rest, output, errors, clock(), http);
+                case "publish": return PublishCommand(rest, output, errors, version ?? Version, clock(), http);
+                case "draw": return DrawCommand(rest, output, errors, version ?? Version, http, clock());
+                case "verify": return VerifyCommand(rest, output, errors);
+                case "seed": return SeedCommand(rest, output, errors, http, clock());
                 default:
                     errors.WriteLine(Usage);
                     return 1;
             }
         }
 
-        static int Check(List<string> args, TextWriter output, DateTimeOffset now, HttpClient http)
+        // ---------------------------------------------------- check, publish
+
+        static int CheckCommand(List<string> args, TextWriter output, TextWriter errors, DateTimeOffset now, HttpClient http)
         {
             if (args.Count != 1 || args[0].StartsWith("--", StringComparison.Ordinal))
             {
-                output.WriteLine(Usage);
+                errors.WriteLine(Usage);
                 return 1;
             }
-            string path = args[0];
-            if (!TryRead(path, output, out var check))
+            var request = ReadRequest(args[0], output, errors, now, http);
+            if (request == null)
                 return 1;
+            output.WriteLine("Ready to publish.");
+            return 0;
+        }
 
-            foreach (var problem in check.Problems)
-                output.WriteLine($"{path}:{problem}");
-            int errorCount = check.Errors.Count();
-            if (errorCount > 0)
+        static int PublishCommand(List<string> args, TextWriter output, TextWriter errors, string version,
+                                  DateTimeOffset now, HttpClient http)
+        {
+            if (args.Count < 1 || args.Count > 2 || args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
             {
-                output.WriteLine($"Not ready to draw: {Count(errorCount, "error")}.");
+                errors.WriteLine(Usage);
                 return 1;
             }
-            foreach (var (house, kind) in new[] { ("Assembly", "district"), ("Council", "region") })
+            string target = args.Count == 2 ? args[1] : NameAfter(args[0], ".request.yaml", ".draw.yaml");
+            var request = ReadRequest(args[0], output, errors, now, http);
+            if (request == null)
+                return 1;
+            string text = PublishedDrawFile.Write(request.Plan, version);
+            if (!WriteWithFingerprint(target, text, output, errors, out string fingerprint))
+                return 1;
+            output.WriteLine($"Fingerprint: {fingerprint}");
+            output.WriteLine("Publish both files before the first seed time.");
+            return 0;
+        }
+
+        // Reads and checks a draw request, and reports what it sets out, or
+        // its problems. Returns null if it can't be used.
+        static DrawRequest ReadRequest(string path, TextWriter output, TextWriter errors, DateTimeOffset now, HttpClient http)
+        {
+            byte[] bytes;
+            try
             {
-                var seats = check.Seats.Where(s => s.House == house).ToList();
-                if (seats.Count > 0)
-                    output.WriteLine($"{house}: {Count(seats.Count, kind)}, {Count(seats.Sum(s => s.CandidateCount), "candidate")}");
+                bytes = File.ReadAllBytes(path);
             }
-            if (check.SeedSources == null)
-                output.WriteLine("Seed: the file names no seed sources, so the seed must be given with --seed.");
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                errors.WriteLine($"Can't read the draw request {path}: {e.Message}");
+                return null;
+            }
+            var request = DrawRequest.Read(bytes);
+            if (!request.Ok)
+            {
+                foreach (var problem in request.Problems)
+                    output.WriteLine($"{path}:{problem}");
+                output.WriteLine($"Not ready: {Count(request.Problems.Count, "error")}. Fix them, then check again.");
+                return null;
+            }
+            var plan = request.Plan;
+            output.WriteLine($"Election: {plan.Election}");
+            output.WriteLine($"Prepared from: {plan.PreparedFrom}");
             int? bitcoinHeight = null;
-            foreach (var s in check.SeedSources ?? new List<SeedSourceSpec>())
+            foreach (var s in plan.Sources)
             {
                 if (s.Type == "bitcoin")
                 {
@@ -100,18 +143,21 @@ namespace VerifiableDraw
                     if (bitcoinHeight >= s.Height)
                         output.WriteLine($"  Warning: block {s.Height} has already been mined (the newest block is "
                             + $"{bitcoinHeight}), so its hash may already be public.");
+                    continue;
                 }
-                else
-                {
-                    output.WriteLine(s.Type == "nist" ? $"Seed: {s.Name}, window {Count(s.WindowMinutes, "minute")}" : $"Seed: {s.Name}");
-                    if (s.Time <= now)
-                        output.WriteLine($"  Warning: this time has already passed, so this value may already be public.");
-                }
+                string melbourne = s.Time.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                output.WriteLine($"Seed: {s.Name} (Melbourne time {melbourne})"
+                    + (s.Type == "nist" ? $", window {Count(s.WindowMinutes, "minute")}" : ""));
+                if (s.Time <= now)
+                    output.WriteLine("  Warning: this time has already passed, so this value may already be public.");
             }
-            output.WriteLine($"SHA-256: {check.Sha256}");
-            output.WriteLine("Ready to draw. Publish this file and its SHA-256 before the seed is known.");
-            return 0;
+            output.WriteLine($"Draws: {Count(plan.Draws.Count, "draw")}, {Count(plan.EntryCount, "entry", "entries")}");
+            foreach (var d in plan.Draws)
+                output.WriteLine($"  {d.Name}: {Count(d.Entries.Count, "entry", "entries")}{(d.Note != null ? ", with a note" : "")}");
+            return request;
         }
+
+        // ------------------------------------------------------------ draw
 
         // Removes "--name VALUE" from args. Returns false (after reporting it)
         // if the value is missing.
@@ -131,12 +177,23 @@ namespace VerifiableDraw
             return true;
         }
 
+        // Checks a --fingerprint value, if given, and makes it lowercase.
+        static bool TidyFingerprint(ref string fingerprint, TextWriter errors)
+        {
+            if (fingerprint == null)
+                return true;
+            fingerprint = fingerprint.Trim().ToLowerInvariant();
+            if (fingerprint.Length == 64 && fingerprint.All(Uri.IsHexDigit))
+                return true;
+            errors.WriteLine("--fingerprint must be 64 hexadecimal digits.");
+            return false;
+        }
+
         static int DrawCommand(List<string> args, TextWriter output, TextWriter errors, string version,
                                HttpClient http, DateTimeOffset now)
         {
-            if (!TakeOption(args, "--input-sha256", "the published SHA-256", errors, out string expectedSha256)
-                || !TakeOption(args, "--seed", "the seed in hexadecimal", errors, out string seedOption)
-                || !TidySha256(ref expectedSha256, errors))
+            if (!TakeOption(args, "--fingerprint", "the published fingerprint", errors, out string expected)
+                || !TidyFingerprint(ref expected, errors))
                 return 1;
             if (args.Count < 1 || args.Count > 2 || args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
             {
@@ -144,123 +201,83 @@ namespace VerifiableDraw
                 return 1;
             }
             string path = args[0];
-            string outputPath = args.Count == 2 ? args[1] : null;
+            string target = args.Count == 2 ? args[1] : NameAfter(path, ".draw.yaml", ".result.yaml");
 
-            string seed = null;
-            if (seedOption != null)
+            byte[] bytes;
+            try
             {
-                try
-                {
-                    seed = Draw.NormaliseSeed(seedOption);
-                }
-                catch (ArgumentException e)
-                {
-                    errors.WriteLine(e.Message);
-                    return 1;
-                }
+                bytes = File.ReadAllBytes(path);
             }
-
-            if (!TryRead(path, errors, out var check))
-                return 1;
-            foreach (var problem in check.Problems)
-                errors.WriteLine($"{path}:{problem}");
-            if (!check.Ok)
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                errors.WriteLine($"Can't draw: the input file has {Count(check.Errors.Count(), "error")}.");
+                errors.WriteLine($"Can't read the published draw file {path}: {e.Message}");
                 return 1;
             }
-            if (expectedSha256 != null && expectedSha256 != check.Sha256)
+            PublishedDraw published;
+            try
             {
-                errors.WriteLine($"Can't draw: the input file's SHA-256 is {check.Sha256}, "
-                    + $"but {expectedSha256} was expected. This isn't the published file.");
+                published = PublishedDrawFile.Read(bytes);
+            }
+            catch (FileProblemException e)
+            {
+                errors.WriteLine($"Can't draw: {e.Message}");
                 return 1;
             }
-
-            SharedSeed sharedSeed = null;
-            if (seed != null)
+            if (expected != null && expected != published.Fingerprint)
             {
-                if (check.SeedSources != null)
-                    errors.WriteLine("Note: the seed was given with --seed, so the seed sources in the input file weren't used.");
-            }
-            else if (check.SeedSources == null)
-            {
-                errors.WriteLine("Can't draw: the input file names no seed sources (a seed section), "
-                    + "so give the seed with --seed HEX.");
+                errors.WriteLine($"Can't draw: the published draw file's fingerprint is {published.Fingerprint}, "
+                    + $"but {expected} was expected. This isn't the published file.");
                 return 1;
             }
-            else
-            {
-                bool ownClient = http == null;
-                http ??= NewHttpClient();
-                try
-                {
-                    sharedSeed = SharedSeed.GetAsync(check.SeedSources, new NistBeacon(http), new BitcoinBlock(http), now,
-                            new Drand(http), new Ethereum(http))
-                        .GetAwaiter().GetResult();
-                }
-                catch (SeedSourceException e)
-                {
-                    errors.WriteLine($"Can't draw yet: {e.Message}");
-                    return 1;
-                }
-                finally
-                {
-                    if (ownClient)
-                        http.Dispose();
-                }
-                foreach (var s in sharedSeed.Sources)
-                    errors.WriteLine($"Seed: {s.Spec.Name}: "
-                        + (s.Used ? $"used, {s.Value}" : $"left out. {s.LeftOutReason}"));
-                errors.WriteLine($"Seed: combined, {sharedSeed.Combined}");
-                seed = sharedSeed.Combined;
-            }
+            output.WriteLine($"Published draw file: {path}, fingerprint {published.Fingerprint}");
 
-            string result = Draw.WriteOutput(Path.GetFileName(path), check.Sha256, seed, version, check.Seats, sharedSeed);
-            if (outputPath != null)
+            SharedSeed seed;
+            bool ownClient = http == null;
+            http ??= NewHttpClient();
+            try
             {
-                try
-                {
-                    File.WriteAllText(outputPath, result, new UTF8Encoding(false));
-                }
-                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-                {
-                    errors.WriteLine($"Can't write the output file {outputPath}: {e.Message}");
-                    return 1;
-                }
+                seed = SharedSeed.GetAsync(published.Plan.Sources, new NistBeacon(http), new BitcoinBlock(http), now,
+                        new Drand(http), new Ethereum(http))
+                    .GetAwaiter().GetResult();
             }
-            else
+            catch (SeedSourceException e)
             {
-                output.Write(result);
+                errors.WriteLine($"Can't draw yet: {e.Message}");
+                return 1;
             }
+            finally
+            {
+                if (ownClient)
+                    http.Dispose();
+            }
+            foreach (var s in seed.Sources)
+                output.WriteLine($"Seed: {s.Spec.Name}: " + (s.Used ? $"used, {s.Value}" : $"left out. {s.LeftOutReason}"));
+            output.WriteLine($"Seed: combined, {seed.Combined}");
+
+            string result = Draw.WriteResult(Path.GetFileName(path), published.Fingerprint, published.Plan, version, seed);
+            if (!WriteWithFingerprint(target, result, output, errors, out string fingerprint))
+                return 1;
+            output.WriteLine($"Fingerprint: {fingerprint}");
+            output.WriteLine($"Drew {Count(published.Plan.Draws.Count, "draw")}. Publish both files.");
             return 0;
         }
 
-        // Checks a --input-sha256 value, if given, and makes it lowercase.
-        static bool TidySha256(ref string sha256, TextWriter errors)
-        {
-            if (sha256 == null)
-                return true;
-            sha256 = sha256.Trim().ToLowerInvariant();
-            if (sha256.Length == 64 && sha256.All(Uri.IsHexDigit))
-                return true;
-            errors.WriteLine("--input-sha256 must be 64 hexadecimal digits.");
-            return false;
-        }
+        // ---------------------------------------------------------- verify
 
         static int VerifyCommand(List<string> args, TextWriter output, TextWriter errors)
         {
-            if (!TakeOption(args, "--input-sha256", "the published SHA-256", errors, out string expectedSha256)
-                || !TidySha256(ref expectedSha256, errors))
+            if (!TakeOption(args, "--fingerprint", "the published fingerprint", errors, out string expected)
+                || !TidyFingerprint(ref expected, errors))
                 return 1;
             if (args.Count != 2 || args.Any(a => a.StartsWith("--", StringComparison.Ordinal)))
             {
                 errors.WriteLine(Usage);
                 return 1;
             }
-            byte[] input, result;
+            byte[] published, result;
             try
             {
-                input = File.ReadAllBytes(args[0]);
+                published = File.ReadAllBytes(args[0]);
                 result = File.ReadAllBytes(args[1]);
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
@@ -269,16 +286,16 @@ namespace VerifiableDraw
                 return 1;
             }
 
-            var report = Verify.Run(input, result);
+            var report = Verify.Run(published, result);
             foreach (var line in report.Checked)
                 output.WriteLine(line);
-            if (report.Verified && expectedSha256 != null)
+            if (report.Verified && expected != null)
             {
-                if (expectedSha256 == Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(input)))
-                    output.WriteLine("Input: its SHA-256 is the published one given with --input-sha256.");
+                if (expected == Draw.Sha256Hex(published))
+                    output.WriteLine("Published draw file: its fingerprint is the one given with --fingerprint.");
                 else
-                    report.Failure = $"The input file's SHA-256 isn't {expectedSha256}, the one given with --input-sha256. "
-                        + "This isn't the published input file.";
+                    report.Failure = $"The published draw file's fingerprint isn't {expected}, the one given with "
+                        + "--fingerprint. This isn't the published draw file.";
             }
             if (!report.Verified)
             {
@@ -286,12 +303,59 @@ namespace VerifiableDraw
                 return 1;
             }
             foreach (var line in report.NotChecked)
-                output.WriteLine($"Not shown by the output file: {line}");
-            if (report.OutputVersion != Version)
-                output.WriteLine($"Note: the output was made by version {report.OutputVersion}; this is version {Version}.");
+                output.WriteLine($"Not shown by the draw result: {line}");
+            if (report.ResultVersion != Version)
+                output.WriteLine($"Note: the draw result was made by version {report.ResultVersion}; this is version {Version}.");
             output.WriteLine("Verified.");
             return 0;
         }
+
+        // ----------------------------------------------------------- files
+
+        // The name of a file made from another: in the same folder, with the
+        // other's ending (or .yaml) replaced. nepean-2026.request.yaml and
+        // nepean-2026.yaml both give nepean-2026.draw.yaml.
+        public static string NameAfter(string path, string fromEnding, string toEnding)
+        {
+            string name = Path.GetFileName(path);
+            foreach (var ending in new[] { fromEnding, ".yaml", ".yml" })
+                if (name.EndsWith(ending, StringComparison.OrdinalIgnoreCase) && name.Length > ending.Length)
+                {
+                    name = name[..^ending.Length];
+                    break;
+                }
+            return Path.Combine(Path.GetDirectoryName(path) ?? "", name + toEnding);
+        }
+
+        // Writes a file the program made, and its fingerprint file beside it.
+        // Never replaces a file that exists: a published file must not be
+        // overwritten by mistake.
+        static bool WriteWithFingerprint(string path, string text, TextWriter output, TextWriter errors, out string fingerprint)
+        {
+            byte[] bytes = new UTF8Encoding(false).GetBytes(text);
+            fingerprint = Draw.Sha256Hex(bytes);
+            string fingerprintPath = path + ".sha256";
+            foreach (var p in new[] { path, fingerprintPath })
+                if (File.Exists(p))
+                {
+                    errors.WriteLine($"Can't write {p}: it already exists. Delete it first, or give another name.");
+                    return false;
+                }
+            try
+            {
+                File.WriteAllBytes(path, bytes);
+                File.WriteAllText(fingerprintPath, Draw.FingerprintFile(fingerprint, Path.GetFileName(path)), new UTF8Encoding(false));
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                errors.WriteLine($"Can't write {path}: {e.Message}");
+                return false;
+            }
+            output.WriteLine($"Wrote {path} and its fingerprint file {fingerprintPath}.");
+            return true;
+        }
+
+        // ------------------------------------------------------------ seed
 
         // The newest Bitcoin block's height, or null if it can't be found.
         static int? CurrentBitcoinHeight(HttpClient http)
@@ -411,22 +475,7 @@ namespace VerifiableDraw
             return http;
         }
 
-        // Reads the file's bytes once: the same bytes are checked, hashed and drawn.
-        static bool TryRead(string path, TextWriter errors, out InputCheck check)
-        {
-            try
-            {
-                check = InputCheck.Run(File.ReadAllBytes(path));
-                return true;
-            }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-            {
-                errors.WriteLine($"Can't read the input file {path}: {e.Message}");
-                check = null;
-                return false;
-            }
-        }
-
-        static string Count(int n, string thing) => $"{n:N0} {thing}{(n == 1 ? "" : "s")}";
+        static string Count(int n, string thing, string things = null) =>
+            $"{n:N0} {(n == 1 ? thing : things ?? thing + "s")}";
     }
 }

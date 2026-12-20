@@ -12,12 +12,26 @@ static class TestFiles
 
     public static byte[] TestSeed => Convert.FromHexString(TestSeedHex);
 
+    // The version written in the Nepean example files, as in the user guides.
+    public const string ExampleVersion = "3.0.0+0123456789abcdef0123456789abcdef01234567";
+
     // The repository's top folder, found by walking up from the test program.
     public static string RepoRoot { get; } = FindRepoRoot();
 
     public static string TestData => Path.Combine(RepoRoot, "BallotDraw", "Code", "VerifiableDraw", "Tests", "TestData");
 
-    public static string Candidates(int year) => Path.Combine(RepoRoot, "BallotDraw", "Data", "Candidates", $"candidates_{year}.yaml");
+    // A file of the Nepean example: ending is ".request.yaml", ".draw.yaml",
+    // ".draw.yaml.sha256", ".result.yaml" or ".result.yaml.sha256".
+    public static string Nepean(string ending) => Path.Combine(TestData, "nepean-2026", "nepean-2026" + ending);
+
+    // A file of a full state election example: ending is ".draw.yaml",
+    // ".draw.yaml.sha256", ".result.yaml" or ".result.yaml.sha256". The draw
+    // request is the one in BallotDraw/Data/Candidates (StateRequest).
+    public static string State(int year, string ending) =>
+        Path.Combine(TestData, $"state-{year}", $"candidates_{year}" + ending);
+
+    public static string StateRequest(int year) =>
+        Path.Combine(RepoRoot, "BallotDraw", "Data", "Candidates", $"candidates_{year}.request.yaml");
 
     // A seed made from any text, for tests that need many different seeds.
     public static byte[] SeedFrom(string text) => SHA256.HashData(Encoding.UTF8.GetBytes(text));
@@ -30,10 +44,18 @@ static class TestFiles
         return path;
     }
 
+    // A new, empty temporary folder.
+    public static string TempDir()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"verifiabledraw-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(path);
+        return path;
+    }
+
     static string FindRepoRoot()
     {
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d != null; d = d.Parent)
-            if (Directory.Exists(Path.Combine(d.FullName, "BallotDraw", "Data", "Candidates")))
+            if (Directory.Exists(Path.Combine(d.FullName, "BallotDraw", "Code", "VerifiableDraw")))
                 return d.FullName;
         throw new DirectoryNotFoundException("Can't find the repository folder.");
     }

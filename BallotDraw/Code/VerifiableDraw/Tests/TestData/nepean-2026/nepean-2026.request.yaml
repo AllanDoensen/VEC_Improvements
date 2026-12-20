@@ -1,0 +1,21 @@
+# Draw request for the 2026 Nepean District by-election.
+# Example only: the seed sources are illustrative.
+election: 2026 Nepean District By-election
+prepared_from: VEC Nepean District by-election results page, first preference results
+
+seed:
+  nist: 2026-04-10 13:00
+  drand: 2026-04-10 13:00
+  ethereum: 2026-04-10 13:00
+  bitcoin: 944417
+
+draws:
+  Nepean District:
+    - ANGELICO, Peter (Libertarian)
+    - HEALY, Sianan (The Greens)
+    - HERCUS, Darren (Pauline Hanson's One Nation)
+    - HUTCHISON, Tracee
+    - MARSH, Anthony (Liberal)
+    - SMITH, Reade (Affordable Housing Now – Sustainable Australia Party)
+    - THOMPSON, Renee (Legalise Cannabis)
+    - WILDE, Milton (End Mass Immigration – Reform AU)

@@ -1161,3 +1161,50 @@ Decisions asked:
 **Author:** Save state, commit and push.
 
 **Claude:** Updated `SI/claude/state.md`, then committed and pushed.
+
+**Author:** The style guide just has the input files. Maybe make a subdirectory (style examples) and put them in there in separate file sets that also contain each stage of the output. Discuss.
+
+**Claude:** Proposed `UserDoc/Examples/<election>/` folders, each with a ReadMe and the request, published draw file, draw result and fingerprint files. Points: draw results need the real program (evidence); orders would be real for the seed values but not the real ballots (label clearly); 2022 has no drand; the files could be the code's test data; appendices shrink to links. Questions:
+1. Folder name: `UserDoc/Examples/` or "style examples"?
+2. Move the request files now and add the stages when the program can make them, or hand-make the published draw files now?
+3. Should the code's tests use these folders as test data later?
+4. Keep short excerpts of each request in the style guide, or only links?
+
+**Author:** OK. Let's do the cleanup later. Probably time to fix the code. Suggest a process for that.
+
+**Claude:** Proposed: settle what changes the bytes; write the code-facing spec (program ReadMe); build in stages a–g (text, Melbourne time, request reader, published draw file, draw and result, verify, remove v2), each with tests; make the example sets; revise the guides. Risks: daylight saving from OS data; Unicode differences across platforms; version and uncommitted code. Questions:
+1. A branch (`v3`) or straight on main?
+2. Commands `check REQUEST`, `publish REQUEST`, `draw PUBLISHED`, `verify RESULT`, `seed …`?
+3. Remove the v2 model completely, or keep it to verify old results?
+4. Build Victoria's daylight saving rule into the program rather than use the OS?
+5. Settle guide 04's and 05's open points now, or go with Claude's recommendations?
+
+**Author:** No need for a branch. 2: OK. 3: remove all. 4: do not build daylight saving into the program; be time zone agnostic; let the VEC deal with time issues; "Melbourne time", whatever that is on that date, is fine. Go with the recommendations. If I told you to do the lot in one go, could you do that, or do I need to step you through it?
+
+**Claude:** Yes, in one run; the catch is one very large diff (offered one uncommitted diff with the spec first, or local per-stage commits). Asked: A, staff write the offset themselves; or B, no offset, the program uses the computer's own time zone data for Melbourne, with no rules built in?
+
+**Author:** One run, uncommitted diff. B.
+
+**Claude (done):** Rewrote the program to version 3 in one run, as one uncommitted diff on main. New `check`, `publish`, `draw`, `verify` commands; the forgiving draw request reader (Melbourne times from the computer's time zone data, option B); the published draw file writer and its strict reader; the draw result with evidence; fingerprint files and version lines for every generated file. Removed v2 and its tests. The Nepean example, published and drawn from the real seed sources, is now the test data, and guides 04 and 05 show exactly that output. 341 tests pass. Listed the choices made along the way in `state.md` for the author's review.
+
+**Author:** Over in Data/Candidates, I look at the YAML and it looks like the old style.
+
+**Claude:** Agreed: they were still the v2 shape, which the new program can't read; only the header had changed. Offered A, make them draw requests (recommended); B, keep them as candidate data; C, drop them and keep only the CSVs.
+
+**Author:** Make them draw requests.
+
+**Claude (done):** BuildCandidates now writes `candidates_YEAR.request.yaml` in the style guide's form, and can rebuild them offline from the CSVs (`--from-csv`). The 2022 and 2026 files are exactly the style guide's Appendices A and B, and a test keeps them so. 2018 uses NIST at 4 pm on 9 November 2018 and Bitcoin block 549348 (Ethereum and drand didn't exist yet). The old YAML files are deleted. The full 2026 request was checked, published, drawn from the real sources and verified, outside the repository.
+
+**Author:** Why did you delete candidates_2022.result.yaml?
+
+**Claude:** It was a v2 test vector (v2 format, seat seeds from the v2 label, drawn from a made-up test seed), removed with the rest of v2 as agreed; v3 can't read or draw it. Suggested v3 full-election test files: publish and draw the 2018, 2022 and 2026 draw requests from the real sources and keep them, like Nepean.
+
+**Author:** Yes, make the full election test files.
+
+**Claude (done, in part):** 2026 drawn (101 draws) and added with tests. 2018 and 2022 couldn't be drawn, and the program wasn't changed: (1) the 2018 pulse is on NIST's chain 1, whose version field is "Version 2.0", which the program refuses; (2) the 2022 pulse's certificate chains to DigiCert Global Root CA, no longer in this computer's trust store, so it's refused as untrusted. Point 2 also means a result's NIST check can stop verifying when a root is retired. Raised for discussion.
+
+**Author:** 1(b).
+
+**Claude:** Done: the 2018 request names Bitcoin only. But Bitcoin block 549348 is then refused: 2018 blocks have about 1/18 of block 900000's work, below the program's deliberate floor of a quarter. Offered (a) a floor by era, (b) a lower floor, (c) keep the 2018 request but no result (recommended). Repeated the open NIST trust question.
+
+**Author:** Save state and push it.

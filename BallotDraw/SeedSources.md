@@ -84,7 +84,7 @@ The seed can be made by hashing several sources together, for example a Bitcoin 
 
 All the sources and their exact times must be named in advance, and all must be published after the candidate lists are fixed. Otherwise whoever controls the last source to be published could see the others first and choose a value that suits them.
 
-The draw program does this: the input file names the sources and their times, and the shared seed is the SHA-256 of all their values. A NIST source with no valid value within a set window (15 minutes by default) is left out. Bitcoin, drand and Ethereum have no window: the draw waits for them. See [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#seed-sources).
+The draw program does this: the draw request names the sources and their times, the published draw file fixes them with the entries, and the seed is the SHA-256 of all their values. A NIST source with no valid value within a set window (15 minutes by default) is left out. Bitcoin, drand and Ethereum have no window: the draw waits for them. See [`Code/VerifiableDraw/`](Code/VerifiableDraw/ReadMe.md#seed-sources).
 
 ## References
 

@@ -1,3 +1,5 @@
-# Draw input and output files are identified by their SHA-256, so their
-# bytes must be the same on every system: always "\n" line endings.
+# Published draw files and draw results are identified by their SHA-256,
+# so their bytes must be the same on every system: always "\n" line
+# endings. The same for their fingerprint files, and for draw requests.
 *.yaml text eol=lf
+*.sha256 text eol=lf

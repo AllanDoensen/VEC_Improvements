@@ -4,14 +4,16 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using VerifiableDraw;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace VerifiableDraw.Sources
 {
-    // One seed source as named in the input file's seed section. NIST,
-    // drand and Ethereum are named by a time (TimeText, as written in the
-    // file); only NIST has a window. Bitcoin is named by a block height.
+    // One seed source as named in the published draw file. NIST, drand and
+    // Ethereum are named by a time (TimeText, as written in the published
+    // draw file: ISO 8601 with its offset, such as 2026-04-10T13:00:00+10:00);
+    // only NIST has a window. Bitcoin is named by a block height.
     public record SeedSourceSpec(string Type, string TimeText, DateTimeOffset Time, int WindowMinutes, int Height = 0)
     {
         public static SeedSourceSpec Nist(string timeText, DateTimeOffset time, int windowMinutes = DefaultWindowMinutes) =>
@@ -34,6 +36,11 @@ namespace VerifiableDraw.Sources
         };
 
         public const int DefaultWindowMinutes = 15;
+
+        // A time as the published draw file writes it: ISO 8601, to the second,
+        // with its offset from UTC, such as 2026-04-10T13:00:00+10:00.
+        public static string FormatTime(DateTimeOffset time) =>
+            time.ToString("yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture);
 
         public static readonly string[] Types = { "nist", "bitcoin", "drand", "ethereum" };
 
@@ -59,10 +66,10 @@ namespace VerifiableDraw.Sources
         public bool Used => Value != null;
     }
 
-    // The shared seed for a draw, made from the sources named in the input file.
+    // The seed for a draw, made from the sources named in the published draw file.
     //
     // Each source gives a value. A NIST source with no valid value within
-    // its window (15 minutes after its time, unless the file says otherwise)
+    // its window (15 minutes after its time, unless the draw request says otherwise)
     // is left out, and the seed is made from the rest. Bitcoin has no window:
     // its block always comes, so the draw waits for it. drand and Ethereum
     // have no window either: their values for a time can't change, so the
@@ -72,11 +79,11 @@ namespace VerifiableDraw.Sources
     // joined by "\n" and no newline at the end:
     //
     //   VerifiableDraw seed v1
-    //   nist <time as written in the file> <window in minutes> <value, or "none">
+    //   nist <time as in the published draw file> <window in minutes> <value, or "none">
     //   bitcoin <block height> <block hash>
-    //   drand <time as written in the file> <randomness>
-    //   ethereum <time as written in the file> <RANDAO value>
-    //   ... one line per source, in the file's order
+    //   drand <time as in the published draw file> <randomness>
+    //   ethereum <time as in the published draw file> <RANDAO value>
+    //   ... one line per source, in this fixed order; at most one of each
     //
     // Anyone can check it with a standard tool, for example:
     //   printf 'VerifiableDraw seed v1\nnist 2026-11-09T12:30:00+11:00 15 4811...' | sha256sum
@@ -131,33 +138,33 @@ namespace VerifiableDraw.Sources
             return new SharedSeed(outcomes);
         }
 
-        // Writes the seed and the evidence for every source into the output
-        // file, under draw.seed. Everything a person needs to check each value
+        // Writes the seed and the evidence for every source into the draw
+        // result, under seed. Everything a person needs to check each value
         // without the source's website is here: NIST's pulses and certificates,
         // and Bitcoin's block headers.
         public void WriteEvidence(Action<string> line)
         {
-            line($"    combined: {Draw.Q(Combined)}");
-            line("    hashed_text: |-");
+            line($"  combined: {TextRules.Q(Combined)}");
+            line("  hashed_text: |-");
             foreach (var text in HashedText.Split('\n'))
-                line("      " + text);
-            line("    sources:");
+                line("    " + text);
+            line("  sources:");
             foreach (var s in Sources)
             {
-                line($"      - type: {Draw.Q(s.Spec.Type)}");
+                line($"    - source: {TextRules.Q(s.Spec.Type)}");
                 if (s.Spec.Type == "bitcoin")
-                    line($"        height: {s.Spec.Height}");
+                    line($"      height: {s.Spec.Height}");
                 else
                 {
-                    line($"        time: {Draw.Q(s.Spec.TimeText)}");
+                    line($"      time: {TextRules.Q(s.Spec.TimeText)}");
                     if (s.Spec.Type == "nist")
-                        line($"        window_minutes: {s.Spec.WindowMinutes}");
+                        line($"      window_minutes: {s.Spec.WindowMinutes}");
                 }
-                line($"        used: {(s.Used ? "true" : "false")}");
+                line($"      used: {(s.Used ? "true" : "false")}");
                 if (s.Used)
-                    line($"        value: {Draw.Q(s.Value)}");
+                    line($"      value: {TextRules.Q(s.Value)}");
                 else
-                    line($"        left_out: {Draw.Q(s.LeftOutReason)}");
+                    line($"      left_out: {TextRules.Q(s.LeftOutReason)}");
                 if (s.Nist != null)
                     WriteNist(line, s.Nist);
                 if (s.Bitcoin != null)
@@ -171,8 +178,8 @@ namespace VerifiableDraw.Sources
 
         static void WriteNist(Action<string> line, NistWindowResult n)
         {
-            const string h = "          ", i = h + "  ";
-            line("        nist:");
+            const string h = "        ", i = h + "  ";
+            line("      evidence:");
             if (n.Previous != null)
             {
                 line(h + "previous:");
@@ -183,7 +190,7 @@ namespace VerifiableDraw.Sources
                 line(h + "skipped:");
                 foreach (var (pulse, reason) in n.Skipped)
                 {
-                    line($"{i}- reason: {Draw.Q(reason)}");
+                    line($"{i}- reason: {TextRules.Q(reason)}");
                     line($"{i}  pulse:");
                     WritePulse(line, i + "    ", pulse);
                 }
@@ -203,7 +210,7 @@ namespace VerifiableDraw.Sources
                 line(h + "certificates:");
                 foreach (var (id, certificate) in n.Certificates.OrderBy(c => c.Key, StringComparer.Ordinal))
                 {
-                    line($"{i}- id: {Draw.Q(id)}");
+                    line($"{i}- id: {TextRules.Q(id)}");
                     line($"{i}  pem: |");
                     foreach (var pemLine in certificate.ExportCertificatePem().Split('\n'))
                         line($"{i}    {pemLine.TrimEnd('\r')}");
@@ -214,82 +221,82 @@ namespace VerifiableDraw.Sources
         // Every field of a pulse, exactly as NIST published it.
         static void WritePulse(Action<string> line, string i, NistPulse p)
         {
-            line($"{i}uri: {Draw.Q(p.Uri)}");
-            line($"{i}version: {Draw.Q(p.Version)}");
+            line($"{i}uri: {TextRules.Q(p.Uri)}");
+            line($"{i}version: {TextRules.Q(p.Version)}");
             line($"{i}cipher_suite: {p.CipherSuite}");
             line($"{i}period: {p.Period}");
-            line($"{i}certificate_id: {Draw.Q(p.CertificateId)}");
+            line($"{i}certificate_id: {TextRules.Q(p.CertificateId)}");
             line($"{i}chain_index: {p.ChainIndex}");
             line($"{i}pulse_index: {p.PulseIndex}");
-            line($"{i}time_stamp: {Draw.Q(p.TimeStampText)}");
-            line($"{i}local_random_value: {Draw.Q(p.LocalRandomValue)}");
+            line($"{i}time_stamp: {TextRules.Q(p.TimeStampText)}");
+            line($"{i}local_random_value: {TextRules.Q(p.LocalRandomValue)}");
             line($"{i}external:");
-            line($"{i}  source_id: {Draw.Q(p.ExternalSourceId)}");
+            line($"{i}  source_id: {TextRules.Q(p.ExternalSourceId)}");
             line($"{i}  status_code: {p.ExternalStatusCode}");
-            line($"{i}  value: {Draw.Q(p.ExternalValue)}");
+            line($"{i}  value: {TextRules.Q(p.ExternalValue)}");
             line($"{i}list_values:");
             foreach (var v in p.ListValues)
             {
-                line($"{i}  - type: {Draw.Q(v.Type)}");
-                line($"{i}    uri: {Draw.Q(v.Uri)}");
-                line($"{i}    value: {Draw.Q(v.Value)}");
+                line($"{i}  - type: {TextRules.Q(v.Type)}");
+                line($"{i}    uri: {TextRules.Q(v.Uri)}");
+                line($"{i}    value: {TextRules.Q(v.Value)}");
             }
-            line($"{i}precommitment_value: {Draw.Q(p.PrecommitmentValue)}");
+            line($"{i}precommitment_value: {TextRules.Q(p.PrecommitmentValue)}");
             line($"{i}status_code: {p.StatusCode}");
-            line($"{i}signature_value: {Draw.Q(p.SignatureValue)}");
-            line($"{i}output_value: {Draw.Q(p.OutputValue)}");
+            line($"{i}signature_value: {TextRules.Q(p.SignatureValue)}");
+            line($"{i}output_value: {TextRules.Q(p.OutputValue)}");
         }
 
         static void WriteBitcoin(Action<string> line, BitcoinBlockResult b)
         {
-            line("        bitcoin:");
-            line("          block:");
-            line($"            height: {b.Block.Height}");
-            line($"            hash: {Draw.Q(b.Block.Hash)}");
-            line($"            time: {Draw.Q(Utc(b.Block.Time))}");
-            line($"          blocks_on_top: {b.BlocksOnTop}");
-            line("          providers:");
+            line("      evidence:");
+            line("        block:");
+            line($"          height: {b.Block.Height}");
+            line($"          hash: {TextRules.Q(b.Block.Hash)}");
+            line($"          time: {TextRules.Q(Utc(b.Block.Time))}");
+            line($"        blocks_on_top: {b.BlocksOnTop}");
+            line("        providers:");
             foreach (var provider in b.Sources)
-                line($"            - {Draw.Q(provider)}");
-            line("          headers:");
+                line($"          - {TextRules.Q(provider)}");
+            line("        headers:");
             foreach (var h in b.Headers)
             {
-                line($"            - height: {h.Height}");
-                line($"              hash: {Draw.Q(h.Hash)}");
-                line($"              header: {Draw.Q(Convert.ToHexStringLower(h.Raw))}");
+                line($"          - height: {h.Height}");
+                line($"            hash: {TextRules.Q(h.Hash)}");
+                line($"            header: {TextRules.Q(Convert.ToHexStringLower(h.Raw))}");
             }
         }
 
         static void WriteDrand(Action<string> line, DrandRound d)
         {
-            line("        drand:");
-            line($"          chain_hash: {Draw.Q(VerifiableDraw.Sources.Drand.ChainHash)}");
-            line($"          scheme: {Draw.Q(VerifiableDraw.Sources.Drand.Scheme)}");
-            line($"          public_key: {Draw.Q(VerifiableDraw.Sources.Drand.PublicKey)}");
-            line($"          genesis_time: {VerifiableDraw.Sources.Drand.GenesisTime}");
-            line($"          period_seconds: {VerifiableDraw.Sources.Drand.Period}");
-            line($"          round: {d.Round}");
-            line($"          round_time: {Draw.Q(Utc(d.Time.ToUnixTimeSeconds()))}");
-            line($"          signature: {Draw.Q(d.Signature)}");
-            line($"          randomness: {Draw.Q(d.Randomness)}");
-            line($"          relay: {Draw.Q(d.Relay)}");
+            line("      evidence:");
+            line($"        chain_hash: {TextRules.Q(VerifiableDraw.Sources.Drand.ChainHash)}");
+            line($"        scheme: {TextRules.Q(VerifiableDraw.Sources.Drand.Scheme)}");
+            line($"        public_key: {TextRules.Q(VerifiableDraw.Sources.Drand.PublicKey)}");
+            line($"        genesis_time: {VerifiableDraw.Sources.Drand.GenesisTime}");
+            line($"        period_seconds: {VerifiableDraw.Sources.Drand.Period}");
+            line($"        round: {d.Round}");
+            line($"        round_time: {TextRules.Q(Utc(d.Time.ToUnixTimeSeconds()))}");
+            line($"        signature: {TextRules.Q(d.Signature)}");
+            line($"        randomness: {TextRules.Q(d.Randomness)}");
+            line($"        relay: {TextRules.Q(d.Relay)}");
         }
 
         static void WriteEthereum(Action<string> line, EthereumResult e)
         {
-            line("        ethereum:");
-            line("          providers:");
+            line("      evidence:");
+            line("        providers:");
             foreach (var provider in e.Providers)
-                line($"            - {Draw.Q(provider)}");
+                line($"          - {TextRules.Q(provider)}");
             foreach (var (name, header) in new[] { ("previous", e.Previous), ("block", e.Block), ("next", e.Next) })
             {
-                line($"          {name}:");
-                line($"            number: {header.Number}");
-                line($"            hash: {Draw.Q(header.GivenHash)}");
-                line($"            time: {Draw.Q(Utc(header.Timestamp))}");
-                line("            header:");
+                line($"        {name}:");
+                line($"          number: {header.Number}");
+                line($"          hash: {TextRules.Q(header.GivenHash)}");
+                line($"          time: {TextRules.Q(Utc(header.Timestamp))}");
+                line("          header:");
                 foreach (var (field, value) in header.Fields)
-                    line($"              {field}: {Draw.Q(value)}");
+                    line($"            {field}: {TextRules.Q(value)}");
             }
         }
 

@@ -7,6 +7,7 @@
     <Nullable>disable</Nullable>
     <!-- The tests are in Tests/, a project of their own: don't compile them into the program. -->
     <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**</DefaultItemExcludes>
+    <Version>3.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

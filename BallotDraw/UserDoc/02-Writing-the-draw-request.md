@@ -43,7 +43,7 @@ If a value needs quotes and doesn't have them, the program says so and gives the
 
 ## 3. The structure of a draw request
 
-A draw request has four sections, in this order:
+A draw request has four sections. They can be in any order, but this order is the usual one:
 
 ```yaml
 election: ...
@@ -101,7 +101,7 @@ All the draws in a request share the same seed sources. Each draw still gets its
 
 Write every date and time as **Melbourne local time**, in the form `YYYY-MM-DD HH:MM`, using the 24-hour clock. For example, 4 pm on 9 November 2026 is `2026-11-09 16:00`.
 
-Melbourne local time means the time shown on clocks in Melbourne on that day. Don't add a time zone. The program works out whether daylight saving applies and records the exact time in the published draw file.
+Melbourne local time means the time shown on clocks in Melbourne on that day. Don't add a time zone. The program works out whether daylight saving applies, from the computer's own time zone information, and records the exact time in the published draw file. Its check lists each time as it will be recorded, so you can confirm it.
 
 On the two days a year when the clocks change, some times are not allowed:
 

@@ -2,6 +2,7 @@
 //
 // Usage:
 //     dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- CACHE_DIR
+//     dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- --from-csv
 //
 // CACHE_DIR is a working folder for the downloaded VEC files. It must be
 // outside this repository: the VEC's 2026 candidate file and nominations
@@ -9,8 +10,10 @@
 // not be committed. This program reads only the electorate, candidate name,
 // party and group from them.
 //
-// Writes candidates_YEAR.yaml and candidates_YEAR.csv for each year into
-// BallotDraw/Data/Candidates. See ../ReadMe.md.
+// Writes candidates_YEAR.csv (the record) and candidates_YEAR.request.yaml
+// (a draw request) for each year into BallotDraw/Data/Candidates. With
+// --from-csv, downloads nothing: reads the CSV files already there and
+// writes only the draw requests. See ../ReadMe.md.
 
 using System.Globalization;
 using System.Net;
@@ -26,15 +29,23 @@ const string Narracan2022 = Vec + "/results/state-election-results/state-by-elec
 const string File2022Districts = Vec + "/-/media/c4665365795d431e811d0ce818e373d4.xlsx";
 const string File2026Candidates = Vec + "/-/media/f487c2abe7274ed4b5bb60daa2b001ad.xls";
 
-var sources = new Dictionary<int, string>
+// What each year's draw request says about itself. No verifiable draw was
+// held, so the seed sources are illustrative: 4 pm on the day nominations
+// closed, the afternoon the VEC held its ballot draws, and the first Bitcoin
+// block mined after that time. A source that didn't exist yet is left out:
+// Ethereum's RANDAO value began with the Merge (September 2022), and the drand
+// quicknet chain in August 2023. NIST is left out of 2018: its pulses then
+// were on its first chain, in an older form the draw program doesn't read.
+// See ../ReadMe.md and the style guide.
+var requests = new Dictionary<int, (string PreparedFrom, string[] Seed)>
 {
-    [2018] = "VEC archived 2018 results pages, one per district and region (first preference tables); "
-           + "groups from each region's votes received spreadsheet",
-    [2022] = "VEC 2022 results pages, one per district and region (first preference tables); "
-           + "order checked against the VEC's 2022 district results spreadsheet; "
-           + "groups from each region's votes received spreadsheet",
-    [2026] = "VEC candidate information spreadsheet, 9 November 2026, 7:58 pm (after the ballot draw); "
-           + "groups from each region's nominations page",
+    [2018] = ("VEC archived 2018 results pages (first preference tables); groups from each region's votes received spreadsheet",
+              ["bitcoin: 549348"]),
+    [2022] = ("VEC 2022 results pages (first preference tables), checked against the VEC's 2022 district results spreadsheet; "
+              + "groups from each region's votes received spreadsheet",
+              ["nist: 2022-11-11 16:00", "ethereum: 2022-11-11 16:00", "bitcoin: 762664"]),
+    [2026] = ("VEC candidate information spreadsheet, 9 November 2026; groups from each region's nominations page",
+              ["nist: 2026-11-09 16:00", "drand: 2026-11-09 16:00", "ethereum: 2026-11-09 16:00", "bitcoin: 975134"]),
 };
 // Each 2018 and 2022 region's votes received spreadsheet, once downloaded.
 var groupSources = new Dictionary<(int, string), string>();
@@ -47,8 +58,10 @@ var notes = new Dictionary<(int, string), string>
 if (args.Length != 1)
 {
     Console.Error.WriteLine("Usage: dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- CACHE_DIR");
+    Console.Error.WriteLine("       dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- --from-csv");
     return 1;
 }
+bool fromCsv = args[0] == "--from-csv";
 
 // The data files go in BallotDraw/Data/Candidates, the folder above this project.
 var projectDir = FindUp(AppContext.BaseDirectory, d => File.Exists(Path.Combine(d, "BuildCandidates.csproj")))
@@ -56,8 +69,8 @@ var projectDir = FindUp(AppContext.BaseDirectory, d => File.Exists(Path.Combine(
 var outDir = Path.GetDirectoryName(projectDir)!;
 var repoDir = FindUp(outDir, d => Directory.Exists(Path.Combine(d, ".git")) || File.Exists(Path.Combine(d, ".git")));
 
-var cache = Path.GetFullPath(args[0]);
-if (repoDir != null && (cache + Path.DirectorySeparatorChar).StartsWith(repoDir + Path.DirectorySeparatorChar))
+var cache = fromCsv ? "" : Path.GetFullPath(args[0]);
+if (!fromCsv && repoDir != null && (cache + Path.DirectorySeparatorChar).StartsWith(repoDir + Path.DirectorySeparatorChar))
 {
     Console.Error.WriteLine("Use a cache directory outside this repository.");
     return 1;
@@ -72,9 +85,16 @@ try
 {
     foreach (var (year, build) in new (int, Func<List<Row>>)[] { (2018, Year2018), (2022, Year2022), (2026, Year2026) })
     {
-        var rows = AddGroups(year, build());
-        WriteYaml(Path.Combine(outDir, $"candidates_{year}.yaml"), year, rows);
-        WriteCsv(Path.Combine(outDir, $"candidates_{year}.csv"), rows);
+        var csv = Path.Combine(outDir, $"candidates_{year}.csv");
+        List<Row> rows;
+        if (fromCsv)
+            rows = ReadCsv(csv, year);
+        else
+        {
+            rows = AddGroups(year, build());
+            WriteCsv(csv, rows);
+        }
+        WriteRequest(Path.Combine(outDir, $"candidates_{year}.request.yaml"), year, rows);
         var seats = rows.Select(r => r.Electorate).Distinct().ToList();
         Console.WriteLine($"{year}: {rows.Count} candidates in "
             + $"{seats.Count(s => s.EndsWith("District"))} districts and "
@@ -369,99 +389,115 @@ static void AddSeat(List<Row> rows, int year, string electorate, List<(string Na
         rows.Add(new Row(year, HouseOf(electorate), electorate, ++pos, name, party));
 }
 
-// The draw program's view of a candidate: no party is null, not "".
-static Candidate AsCandidate(Row r) => new Candidate(r.Name, r.Party == "" ? null : r.Party);
+// A candidate as the lists order them: no party is null, not "".
+static CandidateText.Person AsCandidate(Row r) => new(r.Name, r.Party == "" ? null : r.Party);
 
 static string HouseOf(string electorate) => electorate.EndsWith("District") ? "Assembly" : "Council";
 
 // ------------------------------------------------------------------ output
 
-void WriteYaml(string path, int year, List<Row> rows)
+// A draw request for the year, in the style the style guide suggests: one
+// draw for each district, then for each region a groups draw and an
+// ungrouped candidates draw (each left out if empty). The draw program
+// puts draws and entries in its own order, so the order here is only for
+// reading: districts and regions alphabetical, and entries in the order of
+// the CSV (groups with a name first, then groups without one).
+void WriteRequest(string path, int year, List<Row> rows)
 {
+    var (preparedFrom, seed) = requests[year];
     var lines = new List<string>
     {
-        $"# Candidates at the {year} Victorian state election.",
-        "# Input for a ballot draw. In each district, candidates are in",
-        "# alphabetical order. In each region, groups are in alphabetical order",
-        "# of name (groups without a name last), each with its candidates in the",
-        "# order the group lodged them, then ungrouped candidates in alphabetical",
-        "# order. The actual ballot order and group letters are in the CSV file.",
-        "# party is left out for independents and candidates with no party.",
-        "# Built by BuildCandidates: edit that, not this file.",
-        $"year: {year}",
-        $"source: {CandidateText.YamlQuote(sources[year])}",
+        $"# Draw request for the {year} Victorian state election.",
+        "# Example only: the seed sources are illustrative.",
+        $"# Made by BuildCandidates from candidates_{year}.csv: edit that, not this file.",
+        $"election: {CandidateText.RequestValue($"{year} Victorian State Election")}",
+        $"prepared_from: {CandidateText.RequestValue(preparedFrom)}",
+        "",
+        "seed:",
     };
-    foreach (var (house, key) in new[] { ("Assembly", "assembly"), ("Council", "council") })
+    lines.AddRange(seed.Select(l => "  " + l));
+    lines.Add("");
+    lines.Add("draws:");
+
+    void AddDraw(string name, IEnumerable<string> entries)
     {
-        lines.Add($"{key}:");
+        lines.Add($"  {CandidateText.RequestValue(name)}:");
+        var indent = "    ";
+        if (notes.TryGetValue((year, name), out var note))
+        {
+            lines.Add($"    note: {CandidateText.RequestValue(note)}");
+            lines.Add("    entries:");
+            indent = "      ";
+        }
+        foreach (var e in entries)
+            lines.Add($"{indent}- {CandidateText.RequestValue(e)}");
+    }
+
+    foreach (var house in new[] { "Assembly", "Council" })
+    {
         var seats = rows.Where(r => r.House == house).Select(r => r.Electorate).Distinct().Order(StringComparer.Ordinal);
         foreach (var seat in seats)
         {
-            lines.Add($"  {CandidateText.YamlQuote(seat)}:");
-            if (notes.TryGetValue((year, seat), out var note))
-                lines.Add($"    note: {CandidateText.YamlQuote(note)}");
             var inSeat = rows.Where(r => r.Electorate == seat).ToList();
             if (house == "Assembly")
             {
-                lines.Add("    candidates:");
-                AddCandidates(lines, inSeat.OrderBy(AsCandidate, CandidateOrder.Comparer), "      ");
+                AddDraw(seat, inSeat.Select(AsCandidate).Order(CandidateText.PersonOrder).Select(CandidateText.Entry));
                 continue;
             }
-            // A region: its groups in GroupOrder, each with its candidates in
-            // the order the group lodged them, then its ungrouped candidates
-            // in alphabetical order.
             var groups = inSeat.Where(r => r.Group != "").GroupBy(r => r.Group)
-                .Select(g => (Group: new VerifiableDraw.Group(g.First().GroupName, g.OrderBy(r => r.Position).Select(AsCandidate).ToList()),
-                              Rows: g.OrderBy(r => r.Position).ToList()))
-                .OrderBy(g => g.Group, GroupOrder.Comparer).ToList();
+                .Select(g => new CandidateText.ListedGroup(g.First().GroupName, g.OrderBy(r => r.Position).Select(AsCandidate).ToList()))
+                .Order(CandidateText.GroupOrder).ToList();
             if (groups.Count > 0)
-            {
-                lines.Add("    groups:");
-                foreach (var (group, members) in groups)
-                {
-                    // A group without a name has "name:" with nothing after it.
-                    lines.Add(group.Name != null ? $"      - name: {CandidateText.YamlQuote(group.Name)}" : "      - name:");
-                    lines.Add("        candidates:");
-                    AddCandidates(lines, members, "          ");
-                }
-            }
-            var ungrouped = inSeat.Where(r => r.Group == "").OrderBy(AsCandidate, CandidateOrder.Comparer).ToList();
+                AddDraw($"{seat}, groups", groups.Select(CandidateText.Entry));
+            // Ungrouped candidates never have a party on the ballot paper.
+            var ungrouped = inSeat.Where(r => r.Group == "").Select(AsCandidate).Order(CandidateText.PersonOrder).ToList();
             if (ungrouped.Count > 0)
-            {
-                lines.Add("    ungrouped:");
-                AddCandidates(lines, ungrouped, "      ");
-            }
+                AddDraw($"{seat}, ungrouped candidates", ungrouped.Select(c => c.Name));
         }
     }
     var bytes = new UTF8Encoding(false).GetBytes(string.Join("\n", lines) + "\n");
 
-    static void AddCandidates(List<string> lines, IEnumerable<Row> candidates, string indent)
-    {
-        foreach (var r in candidates)
-        {
-            lines.Add($"{indent}- name: {CandidateText.YamlQuote(r.Name)}");
-            if (r.Party != "") // no party field for independents
-                lines.Add($"{indent}  party: {CandidateText.YamlQuote(r.Party)}");
-        }
-    }
-
-    // The file must pass the draw program's checks, exactly as a draw would run them.
-    var check = InputCheck.Run(bytes);
-    foreach (var problem in check.Problems)
-        Console.WriteLine($"  {Path.GetFileName(path)}:{problem}");
-    if (!check.Ok)
-        throw new BuildException($"{Path.GetFileName(path)} doesn't pass the draw program's checks.");
+    // The draw program must accept it, with every entry there: one for each
+    // district candidate, ungrouped candidate and group.
+    var request = DrawRequest.Read(bytes);
+    if (!request.Ok)
+        throw new BuildException($"{Path.GetFileName(path)}:\n  " + string.Join("\n  ", request.Problems));
+    int expected = rows.Count(r => r.Group == "") + rows.Where(r => r.Group != "").Select(r => (r.Electorate, r.Group)).Distinct().Count();
+    if (request.Plan.EntryCount != expected)
+        throw new BuildException($"{Path.GetFileName(path)}: {request.Plan.EntryCount} entries, expected {expected}.");
     File.WriteAllBytes(path, bytes);
 }
 
-// The CSV has the same candidates in the same order as the YAML file, plus
-// the actual ballot position and, in regions, the group letter and name: a
-// record of what happened.
+// Reads a CSV file written by WriteCsv back into rows.
+static List<Row> ReadCsv(string path, int year)
+{
+    var table = CandidateText.ReadCsv(File.ReadAllText(path, new UTF8Encoding(false, true)));
+    const string header = "year,house,electorate,candidate,party,group,group_name,ballot_position";
+    if (table.Count == 0 || string.Join(",", table[0]) != header)
+        throw new BuildException($"{Path.GetFileName(path)}: the first line isn't \"{header}\".");
+    var rows = new List<Row>();
+    foreach (var f in table.Skip(1))
+    {
+        if (f.Count != 8 || f[0] != year.ToString() || !int.TryParse(f[7], out int pos))
+            throw new BuildException($"{Path.GetFileName(path)}: bad row: {string.Join(",", f)}");
+        rows.Add(new Row(year, f[1], f[2], pos, f[3], f[4], f[5], f[6] == "" ? null : f[6]));
+    }
+    return rows;
+}
+
+// The CSV has every candidate, in alphabetical order in each electorate,
+// with the actual ballot position and, in regions, the group letter and name:
+// a record of what happened. Every electorate, name, party and group name
+// must be tidy text, as the draw program requires of entries.
 static void WriteCsv(string path, List<Row> rows)
 {
+    foreach (var r in rows)
+        foreach (var text in new[] { r.Electorate, r.Name, r.Party, r.GroupName })
+            if (!string.IsNullOrEmpty(text) && !TextRules.IsTidy(text))
+                throw new BuildException($"{Path.GetFileName(path)}: \"{text}\" isn't tidy text.");
     var sorted = rows.OrderBy(r => r.House, StringComparer.Ordinal)
         .ThenBy(r => r.Electorate, StringComparer.Ordinal)
-        .ThenBy(AsCandidate, CandidateOrder.Comparer);
+        .ThenBy(AsCandidate, CandidateText.PersonOrder);
     var sb = new StringBuilder();
     sb.Append("year,house,electorate,candidate,party,group,group_name,ballot_position\r\n");
     foreach (var r in sorted)

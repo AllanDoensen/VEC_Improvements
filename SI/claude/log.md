@@ -148,3 +148,8 @@
 - Undid the draw-request-is-published edits to guides 01, 02, 04 at the author's request.
 - Guide 05 (the draw result) written; version line added to the published draw file (guides 02, 04); overview updated. Not committed.
 - Updated SI/claude/state.md; committed and pushed at the author's request.
+- Agreed the code process: one run, one uncommitted diff, on main; commands check/publish/draw/verify/seed; v2 removed; Melbourne time from the OS time zone data (B); Claude's recommendations for open points.
+- VerifiableDraw version 3 written in one run (not committed): DrawRequest, Text, PublishedDrawFile, Draw, Verify, Cli rewritten; v2 removed; Nepean test data from the real sources; 341 tests pass. BuildCandidates keeps the data files' order with its own comparers. ReadMes, SeedSources, Data docs, guides 02 and 05 updated. .gitattributes covers .sha256.
+- Data/Candidates: the v2-shaped YAML replaced by draw requests (candidates_YEAR.request.yaml), made by BuildCandidates (new --from-csv mode). 2022/2026 equal style guide Appendices A/B (tested). 2018 seeds looked up (Bitcoin 549348). Full 2026 request checked, published, drawn and verified in scratch. 358 tests (354 pass, 4 internet tests skipped).
+- Full-election test files: 2026 published and drawn from the real sources (Tests/TestData/state-2026/, ElectionTests.cs). 2018 and 2022 couldn't be drawn: NIST problems found (2018 chain 1 pulse version "Version 2.0"; 2022 certificate chains to DigiCert Global Root CA, absent from this computer's trust store). Raised with the author; no code changed.
+- 2018 request: NIST left out (author's 1(b)). 2018 then blocked by the Bitcoin work floor; options put to the author. Saved, committed and pushed at the author's request.

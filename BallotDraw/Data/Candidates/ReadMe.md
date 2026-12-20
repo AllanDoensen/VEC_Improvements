@@ -6,59 +6,57 @@ Every candidate at the 2018, 2022 and 2026 Victorian state elections, by elector
 
 There are two kinds of file for each year:
 
-- **YAML: input for a ballot draw.** The candidates for each seat, as they'd be known when nominations close, in a fixed alphabetical order. They don't include the ballot order, because that's what a draw produces.
+- **Draw request: the candidates as nominated, ready to draw.** A [draw request](../../UserDoc/02-Writing-the-draw-request.md) for the whole election, in the style the [style guide](../../UserDoc/03-Style-guide.md) suggests, with the candidates as they'd be known when nominations close. The draw program can check, publish and draw it. It doesn't include the ballot order, because that's what a draw produces.
 - **CSV: the historical record.** The same candidates, plus the ballot position each one actually got, and in regions, their group's letter and name. This is useful for checking a new draw method, or for analysing past elections.
 
-| Year | YAML (draw input) | CSV (record, with ballot order) | Candidates | Assembly (districts) | Council (regions) |
+| Year | Draw request | CSV (record, with ballot order) | Candidates | Assembly (districts) | Council (regions) |
 | --- | --- | --- | --- | --- | --- |
-| 2018 | `candidates_2018.yaml` | `candidates_2018.csv` | 887 | 507 in 88 districts | 380 in 8 regions |
-| 2022 | `candidates_2022.yaml` | `candidates_2022.csv` | 1,196 | 742 in 88 districts | 454 in 8 regions |
-| 2026 | `candidates_2026.yaml` | `candidates_2026.csv` | 1,037 | 734 in 88 districts | 303 in 8 regions |
+| 2018 | `candidates_2018.request.yaml` | `candidates_2018.csv` | 887 | 507 in 88 districts | 380 in 8 regions |
+| 2022 | `candidates_2022.request.yaml` | `candidates_2022.csv` | 1,196 | 742 in 88 districts | 454 in 8 regions |
+| 2026 | `candidates_2026.request.yaml` | `candidates_2026.csv` | 1,037 | 734 in 88 districts | 303 in 8 regions |
 
 The C# program in [`BuildCandidates/`](BuildCandidates/) builds both from the VEC's data, so they always list the same candidates. Don't edit the data files by hand: change the program and rebuild.
 
-In both, seats are in alphabetical order. In the CSV, and in each district in the YAML, **candidates are in alphabetical order** (ignoring case and accents; the exact rule is the draw program's [candidate order](../../Code/VerifiableDraw/ReadMe.md#candidate-order)). For a draw input, a fixed order like this matters: a draw program numbers what it draws in the order it reads it, so everyone must start from the same list to get the same result.
+## The draw requests
 
-A region's draw is of its **groups** (the columns above the line), then of its **ungrouped candidates**, so the YAML lists each region that way: its groups in the draw program's [group order](../../Code/VerifiableDraw/ReadMe.md#group-order) (alphabetical by name, groups without a name last), each with its candidates in the order the group lodged them, then its ungrouped candidates in alphabetical order. A group's own order isn't drawn, so it's taken from the actual ballot paper.
-
-## YAML structure
+Each has one draw for each district, and for each region a groups draw and an ungrouped candidates draw (left out when the region has no ungrouped candidates), named and written as the [style guide](../../UserDoc/03-Style-guide.md) suggests:
 
 ```yaml
-year: 2022
-source: "VEC 2022 results pages, ..."
-assembly:                          # Legislative Assembly (lower house)
-  "Albert Park District":
-    candidates:
-      - name: "ANTUNOVIC, Elizabeth"
-        party: "Freedom Party of Victoria"
-      - name: "DRAGWIDGE, Georgie"   # independent: no party field
-council:                           # Legislative Council (upper house)
-  "Eastern Victoria Region":
-    groups:
-      - name: "Liberal / The Nationals"
-        candidates:                  # in the order the group lodged them
-          - name: "HEATH, Renee"
-            party: "Liberal Party of Australia - Victorian Division"
-          ...
-      - name:                        # a group without a name: nothing after name:
-        candidates:
-          ...
-    ungrouped:                       # only if the region has any
-      ...
+# Draw request for the 2022 Victorian state election.
+# Example only: the seed sources are illustrative.
+# Made by BuildCandidates from candidates_2022.csv: edit that, not this file.
+election: 2022 Victorian State Election
+prepared_from: VEC 2022 results pages (first preference tables), checked against ...
+
+seed:
+  nist: 2022-11-11 16:00
+  ethereum: 2022-11-11 16:00
+  bitcoin: 762664
+
+draws:
+  Albert Park District:
+    - ANTUNOVIC, Elizabeth (Freedom Party of Victoria)
+    - DRAGWIDGE, Georgie
+    ...
+  Eastern Victoria Region, groups:
+    - Angry Victorians Party
+    ...
+  Eastern Victoria Region, ungrouped candidates:
+    - O'BRIEN, John
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `year` | Election year. |
-| `source` | Where the data came from. |
-| `assembly`, `council` | The two houses. Each maps electorate names (as the VEC writes them, e.g. `Albert Park District`) to that seat's details. |
-| `groups` | A region's groups. `name` is the name printed above the group's column, as the VEC writes it. A group without one has `name:` with nothing after it. |
-| `ungrouped` | A region's candidates who aren't in a group. |
-| `note` | Present only where something about a seat needs explaining (Narracan, 2022). |
-| `name` | Name as the VEC writes it: `SURNAME, Given names`. |
-| `party` | Party as the VEC's source writes it. Left out for independents and candidates with no party. |
+- **Entries.** A district candidate is `SURNAME, Given names (Party)`, or the name alone with no party, with the party as the VEC's source writes it. A group is its name, or `Unnamed group` and its candidates' names, in the order the group lodged them. An ungrouped candidate is the name alone.
+- **Order.** Districts, then regions, alphabetically. In each draw the entries are in alphabetical order (ignoring case and accents; the exact rule is `CandidateText.ComparePeople` in [`BuildCandidates/CandidateText.cs`](BuildCandidates/CandidateText.cs)), and groups with a name come before groups without one (`CandidateText.CompareGroups`). The draw program puts draws and entries in its own fixed order, so this order is only for reading.
+- **Notes.** Narracan District, 2022, has a note explaining why its candidates are those of the 2023 supplementary election.
+- **The seed sources are illustrative.** No verifiable draw was held at these elections. The times are 4 pm on the day nominations closed, the afternoon of the VEC's ballot draws, and the Bitcoin block is the first one mined after that time. A source that didn't exist yet is left out: Ethereum's random value (RANDAO) began with the Merge in September 2022, and the drand quicknet chain in August 2023.
 
-Every text value is in double quotes, so YAML can't misread a value such as `NO` as anything but text.
+| Year | Seed sources | Why |
+| --- | --- | --- |
+| 2018 | Bitcoin block 549348 only | Nominations closed on Friday 9 November 2018 [1], and the draw is held "as soon as practicable after noon on the final nomination day" [2]. Block 549348 was the first mined after 4 pm that day: at 4:12 pm (05:12:28 UTC), the one before it at 3:50 pm. [3] NIST is left out: its pulses in 2018 were on its first chain, in an older form the draw program doesn't read. |
+| 2022 | NIST and Ethereum 11 November 2022, 4 pm; Bitcoin block 762664 | See the [style guide](../../UserDoc/03-Style-guide.md), Appendix A. |
+| 2026 | NIST, drand and Ethereum 9 November 2026, 4 pm; Bitcoin block 975134 | See the [style guide](../../UserDoc/03-Style-guide.md), Appendix B. |
+
+The 2022 and 2026 draw requests are the style guide's full examples, Appendices A and B, apart from the line saying they were made by BuildCandidates. A test checks that they stay the same.
 
 ## CSV columns
 
@@ -80,7 +78,7 @@ The 2026 spreadsheet and nominations pages also list each candidate's contact pe
 - **2026 districts: checked by sample.** The spreadsheet order matches the VEC's 2026 results pages in all 12 districts checked.
 - **2018, 2022 regions and 2026 regions: not directly confirmed.** They come from the same kind of VEC pages or file, so they're very likely in ballot order, but no separate check was possible.
 - **Regions: groups.** Each region's group listing must contain exactly the same candidates as the results page or spreadsheet, and its grouped candidates must be in the same order, or the build stops. So the ballot positions and the groups agree.
-- **Regions: ungrouped candidates.** In 2018 Western Metropolitan Region, the votes received spreadsheet lists its two ungrouped candidates (GRIMA and MAJDLIK) in the opposite order from the results page. The spreadsheet may simply list them alphabetically. The results page's order is kept for `ballot_position`. This doesn't affect the draw input, which lists ungrouped candidates alphabetically.
+- **Regions: ungrouped candidates.** In 2018 Western Metropolitan Region, the votes received spreadsheet lists its two ungrouped candidates (GRIMA and MAJDLIK) in the opposite order from the results page. The spreadsheet may simply list them alphabetically. The results page's order is kept for `ballot_position`. This doesn't affect the draw requests, which list ungrouped candidates alphabetically.
 
 ## Things to know
 
@@ -88,7 +86,7 @@ The 2026 spreadsheet and nominations pages also list each candidate's contact pe
 - **Narracan, 2022.** The 2022 election in Narracan District failed after a candidate died, and a supplementary election was held on 28 January 2023. The 2022 file has the candidates from that supplementary election. That's why its Assembly count (742) differs from the 740 the VEC reports for the November 2022 election.
 ## Rebuilding the files
 
-The program downloads the VEC's pages and files and rebuilds the YAML and CSV files. It checks that the 2022 order matches the VEC's ballot order, and that each 2026 seat has the number of candidates the VEC's file states. It sorts candidates with the draw program's own [candidate order](../../Code/VerifiableDraw/ReadMe.md#candidate-order) code, and runs the draw program's [input checks](../../Code/VerifiableDraw/ReadMe.md#checking-the-input-file) on every YAML file before writing it, so the files are always ready to draw.
+The program downloads the VEC's pages and files and rebuilds the CSV files and the draw requests. It checks that the 2022 order matches the VEC's ballot order, and that each 2026 seat has the number of candidates the VEC's file states. It checks that every electorate, name, party and group name is tidy text by the draw program's [rules](../../Code/VerifiableDraw/ReadMe.md#text-tidying-and-order), and runs the draw program's own checks on every draw request before writing it, so the files are always ready to publish.
 
 ```bash
 dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- ~/vec-cache
@@ -98,12 +96,26 @@ It needs the .NET SDK (see [`Setup/`](../../Setup/)) and uses the ExcelDataReade
 
 Use a cache folder outside this repository (the program refuses one inside it), because the downloaded 2026 files contain contact details. If the VEC moves or changes its pages, the program will need updating.
 
-The program was first written in Python and then rewritten in C#, so that the repository uses one language. The C# version gives byte-identical CSV and YAML files (apart from the line naming the program that built them), both from the cached downloads and from a fresh download.
+To rebuild only the draw requests, from the CSV files already here, without downloading anything:
+
+```bash
+dotnet run --project BallotDraw/Data/Candidates/BuildCandidates -- --from-csv
+```
+
+The program was first written in Python and then rewritten in C#, so that the repository uses one language. The C# version gave byte-identical CSV files (and the candidate YAML files used before the draw requests), both from the cached downloads and from a fresh download.
 
 | File | What it is |
 | --- | --- |
-| `BuildCandidates/Program.cs` | Downloads the VEC's data, reads each year, checks it, and writes the YAML and CSV files. |
-| `BuildCandidates/CandidateText.cs` | Text rules: matching names between sources, and writing CSV and YAML values. |
+| `BuildCandidates/Program.cs` | Downloads the VEC's data, reads each year, checks it, and writes the CSV files and draw requests. |
+| `BuildCandidates/CandidateText.cs` | Text rules: matching names between sources, reading and writing CSV, the order of the lists, and writing entries and values in a draw request. |
 | `BuildCandidates/Html.cs` | Just enough HTML reading to get the candidate tables and headings from the VEC's results pages. |
-| `BuildCandidates/BuildCandidates.csproj` | The .NET project file (targets .NET 10, uses ExcelDataReader 3.9.0). |
-| `BuildCandidates/Tests/` | xUnit tests for the text rules and HTML reading. They use small made-up examples and don't download anything. Run them from `BallotDraw/` with `dotnet test --project Data/Candidates/BuildCandidates/Tests`. |
+| `BuildCandidates/BuildCandidates.csproj` | The .NET project file (targets .NET 10, uses ExcelDataReader 3.9.0, and the draw program for its text rules and checks). |
+| `BuildCandidates/Tests/` | xUnit tests for the text rules and HTML reading, using small made-up examples, and for the data files: each draw request passes the draw program's checks and has every candidate, the 2022 and 2026 requests are the style guide's examples, and the CSV files are in order. They don't download anything. Run them from `BallotDraw/` with `dotnet test --project Data/Candidates/BuildCandidates/Tests`. |
+
+## References
+
+[1] Wikipedia, [2018 Victorian state election](https://en.wikipedia.org/wiki/2018_Victorian_state_election), "Key dates": "9 November: Close of nominations for independent candidates" (party candidates closed on 8 November). Read 20 December 2026.
+
+[2] *Electoral Act 2002* (Vic), section 74(1). See [`BallotDraw/ReadMe.md`](../../ReadMe.md), reference [4].
+
+[3] Blockstream, [block 549348](https://blockstream.info/block-height/549348): hash `00000000000000000000de871db3291f1135cbc853024c1da83c489ab33bac9c`, time 1541740348 (2018-11-09 05:12:28 UTC); block 549347, time 1541739056 (04:50:56 UTC). Read 20 December 2026.

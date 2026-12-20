@@ -12,36 +12,34 @@ using System.Threading.Tasks;
 using YamlDotNet.Core;
 using YamlDotNet.RepresentationModel;
 using VerifiableDraw.Sources;
+using VerifyException = VerifiableDraw.FileProblemException;
 
 namespace VerifiableDraw
 {
-    // Something in the files that doesn't hold up.
-    public class VerifyException : Exception
-    {
-        public VerifyException(string message) : base(message) { }
-    }
-
-    // What verify found. Failure is null if the output is verified.
+    // What verify found. Failure is null if the draw result is verified.
     public class VerifyReport
     {
         public List<string> Checked { get; } = new();
         public List<string> NotChecked { get; } = new();
-        public string OutputVersion { get; set; }
+        public string ResultVersion { get; set; }
         public string Failure { get; set; }
         public bool Verified => Failure == null;
     }
 
-    // Checks a published output file against its input file, without any
+    // Checks a draw result against its published draw file, without any
     // seed source's website.
     //
-    // It rebuilds each source's result from the evidence in the output file
-    // and checks it with the same code the draw uses: NIST's pulses (replayed
-    // through the draw's own NIST code, from the evidence alone), Bitcoin's
-    // headers, drand's signature and Ethereum's headers. It combines the
-    // values into the shared seed, draws every seat again, and writes the
-    // output file again. The result must be the published file, byte for
-    // byte. So every value, every piece of evidence and every ballot in it
-    // is exactly what the program makes from that evidence and that input.
+    // It reads the published draw file (which must be exactly what the
+    // program writes), and checks that the draw result names its
+    // fingerprint. It rebuilds each source's result from the evidence in the
+    // draw result and checks it with the same code the draw uses: NIST's
+    // pulses (replayed through the draw's own NIST code, from the evidence
+    // alone), Bitcoin's headers, drand's signature and Ethereum's headers. It
+    // combines the values into the seed, draws every draw again, and writes
+    // the draw result again, with the version it names. The result must be
+    // the draw result given, byte for byte. So every value, every piece of
+    // evidence and every order in it is exactly what the program makes from
+    // that evidence and that published draw file.
     //
     // What the evidence can't show is listed in NotChecked: for example,
     // that an Ethereum block was finalized. Anyone can look those up.
@@ -49,145 +47,96 @@ namespace VerifiableDraw
     {
         // trustCheck decides whether NIST's certificate is trusted at a time,
         // as NistBeacon's does. Tests replace it; normally leave it out.
-        public static VerifyReport Run(byte[] input, byte[] output,
+        public static VerifyReport Run(byte[] published, byte[] result,
                                        Func<X509Certificate2, DateTimeOffset, string> trustCheck = null)
         {
             var report = new VerifyReport();
             try
             {
-                Check(input, output, trustCheck ?? NistBeacon.CertificateTrustProblem, report);
+                Check(published, result, trustCheck ?? NistBeacon.CertificateTrustProblem, report);
             }
-            catch (Exception e) when (e is VerifyException || e is SeedSourceException)
+            catch (Exception e) when (e is FileProblemException || e is SeedSourceException)
             {
                 report.Failure = e.Message;
             }
             return report;
         }
 
-        static void Check(byte[] input, byte[] output, Func<X509Certificate2, DateTimeOffset, string> trustCheck,
+        static void Check(byte[] publishedBytes, byte[] resultBytes, Func<X509Certificate2, DateTimeOffset, string> trustCheck,
                           VerifyReport report)
         {
-            string text;
+            PublishedDraw published;
             try
             {
-                text = new UTF8Encoding(false, true).GetString(output);
+                published = PublishedDrawFile.Read(publishedBytes);
             }
-            catch (DecoderFallbackException)
+            catch (FileProblemException e)
             {
-                throw new VerifyException("The output file isn't UTF-8 text.");
+                throw new VerifyException($"The published draw file doesn't hold up: {e.Message}");
             }
-            if (text.StartsWith('﻿'))
-                throw new VerifyException("The output file starts with a byte order mark, which the program never writes. "
-                    + "It has been changed since it was made, perhaps by an editor.");
-            if (text.Contains('\r'))
-                throw new VerifyException("The output file has Windows line endings (CR LF), which the program never writes. "
-                    + "It has been changed since it was made, perhaps when it was copied.");
+            var plan = published.Plan;
 
-            YamlNode root;
-            try
-            {
-                var stream = new YamlStream();
-                stream.Load(new System.IO.StringReader(text));
-                root = stream.Documents.Single().RootNode;
-            }
-            catch (Exception e) when (e is YamlException || e is InvalidOperationException)
-            {
-                throw new VerifyException($"The output file isn't a YAML file the program could have written: {e.Message}");
-            }
-
-            var draw = Child(root, "draw");
-            string method = Text(draw, "method");
-            report.OutputVersion = Text(draw, "version");
+            string text = Yaml.Text(resultBytes, "draw result");
+            var root = Yaml.Root(text, "draw result");
+            string method = Text(root, "method");
+            report.ResultVersion = Text(root, "version");
             if (method != Draw.Method)
-                throw new VerifyException($"The output was made by the method \"{method}\", but this program uses \"{Draw.Method}\". "
-                    + $"Check it with the version of the program that made it ({report.OutputVersion}).");
-            string inputFileName = Text(draw, "input", "file");
-            string inputSha256 = Text(draw, "input", "sha256");
+                throw new VerifyException($"The draw result was made by the method \"{method}\", but this program uses "
+                    + $"\"{Draw.Method}\". Check it with the version of the program that made it ({report.ResultVersion}).");
+            string name = Text(root, "published_draw_file", "name");
+            string fingerprint = Text(root, "published_draw_file", "fingerprint");
+            if (fingerprint != published.Fingerprint)
+                throw new VerifyException($"The draw result was made from a published draw file with the fingerprint "
+                    + $"{fingerprint}, but this published draw file's fingerprint is {published.Fingerprint}. "
+                    + "This isn't the published draw file it was made from.");
+            report.Checked.Add($"Published draw file: fingerprint {fingerprint}, as the draw result records, and it is "
+                + "exactly what the program writes, with every draw seed correct.");
 
-            var check = InputCheck.Run(input);
-            if (!check.Ok)
-                throw new VerifyException($"The input file has {check.Errors.Count()} error(s), so it can't have been drawn: "
-                    + check.Errors.First());
-            if (check.Sha256 != inputSha256)
-                throw new VerifyException($"The input file's SHA-256 is {check.Sha256}, but the output was drawn from a file "
-                    + $"with SHA-256 {inputSha256}. This isn't the input file it was drawn from.");
-            report.Checked.Add($"Input: SHA-256 {check.Sha256}, as the output records, and it passes every input check.");
-
-            var seedNode = Child(draw, "seed");
-            SharedSeed sharedSeed = null;
-            string combined;
-            if (!Has(seedNode, "sources"))
+            var nodes = List(Child(root, "seed"), "sources");
+            if (nodes.Count != plan.Sources.Count)
+                throw new VerifyException($"The draw result lists {nodes.Count} seed source(s), "
+                    + $"but the published draw file names {plan.Sources.Count}.");
+            var outcomes = new List<SourceOutcome>();
+            for (int i = 0; i < nodes.Count; i++)
             {
-                combined = Text(seedNode, "combined");
-                if (check.SeedSources != null)
-                    throw new VerifyException("The output was drawn with a seed given directly (--seed), not from the seed "
-                        + "sources the input file names. It isn't the result of the draw the input file sets out.");
+                var spec = plan.Sources[i];
+                string type = Text(nodes[i], "source");
+                if (type != spec.Type)
+                    throw new VerifyException($"Seed source {i + 1} in the draw result is {type}, "
+                        + $"but in the published draw file it's {spec.Type}.");
+                SourceOutcome outcome;
                 try
                 {
-                    if (Draw.NormaliseSeed(combined) != combined)
-                        throw new VerifyException("The output's seed isn't written the way the program writes it.");
-                }
-                catch (ArgumentException e)
-                {
-                    throw new VerifyException($"The output's seed isn't valid. {e.Message}");
-                }
-                report.NotChecked.Add("Where the seed came from: the input file names no seed sources, so the seed "
-                    + "was given directly (--seed), and the output has no evidence for it.");
-            }
-            else
-            {
-                if (check.SeedSources == null)
-                    throw new VerifyException("The output lists seed sources, but the input file names none.");
-                var nodes = List(seedNode, "sources");
-                if (nodes.Count != check.SeedSources.Count)
-                    throw new VerifyException($"The output lists {nodes.Count} seed source(s), "
-                        + $"but the input file names {check.SeedSources.Count}.");
-                var outcomes = new List<SourceOutcome>();
-                for (int i = 0; i < nodes.Count; i++)
-                {
-                    var spec = check.SeedSources[i];
-                    string type = Text(nodes[i], "type");
-                    if (type != spec.Type)
-                        throw new VerifyException($"Seed source {i + 1} in the output is {type}, "
-                            + $"but in the input file it's {spec.Type}.");
-                    SourceOutcome outcome;
-                    try
+                    var evidence = Child(nodes[i], "evidence");
+                    outcome = spec.Type switch
                     {
-                        outcome = spec.Type switch
-                        {
-                            "nist" => CheckNist(spec, Child(nodes[i], "nist"), trustCheck, report),
-                            "bitcoin" => CheckBitcoin(spec, Child(nodes[i], "bitcoin"), report),
-                            "drand" => CheckDrand(spec, Child(nodes[i], "drand"), report),
-                            "ethereum" => CheckEthereum(spec, Child(nodes[i], "ethereum"), report),
-                            _ => throw new VerifyException($"Unknown seed source type \"{spec.Type}\"."),
-                        };
-                    }
-                    catch (SeedSourceException e)
-                    {
-                        throw new VerifyException($"Seed: {spec.Name}: the evidence doesn't hold up: {e.Message}");
-                    }
-                    // The value written must be the one the evidence gives.
-                    string written = Has(nodes[i], "value") ? Text(nodes[i], "value") : null;
-                    if (written != outcome.Value)
-                        throw new VerifyException($"Seed: {spec.Name}: the output gives "
-                            + (written == null ? "no value" : $"the value {written}") + ", but its evidence gives "
-                            + (outcome.Used ? $"the value {outcome.Value}." : $"none: {outcome.LeftOutReason}"));
-                    outcomes.Add(outcome);
+                        "nist" => CheckNist(spec, evidence, trustCheck, report),
+                        "bitcoin" => CheckBitcoin(spec, evidence, report),
+                        "drand" => CheckDrand(spec, evidence, report),
+                        "ethereum" => CheckEthereum(spec, evidence, report),
+                        _ => throw new VerifyException($"Unknown seed source \"{spec.Type}\"."),
+                    };
                 }
-                sharedSeed = new SharedSeed(outcomes);
-                combined = sharedSeed.Combined;
-                report.Checked.Add($"Seed: combined, {combined}: the SHA-256 of the sources' values, as documented.");
+                catch (SeedSourceException e)
+                {
+                    throw new VerifyException($"Seed: {spec.Name}: the evidence doesn't hold up: {e.Message}");
+                }
+                // The value written must be the one the evidence gives.
+                string written = Has(nodes[i], "value") ? Text(nodes[i], "value") : null;
+                if (written != outcome.Value)
+                    throw new VerifyException($"Seed: {spec.Name}: the draw result gives "
+                        + (written == null ? "no value" : $"the value {written}") + ", but its evidence gives "
+                        + (outcome.Used ? $"the value {outcome.Value}." : $"none: {outcome.LeftOutReason}"));
+                outcomes.Add(outcome);
             }
+            var seed = new SharedSeed(outcomes);
+            report.Checked.Add($"Seed: {seed.Combined}: the SHA-256 of the sources' values, as documented.");
 
-            string expected = Draw.WriteOutput(inputFileName, inputSha256, combined, report.OutputVersion, check.Seats, sharedSeed);
+            string expected = Draw.WriteResult(name, fingerprint, plan, report.ResultVersion, seed);
             if (expected != text)
-                throw new VerifyException(FirstDifference(text, expected));
-            int districts = check.Seats.Count(s => !s.IsRegion), regions = check.Seats.Count(s => s.IsRegion);
-            string seats = string.Join(" and ", new[] { (districts, "district"), (regions, "region") }
-                .Where(x => x.Item1 > 0).Select(x => Count(x.Item1, x.Item2)));
-            report.Checked.Add($"Ballots: drew {seats} again. "
-                + "The output file is exactly what the program writes, byte for byte: every value, every piece of "
-                + "evidence, every seat seed and every ballot.");
+                throw new VerifyException(Yaml.FirstDifference("draw result", text, expected));
+            report.Checked.Add($"Draws: drew {Count(plan.Draws.Count, "draw")} again. The draw result is exactly what the "
+                + "program writes, byte for byte: every value, every piece of evidence, every draw's seed and every order.");
         }
 
         // ------------------------------------------------------------ NIST
@@ -233,13 +182,13 @@ namespace VerifiableDraw
             {
                 report.Checked.Add($"Seed: {spec.Name}: left out. {r.LeftOutReason}");
                 if (r.AfterWindow == null)
-                    report.NotChecked.Add($"{spec.Name}: that NIST published no more pulses. The output can't show that "
+                    report.NotChecked.Add($"{spec.Name}: that NIST published no more pulses. The draw result can't show that "
                         + "something wasn't published; NIST's beacon (beacon.nist.gov) shows what was.");
             }
             return new SourceOutcome(spec, r.Value, r.LeftOutReason, Nist: r);
         }
 
-        // A pulse as written in the output, turned back into NIST's JSON.
+        // A pulse as written in the draw result, turned back into NIST's JSON.
         static NistPulse Pulse(YamlNode p)
         {
             var json = JsonSerializer.Serialize(new
@@ -275,7 +224,7 @@ namespace VerifiableDraw
             }
             catch (SeedSourceException e)
             {
-                throw new VerifyException($"A NIST pulse in the output can't be read: {e.Message}");
+                throw new VerifyException($"A NIST pulse in the draw result can't be read: {e.Message}");
             }
         }
 
@@ -320,7 +269,7 @@ namespace VerifiableDraw
         {
             int blocksOnTop = Int(b, "blocks_on_top");
             if (blocksOnTop != BitcoinBlock.DefaultBlocksOnTop)
-                throw new VerifyException($"Seed: {spec.Name}: the output has {blocksOnTop} blocks on top, "
+                throw new VerifyException($"Seed: {spec.Name}: the draw result has {blocksOnTop} blocks on top, "
                     + $"but the draw waits for {BitcoinBlock.DefaultBlocksOnTop}.");
             var headers = List(b, "headers").Select(h =>
             {
@@ -331,7 +280,7 @@ namespace VerifiableDraw
             }).ToList();
             var heights = Enumerable.Range(spec.Height - 1, blocksOnTop + 2).ToList();
             if (!headers.Select(h => h.Height).SequenceEqual(heights))
-                throw new VerifyException($"Seed: {spec.Name}: the output must hold the headers of blocks "
+                throw new VerifyException($"Seed: {spec.Name}: the draw result must hold the headers of blocks "
                     + $"{heights[0]} to {heights[^1]}, in order.");
             BitcoinBlock.CheckChain(headers);
             var block = headers.Single(h => h.Height == spec.Height);
@@ -350,7 +299,7 @@ namespace VerifiableDraw
             ulong round = ULong(d, "round");
             ulong expected = Drand.RoundAt(spec.Time);
             if (round != expected)
-                throw new VerifyException($"Seed: {spec.Name}: the output uses round {round}, but the first round at or "
+                throw new VerifyException($"Seed: {spec.Name}: the draw result uses round {round}, but the first round at or "
                     + $"after the time is {expected}.");
             string signature = Text(d, "signature"), randomness = Text(d, "randomness");
             string problem = Drand.Problem(round, signature, randomness);
@@ -407,58 +356,14 @@ namespace VerifiableDraw
 
         // ------------------------------------------------------- the file
 
-        // Says where the output file first differs from what the program writes.
-        static string FirstDifference(string actual, string expected)
-        {
-            var a = actual.Split('\n');
-            var x = expected.Split('\n');
-            int i = 0;
-            while (i < a.Length && i < x.Length && a[i] == x[i])
-                i++;
-            string Shown(string[] lines) => i < lines.Length ? lines[i] : "(end of file)";
-            return $"The output file isn't what the program writes from this input and this evidence. "
-                + $"They differ from line {i + 1}:\n  in the file: {Shown(a)}\n  expected:    {Shown(x)}";
-        }
-
-        static bool Has(YamlNode node, string key) =>
-            node is YamlMappingNode m && m.Children.ContainsKey(new YamlScalarNode(key));
-
-        static YamlNode Child(YamlNode node, params string[] path)
-        {
-            foreach (var key in path)
-            {
-                if (node is not YamlMappingNode m || !m.Children.TryGetValue(new YamlScalarNode(key), out var child))
-                    throw new VerifyException($"The output file has no \"{key}\" where the program writes one.");
-                node = child;
-            }
-            return node;
-        }
-
-        static string Scalar(YamlNode node) =>
-            node is YamlScalarNode s ? s.Value ?? "" : throw new VerifyException("The output file has a list or section where the program writes a value.");
-
-        static string Text(YamlNode node, params string[] path) => Scalar(Child(node, path));
-
-        static List<YamlNode> List(YamlNode node, string key) =>
-            Child(node, key) is YamlSequenceNode s ? s.Children.ToList()
-                : throw new VerifyException($"The output file's \"{key}\" isn't a list.");
-
-        static T Number<T>(YamlNode node, string[] path, Func<string, T> parse)
-        {
-            string text = Text(node, path);
-            try
-            {
-                return parse(text);
-            }
-            catch (Exception e) when (e is FormatException || e is OverflowException)
-            {
-                throw new VerifyException($"The output file's \"{path[^1]}\" is \"{text}\", which isn't a number in range.");
-            }
-        }
-
-        static int Int(YamlNode n, params string[] path) => Number(n, path, s => int.Parse(s, NumberStyles.None, CultureInfo.InvariantCulture));
-        static uint UInt(YamlNode n, params string[] path) => Number(n, path, s => uint.Parse(s, NumberStyles.None, CultureInfo.InvariantCulture));
-        static ulong ULong(YamlNode n, params string[] path) => Number(n, path, s => ulong.Parse(s, NumberStyles.None, CultureInfo.InvariantCulture));
+        static bool Has(YamlNode node, string key) => Yaml.Has(node, key);
+        static YamlNode Child(YamlNode node, params string[] path) => Yaml.Child(node, path);
+        static string Scalar(YamlNode node) => Yaml.Scalar(node);
+        static string Text(YamlNode node, params string[] path) => Yaml.Str(node, path);
+        static List<YamlNode> List(YamlNode node, string key) => Yaml.Seq(node, key);
+        static int Int(YamlNode n, params string[] path) => Yaml.Int(n, path);
+        static uint UInt(YamlNode n, params string[] path) => Yaml.UInt(n, path);
+        static ulong ULong(YamlNode n, params string[] path) => Yaml.ULong(n, path);
 
         static string Count(int n, string thing) => $"{n:N0} {thing}{(n == 1 ? "" : "s")}";
     }

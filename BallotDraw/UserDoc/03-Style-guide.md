@@ -83,6 +83,8 @@ This is a complete draw request for the 2022 Victorian state election, written i
 - **Narracan District** lists the candidates at the supplementary election held on 28 January 2023, because the 2022 election there failed after a candidate died. A note on the draw says so (see [Writing the draw request](02-Writing-the-draw-request.md#65-notes), section 6.5).
 - **The seed sources are illustrative.** No verifiable draw was held in 2022. The times are 4 pm on Friday 11 November 2022, the afternoon the VEC held its ballot draws, after nominations closed at noon. [1] The Bitcoin block is the first one mined after that time. drand is left out, because the drand service this method uses started in August 2023.
 
+The same draw request is in [`Data/Candidates/candidates_2022.request.yaml`](../Data/Candidates/candidates_2022.request.yaml), with one more comment line saying which program made it.
+
 ### A.2 The draw request
 
 ```yaml
@@ -1136,6 +1138,8 @@ This is a complete draw request for the 2026 Victorian state election, written i
 - **Entries** are as the VEC published them, listed in alphabetical order.
 - **Seven groups have no name.** Each is written as `Unnamed group`, with its candidates in brackets (section 4.2).
 - **The seed sources are illustrative.** No verifiable draw was held in 2026. The times are 4 pm on Monday 9 November 2026, the afternoon the VEC held its ballot draws, after nominations closed at noon. [2] The Bitcoin block is the first one mined after that time.
+
+The same draw request is in [`Data/Candidates/candidates_2026.request.yaml`](../Data/Candidates/candidates_2026.request.yaml), with one more comment line saying which program made it.
 
 ### B.2 The draw request
 

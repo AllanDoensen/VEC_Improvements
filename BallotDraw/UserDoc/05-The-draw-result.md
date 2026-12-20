@@ -59,14 +59,12 @@ seed:
       evidence:
         previous:
           uri: "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/1737706"
-          time_stamp: "2026-04-10T02:59:00.000Z"
-          # … every other field of the pulse
+          # … every other field of the pulse, including its time stamp, 2026-04-10T02:59:00.000Z
         pulse:
           uri: "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/1737707"
-          time_stamp: "2026-04-10T03:00:00.000Z"
-          # … every other field of the pulse
+          # … every other field of the pulse, including its time stamp, 2026-04-10T03:00:00.000Z
         certificates:
-          # … NIST's certificate
+          # … NIST's certificate, in PEM form
     - source: "bitcoin"
       height: 944417
       used: true
@@ -87,10 +85,13 @@ seed:
       used: true
       value: "6897551768954d394963be51cb72962ba4a7e897098c24d4b9224d17f4bdf7b6"
       evidence:
+        chain_hash: "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971"
+        # … the chain's other details: its scheme, public key, start time and period
         round: 27662212
         round_time: "2026-04-10T03:00:00Z"
+        signature: "b22a3b86834e7e9728bd9097c7b38fa1a909a769a4bbc3a453c1dd00a162aeae3556ec9ad7448db2007212b8bb11a77b"
+        randomness: "6897551768954d394963be51cb72962ba4a7e897098c24d4b9224d17f4bdf7b6"
         relay: "api.drand.sh"
-        # … the chain's details and the round's signature
     - source: "ethereum"
       time: "2026-04-10T13:00:00+10:00"
       used: true
@@ -101,15 +102,22 @@ seed:
           - "eth-pokt.nodies.app"
         previous:
           number: 24846500
+          hash: "6e2d7971b48252a4f5f70c98a3719dc0ded82c3011e68ca2d71fe5f1fae3a9e7"
           time: "2026-04-10T02:59:59Z"
-          # … every field of the block header
+          header:
+            # … every field of the block header
         block:
           number: 24846501
+          hash: "e3a6d0c880f7cbe1b64588627f89bd13ca0488a525e923abf89b74a6080c90af"
           time: "2026-04-10T03:00:11Z"
-          # … every field of the block header
+          header:
+            # … every field of the block header
         next:
           number: 24846502
-          # … every field of the block header
+          hash: "92fd112d008a7155090bef0303d4245c6590283eebb79e6520d1392e4b8bdda7"
+          time: "2026-04-10T03:00:23Z"
+          header:
+            # … every field of the block header
 draws:
   "Nepean District":
     draw_seed: "a37da5edc44a5841c4807d08a9f6a82601583d921e083efa54399804ee8136fd"
@@ -133,7 +141,11 @@ draws:
         entry: "HUTCHISON, Tracee"
 ```
 
-Its fingerprint file, `nepean-2026.result.yaml.sha256`, has the same form as the published draw file's (see [The published draw file](04-The-published-draw-file.md#7-the-fingerprint), section 7): the fingerprint, two spaces, then the file name.
+Its fingerprint file, `nepean-2026.result.yaml.sha256`, has the same form as the published draw file's (see [The published draw file](04-The-published-draw-file.md#7-the-fingerprint), section 7):
+
+```
+a5a8ddd251b170c4270fe3238a6520267fcde5d05c7e0cb6bde920a384dc4ba3  nepean-2026.result.yaml
+```
 
 ## 4. What is in it
 

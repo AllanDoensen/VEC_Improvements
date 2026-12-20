@@ -8,8 +8,8 @@ using YamlDotNet.RepresentationModel;
 
 namespace VerifiableDraw.Tests;
 
-// Tests for the seed section of the input file, NIST's window, combining
-// the sources into the shared seed, and the evidence in the output file.
+// Tests for NIST's window, combining the sources into the seed, the
+// evidence in the draw result, and drawing with the seed sources.
 // They use the saved NIST pulses and Bitcoin headers, and fake servers.
 public class SharedSeedTests
 {
@@ -223,21 +223,56 @@ public class SharedSeedTests
             + $"bitcoin 980062 {BitcoinHash}\nnist 2026-12-20T00:00:00Z 15 none", seed.HashedText);
     }
 
-    // ------------------------------------------- the output's evidence
+    // --------------------------------------- publishing and drawing
 
-    static async Task<(string Output, SharedSeed Seed)> DrawWithSources()
+    internal const string Draws =
+        "draws:\n"
+        + "  Altona District:\n    - BRYCE, Andrew (Liberal)\n    - HENNESSY, Jill (Labor)\n    - JONES, Sam\n"
+        + "  Test Region, groups:\n    note: A note.\n    entries:\n      - Group A\n      - Group B\n";
+
+    internal static string Request(string seedLines) =>
+        "election: Test Election\nprepared_from: Test data\nseed:\n" + seedLines + Draws;
+
+    // Every source, at times the saved pulses, headers, rounds and blocks answer for.
+    internal const string AllSources =
+        "  nist: 2026-12-14 20:42\n  bitcoin: 980062\n  drand: 2026-12-14 11:00\n  ethereum: 2026-12-14 11:00\n";
+
+    const string DrandValue = "dabd2c1536ab5ad28df47ab24c139eb5eaad64de4b4bff2e1a4fd5620c7868f6";
+    const string EthereumValue = "f498137e5af2b4cd2c21d18a8bce1b7f299178a7c5835f895fc9b6e4c5017b50";
+
+    internal static (int Exit, string Output, string Errors) Run(HttpClient http, Func<DateTimeOffset> clock, params string[] args)
     {
-        var http = Internet();
-        var seed = await SharedSeed.GetAsync(new()
+        var output = new StringWriter();
+        var errors = new StringWriter();
+        int exit = Cli.Run(args, output, errors, "test", http, clock);
+        return (exit, output.ToString(), errors.ToString());
+    }
+
+    static (int Exit, string Output, string Errors) Run(params string[] args) => Run(Internet(), () => Later, args);
+
+    // Publishes a request with these seed sources, and draws it with the
+    // fake servers. Returns the published draw file, the draw result, and
+    // what draw printed.
+    internal static (string Published, string Result, string Output) PublishAndDraw(string seedLines, HttpClient? http = null,
+                                                                                 Func<string, string>? edit = null)
+    {
+        var dir = TestFiles.TempDir();
+        try
+        {
+            var request = Path.Combine(dir, "test.yaml");
+            File.WriteAllText(request, Request(seedLines));
+            var (exit, output, errors) = Run(Internet(), () => Later, "publish", request);
+            Assert.True(exit == 0, output + errors);
+            if (edit != null)
             {
-                NistAt("2026-12-20T00:00:00Z"),  // left out: no pulse published
-                NistAt("2026-12-14T09:41:30Z"),
-                Bitcoin(980062),
-            },
-            new NistBeacon(http, NistBeacon.DefaultBaseUrl, (_, _) => null), new BitcoinBlock(http), Later);
-        var input = File.ReadAllBytes(Path.Combine(TestFiles.TestData, "input", "candidates_2018_Altona.yaml"));
-        var check = InputCheck.Run(input);
-        return (Draw.WriteOutput("in.yaml", check.Sha256, seed.Combined, "test", check.Seats, seed), seed);
+                string published = Path.Combine(dir, "test.draw.yaml");
+                File.WriteAllText(published, edit(File.ReadAllText(published)));
+            }
+            (exit, output, errors) = Run(http ?? Internet(), () => Later, "draw", Path.Combine(dir, "test.draw.yaml"));
+            Assert.True(exit == 0, output + errors);
+            return (File.ReadAllText(Path.Combine(dir, "test.draw.yaml")), File.ReadAllText(Path.Combine(dir, "test.result.yaml")), output);
+        }
+        finally { Directory.Delete(dir, true); }
     }
 
     static YamlMappingNode Yaml(string text)
@@ -257,42 +292,60 @@ public class SharedSeedTests
     static string S(YamlNode node, params object[] path) => ((YamlScalarNode)At(node, path)).Value!;
 
     [Fact]
-    public async Task The_output_records_the_seed_and_its_sources()
+    public void The_result_records_the_seed_and_its_sources()
     {
-        var (output, seed) = await DrawWithSources();
-        var root = Yaml(output);
-        Assert.Equal(seed.Combined, S(root, "draw", "seed", "combined"));
-        Assert.Equal(seed.HashedText, S(root, "draw", "seed", "hashed_text"));
-        Assert.Equal(seed.Combined,
-            Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(S(root, "draw", "seed", "hashed_text")))));
-        var sources = (YamlSequenceNode)At(root, "draw", "seed", "sources");
-        Assert.Equal(3, sources.Children.Count);
+        // No pulse is published after this time: NIST is left out.
+        var (_, result, output) = PublishAndDraw("  nist: 2026-12-20 11:00\n  bitcoin: 980062\n");
+        var root = Yaml(result);
+        string hashed = S(root, "seed", "hashed_text");
+        Assert.Equal($"VerifiableDraw seed v1\nnist 2026-12-20T11:00:00+11:00 15 none\nbitcoin 980062 {BitcoinHash}", hashed);
+        Assert.Equal(Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(hashed))), S(root, "seed", "combined"));
+        var sources = (YamlSequenceNode)At(root, "seed", "sources");
+        Assert.Equal(2, sources.Children.Count);
+        Assert.Equal("nist", S(sources, 0, "source"));
         Assert.Equal("false", S(sources, 0, "used"));
         Assert.Contains("published no pulse", S(sources, 0, "left_out"));
-        Assert.Equal(Value42, S(sources, 1, "value"));
-        Assert.Equal(BitcoinHash, S(sources, 2, "value"));
-        Assert.Equal("980062", S(sources, 2, "height"));
-        Assert.Equal("980062", S(sources, 2, "bitcoin", "block", "height"));
-        Assert.Equal("2", S(sources, 2, "bitcoin", "blocks_on_top"));
+        Assert.Equal(BitcoinHash, S(sources, 1, "value"));
+        Assert.Equal("980062", S(sources, 1, "height"));
+        Assert.Equal("980062", S(sources, 1, "evidence", "block", "height"));
+        Assert.Equal("2", S(sources, 1, "evidence", "blocks_on_top"));
+        Assert.Contains("Seed: nist at 2026-12-20T11:00:00+11:00: left out.", output);
+        Assert.Contains($"Seed: combined, {S(root, "seed", "combined")}", output);
     }
 
     [Fact]
-    public async Task The_ballot_is_the_same_as_drawing_with_the_combined_seed_directly()
+    public void Each_draw_in_the_result_is_drawn_from_the_seed_and_its_draw_seed()
     {
-        var (output, seed) = await DrawWithSources();
-        var check = InputCheck.Run(File.ReadAllBytes(Path.Combine(TestFiles.TestData, "input", "candidates_2018_Altona.yaml")));
-        string direct = Draw.WriteOutput("in.yaml", check.Sha256, seed.Combined, "test", check.Seats);
-        Assert.Equal(At(Yaml(direct), "assembly").ToString(), At(Yaml(output), "assembly").ToString());
+        var (_, result, _) = PublishAndDraw(AllSources);
+        var root = Yaml(result);
+        string seed = S(root, "seed", "combined");
+        var draws = (YamlMappingNode)At(root, "draws");
+        Assert.Equal(new[] { "Altona District", "Test Region, groups" }, draws.Children.Keys.Select(k => ((YamlScalarNode)k).Value));
+        foreach (var (key, draw) in draws.Children)
+        {
+            string name = ((YamlScalarNode)key).Value!;
+            Assert.Equal(Draw.DrawSeed(name), S(draw, "draw_seed"));
+            byte[] own = Draw.SeedFor(seed, Draw.DrawSeed(name));
+            Assert.Equal(Convert.ToHexStringLower(own), S(draw, "seed"));
+            var order = ((YamlSequenceNode)At(draw, "order")).Children;
+            var entries = name == "Altona District"
+                ? new List<string> { "BRYCE, Andrew (Liberal)", "HENNESSY, Jill (Labor)", "JONES, Sam" }
+                : new List<string> { "Group A", "Group B" };
+            Assert.Equal(Draw.Order(entries, own), order.Select(o => S(o, "entry")));
+            Assert.Equal(Enumerable.Range(1, entries.Count).Select(i => i.ToString()), order.Select(o => S(o, "position")));
+        }
+        Assert.DoesNotContain("note", result);
+        Assert.DoesNotContain("prepared_from", result);
     }
 
     // The evidence must be enough to check NIST's pulse without NIST:
-    // rebuild the pulse from the output file, then check its output value
-    // and signature with the certificate from the output file.
+    // rebuild the pulse from the draw result, then check its output value
+    // and signature with the certificate from the draw result.
     [Fact]
-    public async Task NIST_evidence_in_the_output_is_enough_to_check_the_pulse()
+    public void NIST_evidence_in_the_result_is_enough_to_check_the_pulse()
     {
-        var (output, _) = await DrawWithSources();
-        var nist = At(Yaml(output), "draw", "seed", "sources", 1, "nist");
+        var (_, result, _) = PublishAndDraw("  nist: 2026-12-14 20:42\n");
+        var nist = At(Yaml(result), "seed", "sources", 0, "evidence");
         var p = (YamlMappingNode)At(nist, "pulse");
         string Field(string key) => S(p, key);
         long Number(string key) => long.Parse(S(p, key));
@@ -321,10 +374,10 @@ public class SharedSeedTests
 
     // And enough to check the Bitcoin block without any provider.
     [Fact]
-    public async Task Bitcoin_evidence_in_the_output_is_enough_to_check_the_block()
+    public void Bitcoin_evidence_in_the_result_is_enough_to_check_the_block()
     {
-        var (output, _) = await DrawWithSources();
-        var b = At(Yaml(output), "draw", "seed", "sources", 2, "bitcoin");
+        var (_, result, _) = PublishAndDraw("  bitcoin: 980062\n");
+        var b = At(Yaml(result), "seed", "sources", 0, "evidence");
         var headers = ((YamlSequenceNode)At(b, "headers")).Children
             .Select(h => BitcoinHeader.Parse(int.Parse(S(h, "height")), S(h, "header"))).ToList();
         BitcoinBlock.CheckChain(headers);
@@ -333,164 +386,86 @@ public class SharedSeedTests
         Assert.Equal(new[] { height - 1, height, height + 1, height + 2 }, headers.Select(h => h.Height));
     }
 
-    // -------------------------------------------------- command line
-
-    internal static string InputWithSeed(string seedSection) =>
-        TestFiles.TempFile(File.ReadAllText(Path.Combine(TestFiles.TestData, "input", "candidates_2018_Altona.yaml"))
-            .Replace("assembly:", seedSection + "assembly:"));
-
-    const string TwoSources =
-        "seed:\n  - type: \"nist\"\n    time: \"2026-12-14T20:41:30+11:00\"\n"
-        + "  - type: \"nist\"\n    time: \"2026-12-14T09:40:30Z\"\n    window_minutes: 30\n"
-        + "  - type: \"bitcoin\"\n    height: 980062\n";
-
-    static (int Exit, string Output, string Errors) Run(params string[] args)
-    {
-        var output = new StringWriter();
-        var errors = new StringWriter();
-        int exit = Cli.Run(args, output, errors, "test", Internet(), () => Later);
-        return (exit, output.ToString(), errors.ToString());
-    }
-
-    [Fact]
-    public void Draw_gets_the_seed_from_the_sources_in_the_input_file()
-    {
-        // NIST's certificate chain is checked against this computer's
-        // trusted authorities, as at the pulse's time.
-        var path = InputWithSeed(TwoSources);
-        try
-        {
-            var (exit, output, errors) = Run("draw", path);
-            Assert.True(exit == 0, errors);
-            Assert.Contains($"Seed: nist at 2026-12-14T20:41:30+11:00: used, {Value42}", errors);
-            Assert.Contains($"Seed: bitcoin block 980062: used, {BitcoinHash}", errors);
-            var root = Yaml(output);
-            Assert.Equal($"VerifiableDraw seed v1\nnist 2026-12-14T20:41:30+11:00 15 {Value42}\n"
-                + $"nist 2026-12-14T09:40:30Z 30 {NistPulse.Parse(P41).OutputValue.ToLowerInvariant()}\nbitcoin 980062 {BitcoinHash}",
-                S(root, "draw", "seed", "hashed_text"));
-        }
-        finally { File.Delete(path); }
-    }
-
-    internal const string AllSources =
-        "seed:\n"
-        + "  - type: \"nist\"\n    time: \"2026-12-14T20:41:30+11:00\"\n"
-        + "  - type: \"bitcoin\"\n    height: 980062\n"
-        + "  - type: \"drand\"\n    time: \"2026-12-14T11:00:00+11:00\"\n"
-        + "  - type: \"ethereum\"\n    time: \"2026-12-14T00:00:00Z\"\n";
-
-    const string DrandValue = "dabd2c1536ab5ad28df47ab24c139eb5eaad64de4b4bff2e1a4fd5620c7868f6";
-    const string EthereumValue = "f498137e5af2b4cd2c21d18a8bce1b7f299178a7c5835f895fc9b6e4c5017b50";
-
     [Fact]
     public void Draw_with_all_four_sources()
     {
-        var path = InputWithSeed(AllSources);
-        try
+        var (_, result, _) = PublishAndDraw(AllSources);
+        var root = Yaml(result);
+        Assert.Equal("VerifiableDraw seed v1\n"
+            + $"nist 2026-12-14T20:42:00+11:00 15 {Value42}\n"
+            + $"bitcoin 980062 {BitcoinHash}\n"
+            + $"drand 2026-12-14T11:00:00+11:00 {DrandValue}\n"
+            + $"ethereum 2026-12-14T11:00:00+11:00 {EthereumValue}",
+            S(root, "seed", "hashed_text"));
+
+        // drand's evidence is enough to check its value without drand.
+        var d = At(root, "seed", "sources", 2, "evidence");
+        Assert.Equal("34801012", S(d, "round"));
+        Assert.Null(Drand.Problem(ulong.Parse(S(d, "round")), S(d, "signature"), S(d, "randomness")));
+        Assert.Equal(Drand.PublicKey, S(d, "public_key"));
+
+        // Ethereum's evidence is enough to check its value without any provider:
+        // each header gives its hash, they link, and the value is the next block's prevRandao.
+        var e = At(root, "seed", "sources", 3, "evidence");
+        var headers = new[] { "previous", "block", "next" }.Select(name =>
         {
-            var (exit, output, errors) = Run("draw", path);
-            Assert.True(exit == 0, errors);
-            var root = Yaml(output);
-            Assert.Equal("VerifiableDraw seed v1\n"
-                + $"nist 2026-12-14T20:41:30+11:00 15 {Value42}\n"
-                + $"bitcoin 980062 {BitcoinHash}\n"
-                + $"drand 2026-12-14T11:00:00+11:00 {DrandValue}\n"
-                + $"ethereum 2026-12-14T00:00:00Z {EthereumValue}",
-                S(root, "draw", "seed", "hashed_text"));
-
-            // drand's evidence is enough to check its value without drand.
-            var d = At(root, "draw", "seed", "sources", 2, "drand");
-            Assert.Equal("34801012", S(d, "round"));
-            Assert.Null(Drand.Problem(ulong.Parse(S(d, "round")), S(d, "signature"), S(d, "randomness")));
-            Assert.Equal(Drand.PublicKey, S(d, "public_key"));
-
-            // Ethereum's evidence is enough to check its value without any provider:
-            // each header gives its hash, they link, and the value is the next block's prevRandao.
-            var e = At(root, "draw", "seed", "sources", 3, "ethereum");
-            var headers = new[] { "previous", "block", "next" }.Select(name =>
-            {
-                var fields = ((YamlMappingNode)At(e, name, "header")).Children
-                    .Select(kv => (((YamlScalarNode)kv.Key).Value!, ((YamlScalarNode)kv.Value).Value!)).ToList();
-                var header = EthereumHeader.FromFields(fields);
-                Assert.Equal(S(e, name, "hash"), header.ComputeHash());
-                return header;
-            }).ToList();
-            Assert.Equal(headers[0].ComputeHash(), headers[1].ParentHash);
-            Assert.Equal(headers[1].ComputeHash(), headers[2].ParentHash);
-            Assert.Equal(EthereumValue, headers[2].PrevRandao);
-        }
-        finally { File.Delete(path); }
-    }
-
-    [Fact]
-    public void Draw_with_seed_given_directly_ignores_the_sources_and_says_so()
-    {
-        var path = InputWithSeed(TwoSources);
-        try
-        {
-            var (exit, output, errors) = Run("draw", path, "--seed", TestFiles.TestSeedHex);
-            Assert.Equal(0, exit);
-            Assert.Contains("weren't used", errors);
-            Assert.Contains($"combined: \"{TestFiles.TestSeedHex}\"", output);
-            Assert.DoesNotContain("sources:", output);
-        }
-        finally { File.Delete(path); }
-    }
-
-    [Fact]
-    public void Draw_needs_a_seed_from_somewhere()
-    {
-        var (exit, _, errors) = Run("draw", Path.Combine(TestFiles.TestData, "input", "candidates_2018_Altona.yaml"));
-        Assert.Equal(1, exit);
-        Assert.Contains("names no seed sources", errors);
+            var fields = ((YamlMappingNode)At(e, name, "header")).Children
+                .Select(kv => (((YamlScalarNode)kv.Key).Value!, ((YamlScalarNode)kv.Value).Value!)).ToList();
+            var header = EthereumHeader.FromFields(fields);
+            Assert.Equal(S(e, name, "hash"), header.ComputeHash());
+            return header;
+        }).ToList();
+        Assert.Equal(headers[0].ComputeHash(), headers[1].ParentHash);
+        Assert.Equal(headers[1].ComputeHash(), headers[2].ParentHash);
+        Assert.Equal(EthereumValue, headers[2].PrevRandao);
     }
 
     [Fact]
     public void Draw_waits_when_a_source_is_not_ready()
     {
-        var path = InputWithSeed("seed:\n  - type: \"nist\"\n    time: \"2030-01-01T00:00:00Z\"\n");
+        var dir = TestFiles.TempDir();
         try
         {
-            var output = new StringWriter();
-            var errors = new StringWriter();
-            int exit = Cli.Run(new[] { "draw", path }, output, errors, "test", Internet(),
-                () => DateTimeOffset.Parse("2030-01-01T00:05:00Z"));
+            var request = Path.Combine(dir, "test.yaml");
+            File.WriteAllText(request, Request("  nist: 2030-01-01 11:00\n"));
+            Assert.Equal(0, Run("publish", request).Exit);
+            var (exit, _, errors) = Run(Internet(), () => DateTimeOffset.Parse("2030-01-01T00:05:00Z"),
+                "draw", Path.Combine(dir, "test.draw.yaml"));
             Assert.Equal(1, exit);
-            Assert.Equal("", output.ToString());
-            Assert.Contains("Can't draw yet", errors.ToString());
+            Assert.Contains("Can't draw yet", errors);
+            Assert.False(File.Exists(Path.Combine(dir, "test.result.yaml")));
         }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    // ------------------------------------------------------------ check
+
+    static (int Exit, string Output, string Errors) Check(string seedLines, HttpClient? http = null)
+    {
+        var path = TestFiles.TempFile(Request(seedLines));
+        try { return Run(http ?? Internet(), () => Later, "check", path); }
         finally { File.Delete(path); }
     }
 
     [Fact]
     public void Check_lists_the_sources_and_warns_about_past_times()
     {
-        var path = InputWithSeed(TwoSources);
-        try
-        {
-            var (exit, output, _) = Run("check", path);
-            Assert.Equal(0, exit);
-            Assert.Contains("Seed: nist at 2026-12-14T20:41:30+11:00, window 15 minutes", output);
-            Assert.Contains("Seed: nist at 2026-12-14T09:40:30Z, window 30 minutes", output);
-            Assert.Contains("Seed: bitcoin block 980062, once 2 blocks are on top of it", output);
-            Assert.Contains("already passed", output);
-            Assert.Contains("block 980062 has already been mined (the newest block is 980069)", output);
-        }
-        finally { File.Delete(path); }
+        var (exit, output, _) = Check("  nist: 2026-12-14 20:42\n  nist_window_minutes: 30\n  bitcoin: 980062\n");
+        Assert.Equal(0, exit);
+        Assert.Contains("Seed: nist at 2026-12-14T20:42:00+11:00 (Melbourne time 2026-12-14 20:42), window 30 minutes", output);
+        Assert.Contains("Seed: bitcoin block 980062, once 2 blocks are on top of it", output);
+        Assert.Contains("already passed", output);
+        Assert.Contains("block 980062 has already been mined (the newest block is 980069)", output);
     }
 
     [Fact]
-    public void Check_has_no_bitcoin_warning_for_a_block_not_yet_mined()
+    public void Check_has_no_warning_for_future_times_and_blocks()
     {
-        var path = InputWithSeed("seed:\n  - type: \"bitcoin\"\n    height: 990000\n");
-        try
-        {
-            var (exit, output, _) = Run("check", path);
-            Assert.Equal(0, exit);
-            Assert.Contains("Seed: bitcoin block 990000", output);
-            Assert.DoesNotContain("Warning", output);
-        }
-        finally { File.Delete(path); }
+        var (exit, output, _) = Check("  bitcoin: 990000\n  drand: 2027-03-01 12:00\n");
+        Assert.Equal(0, exit);
+        Assert.Contains("Seed: bitcoin block 990000", output);
+        Assert.Contains("Seed: drand at 2027-03-01T12:00:00+11:00 (Melbourne time 2027-03-01 12:00)", output);
+        Assert.DoesNotContain("Warning", output);
     }
 
     // Nothing answers; the check still passes, without the warning.
@@ -503,69 +478,9 @@ public class SharedSeedTests
     [Fact]
     public void Check_passes_offline_and_leaves_out_the_bitcoin_warning()
     {
-        var path = InputWithSeed("seed:\n  - type: \"bitcoin\"\n    height: 980062\n");
-        try
-        {
-            var output = new StringWriter();
-            int exit = Cli.Run(new[] { "check", path }, output, new StringWriter(), "test", new HttpClient(new Offline()), () => Later);
-            Assert.Equal(0, exit);
-            Assert.Contains("Seed: bitcoin block 980062", output.ToString());
-            Assert.DoesNotContain("Warning", output.ToString());
-        }
-        finally { File.Delete(path); }
-    }
-
-    // ------------------------------------------- the input file's seed section
-
-    static InputCheck CheckSeed(string seedSection) =>
-        InputCheck.Run(Encoding.UTF8.GetBytes(seedSection + "assembly:\n  \"A District\":\n    candidates:\n      - name: \"X\"\n"));
-
-    [Fact]
-    public void A_good_seed_section_is_read()
-    {
-        var check = CheckSeed(TwoSources);
-        Assert.True(check.Ok, string.Join("\n", check.Problems));
-        Assert.Equal(new[] { "nist", "nist", "bitcoin" }, check.SeedSources.Select(s => s.Type));
-        Assert.Equal(new[] { 15, 30 }, check.SeedSources.Take(2).Select(s => s.WindowMinutes));
-        Assert.Equal(DateTimeOffset.Parse("2026-12-14T09:41:30Z"), check.SeedSources[0].Time);
-        Assert.Equal(980062, check.SeedSources[2].Height);
-    }
-
-    [Fact]
-    public void A_file_without_a_seed_section_has_no_sources()
-    {
-        Assert.Null(CheckSeed("").SeedSources);
-    }
-
-    [Theory]
-    [InlineData("seed: []\n", "at least one source")]
-    [InlineData("seed:\n  - type: \"random_org\"\n    time: \"2026-12-14T00:00:00Z\"\n", "isn't a seed source this program knows")]
-    [InlineData("seed:\n  - type: \"drand\"\n", "needs a time")]
-    [InlineData("seed:\n  - type: \"drand\"\n    time: \"2026-12-14T00:00:00Z\"\n    window_minutes: 15\n", "has no window")]
-    [InlineData("seed:\n  - type: \"ethereum\"\n    time: \"2026-12-14T00:00:00Z\"\n    height: 5\n", "not a height")]
-    [InlineData("seed:\n  - type: \"ethereum\"\n    time: \"2026-12-14T00:00:00Z\"\n  - type: \"ethereum\"\n    time: \"2026-12-14T11:00:00+11:00\"\n", "listed twice")]
-    [InlineData("seed:\n  - type: nist\n    time: \"2026-12-14T00:00:00Z\"\n", "double quotes")]
-    [InlineData("seed:\n  - type: \"nist\"\n    time: \"2026-12-14T00:00:00\"\n", "with a time zone")]
-    [InlineData("seed:\n  - type: \"nist\"\n    time: \"14/12/2026 11am\"\n", "with a time zone")]
-    [InlineData("seed:\n  - type: \"nist\"\n", "needs a time")]
-    [InlineData("seed:\n  - type: \"bitcoin\"\n", "needs a height")]
-    [InlineData("seed:\n  - type: \"bitcoin\"\n    time: \"2026-12-14T00:00:00Z\"\n", "not a time")]
-    [InlineData("seed:\n  - type: \"bitcoin\"\n    height: 980062\n    window_minutes: 15\n", "has no window")]
-    [InlineData("seed:\n  - type: \"bitcoin\"\n    height: \"980062\"\n", "Bitcoin block number")]
-    [InlineData("seed:\n  - type: \"bitcoin\"\n    height: -5\n", "Bitcoin block number")]
-    [InlineData("seed:\n  - type: \"nist\"\n    time: \"2026-12-14T00:00:00Z\"\n    height: 5\n", "not a height")]
-    [InlineData("seed:\n  - type: \"bitcoin\"\n    height: 980062\n  - type: \"bitcoin\"\n    height: 980062\n", "listed twice")]
-    [InlineData("seed:\n  - time: \"2026-12-14T00:00:00Z\"\n", "has no type")]
-    [InlineData("seed:\n  - type: \"nist\"\n    time: \"2026-12-14T00:00:00Z\"\n    window_minutes: 0\n", "from 1 to 1440")]
-    [InlineData("seed:\n  - type: \"nist\"\n    time: \"2026-12-14T00:00:00Z\"\n    window_minutes: \"15\"\n", "from 1 to 1440")]
-    [InlineData("seed:\n  - type: \"nist\"\n    time: \"2026-12-14T00:00:00Z\"\n    window_minutes: 015\n", "from 1 to 1440")]
-    [InlineData("seed:\n  - type: \"nist\"\n    time: \"2026-12-14T00:00:00Z\"\n    round: 5\n", "Unknown key \"round\"")]
-    [InlineData("seed:\n  - type: \"nist\"\n    time: \"2026-12-14T00:00:00Z\"\n  - type: \"nist\"\n    time: \"2026-12-14T11:00:00+11:00\"\n", "listed twice")]
-    [InlineData("seed: \"nist\"\n", "at least one source")]
-    public void A_bad_seed_section_is_an_error(string seedSection, string message)
-    {
-        var check = CheckSeed(seedSection);
-        Assert.False(check.Ok);
-        Assert.Contains(check.Errors, e => e.Message.Contains(message));
+        var (exit, output, _) = Check("  bitcoin: 980062\n", new HttpClient(new Offline()));
+        Assert.Equal(0, exit);
+        Assert.Contains("Seed: bitcoin block 980062", output);
+        Assert.DoesNotContain("Warning", output);
     }
 }

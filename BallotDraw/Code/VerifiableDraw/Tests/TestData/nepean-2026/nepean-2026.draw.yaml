@@ -1,0 +1,28 @@
+# Published draw file, made by the draw program from a draw request.
+# Don't edit it: any change gives a different fingerprint.
+method: "VerifiableDraw v3"
+version: "3.0.0+0123456789abcdef0123456789abcdef01234567"
+election: "2026 Nepean District By-election"
+prepared_from: "VEC Nepean District by-election results page, first preference results"
+seed:
+  - source: "nist"
+    time: "2026-04-10T13:00:00+10:00"
+    window_minutes: 15
+  - source: "bitcoin"
+    height: 944417
+  - source: "drand"
+    time: "2026-04-10T13:00:00+10:00"
+  - source: "ethereum"
+    time: "2026-04-10T13:00:00+10:00"
+draws:
+  "Nepean District":
+    draw_seed: "a37da5edc44a5841c4807d08a9f6a82601583d921e083efa54399804ee8136fd"
+    entries:
+      - "ANGELICO, Peter (Libertarian)"
+      - "HEALY, Sianan (The Greens)"
+      - "HERCUS, Darren (Pauline Hanson's One Nation)"
+      - "HUTCHISON, Tracee"
+      - "MARSH, Anthony (Liberal)"
+      - "SMITH, Reade (Affordable Housing Now – Sustainable Australia Party)"
+      - "THOMPSON, Renee (Legalise Cannabis)"
+      - "WILDE, Milton (End Mass Immigration – Reform AU)"
