@@ -61,7 +61,7 @@ public class SharedSeedTests
     }
 
     static NistBeacon Beacon(params string[] pulses) =>
-        new(new HttpClient(new FakeNist(pulses)), NistBeacon.DefaultBaseUrl, (_, _) => null);
+        new(new HttpClient(new FakeNist(pulses)), NistBeacon.DefaultBaseUrl);
 
     internal static readonly DateTimeOffset Later = DateTimeOffset.Parse("2027-01-01T00:00:00Z");
 
@@ -216,7 +216,7 @@ public class SharedSeedTests
                 Bitcoin(980062),
                 NistAt("2026-12-20T00:00:00Z"),  // no pulse published: left out
             },
-            new NistBeacon(http, NistBeacon.DefaultBaseUrl, (_, _) => null), new BitcoinBlock(http), Later);
+            new NistBeacon(http, NistBeacon.DefaultBaseUrl), new BitcoinBlock(http), Later);
         Assert.Equal(new[] { Value42, BitcoinHash, null }, seed.Sources.Select(s => s.Value));
         Assert.Contains("published no pulse", seed.Sources[2].LeftOutReason);
         Assert.Equal($"VerifiableDraw seed v1\nnist 2026-12-14T20:41:30+11:00 15 {Value42}\n"

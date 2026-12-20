@@ -17,9 +17,10 @@ public class VerifyTests
 
     static string Read(string ending) => File.ReadAllText(TestFiles.Nepean(ending));
 
-    // NIST's certificate is trusted for these tests, so they need no network.
+    // NIST's certificate is checked against the chain in the evidence, so
+    // these tests need no network and no trusted certificate authorities.
     static VerifyReport Check(string published, string result) =>
-        Verify.Run(Encoding.UTF8.GetBytes(published), Encoding.UTF8.GetBytes(result), (_, _) => null);
+        Verify.Run(Encoding.UTF8.GetBytes(published), Encoding.UTF8.GetBytes(result));
 
     static void Verified(VerifyReport r) => Assert.True(r.Verified, r.Failure);
 
@@ -46,7 +47,28 @@ public class VerifyTests
         Assert.Contains(r.Checked, c => c.StartsWith("Draws: drew 1 draw again."));
         Assert.Contains(r.NotChecked, c => c.Contains("still in Bitcoin's main chain"));
         Assert.Contains(r.NotChecked, c => c.Contains("was finalized"));
-        Assert.Contains(r.NotChecked, c => c.Contains("trusted certificate authorities"));
+        Assert.Contains(r.NotChecked, c => c.Contains("that NIST's certificate authority was trusted when the draw was run")
+            && c.Contains("\"DigiCert Global Root G2\" (SHA-256 fingerprint cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f)"));
+    }
+
+    // NIST's certificate is checked against the chain in the evidence, not
+    // this computer's certificate authorities: a chain missing its root, or
+    // with another certificate in it, is caught.
+    [Fact]
+    public void A_changed_NIST_certificate_chain_is_caught()
+    {
+        var result = Read(".result.yaml");
+        int start = result.IndexOf("            issuers: |\n");
+        Assert.True(start > 0);
+        int rootStart = result.IndexOf("-----BEGIN CERTIFICATE-----", result.IndexOf("-----END CERTIFICATE-----", start));
+        int rootEnd = result.IndexOf("-----END CERTIFICATE-----", rootStart) + "-----END CERTIFICATE-----\n".Length;
+        var lineStart = result.LastIndexOf('\n', rootStart) + 1;
+        var withoutRoot = result[..lineStart] + result[rootEnd..];
+        NotVerified(Check(Read(".draw.yaml"), withoutRoot), "isn't trusted: the last certificate in its chain");
+
+        var nist = File.ReadAllText(Path.Combine(TestFiles.TestData, "nist", "certificate.pem")).Trim().Split('\n');
+        var otherChain = result[..lineStart] + string.Concat(nist.Select(l => "              " + l.TrimEnd('\r') + "\n")) + result[lineStart..];
+        Assert.False(Check(Read(".draw.yaml"), otherChain).Verified);
     }
 
     [Fact]
@@ -232,7 +254,7 @@ public class VerifyTests
     [Fact]
     public void Verify_command_checks_the_published_files()
     {
-        // With the real check of NIST's certificate, as at the pulse's time.
+        // NIST's certificate is checked against the chain in the evidence.
         string published = TestFiles.Nepean(".draw.yaml"), result = TestFiles.Nepean(".result.yaml");
         var (exit, text, errors) = Run("verify", published, result, "--fingerprint",
             "F2D84A320E38552C057AA422D9911F9FE64F312A5B93B63FFAAAE93ABF4C3AFC");

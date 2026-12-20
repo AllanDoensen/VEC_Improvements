@@ -120,7 +120,7 @@ public class ManualDrawTests
         var hashed = result[(result.IndexOf("  hashed_text: |-\n") + 18)..result.IndexOf("  sources:\n")];
         var lines = hashed.TrimEnd('\n').Split('\n').Select(l => l.Trim().Split(' ')[0]).ToList();
         Assert.Equal(new[] { "VerifiableDraw", "nist", "bitcoin", "drand", "ethereum", "manual" }, lines);
-        var r = Verify.Run(Encoding.UTF8.GetBytes(published), Encoding.UTF8.GetBytes(result), (_, _) => null);
+        var r = Verify.Run(Encoding.UTF8.GetBytes(published), Encoding.UTF8.GetBytes(result));
         Assert.True(r.Verified, r.Failure);
     }
 
@@ -170,7 +170,7 @@ public class ManualDrawTests
     public void Verify_checks_the_numbers_form_and_says_what_it_cannot_show()
     {
         var (published, result, _) = Drawn(Manual, "7,23,31");
-        var r = Verify.Run(Encoding.UTF8.GetBytes(published), Encoding.UTF8.GetBytes(result), (_, _) => null);
+        var r = Verify.Run(Encoding.UTF8.GetBytes(published), Encoding.UTF8.GetBytes(result));
         Assert.True(r.Verified, r.Failure);
         Assert.Contains(r.Checked, c => c.StartsWith("Seed: manual draw at 2026-12-14T10:00:00+11:00: used, 7,23,31."));
         Assert.Contains(r.NotChecked, c => c.Contains("that 7,23,31 are the numbers drawn (3 balls drawn from 40")
@@ -185,7 +185,7 @@ public class ManualDrawTests
     public void Changed_numbers_or_form_are_caught(string from, string to, string message)
     {
         var (published, result, _) = Drawn(Manual, "7,23,31");
-        var r = Verify.Run(Encoding.UTF8.GetBytes(published), Encoding.UTF8.GetBytes(result.Replace(from, to)), (_, _) => null);
+        var r = Verify.Run(Encoding.UTF8.GetBytes(published), Encoding.UTF8.GetBytes(result.Replace(from, to)));
         Assert.False(r.Verified);
         Assert.Contains(message, r.Failure);
     }

@@ -29,9 +29,8 @@ election: 2022 Victorian State Election
 prepared_from: VEC 2022 results pages (first preference tables), checked against ...
 
 seed:
-  nist: 2022-11-11 16:00
-  ethereum: 2022-11-11 16:00
-  bitcoin: 762664
+  manual: 2022-11-11 16:00
+  manual_form: 10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn
 
 draws:
   Albert Park District:
@@ -48,13 +47,15 @@ draws:
 - **Entries.** A district candidate is `SURNAME, Given names (Party)`, or the name alone with no party, with the party as the VEC's source writes it. A group is its name, or `Unnamed group` and its candidates' names, in the order the group lodged them. An ungrouped candidate is the name alone.
 - **Order.** Districts, then regions, alphabetically. In each draw the entries are in alphabetical order (ignoring case and accents; the exact rule is `CandidateText.ComparePeople` in [`BuildCandidates/CandidateText.cs`](BuildCandidates/CandidateText.cs)), and groups with a name come before groups without one (`CandidateText.CompareGroups`). The draw program puts draws and entries in its own fixed order, so this order is only for reading.
 - **Notes.** Narracan District, 2022, has a note explaining why its candidates are those of the 2023 supplementary election.
-- **The seed sources are illustrative.** No verifiable draw was held at these elections. The times are 4 pm on the day nominations closed, the afternoon of the VEC's ballot draws, and the Bitcoin block is the first one mined after that time. A source that didn't exist yet is left out: Ethereum's random value (RANDAO) began with the Merge in September 2022, and the drand quicknet chain in August 2023.
+- **The seed sources are illustrative.** No verifiable draw was held at these elections. The times are 4 pm on the day nominations closed, the afternoon of the VEC's ballot draws.
 
 | Year | Seed sources | Why |
 | --- | --- | --- |
-| 2018 | Bitcoin block 549348 only | Nominations closed on Friday 9 November 2018 [1], and the draw is held "as soon as practicable after noon on the final nomination day" [2]. Block 549348 was the first mined after 4 pm that day: at 4:12 pm (05:12:28 UTC), the one before it at 3:50 pm. [3] NIST is left out: its pulses in 2018 were on its first chain, in an older form the draw program doesn't read. |
-| 2022 | NIST and Ethereum 11 November 2022, 4 pm; Bitcoin block 762664 | See the [style guide](../../UserDoc/03-Style-guide.md), Appendix A. |
-| 2026 | NIST, drand and Ethereum 9 November 2026, 4 pm; Bitcoin block 975134 | See the [style guide](../../UserDoc/03-Style-guide.md), Appendix B. |
+| 2018 | A [public manual draw](../../UserDoc/02-Writing-the-draw-request.md#54-a-public-manual-draw), 9 November 2018, 4 pm | Nominations closed on Friday 9 November 2018 [1], and the draw is held "as soon as practicable after noon on the final nomination day" [2]. The program can't use the internet sources as they were then: drand's quicknet chain began in August 2023 and Ethereum's random value in September 2022, NIST's 2018 pulses are in an older form, and Bitcoin blocks then had less proof of work than the program requires. |
+| 2022 | A public manual draw, 11 November 2022, 4 pm | See the [style guide](../../UserDoc/03-Style-guide.md), Appendix A. drand's chain didn't exist yet, and NIST's 2022 certificate chains to a root certificate authority that is no longer trusted, so the program can't check it. |
+| 2026 | NIST, drand and Ethereum 9 November 2026, 4 pm; Bitcoin block 975134 | See the [style guide](../../UserDoc/03-Style-guide.md), Appendix B. The Bitcoin block is the first one mined after that time. |
+
+Each public manual draw is described as `10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn`. The numbers used to make the test files in [`Code/VerifiableDraw/Tests/TestData/`](../../Code/VerifiableDraw/Tests/TestData/) were made up for the example: no such draw was held.
 
 The 2022 and 2026 draw requests are the style guide's full examples, Appendices A and B, apart from the line saying they were made by BuildCandidates. A test checks that they stay the same.
 
@@ -117,5 +118,3 @@ The program was first written in Python and then rewritten in C#, so that the re
 [1] Wikipedia, [2018 Victorian state election](https://en.wikipedia.org/wiki/2018_Victorian_state_election), "Key dates": "9 November: Close of nominations for independent candidates" (party candidates closed on 8 November). Read 20 December 2026.
 
 [2] *Electoral Act 2002* (Vic), section 74(1). See [`BallotDraw/ReadMe.md`](../../ReadMe.md), reference [4].
-
-[3] Blockstream, [block 549348](https://blockstream.info/block-height/549348): hash `00000000000000000000de871db3291f1135cbc853024c1da83c489ab33bac9c`, time 1541740348 (2018-11-09 05:12:28 UTC); block 549347, time 1541739056 (04:50:56 UTC). Read 20 December 2026.

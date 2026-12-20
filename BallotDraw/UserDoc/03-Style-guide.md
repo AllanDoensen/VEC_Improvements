@@ -81,7 +81,7 @@ This is a complete draw request for the 2022 Victorian state election, written i
 - **Entries** are as the VEC published them, listed in alphabetical order. A request can be in any order.
 - **Two groups have no name.** Each is written as `Unnamed group`, with its candidates in brackets (section 4.2).
 - **Narracan District** lists the candidates at the supplementary election held on 28 January 2023, because the 2022 election there failed after a candidate died. A note on the draw says so (see [Writing the draw request](02-Writing-the-draw-request.md#65-notes), section 6.5).
-- **The seed sources are illustrative.** No verifiable draw was held in 2022. The times are 4 pm on Friday 11 November 2022, the afternoon the VEC held its ballot draws, after nominations closed at noon. [1] The Bitcoin block is the first one mined after that time. drand is left out, because the drand service this method uses started in August 2023.
+- **The seed source is illustrative.** No verifiable draw was held in 2022. The example uses a public manual draw (see [Writing the draw request](02-Writing-the-draw-request.md#54-a-public-manual-draw), section 5.4) at 4 pm on Friday 11 November 2022, the afternoon the VEC held its ballot draws, after nominations closed at noon. [1] The internet sources aren't used: drand's service and Ethereum's random value didn't exist yet in this form, and the draw program can no longer check NIST's 2022 values as they were then.
 
 The same draw request is in [`Data/Candidates/candidates_2022.request.yaml`](../Data/Candidates/candidates_2022.request.yaml), with one more comment line saying which program made it.
 
@@ -94,9 +94,8 @@ election: 2022 Victorian State Election
 prepared_from: VEC 2022 results pages (first preference tables), checked against the VEC's 2022 district results spreadsheet; groups from each region's votes received spreadsheet
 
 seed:
-  nist: 2022-11-11 16:00
-  ethereum: 2022-11-11 16:00
-  bitcoin: 762664
+  manual: 2022-11-11 16:00
+  manual_form: 10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn
 
 draws:
   Albert Park District:

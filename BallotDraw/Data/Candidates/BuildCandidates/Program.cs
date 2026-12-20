@@ -30,20 +30,23 @@ const string File2022Districts = Vec + "/-/media/c4665365795d431e811d0ce818e373d
 const string File2026Candidates = Vec + "/-/media/f487c2abe7274ed4b5bb60daa2b001ad.xls";
 
 // What each year's draw request says about itself. No verifiable draw was
-// held, so the seed sources are illustrative: 4 pm on the day nominations
-// closed, the afternoon the VEC held its ballot draws, and the first Bitcoin
-// block mined after that time. A source that didn't exist yet is left out:
-// Ethereum's RANDAO value began with the Merge (September 2022), and the drand
-// quicknet chain in August 2023. NIST is left out of 2018: its pulses then
-// were on its first chain, in an older form the draw program doesn't read.
-// See ../ReadMe.md and the style guide.
+// held, so the seed sources are illustrative, at 4 pm on the day nominations
+// closed, the afternoon the VEC held its ballot draws. 2018 and 2022 use only
+// a public manual draw: the internet sources the program checks either
+// didn't exist yet (Ethereum's RANDAO value began with the Merge in September
+// 2022, drand's quicknet chain in August 2023) or can no longer be checked
+// as they were then (NIST's 2018 pulses are in an older form, its 2022
+// certificate chains to a retired root, and 2018 Bitcoin blocks fall below
+// the program's proof-of-work floor). 2026 uses the internet sources; its
+// Bitcoin block is the first mined after that time. See ../ReadMe.md.
+const string ManualForm = "10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn";
 var requests = new Dictionary<int, (string PreparedFrom, string[] Seed)>
 {
     [2018] = ("VEC archived 2018 results pages (first preference tables); groups from each region's votes received spreadsheet",
-              ["bitcoin: 549348"]),
+              ["manual: 2018-11-09 16:00", "manual_form: " + ManualForm]),
     [2022] = ("VEC 2022 results pages (first preference tables), checked against the VEC's 2022 district results spreadsheet; "
               + "groups from each region's votes received spreadsheet",
-              ["nist: 2022-11-11 16:00", "ethereum: 2022-11-11 16:00", "bitcoin: 762664"]),
+              ["manual: 2022-11-11 16:00", "manual_form: " + ManualForm]),
     [2026] = ("VEC candidate information spreadsheet, 9 November 2026; groups from each region's nominations page",
               ["nist: 2026-11-09 16:00", "drand: 2026-11-09 16:00", "ethereum: 2026-11-09 16:00", "bitcoin: 975134"]),
 };

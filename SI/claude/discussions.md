@@ -1228,3 +1228,11 @@ Decisions asked:
 **Claude (done):** Implemented the public manual draw as agreed, as one uncommitted diff: `manual` and `manual_form` in the draw request; `form` in the published draw file and draw result; `draw --manual "numbers"`; numbers written one way (no spaces, no leading zeros); never left out; no timing warning; `verify` checks the written form and lists the numbers as not shown. `manual` is last in the fixed source order, so no existing seed changed. Tests and docs (guides 01, 02, 04, 05, program and tests ReadMes, SeedSources) updated.
 
 **Author:** Save state and push.
+
+**Author:** Now we have a way of just inserting a seed, we use that for 2022 and 2018. We do not use NIST or Bitcoin.
+
+**Claude (done):** The 2018 and 2022 draw requests now name only a public manual draw at 4 pm on the day nominations closed ("10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn"). Appendix A updated to match. Published and drawn both with made-up numbers, marked as such; seeds checked with sha256sum; both verify. Election tests now cover 2018, 2022 and 2026. 406 tests, all pass bar the 4 internet ones (skipped). Not committed.
+
+**Author:** Yes, keep the whole NIST certificate chain. Save and push.
+
+**Claude (done):** The draw still checks NIST's certificate against this computer's trusted roots, and now records its issuers (intermediate and root) in the evidence. `verify` checks the chain from the evidence alone, at the pulse's time, without this computer's roots, and lists as not shown that the root (named, with its SHA-256) was trusted when the draw was run. The Nepean and 2026 results were drawn again (same seeds and orders, new fingerprints); guide 05 shows the new Nepean result fingerprint. Saved, committed and pushed, together with the manual-draw years for 2018 and 2022.

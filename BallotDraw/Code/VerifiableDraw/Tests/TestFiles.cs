@@ -33,6 +33,21 @@ static class TestFiles
     public static string StateRequest(int year) =>
         Path.Combine(RepoRoot, "BallotDraw", "Data", "Candidates", $"candidates_{year}.request.yaml");
 
+    // The certificates that issued NIST's test certificate (TestData/nist/
+    // certificate.pem): DigiCert's intermediate, then its root.
+    public static List<System.Security.Cryptography.X509Certificates.X509Certificate2> NistIssuers()
+    {
+        var c = new System.Security.Cryptography.X509Certificates.X509Certificate2Collection();
+        c.ImportFromPem(File.ReadAllText(Path.Combine(TestData, "nist", "issuers.pem")));
+        return c.Cast<System.Security.Cryptography.X509Certificates.X509Certificate2>().ToList();
+    }
+
+    // A trust check for tests: trusts NIST's certificate, without this
+    // computer's certificate authorities, and gives its saved issuers.
+    public static VerifiableDraw.Sources.CertificateTrust NistTrust(
+        System.Security.Cryptography.X509Certificates.X509Certificate2 certificate, DateTimeOffset at) =>
+        new(null, NistIssuers());
+
     // A seed made from any text, for tests that need many different seeds.
     public static byte[] SeedFrom(string text) => SHA256.HashData(Encoding.UTF8.GetBytes(text));
 

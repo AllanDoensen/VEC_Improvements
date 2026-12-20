@@ -46,7 +46,8 @@ public class NistBeaconTests
     };
 
     static NistBeacon Beacon(Dictionary<string, string> pages, string trustProblem = null!) =>
-        new(new HttpClient(new FakeServer(pages)), Base, (_, _) => trustProblem);
+        new(new HttpClient(new FakeServer(pages)), Base,
+            (_, _) => trustProblem == null ? new CertificateTrust(null, TestFiles.NistIssuers()) : CertificateTrust.Refused(trustProblem));
 
     static async Task<string> Fails(NistBeacon beacon, DateTimeOffset time) =>
         (await Assert.ThrowsAsync<SeedSourceException>(() => beacon.GetPulseAtOrAfterAsync(time))).Message;
@@ -176,7 +177,8 @@ public class NistBeaconTests
         using var key = RSA.Create(2048);
         var other = new CertificateRequest("CN=example.com, O=Example", key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1)
             .CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddDays(1));
-        Assert.Contains("not to NIST's beacon", NistBeacon.CertificateTrustProblem(other, DateTimeOffset.UtcNow));
+        Assert.Contains("not to NIST's beacon", NistBeacon.TrustOnThisComputer(other, DateTimeOffset.UtcNow).Problem);
+        Assert.Contains("not to NIST's beacon", NistBeacon.TrustInEvidence(other, TestFiles.NistIssuers(), At42).Problem);
     }
 
     [Fact]
@@ -186,7 +188,57 @@ public class NistBeaconTests
         var fake = new CertificateRequest("CN=engine.beacon.nist.gov, O=National Institute of Standards and Technology", key,
                 HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1)
             .CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddDays(1));
-        Assert.Contains("doesn't chain to a trusted", NistBeacon.CertificateTrustProblem(fake, DateTimeOffset.UtcNow));
+        Assert.Contains("doesn't chain to a trusted", NistBeacon.TrustOnThisComputer(fake, DateTimeOffset.UtcNow).Problem);
+        // Nor does it help to give it as its own issuer in the evidence.
+        Assert.NotNull(NistBeacon.TrustInEvidence(fake, new() { fake }, DateTimeOffset.UtcNow).Problem);
+    }
+
+    // ------------------------------------- the chain in the evidence
+
+    [Fact]
+    public void The_saved_chain_is_NISTs_whole_chain_at_the_pulse_time()
+    {
+        var trust = NistBeacon.TrustInEvidence(Certificate(), TestFiles.NistIssuers(), At42);
+        Assert.Null(trust.Problem);
+        Assert.Equal(2, trust.Issuers.Count);
+        Assert.Contains("CN=DigiCert Global Root G2", trust.Issuers[1].Subject);
+    }
+
+    [Fact]
+    public void A_chain_without_its_root_is_refused()
+    {
+        var issuers = TestFiles.NistIssuers();
+        Assert.Contains("isn't a root", NistBeacon.TrustInEvidence(Certificate(), issuers.Take(1).ToList(), At42).Problem);
+        Assert.Contains("doesn't give the certificates", NistBeacon.TrustInEvidence(Certificate(), new(), At42).Problem);
+        Assert.Contains("doesn't give the certificates", NistBeacon.TrustInEvidence(Certificate(), null!, At42).Problem);
+    }
+
+    [Fact]
+    public void A_chain_in_the_wrong_order_or_with_extra_certificates_is_refused()
+    {
+        var issuers = TestFiles.NistIssuers();
+        Assert.NotNull(NistBeacon.TrustInEvidence(Certificate(), new() { issuers[1], issuers[0] }, At42).Problem);
+        Assert.NotNull(NistBeacon.TrustInEvidence(Certificate(), new() { issuers[0], issuers[0], issuers[1] }, At42).Problem);
+    }
+
+    [Fact]
+    public void A_chain_to_another_root_is_refused()
+    {
+        using var key = RSA.Create(2048);
+        var otherRoot = new CertificateRequest("CN=DigiCert Global Root G2, O=DigiCert Inc", key, HashAlgorithmName.SHA256,
+                RSASignaturePadding.Pkcs1)
+            .CreateSelfSigned(DateTimeOffset.Parse("2020-01-01Z"), DateTimeOffset.Parse("2040-01-01Z"));
+        var issuers = TestFiles.NistIssuers();
+        Assert.Contains("don't make a valid chain",
+            NistBeacon.TrustInEvidence(Certificate(), new() { issuers[0], otherRoot }, At42).Problem);
+    }
+
+    [Fact]
+    public void A_chain_is_checked_as_at_the_pulse_time()
+    {
+        // NIST's test certificate was issued on 21 October 2026.
+        Assert.Contains("don't make a valid chain",
+            NistBeacon.TrustInEvidence(Certificate(), TestFiles.NistIssuers(), DateTimeOffset.Parse("2026-01-01Z")).Problem);
     }
 
     // -------------------------------------------------- command line

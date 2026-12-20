@@ -154,3 +154,5 @@
 - Full-election test files: 2026 published and drawn from the real sources (Tests/TestData/state-2026/, ElectionTests.cs). 2018 and 2022 couldn't be drawn: NIST problems found (2018 chain 1 pulse version "Version 2.0"; 2022 certificate chains to DigiCert Global Root CA, absent from this computer's trust store). Raised with the author; no code changed.
 - 2018 request: NIST left out (author's 1(b)). 2018 then blocked by the Bitcoin work floor; options put to the author. Saved, committed and pushed at the author's request.
 - Public manual draw seed source (manual, manual_form, draw --manual), with tests (ManualDrawTests.cs) and docs. Saved, committed and pushed at the author's request.
+- 2018 and 2022 requests use a public manual draw only; their full-election test files added (made-up numbers).
+- NIST: the whole certificate chain is kept in the evidence and verify checks it from the evidence alone; Nepean and 2026 results remade. 412 tests (408 pass, 4 internet skipped). Saved, committed and pushed at the author's request.

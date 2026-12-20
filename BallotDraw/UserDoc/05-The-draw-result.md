@@ -29,7 +29,7 @@ Nobody edits the draw result. Anyone who runs the draw on the same published dra
 
 This is the draw result for the 2026 Nepean District by-election, run from the published draw file in [The published draw file](04-The-published-draw-file.md#3-a-complete-example). No verifiable draw was held, so this is not the real ballot order. But the seed values are the real values the four seed sources published at the times named, and the order shown is the one they give. The program version is illustrative.
 
-Some evidence is long: the NIST evidence alone includes NIST's certificate. Lines marked `# …` show where parts have been left out of this guide; they are not in the file.
+Some evidence is long: the NIST evidence alone includes NIST's certificate and the certificates that issued it. Lines marked `# …` show where parts have been left out of this guide; they are not in the file.
 
 The file `nepean-2026.result.yaml`:
 
@@ -64,7 +64,7 @@ seed:
           uri: "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/1737707"
           # … every other field of the pulse, including its time stamp, 2026-04-10T03:00:00.000Z
         certificates:
-          # … NIST's certificate, in PEM form
+          # … NIST's certificate, and the certificates that issued it up to the root, in PEM form
     - source: "bitcoin"
       height: 944417
       used: true
@@ -144,7 +144,7 @@ draws:
 Its fingerprint file, `nepean-2026.result.yaml.sha256`, has the same form as the published draw file's (see [The published draw file](04-The-published-draw-file.md#7-the-fingerprint), section 7):
 
 ```
-a5a8ddd251b170c4270fe3238a6520267fcde5d05c7e0cb6bde920a384dc4ba3  nepean-2026.result.yaml
+f097b35f9796cae529d11f8b76ab9c958ece40ebbaeba83e81dd3b45b344ed27  nepean-2026.result.yaml
 ```
 
 ## 4. What is in it
@@ -225,7 +225,7 @@ For each source, the evidence is enough to check its value without the source's 
 
 | Source | Evidence |
 | --- | --- |
-| NIST | Every field of the pulse used, exactly as NIST published it, and of the pulse before it, which shows the pulse used was the first at or after the time. Any invalid pulses skipped, with the reason. NIST's certificate, so that NIST's signature can be checked. |
+| NIST | Every field of the pulse used, exactly as NIST published it, and of the pulse before it, which shows the pulse used was the first at or after the time. Any invalid pulses skipped, with the reason. NIST's certificate, so that NIST's signature can be checked, and the certificates that issued it, up to and including the root certificate authority, so that the whole chain can be checked from the draw result alone, even after that authority is retired. |
 | Bitcoin | The block's number, hash and time, and the block headers of the block before, the block, and the 2 blocks on top of it, so that the hashes, the links between blocks and the proof of work can be checked. The two providers the block was checked against. |
 | drand | The round, its time and signature, and the details of the drand chain, so that the League of Entropy's signature can be checked. The relay the round came from. |
 | Ethereum | Every field of the block headers of the first block at or after the time, the block before and the block after, so that the hashes, the links and the value can be checked. The two providers they were checked against. |

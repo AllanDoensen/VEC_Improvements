@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.Json;
@@ -41,19 +42,20 @@ namespace VerifiableDraw
     // evidence and every order in it is exactly what the program makes from
     // that evidence and that published draw file.
     //
+    // NIST's certificate is checked against the chain of issuers in the
+    // evidence, not this computer's trusted certificate authorities, so the
+    // answer is the same on every computer, at any time.
+    //
     // What the evidence can't show is listed in NotChecked: for example,
     // that an Ethereum block was finalized. Anyone can look those up.
     public static class Verify
     {
-        // trustCheck decides whether NIST's certificate is trusted at a time,
-        // as NistBeacon's does. Tests replace it; normally leave it out.
-        public static VerifyReport Run(byte[] published, byte[] result,
-                                       Func<X509Certificate2, DateTimeOffset, string> trustCheck = null)
+        public static VerifyReport Run(byte[] published, byte[] result)
         {
             var report = new VerifyReport();
             try
             {
-                Check(published, result, trustCheck ?? NistBeacon.CertificateTrustProblem, report);
+                Check(published, result, report);
             }
             catch (Exception e) when (e is FileProblemException || e is SeedSourceException)
             {
@@ -62,8 +64,7 @@ namespace VerifiableDraw
             return report;
         }
 
-        static void Check(byte[] publishedBytes, byte[] resultBytes, Func<X509Certificate2, DateTimeOffset, string> trustCheck,
-                          VerifyReport report)
+        static void Check(byte[] publishedBytes, byte[] resultBytes, VerifyReport report)
         {
             PublishedDraw published;
             try
@@ -115,7 +116,7 @@ namespace VerifiableDraw
                     var evidence = Child(nodes[i], "evidence");
                     outcome = spec.Type switch
                     {
-                        "nist" => CheckNist(spec, evidence, trustCheck, report),
+                        "nist" => CheckNist(spec, evidence, report),
                         "bitcoin" => CheckBitcoin(spec, evidence, report),
                         "drand" => CheckDrand(spec, evidence, report),
                         "ethereum" => CheckEthereum(spec, evidence, report),
@@ -169,8 +170,7 @@ namespace VerifiableDraw
         // to the one before it (consecutive pulse numbers, and the output value
         // of the one before), so the evidence can't leave a pulse out between
         // the first and the last it holds.
-        static SourceOutcome CheckNist(SeedSourceSpec spec, YamlNode n, Func<X509Certificate2, DateTimeOffset, string> trustCheck,
-                                       VerifyReport report)
+        static SourceOutcome CheckNist(SeedSourceSpec spec, YamlNode n, VerifyReport report)
         {
             var pulses = new List<NistPulse>();
             if (Has(n, "previous"))
@@ -182,12 +182,29 @@ namespace VerifiableDraw
             if (Has(n, "after_window"))
                 pulses.Add(Pulse(Child(n, "after_window")));
             var pems = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            // Each certificate's issuers, by the certificate's thumbprint.
+            var issuers = new Dictionary<string, List<X509Certificate2>>(StringComparer.OrdinalIgnoreCase);
             if (Has(n, "certificates"))
                 foreach (var c in List(n, "certificates"))
-                    pems[Text(c, "id")] = Text(c, "pem");
+                {
+                    string pem = Text(c, "pem");
+                    pems[Text(c, "id")] = pem;
+                    try
+                    {
+                        var certificate = X509Certificate2.CreateFromPem(pem);
+                        var chain = new X509Certificate2Collection();
+                        chain.ImportFromPem(Text(c, "issuers"));
+                        issuers[certificate.Thumbprint] = chain.Cast<X509Certificate2>().ToList();
+                    }
+                    catch (CryptographicException e)
+                    {
+                        throw new VerifyException($"Seed: {spec.Name}: a certificate in the evidence can't be read: {e.Message}");
+                    }
+                }
 
             using var http = new HttpClient(new EvidenceBeacon(pulses, pems));
-            var beacon = new NistBeacon(http, NistBeacon.DefaultBaseUrl, trustCheck);
+            var beacon = new NistBeacon(http, NistBeacon.DefaultBaseUrl, (certificate, at) =>
+                NistBeacon.TrustInEvidence(certificate, issuers.GetValueOrDefault(certificate.Thumbprint), at));
             // Any time long after the window: the window is over.
             var r = beacon.GetForWindowAsync(spec.Time, TimeSpan.FromMinutes(spec.WindowMinutes), DateTimeOffset.MaxValue)
                 .GetAwaiter().GetResult();
@@ -197,9 +214,13 @@ namespace VerifiableDraw
             {
                 report.Checked.Add($"Seed: {spec.Name}: used, {r.Value}. Checked: pulse {r.Pulse.PulseIndex} is the first "
                     + $"valid pulse in the window{skipped} (the pulse before it is at {r.Previous.TimeStampText}), its output "
-                    + "value, its link to the pulse before it, NIST's certificate and NIST's signature.");
-                report.NotChecked.Add($"{spec.Name}: NIST's certificate is checked against this computer's trusted certificate "
-                    + "authorities, which may differ from computer to computer.");
+                    + "value, its link to the pulse before it, NIST's certificate and its whole chain to the root (from the "
+                    + "evidence alone), and NIST's signature.");
+                var root = r.Issuers[r.Pulse.CertificateId][^1];
+                report.NotChecked.Add($"{spec.Name}: that NIST's certificate authority was trusted when the draw was run. "
+                    + $"The evidence shows NIST's certificate chains to the root \"{root.GetNameInfo(X509NameType.SimpleName, false)}\" "
+                    + $"(SHA-256 fingerprint {Convert.ToHexStringLower(SHA256.HashData(root.RawData))}); the draw checked then that "
+                    + "this root was trusted. Lists of trusted roots, such as Mozilla's, show which roots were trusted when.");
             }
             else
             {

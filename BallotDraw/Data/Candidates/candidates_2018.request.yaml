@@ -5,7 +5,8 @@ election: 2018 Victorian State Election
 prepared_from: VEC archived 2018 results pages (first preference tables); groups from each region's votes received spreadsheet
 
 seed:
-  bitcoin: 549348
+  manual: 2018-11-09 16:00
+  manual_form: 10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn
 
 draws:
   Albert Park District:

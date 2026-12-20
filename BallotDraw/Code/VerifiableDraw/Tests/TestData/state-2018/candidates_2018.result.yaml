@@ -1,0 +1,1740 @@
+# Draw result, made by the draw program from a published draw file.
+# Don't edit it: any change gives a different fingerprint.
+method: "VerifiableDraw v3"
+version: "3.0.0+0123456789abcdef0123456789abcdef01234567"
+election: "2018 Victorian State Election"
+published_draw_file:
+  name: "candidates_2018.draw.yaml"
+  fingerprint: "93ebac14e8791d3dc805f95a0a92bfd80c4290e341a9eb66e6adb02bfc0845e3"
+seed:
+  combined: "c8e377796c65192f1692e0eccefb49f645713c1662ca8e228f803c7d0e786251"
+  hashed_text: |-
+    VerifiableDraw seed v1
+    manual 2018-11-09T16:00:00+11:00 12,31,7,25,3,38,19,6,33,21
+  sources:
+    - source: "manual"
+      time: "2018-11-09T16:00:00+11:00"
+      form: "10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn"
+      used: true
+      value: "12,31,7,25,3,38,19,6,33,21"
+draws:
+  "Albert Park District":
+    draw_seed: "b30a295c89ad232b1ccbb79624a2a562a974ad3680169857b98335a04d1e330f"
+    seed: "c8955d27ede1990ce03b0668f87484fea15ef25e02ca328a7713c73e7c869f6e"
+    order:
+      - position: 1
+        entry: "TOSCANO, Joseph"
+      - position: 2
+        entry: "BOND, Andrew (LIBERAL)"
+      - position: 3
+        entry: "FOLEY, Martin (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "SIMIC, Ogy (AUSTRALIAN GREENS)"
+      - position: 5
+        entry: "BARTLE, Jarryd (FIONA PATTEN'S REASON PARTY)"
+      - position: 6
+        entry: "ARMSTRONG, Steven (SUSTAINABLE AUSTRALIA)"
+      - position: 7
+        entry: "RAMSAY, Tamasin (ANIMAL JUSTICE PARTY)"
+  "Altona District":
+    draw_seed: "0a2a9bb8dff236662e2a6d95a61ea0b574261013f9c719e89a473a898175a589"
+    seed: "5dc73d5e1ac494d3bc359290634a2fc59a27a4dbf73662c4270f5fdba099ffe6"
+    order:
+      - position: 1
+        entry: "AYLWARD, Maria"
+      - position: 2
+        entry: "HENNESSY, Jill (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "BYRNE, Emma-Jane (AUSTRALIAN GREENS)"
+      - position: 4
+        entry: "HOOPER, Tony"
+      - position: 5
+        entry: "MARTINU, Christian (LIBERAL)"
+  "Bass District":
+    draw_seed: "5aef6a5b3e6752989ec1e71755735b96f81a535270e0364782ad75df6a5ac55e"
+    seed: "3d55b2cd56226b0d2e163513cec36de7cbb4c9ab535b0d267f04818ca9c230ff"
+    order:
+      - position: 1
+        entry: "ARNAULT, David (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "CRUGNALE, Jordan (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "LE SERVE, Clare"
+      - position: 4
+        entry: "McPHEE, Ross (LABOUR DLP)"
+      - position: 5
+        entry: "LEMPRIERE, Kate"
+      - position: 6
+        entry: "BAUER, Ron"
+      - position: 7
+        entry: "PAYNTER, Brian (LIBERAL)"
+      - position: 8
+        entry: "RIPA, Frank (SHOOTERS, FISHERS & FARMERS VIC)"
+  "Bayswater District":
+    draw_seed: "201522e6a2837d90310647d2faba2d1a120202f81e3c0566cdf783ba7f40d6ba"
+    seed: "427bb5a1137ec1200c3ee57f88a12f9cb1f4ff450122542ce1a5f861a0c90929"
+    order:
+      - position: 1
+        entry: "TAYLOR, Jackson (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "COOKSON, Asher (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "VICTORIA, Heidi (LIBERAL)"
+      - position: 4
+        entry: "SCHRAM, Nathan (ANIMAL JUSTICE PARTY)"
+  "Bellarine District":
+    draw_seed: "d55a6e665b8d13aa26ad0a35ab65dd1a9b87ff8e2954699b4e0d57e8b2cd514f"
+    seed: "0525fd01b960a1cf5eed96af3d7bac3d024519b51d52d28caeab272d3b3602b2"
+    order:
+      - position: 1
+        entry: "McKITERICK, Brian (LIBERAL)"
+      - position: 2
+        entry: "SEMMENS, Rachel (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "NEVILLE, Lisa (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "KRIZ, Jackie (VICTORIAN SOCIALISTS)"
+      - position: 5
+        entry: "ADAMS, Naomi (ANIMAL JUSTICE PARTY)"
+  "Benambra District":
+    draw_seed: "812b3cf9782ee1d67bee7f7893b88a6faa8d543ec39557f2201fb114482707d2"
+    seed: "d9d7698bad778972e4cc6850657c007145d99b31db97212bdd411ec175b5839d"
+    order:
+      - position: 1
+        entry: "KNIGHT, Josh (SHOOTERS, FISHERS & FARMERS VIC)"
+      - position: 2
+        entry: "TILLEY, Bill (LIBERAL)"
+      - position: 3
+        entry: "O'CONNOR, Jenny"
+      - position: 4
+        entry: "HAWKINS, Jacqui"
+      - position: 5
+        entry: "TAIT, Mark (AUSTRALIAN LABOR PARTY)"
+      - position: 6
+        entry: "BARDSLEY, John (AUSTRALIAN GREENS)"
+  "Bendigo East District":
+    draw_seed: "55c25c1bfae527bd01fc396e9b3d262b3f81ae5964901d0434bc37edd72613d4"
+    seed: "01fd92785612d931855812d3fa4bc54450f6849d69837ea43e850eca623be6b9"
+    order:
+      - position: 1
+        entry: "BELARDINELLI, Michael"
+      - position: 2
+        entry: "ALLAN, Jacinta (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "LEACH, Helen (LABOUR DLP)"
+      - position: 4
+        entry: "ELLIS, Ian (LIBERAL)"
+      - position: 5
+        entry: "THOMSON, Nakita (AUSTRALIAN GREENS)"
+      - position: 6
+        entry: "BROAD, Gaelle (THE NATIONALS)"
+  "Bendigo West District":
+    draw_seed: "f7920ff3265c29bd72ef07f6492a64161495a66287b266aac8dc99ef1db24e04"
+    seed: "1d101189a2eee07e4f0cfe937978ae91283f2bb9649eed43ea00756468dacb9c"
+    order:
+      - position: 1
+        entry: "WHELAN, Laurie (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "EDWARDS, Maree (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "NUSKE, Marilyn (ANIMAL JUSTICE PARTY)"
+      - position: 4
+        entry: "FINN, Kevin (LIBERAL)"
+  "Bentleigh District":
+    draw_seed: "97c3b2305a214a3ee00f528fb1c6546da319d35cf536ec22e60f6919900a321c"
+    seed: "b4f486f49f83a63e912a03081cfa275dff0e071f1701e6f0d6521a2a462a100f"
+    order:
+      - position: 1
+        entry: "FRASER, Fi (LABOUR DLP)"
+      - position: 2
+        entry: "DEKIERE, Sarah (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "STAIKOS, Nick (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "SULLIVAN, Ellie Jean (DERRYN HINCH'S JUSTICE PARTY)"
+      - position: 5
+        entry: "MAVROYENI, George"
+      - position: 6
+        entry: "VERZIJL, Hans (SUSTAINABLE AUSTRALIA)"
+      - position: 7
+        entry: "CHELLAPPAH, Naren (ANIMAL JUSTICE PARTY)"
+      - position: 8
+        entry: "JUDAH, Asher (LIBERAL)"
+      - position: 9
+        entry: "STOTT, Dave (FIONA PATTEN'S REASON PARTY)"
+      - position: 10
+        entry: "LOBO, Oscar"
+  "Box Hill District":
+    draw_seed: "2828d491aff2d318a9d4994157fd069755231aadf3428056251f33f36a40cc6b"
+    seed: "e62d8ba4d20ef58d44e422e3d7fbbac86b987165d71079f8d79c5f523a6a753b"
+    order:
+      - position: 1
+        entry: "SUN, Sophia (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "CLARK, Robert (LIBERAL)"
+      - position: 3
+        entry: "HAMER, Paul (AUSTRALIAN LABOR PARTY)"
+  "Brighton District":
+    draw_seed: "aef51bfd92b388a9fbdfe039821b8168b6e57cf87b020dea8c363399876d3bfc"
+    seed: "0c9f419c49f80025f817c68597958525638a2cacc22caa55f5eec69dd26ce507"
+    order:
+      - position: 1
+        entry: "PRIDHAM, Alison (SUSTAINABLE AUSTRALIA)"
+      - position: 2
+        entry: "MARTIN, Declan (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "CASLEY, John Tiger"
+      - position: 4
+        entry: "NEWBURY, James (LIBERAL)"
+      - position: 5
+        entry: "TAYLOR, Cathy (ANIMAL JUSTICE PARTY)"
+      - position: 6
+        entry: "COPSEY, Katherine (AUSTRALIAN GREENS)"
+  "Broadmeadows District":
+    draw_seed: "100065c99ff26c5e8d203de47ff1a39d5dbde863e6e69d67ac8852c9d70d42a0"
+    seed: "bb4302049a1eba2c746030ee6a4d0578b94d0879f6fe291a335ae4a38da8542c"
+    order:
+      - position: 1
+        entry: "MCGUIRE, Frank (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "DOW, Jenny (LIBERAL)"
+      - position: 3
+        entry: "SMALL, Jerome (VICTORIAN SOCIALISTS)"
+      - position: 4
+        entry: "TATE, Sheriden (AUSTRALIAN GREENS)"
+  "Brunswick District":
+    draw_seed: "26672f9eb1debb6009daf03756388e565d1ce8fbad15e0e0e1155d4d14279e4a"
+    seed: "04771545afc7cded77a4d7a73986fef6ee8a39504efb42d4a138ecff99b7251d"
+    order:
+      - position: 1
+        entry: "SOURASIS, Kerry"
+      - position: 2
+        entry: "WOJTONIS, Adam (LIBERAL)"
+      - position: 3
+        entry: "COLLINS, Noel (LIBERAL DEMOCRATS)"
+      - position: 4
+        entry: "READ, Tim (AUSTRALIAN GREENS)"
+      - position: 5
+        entry: "O'CONNOR, Cindy (AUSTRALIAN LABOR PARTY)"
+      - position: 6
+        entry: "DEVENY, Catherine (FIONA PATTEN'S REASON PARTY)"
+      - position: 7
+        entry: "GEORGIOU, George"
+      - position: 8
+        entry: "ANDERSON, Christopher"
+      - position: 9
+        entry: "MILES, Christopher (ANIMAL JUSTICE PARTY)"
+  "Bulleen District":
+    draw_seed: "e0b7d653e39b5dd86a06ca8d2cb2f60a2a77dc8f993a8fd820974d420acecfa4"
+    seed: "bdfed34a5605e7087c459a5d2c47614d44d23dff1b359e728eafc29cfac2f6f1"
+    order:
+      - position: 1
+        entry: "GUY, Matthew (LIBERAL)"
+      - position: 2
+        entry: "MACKENZIE, Fiona (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "KEARNEY, Chris (AUSTRALIAN GREENS)"
+  "Bundoora District":
+    draw_seed: "39e6402ae994cf83567adada219bac02af4bc6834f191ffc538befb3c4f33633"
+    seed: "fa362dc87bfe12cf9488cf2791ced9cb5e496b14b5b93a068ca0cbce8f19d14c"
+    order:
+      - position: 1
+        entry: "BAKER, Bryce (FIONA PATTEN'S REASON PARTY)"
+      - position: 2
+        entry: "BROOKS, Colin (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "MULHOLLAND, Jenny (LIBERAL)"
+      - position: 4
+        entry: "STANYON, Clement (AUSTRALIAN GREENS)"
+      - position: 5
+        entry: "ANDREWARTHA, Jacob (VICTORIAN SOCIALISTS)"
+      - position: 6
+        entry: "WHITFIELD, Rodney (ANIMAL JUSTICE PARTY)"
+  "Buninyong District":
+    draw_seed: "65eb06b9d0e2d2fb7fa2c22326e5673217656faf8c9673042f2de5eabc6edb0c"
+    seed: "8c87299df23892878e1f597d94a88e38f108b88302579794c5fba1854510ebec"
+    order:
+      - position: 1
+        entry: "McKENDRICK, Jane (VICTORIAN SOCIALISTS)"
+      - position: 2
+        entry: "SETTLE, Michaela (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "MORRISON, Wendy (ANIMAL JUSTICE PARTY)"
+      - position: 4
+        entry: "WATTERS, Lindsay"
+      - position: 5
+        entry: "KILMARTIN, Andrew (LIBERAL)"
+      - position: 6
+        entry: "ECKEL, Brendan"
+      - position: 7
+        entry: "COLBERT, Dianne"
+      - position: 8
+        entry: "ZIBELL, Linda (AUSTRALIAN GREENS)"
+  "Burwood District":
+    draw_seed: "b572b5ca255afc5cd4f74c940a11696b7f6c6e0806112f41fd3072e73046bf3d"
+    seed: "3cfcc59490c2c170b16891a53c018f57e6e887454c5880056aee4627d9872d19"
+    order:
+      - position: 1
+        entry: "FOWLES, Will (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "WILLIAMS, Andrew (SUSTAINABLE AUSTRALIA)"
+      - position: 3
+        entry: "WATT, Graham (LIBERAL)"
+      - position: 4
+        entry: "ROSS, Graham (AUSTRALIAN GREENS)"
+      - position: 5
+        entry: "BEATTIE, Amanda (ANIMAL JUSTICE PARTY)"
+  "Carrum District":
+    draw_seed: "df399c9c4d0fc5933613e8972e50818a6f8af77ea3b10e72f780aab32eec6050"
+    seed: "71282dbc01c1277c5da102049bd2f046f4b6718dcf3664e090e298af3170221c"
+    order:
+      - position: 1
+        entry: "YADAV, Santosh Kumar (TRANSPORT MATTERS)"
+      - position: 2
+        entry: "THOMPSON, Braeden (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "BAUER, Donna (LIBERAL)"
+      - position: 4
+        entry: "PHILPOTT-SMART, Simone (DERRYN HINCH'S JUSTICE PARTY)"
+      - position: 5
+        entry: "KILKENNY, Sonya (AUSTRALIAN LABOR PARTY)"
+      - position: 6
+        entry: "BOWDEN, Jennifer (LABOUR DLP)"
+      - position: 7
+        entry: "TELLESSON, Michael"
+  "Caulfield District":
+    draw_seed: "b32394c6946ffc878e3f77789f08217e5ba7c115b730f7a95b66228ababc92a9"
+    seed: "eca1dab05bc4f7283a4f0894ed858af7cde911ee8cdfb0b986bd4d0af08eeb93"
+    order:
+      - position: 1
+        entry: "BAVATI, Aviya (SUSTAINABLE AUSTRALIA)"
+      - position: 2
+        entry: "MATHEW, Dinesh (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "EVANS, Troy (ANIMAL JUSTICE PARTY)"
+      - position: 4
+        entry: "SOUTHWICK, David (LIBERAL)"
+      - position: 5
+        entry: "GRASSO, Sorina (AUSTRALIAN LABOR PARTY)"
+  "Clarinda District":
+    draw_seed: "59c2ac20d3d69e10ff556a3c44ff1b52e4040fbce0459352e90308a998f20b29"
+    seed: "0195ca7492ed60f884cd635fab59749808f0c8ae86faed43fcf3ebe6e256b3aa"
+    order:
+      - position: 1
+        entry: "GARDNER, Michael James"
+      - position: 2
+        entry: "BEVINAKOPPA, Gandhi (LIBERAL)"
+      - position: 3
+        entry: "ZHUANG, Zhi Gang (TRANSPORT MATTERS)"
+      - position: 4
+        entry: "FERGEUS, Josh (AUSTRALIAN GREENS)"
+      - position: 5
+        entry: "TAK, Meng Heang (AUSTRALIAN LABOR PARTY)"
+  "Cranbourne District":
+    draw_seed: "6f86f50575cb60d5d27f2e4c343fde89ab33b7a1cc7fdb556eecbcba2388b7ae"
+    seed: "98d1cf31b67b186c98da02330f9dade8a32be120316d80cf088f69a56c7f8540"
+    order:
+      - position: 1
+        entry: "SINGH, Tarlochan (TRANSPORT MATTERS)"
+      - position: 2
+        entry: "RAGUPATHY, Ravi"
+      - position: 3
+        entry: "RICHARDS, Pauline (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "HERMANS, Ann-Marie (LIBERAL)"
+      - position: 5
+        entry: "TILTON, Jake (AUSTRALIAN GREENS)"
+      - position: 6
+        entry: "JAKOBI, Susan"
+      - position: 7
+        entry: "SOK, Edward (LABOUR DLP)"
+      - position: 8
+        entry: "FOSBERRY, Norman"
+      - position: 9
+        entry: "SOULTANIDIS, Jason (DERRYN HINCH'S JUSTICE PARTY)"
+  "Croydon District":
+    draw_seed: "759cb398b5671a3759cd420c08c609c8cb62eb25172ec3ddcd5a3ee29961f5a4"
+    seed: "8808a8ba81a07b2bc917bf65015995de893d451f15eef216bc12adba60fdb368"
+    order:
+      - position: 1
+        entry: "COSTANTINO, Vinita (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "O'FLYNN, Caleb (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "HODGETT, David (LIBERAL)"
+      - position: 4
+        entry: "CUSACK, Josh (AUSTRALIAN LABOR PARTY)"
+  "Dandenong District":
+    draw_seed: "72318f8bc42fa35f828e5de18f80084600fa96ed23500e9640f73d3395c4f578"
+    seed: "1ef211c84b6feafaee81f17174522e065132bb28d7c0dc4d6a192d52c5f57cd8"
+    order:
+      - position: 1
+        entry: "GARAD, Rhonda (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "PERERA, Virosh (LIBERAL)"
+      - position: 3
+        entry: "AHMED, Afroz (TRANSPORT MATTERS)"
+      - position: 4
+        entry: "WILLIAMS, Gabrielle (AUSTRALIAN LABOR PARTY)"
+  "Eastern Metropolitan Region, groups":
+    draw_seed: "a380390073258e713cceca3e077889be0e8378d07d745ab7ed23622b315274ed"
+    seed: "1133dd91899ccdcc18ef72d123edbf2c997b43728934de510fc1299f627474c6"
+    order:
+      - position: 1
+        entry: "LIBERAL DEMOCRATS"
+      - position: 2
+        entry: "AUSTRALIAN COUNTRY PARTY"
+      - position: 3
+        entry: "DERRYN HINCH'S JUSTICE PARTY"
+      - position: 4
+        entry: "HEALTH AUSTRALIA PARTY"
+      - position: 5
+        entry: "AUSTRALIAN LIBERTY ALLIANCE"
+      - position: 6
+        entry: "SHOOTERS, FISHERS & FARMERS VIC"
+      - position: 7
+        entry: "LIBERAL"
+      - position: 8
+        entry: "AUSTRALIAN GREENS"
+      - position: 9
+        entry: "AUSTRALIAN LABOR PARTY"
+      - position: 10
+        entry: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+      - position: 11
+        entry: "LABOUR DLP"
+      - position: 12
+        entry: "HUDSON 4 NV"
+      - position: 13
+        entry: "FIONA PATTEN'S REASON PARTY"
+      - position: 14
+        entry: "AUSSIE BATTLER PARTY"
+      - position: 15
+        entry: "VICTORIAN SOCIALISTS"
+      - position: 16
+        entry: "SUSTAINABLE AUSTRALIA"
+      - position: 17
+        entry: "TRANSPORT MATTERS"
+      - position: 18
+        entry: "ANIMAL JUSTICE PARTY"
+  "Eastern Victoria Region, groups":
+    draw_seed: "c8b769118598c07211361e0267c2c3d212a641a6c7322cb56fcb5c6b000df195"
+    seed: "8093c7abc795c2f7d28094ea46b3960656d332b95b6d835179fd674aaabafd7a"
+    order:
+      - position: 1
+        entry: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+      - position: 2
+        entry: "LIBERAL DEMOCRATS"
+      - position: 3
+        entry: "TRANSPORT MATTERS"
+      - position: 4
+        entry: "HEALTH AUSTRALIA PARTY"
+      - position: 5
+        entry: "SUSTAINABLE AUSTRALIA"
+      - position: 6
+        entry: "FIONA PATTEN'S REASON PARTY"
+      - position: 7
+        entry: "AUSTRALIAN LIBERTY ALLIANCE"
+      - position: 8
+        entry: "AUSTRALIAN LABOR PARTY"
+      - position: 9
+        entry: "SHOOTERS, FISHERS & FARMERS VIC"
+      - position: 10
+        entry: "AUSTRALIAN COUNTRY PARTY"
+      - position: 11
+        entry: "LIBERAL/THE NATIONALS"
+      - position: 12
+        entry: "HUDSON 4 NV"
+      - position: 13
+        entry: "ANIMAL JUSTICE PARTY"
+      - position: 14
+        entry: "AUSSIE BATTLER PARTY"
+      - position: 15
+        entry: "AUSTRALIAN GREENS"
+      - position: 16
+        entry: "DERRYN HINCH'S JUSTICE PARTY"
+      - position: 17
+        entry: "VICTORIAN SOCIALISTS"
+      - position: 18
+        entry: "LABOUR DLP"
+  "Eastern Victoria Region, ungrouped candidates":
+    draw_seed: "5349e79fe458f4457b4b7806b89c6bf6b7c6972350c55817a9fa9617f1bbb6ae"
+    seed: "7a3216e07809db89d812a4cb181d4b0ed5067238de41d9507d63cd12c14c373d"
+    order:
+      - position: 1
+        entry: "FOZARD, Michael Stewart"
+  "Eildon District":
+    draw_seed: "400ef1f37f75916727be666dccf175303796434009d00c930b0ae52ea642c715"
+    seed: "4fbffbe33e10438ba5f11de8b864cecb1c0148e27edaa8808e017543530856c9"
+    order:
+      - position: 1
+        entry: "BRENNAN, Sally (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "DEACON, Ken (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "DUNSCOMBE, Michelle"
+      - position: 4
+        entry: "McLEISH, Cindy (LIBERAL)"
+  "Eltham District":
+    draw_seed: "9ac5fb3ff477c3a83abab5f45b9ccd602f0157ac35ca59d192e565f4988d371f"
+    seed: "a3cc646a430d02880050293eb45c2ac8f04728dd7340a527fbe2f37699c0c9b8"
+    order:
+      - position: 1
+        entry: "WARD, Vicki (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "McGOWAN, Nick (LIBERAL)"
+      - position: 3
+        entry: "GOODMAN, Matthew (AUSTRALIAN GREENS)"
+      - position: 4
+        entry: "O'BRIEN, Peter (LABOUR DLP)"
+  "Essendon District":
+    draw_seed: "50ae10aea785ad6062de93f9bd23a361429d7ba8c61c0231c46d3990429dc13b"
+    seed: "87f066f6554ae552a409ce3598b683823d16f7ef55b6a9a29ef871900e0be62b"
+    order:
+      - position: 1
+        entry: "PEARSON, Danny (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "WILLIAMS, James (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "POTENZA, Gino (LIBERAL)"
+      - position: 4
+        entry: "CONNORS, Dermot (LABOUR DLP)"
+      - position: 5
+        entry: "BAKER, Kate"
+      - position: 6
+        entry: "LAWRENCE, Richard"
+  "Euroa District":
+    draw_seed: "6272d7bde62d177b5b95928c256fc5da47a72b8458c82d080d10c8f6198ec357"
+    seed: "d6cba750c1d04882808f694c24622864bb3b01628aab7cc9c111e333dc83c666"
+    order:
+      - position: 1
+        entry: "RYAN, Steph (THE NATIONALS)"
+      - position: 2
+        entry: "DEPPELER-MORTON, Fionna (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "FIRTH, Don"
+      - position: 4
+        entry: "CASSIDY, Keppel (AUSTRALIAN GREENS)"
+  "Evelyn District":
+    draw_seed: "321cf0559393166c007f8182f90a6c8f8695be1c7315c61ae36b1ec48764bab2"
+    seed: "8e9c670980b7fee2a1bed83b6c352d9e85092c6be253f6564b78a8836d6a9748"
+    order:
+      - position: 1
+        entry: "EVERIST, Brodie (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "VALLENCE, Bridget (LIBERAL)"
+      - position: 3
+        entry: "RITCHIE, Gail (AUSTRALIAN LABOR PARTY)"
+  "Ferntree Gully District":
+    draw_seed: "e62a9db59e76db04693764b033a98669e072dcbe53279b31574bcdbdf2ced7f2"
+    seed: "fa5a59a6423c230031fb8b221927e18d6a6df7423af58839027b7a986b62ae0b"
+    order:
+      - position: 1
+        entry: "RAYMOND, Steve (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "BUXTON, Julie (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "WAKELING, Nick (LIBERAL)"
+  "Footscray District":
+    draw_seed: "d23b8a66ead7d2f1ac444e91e1cfacc5d248aeea87d1d8b61f4095f2eb934230"
+    seed: "826b398e4652b82a7a59c6416492126878ca0cd91739c2ff8bdd86a7a0a61c5d"
+    order:
+      - position: 1
+        entry: "SUN, Shan (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "JOESIKA, Emete (LIBERAL)"
+      - position: 3
+        entry: "McALPINE, Angus (AUSTRALIAN GREENS)"
+      - position: 4
+        entry: "HALL, Katie (AUSTRALIAN LABOR PARTY)"
+  "Forest Hill District":
+    draw_seed: "adb7ceaec746248968a11fc6b6ad6b017bb4d4c5a8a01a1de304f0147338f3df"
+    seed: "f1ae3e973c4debb717ef4e87af3dc1fbc710e775e1cdb26f6bfcfb9f8c86ce92"
+    order:
+      - position: 1
+        entry: "ANGUS, Neil (LIBERAL)"
+      - position: 2
+        entry: "BHALLA, Naresh (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "KUMAR, Manoj (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "BAI, Claude"
+  "Frankston District":
+    draw_seed: "4b5e4c89bf4e977759b529624b198a59b20e584969e62e8aaa3094ddb07075c0"
+    seed: "99b1b952cab97cbfdab6328c20da036a8c5d32e577f614218c7330003a866e99"
+    order:
+      - position: 1
+        entry: "LANE, Colin (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "RUDRA, Jyothi (TRANSPORT MATTERS)"
+      - position: 3
+        entry: "LAMB, Michael (LIBERAL)"
+      - position: 4
+        entry: "PERSSON, James (ANIMAL JUSTICE PARTY)"
+      - position: 5
+        entry: "LONG, Michael (LABOUR DLP)"
+      - position: 6
+        entry: "KELSALL, Henry"
+      - position: 7
+        entry: "O'CONNELL, Lachlan (DERRYN HINCH'S JUSTICE PARTY)"
+      - position: 8
+        entry: "EDBROOKE, Paul (AUSTRALIAN LABOR PARTY)"
+  "Geelong District":
+    draw_seed: "725a9bfc1394807faf81ca69adb3466c359b93ec9833e796c8d5757001820061"
+    seed: "5de3f8015758eb6277f8c296cea331601dead8c642e4370b3e698bd0bbbf9f67"
+    order:
+      - position: 1
+        entry: "COUZENS, Christine (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "LYONS, Darryn"
+      - position: 3
+        entry: "NEWMAN, Lois (AUSTRALIAN GREENS)"
+      - position: 4
+        entry: "JACKA, Jacki (ANIMAL JUSTICE PARTY)"
+      - position: 5
+        entry: "FIDGE, Freya (LIBERAL)"
+      - position: 6
+        entry: "JUHASZ, Stephen"
+      - position: 7
+        entry: "HATHWAY, Sarah (VICTORIAN SOCIALISTS)"
+      - position: 8
+        entry: "WOLF, Gottfried"
+  "Gembrook District":
+    draw_seed: "5152d29ccb2aab796dc982d6e3a9c8094517e9e63576ea7902a965e29edf9b49"
+    seed: "a67781fd67075e6e7abaa3ec530b03c72adb8b0e8fd232cc6fea3aa850302f60"
+    order:
+      - position: 1
+        entry: "GALEA, Michael (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "GREGOROVICH, Amy (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "BATTIN, Brad (LIBERAL)"
+  "Gippsland East District":
+    draw_seed: "e36fc3bf6e57ff43a87cb88ad6615fb0cd29c9943a606e0e7912bc793995cb06"
+    seed: "94deee7b7d9035995161255f5580e7b1d9c856b24e0a5c361dd1a11936f0755c"
+    order:
+      - position: 1
+        entry: "FOSKEY, Deb (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "REEVES, Mark (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "BUCKLEY, Sonia (LIBERAL DEMOCRATS)"
+      - position: 4
+        entry: "NEOPHYTOU, George"
+      - position: 5
+        entry: "BULL, Tim (THE NATIONALS)"
+      - position: 6
+        entry: "GARRETT, Benjamin"
+      - position: 7
+        entry: "STEPHENSON, Matt"
+  "Gippsland South District":
+    draw_seed: "490b6639b19e3f846416010c569a0b77194434de271a070cc37848438887f968"
+    seed: "eedbf199c048ef1ce3f720cd20cc3b04f0e66edf04272c9e2ce166823d80ce46"
+    order:
+      - position: 1
+        entry: "ONLEY, Ian (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "RYAN, Denise (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "O'BRIEN, Danny (THE NATIONALS)"
+  "Hastings District":
+    draw_seed: "2f2100be24efdb7048e1615db906ee2d51c19051c6b58a0777b1df73e3b71ea0"
+    seed: "d05cd4947828c20c20737126554281fe3d1f100874c28abd55fae01926fa973b"
+    order:
+      - position: 1
+        entry: "LESSLIE, Nathan (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "MEYER, Simon (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "KNIGHT, Georgia (ANIMAL JUSTICE PARTY)"
+      - position: 4
+        entry: "BURGESS, Neale (LIBERAL)"
+  "Hawthorn District":
+    draw_seed: "1cfc0c5c7163eea66103d016b9a9134892375409ee5b5703424210ded4e9abea"
+    seed: "824cca1f0b69d24631d6c34fe9aa7a3d7c24e3de4303834e4b9fa9ab9651672e"
+    order:
+      - position: 1
+        entry: "KENNEDY, John Ormond (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "WRIGHT, Catherine (ANIMAL JUSTICE PARTY)"
+      - position: 3
+        entry: "PESUTTO, John (LIBERAL)"
+      - position: 4
+        entry: "PATERSON, Sophie (SUSTAINABLE AUSTRALIA)"
+      - position: 5
+        entry: "GRUMMET, Richard"
+      - position: 6
+        entry: "BIEBER, Nicholas (AUSTRALIAN GREENS)"
+  "Ivanhoe District":
+    draw_seed: "4ec0f7c6e7d12be20f432ffcc2f1da8aee70fd08ebd4b3e0f5d56204124ca561"
+    seed: "983624b7e5f9fe4d553dabff9b7556208125b5ec3f2fd079e6b772bda5350ae0"
+    order:
+      - position: 1
+        entry: "LANGDON, Craig"
+      - position: 2
+        entry: "JENKINS, Philip (LABOUR DLP)"
+      - position: 3
+        entry: "CARBINES, Anthony (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "CLARK, Monica (LIBERAL)"
+      - position: 5
+        entry: "CONLEY, Andrew (AUSTRALIAN GREENS)"
+  "Kew District":
+    draw_seed: "a5679da8a0845f466d2888dacbcf2a25222bf555afb249cb47938d9173e5fab3"
+    seed: "a2ab3a3fe478fe84840f3e5238329cbf3ad06a779192279a2edbb88f64227890"
+    order:
+      - position: 1
+        entry: "SMITH, Tim (LIBERAL)"
+      - position: 2
+        entry: "GARDINER, Bronwyn (ANIMAL JUSTICE PARTY)"
+      - position: 3
+        entry: "D'ARCY, Marg (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "MARKS, Alex (AUSTRALIAN GREENS)"
+      - position: 5
+        entry: "SCATURCHIO, Paul (SUSTAINABLE AUSTRALIA)"
+  "Keysborough District":
+    draw_seed: "cdc577ae8b9dc3beaae520a4eb2ca11f1bf7e7e07fefcd3025cd44fb3d0d1f2e"
+    seed: "c28de203178d83b34f1252ee53f69cd0041adc25c0c4c9a2839e50bd4e681d62"
+    order:
+      - position: 1
+        entry: "JEGES, Helen (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "McALPINE, Ken (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "VO, Hung"
+      - position: 4
+        entry: "TAYLOR, Darrel (LIBERAL)"
+      - position: 5
+        entry: "AFZAL, Usman Mohammed (TRANSPORT MATTERS)"
+      - position: 6
+        entry: "PAKULA, Martin (AUSTRALIAN LABOR PARTY)"
+  "Kororoit District":
+    draw_seed: "6769b6135053b39eea7c863c876f3b0156a74f1ed32055b32943c289b50c578e"
+    seed: "9ebf84dc7ec2805907098f47b6a6665625fc0155edc453dfb3f9a37a1e882b34"
+    order:
+      - position: 1
+        entry: "WARING, Rohan (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "DIVITA, Katherine (ANIMAL JUSTICE PARTY)"
+      - position: 3
+        entry: "HAQUE, Golam (LIBERAL)"
+      - position: 4
+        entry: "KAIROUZ, Marlene (AUSTRALIAN LABOR PARTY)"
+  "Lara District":
+    draw_seed: "67f5690f8cb3a1742a566d2f276633355d821c79c4946562a34453a9c072bede"
+    seed: "38844c875b01b0df1d77e97f322676af47c4e7d01934040c2f0f6b70e98ba90f"
+    order:
+      - position: 1
+        entry: "CARDIGAN, Dean (VICTORIAN SOCIALISTS)"
+      - position: 2
+        entry: "BAKER, Bronwen (ANIMAL JUSTICE PARTY)"
+      - position: 3
+        entry: "Di PASQUALE, Melissa (LIBERAL)"
+      - position: 4
+        entry: "EREN, John (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "FORBES, Amber (AUSTRALIAN GREENS)"
+  "Lowan District":
+    draw_seed: "1c8443212e842d1b1d8668f9688da1cc24391da80ec1bcbc422a46036ff0fcf5"
+    seed: "b82d6fdcc002b1c9888951e836c8a6bac07d7f5c2c7ec883624f6f3165db33df"
+    order:
+      - position: 1
+        entry: "SHEA, Barry"
+      - position: 2
+        entry: "LANE, Richard (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "KEALY, Emma (THE NATIONALS)"
+      - position: 4
+        entry: "GRENFELL, Trevor (VICTORIAN SOCIALISTS)"
+      - position: 5
+        entry: "BILLI, Maurice (AUSTRALIAN LABOR PARTY)"
+  "Macedon District":
+    draw_seed: "cef5863af88bf7727c04aed4da4a69d5b9460e16f5083dbb590be8ca2d89a65d"
+    seed: "7ea1aa0fb31b40e951f62433bba4d591b1e01ed31248c2388a75fe226d220ce9"
+    order:
+      - position: 1
+        entry: "MILLAR, Amanda (LIBERAL)"
+      - position: 2
+        entry: "THOMAS, Mary-Anne (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "THESING, Ralf (AUSTRALIAN GREENS)"
+      - position: 4
+        entry: "BAKES, Rob"
+      - position: 5
+        entry: "PARRAMORE, Ruth (ANIMAL JUSTICE PARTY)"
+      - position: 6
+        entry: "O'BRIEN, Tony (LABOUR DLP)"
+  "Malvern District":
+    draw_seed: "9d8929fd2b9c979d8eb7c41ac9cb498f344946efb3c62ee72b3fa374fbf9a38a"
+    seed: "53904afeaaba3d55abd82135292a35f08e14f77ad218993d9857fb3667df91c2"
+    order:
+      - position: 1
+        entry: "O'BRIEN, Michael (LIBERAL)"
+      - position: 2
+        entry: "MORGAN, Polly (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "MORAN, Michaela (SUSTAINABLE AUSTRALIA)"
+      - position: 4
+        entry: "SQUIRES, Oliver (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "FEILD, Candace (ANIMAL JUSTICE PARTY)"
+  "Melbourne District":
+    draw_seed: "c118907d4def5c065d89fb51ec14455ddd1da772d5b53cd83e5ddb181d984d25"
+    seed: "390712d5b228f2c00787f83c91ca3141fbe820fb69ae5794a5cc83c585fb4390"
+    order:
+      - position: 1
+        entry: "CLOSE, Leo (FIONA PATTEN'S REASON PARTY)"
+      - position: 2
+        entry: "POPE, Lawrence (ANIMAL JUSTICE PARTY)"
+      - position: 3
+        entry: "HANLON, Peter"
+      - position: 4
+        entry: "FUHRMANN, Kim (AUSSIE BATTLER PARTY)"
+      - position: 5
+        entry: "SCHADE, Darin (LIBERAL)"
+      - position: 6
+        entry: "ROOKES, Benjamin (LIBERAL DEMOCRATS)"
+      - position: 7
+        entry: "KANIS, Jennifer (AUSTRALIAN LABOR PARTY)"
+      - position: 8
+        entry: "SANDELL, Ellen (AUSTRALIAN GREENS)"
+  "Melton District":
+    draw_seed: "9e9ec64ed3160ad09b8b29f1b607011c24c59501cee3bdc7fbf46d820c962f41"
+    seed: "45308948bbc5d4bca7a2d96b21cc3d7df2f3aa6684ca2eeddf3032012cb16a38"
+    order:
+      - position: 1
+        entry: "BINGHAM, Jarrod"
+      - position: 2
+        entry: "RAMSEY, Sophie"
+      - position: 3
+        entry: "BENNETT, Victor (LABOUR DLP)"
+      - position: 4
+        entry: "TURNER, Bob"
+      - position: 5
+        entry: "STIRLING, Grant"
+      - position: 6
+        entry: "BIRCHALL, Ian"
+      - position: 7
+        entry: "GUY, Ron (VICTORIAN SOCIALISTS)"
+      - position: 8
+        entry: "LANG, Daryl"
+      - position: 9
+        entry: "MILTON, Tania (ANIMAL JUSTICE PARTY)"
+      - position: 10
+        entry: "MCGHIE, Stephen John (AUSTRALIAN LABOR PARTY)"
+      - position: 11
+        entry: "SINGH, Harkirat (AUSTRALIAN GREENS)"
+      - position: 12
+        entry: "FARROW, Ryan (LIBERAL)"
+  "Mildura District":
+    draw_seed: "86b5d87dc4388edaa9f9db889cf2d8755bfb6e83b68f4ca8ea7cb60980a4f0c9"
+    seed: "cf3b3a33c923efa13be0068843ae62e742d1a287d96fdcd859317f5ff3d0a436"
+    order:
+      - position: 1
+        entry: "MILNE, Cathryn (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "TIMMIS, Steven John"
+      - position: 3
+        entry: "CUPPER, Ali"
+      - position: 4
+        entry: "CRISP, Peter (THE NATIONALS)"
+      - position: 5
+        entry: "ALESSI, Tony (AUSTRALIAN LABOR PARTY)"
+  "Mill Park District":
+    draw_seed: "6e5779d4caf5c0bbee83fda0bd1bcebd67c6e1e130d89e4fc4874f9ced7f2e69"
+    seed: "7355de2e23281b404791b26eef6ee62db9860f26842a90de7f9fce1430f46822"
+    order:
+      - position: 1
+        entry: "SIMONS, Marcia (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "EDWARDS, Alexander (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "SINGH, Lakhwinder (LIBERAL)"
+      - position: 4
+        entry: "D'AMBROSIO, Lily (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "REICH, Nicholas (VICTORIAN SOCIALISTS)"
+  "Monbulk District":
+    draw_seed: "2775029410a304da33abd81b405f9417c6b912aefbe8689e819e6df80fd74607"
+    seed: "4d3e0ffe70d6dae9d84ec9bdeea884914ca50c47a0aa03ae7833966a33190592"
+    order:
+      - position: 1
+        entry: "MERLINO, James (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "CROOK, Jordan"
+      - position: 3
+        entry: "SCHURINK, John (LIBERAL)"
+      - position: 4
+        entry: "HICKS, Liz (AUSTRALIAN GREENS)"
+      - position: 5
+        entry: "NORMAN, Joshua James (LABOUR DLP)"
+  "Mordialloc District":
+    draw_seed: "1c815835ed850ed563426bd80ae45d62871eaff4ba1dc2f5a46fd6ed978d7297"
+    seed: "8470e90b207544da56c3f8249b0aec920ddf34ec00666c57b5d5d45a4bf533d7"
+    order:
+      - position: 1
+        entry: "CURRIE, Bronwyn (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "PHILLIPS, Peter (LABOUR DLP)"
+      - position: 3
+        entry: "VERMA, Amit (TRANSPORT MATTERS)"
+      - position: 4
+        entry: "RICHARDSON, Tim (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "REID, Phil"
+      - position: 6
+        entry: "GLEDHILL, Geoff (LIBERAL)"
+      - position: 7
+        entry: "TAYLOR, Hamish (AUSTRALIAN GREENS)"
+      - position: 8
+        entry: "WATSON, Stephen"
+      - position: 9
+        entry: "SULLIVAN, Peter (DERRYN HINCH'S JUSTICE PARTY)"
+      - position: 10
+        entry: "NOLAN, Robyn"
+  "Mornington District":
+    draw_seed: "a98dfcd29684f5cccfe41a7dad8c097138541f3d1f00f6b2137738c8fd07b557"
+    seed: "b6cc73d27938971353553b801ec5a0c1db3f9a580de28b5879760434dcb9dd09"
+    order:
+      - position: 1
+        entry: "SINCLAIR, David (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "JACK, Tyson (ANIMAL JUSTICE PARTY)"
+      - position: 3
+        entry: "WHITE, Ryan (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "MORRIS, David (LIBERAL)"
+  "Morwell District":
+    draw_seed: "b3f0c86f905af176788425fc0353f8b554833caa8f420298d2669003d80654eb"
+    seed: "0e6e165c09239e4ec45e769541ee3a47d2c391bba69abb49c2b7842fe6fa26e0"
+    order:
+      - position: 1
+        entry: "BURGESS, Ray"
+      - position: 2
+        entry: "BOND, Sheridan (THE NATIONALS)"
+      - position: 3
+        entry: "LUND, Tracie"
+      - position: 4
+        entry: "SINDT, Christine"
+      - position: 5
+        entry: "CAFFREY, Daniel (AUSTRALIAN GREENS)"
+      - position: 6
+        entry: "HARRIMAN, Dale (LIBERAL)"
+      - position: 7
+        entry: "NORTHE, Russell"
+      - position: 8
+        entry: "MUIR, Ricky (SHOOTERS, FISHERS & FARMERS VIC)"
+      - position: 9
+        entry: "KEEN, Nathan (LABOUR DLP)"
+      - position: 10
+        entry: "RICHARDS, Mark (AUSTRALIAN LABOR PARTY)"
+      - position: 11
+        entry: "DIGGINS, Reece (AUSSIE BATTLER PARTY)"
+  "Mount Waverley District":
+    draw_seed: "1293f873c88f8b0898ea41c0e0557ad5ea91fb794bcea3a9e57a4642533fe40c"
+    seed: "aacd47252114d06a308a1544dae32b9ee1a5344d608ce1b3d7a703eb42502490"
+    order:
+      - position: 1
+        entry: "GIDLEY, Michael (LIBERAL)"
+      - position: 2
+        entry: "McCARTHY, Justin (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "FREGON, Matt (AUSTRALIAN LABOR PARTY)"
+  "Mulgrave District":
+    draw_seed: "8d9f3e8dc34430119fc03cdee164af603a284320d2b97835b840a1c14bb700b6"
+    seed: "1c2aae381180628cd52b418f5318dc95d2068032d09ea642ff4cbdfbb96e69dc"
+    order:
+      - position: 1
+        entry: "RAJASINGHE, Ovi (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "ANDREWS, Daniel (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "MALIK, Nadeem (TRANSPORT MATTERS)"
+      - position: 4
+        entry: "DAVENPORT, Maree (LIBERAL)"
+      - position: 5
+        entry: "KELLY, Des (LABOUR DLP)"
+  "Murray Plains District":
+    draw_seed: "fde4af7683cbec8fd4fffb1408137fe5e2c2441e0eea8868dacefd872d46f3fb"
+    seed: "74de2886a416128cb3ad509437eb552b630a5be4191fbc19cfafdf47ad2d1891"
+    order:
+      - position: 1
+        entry: "WILLIAMS, Peter (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "CHRISTOE, Ian (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "STRAUB, Daniel Allan (SHOOTERS, FISHERS & FARMERS VIC)"
+      - position: 4
+        entry: "WALSH, Peter (THE NATIONALS)"
+  "Narracan District":
+    draw_seed: "bd0076509858ec0a5e6d6ae943330e61a0de9d9538727ff28451881fb037f643"
+    seed: "2d899db8a912fea5f020f6ba11e5693347e535397cef5cd4ba6ecac3218db147"
+    order:
+      - position: 1
+        entry: "HORNSTRA, William (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "MAXFIELD, Christine (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "IERFONE, Carlo"
+      - position: 4
+        entry: "LAMBDEN, Guss"
+      - position: 5
+        entry: "BLACKWOOD, Gary (LIBERAL)"
+  "Narre Warren North District":
+    draw_seed: "3ada761b32bff149ffec72cceeb9c59bd4cdb76725e9ecdf51bbfe06eadcbb5e"
+    seed: "7d5b227738a440f9c8ae048752907514c04c7c71f03f5df04a60dadf458099e3"
+    order:
+      - position: 1
+        entry: "DONNELLAN, Luke (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "GREISS, Sami (LABOUR DLP)"
+      - position: 3
+        entry: "MAHMOOD, Zeeshan (TRANSPORT MATTERS)"
+      - position: 4
+        entry: "FITZGERALD, Vikki (LIBERAL)"
+      - position: 5
+        entry: "BAUER, Stefanie (AUSTRALIAN GREENS)"
+  "Narre Warren South District":
+    draw_seed: "09ca52b16cb8d5460dccd616478c47eb5674e52d37eba036bd0a2371b4fa5823"
+    seed: "ffa3ace22632592f6767467cf3341e3ffd8ecbf451662d9c8394d0397a7ec89b"
+    order:
+      - position: 1
+        entry: "MAAS, Gary (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "SINGH, Gagandeep (TRANSPORT MATTERS)"
+      - position: 3
+        entry: "SEREY, Susan (LIBERAL)"
+      - position: 4
+        entry: "BUTLER, Michael (AUSTRALIAN GREENS)"
+  "Nepean District":
+    draw_seed: "a37da5edc44a5841c4807d08a9f6a82601583d921e083efa54399804ee8136fd"
+    seed: "47f170dd12f8a4fe1cd3f45f02175f9ebe68a78ee65e0c101cd8e7f6816ef31a"
+    order:
+      - position: 1
+        entry: "GULLY, Rodger"
+      - position: 2
+        entry: "SAUNDERS, Paul (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "BRAYNE, Chris (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "JOSEPH, Russell (LIBERAL)"
+      - position: 5
+        entry: "MULVANY, Simon"
+  "Niddrie District":
+    draw_seed: "592119672a846fc98d07f9176c9903e753217569848062d230bca9eb779e8b35"
+    seed: "d1a78db04224b9b9831274719c2c13487b9a48e68148ee07581b8a6eb673c128"
+    order:
+      - position: 1
+        entry: "PRIMMER, Rebbecca (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "REESON, Ben (LIBERAL)"
+      - position: 3
+        entry: "CARROLL, Ben (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "DESMARAIS, Jean-Luke (AUSTRALIAN GREENS)"
+  "Northcote District":
+    draw_seed: "1cf97b4948e1418f027af2e084ce2eae0cce683ec46d688e1355b24d5982d171"
+    seed: "ac539ff0aa84a9d4f235578cb85391003e05121a5312b4b770861d3a9e10f94c"
+    order:
+      - position: 1
+        entry: "EDWARDS, Bryony"
+      - position: 2
+        entry: "SMARRELLI, Franca (FIONA PATTEN'S REASON PARTY)"
+      - position: 3
+        entry: "THEOPHANOUS, Kat (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "FINK, Samuel (LIBERAL DEMOCRATS)"
+      - position: 5
+        entry: "THORPE, Lidia (AUSTRALIAN GREENS)"
+      - position: 6
+        entry: "BRAMANTE, David (ANIMAL JUSTICE PARTY)"
+      - position: 7
+        entry: "MacISAAC, John (LIBERAL)"
+  "Northern Metropolitan Region, groups":
+    draw_seed: "3924e8438b186723a160f3cb3f608b59d23ce5d7779aaf3cc707ccc954ff184f"
+    seed: "97fd8f8400af6c94ebdce2178c835de6a4df36b2d80a54747d55cd2622ce92a0"
+    order:
+      - position: 1
+        entry: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+      - position: 2
+        entry: "DERRYN HINCH'S JUSTICE PARTY"
+      - position: 3
+        entry: "VICTORIAN SOCIALISTS"
+      - position: 4
+        entry: "AUSTRALIAN GREENS"
+      - position: 5
+        entry: "AUSSIE BATTLER PARTY"
+      - position: 6
+        entry: "VOTE 1 LOCAL JOBS"
+      - position: 7
+        entry: "TRANSPORT MATTERS"
+      - position: 8
+        entry: "HUDSON 4 NV"
+      - position: 9
+        entry: "HEALTH AUSTRALIA PARTY"
+      - position: 10
+        entry: "LABOUR DLP"
+      - position: 11
+        entry: "SHOOTERS, FISHERS & FARMERS VIC"
+      - position: 12
+        entry: "FIONA PATTEN'S REASON PARTY"
+      - position: 13
+        entry: "SUSTAINABLE AUSTRALIA"
+      - position: 14
+        entry: "LIBERAL DEMOCRATS"
+      - position: 15
+        entry: "AUSTRALIAN LIBERTY ALLIANCE"
+      - position: 16
+        entry: "LIBERAL"
+      - position: 17
+        entry: "AUSTRALIAN COUNTRY PARTY"
+      - position: 18
+        entry: "ANIMAL JUSTICE PARTY"
+      - position: 19
+        entry: "AUSTRALIAN LABOR PARTY"
+  "Northern Victoria Region, groups":
+    draw_seed: "d36e3e932cda866f21c8da1c6433ed56f9a1c23ea4ee270b94f791232e36b43b"
+    seed: "99b9715bb7fecf2208af0450dfc1ba5c0fe16689bedfd1fb5a22c2ff999c0b25"
+    order:
+      - position: 1
+        entry: "SUSTAINABLE AUSTRALIA"
+      - position: 2
+        entry: "AUSTRALIAN COUNTRY PARTY"
+      - position: 3
+        entry: "SHOOTERS, FISHERS & FARMERS VIC"
+      - position: 4
+        entry: "DERRYN HINCH'S JUSTICE PARTY"
+      - position: 5
+        entry: "LIBERAL/THE NATIONALS"
+      - position: 6
+        entry: "AUSTRALIAN LIBERTY ALLIANCE"
+      - position: 7
+        entry: "AUSTRALIAN GREENS"
+      - position: 8
+        entry: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+      - position: 9
+        entry: "HUDSON 4 NV"
+      - position: 10
+        entry: "VICTORIAN SOCIALISTS"
+      - position: 11
+        entry: "FIONA PATTEN'S REASON PARTY"
+      - position: 12
+        entry: "HEALTH AUSTRALIA PARTY"
+      - position: 13
+        entry: "ANIMAL JUSTICE PARTY"
+      - position: 14
+        entry: "AUSSIE BATTLER PARTY"
+      - position: 15
+        entry: "AUSTRALIAN LABOR PARTY"
+      - position: 16
+        entry: "LIBERAL DEMOCRATS"
+      - position: 17
+        entry: "TRANSPORT MATTERS"
+      - position: 18
+        entry: "LABOUR DLP"
+  "Oakleigh District":
+    draw_seed: "f6f054c450da9f3669b4ef53b29f041d27b235a4bd9e73b598b77c3be3ac3dcf"
+    seed: "47ef616cc85d6b2fea204ff4ababde212c5e3a10a71cd98b4a02951e884c019c"
+    order:
+      - position: 1
+        entry: "PARKER, Suzanne (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "MORGAN, Peter (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "KIOUPELIS, Parashos"
+      - position: 4
+        entry: "EDMONDS, Andrew (LIBERAL)"
+      - position: 5
+        entry: "DIMOPOULOS, Steve (AUSTRALIAN LABOR PARTY)"
+      - position: 6
+        entry: "HOULT, Brandon (SUSTAINABLE AUSTRALIA)"
+  "Ovens Valley District":
+    draw_seed: "a802c0d4189178503dd2781b757540d85cd28b79dc7f8fb565b7e93da695c137"
+    seed: "39f19f390b8da9883afa7e2556800c25a8ce6d12ffac1ea28769a3a132676722"
+    order:
+      - position: 1
+        entry: "FIDGE, Julian (AUSTRALIAN COUNTRY PARTY)"
+      - position: 2
+        entry: "ATKINS, Tammy"
+      - position: 3
+        entry: "DOYLE, Kate (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "McCURDY, Tim (THE NATIONALS)"
+      - position: 5
+        entry: "DYER, Ray"
+      - position: 6
+        entry: "BERRY, Vicki (AUSTRALIAN GREENS)"
+  "Pascoe Vale District":
+    draw_seed: "3aab17d0c33b2439789ccf355792d52b3729a746e831a97ca881c20a786714a5"
+    seed: "a107daa8f89f628aebb3359a3f911e9a70c1402fc82486707add6f06a7d944a3"
+    order:
+      - position: 1
+        entry: "KAVANAGH, John"
+      - position: 2
+        entry: "BEATON, Gerry (VICTORIAN SOCIALISTS)"
+      - position: 3
+        entry: "YILDIZ, Oscar"
+      - position: 4
+        entry: "TIMPANO, Francesco"
+      - position: 5
+        entry: "BLANDTHORN, Lizzie (AUSTRALIAN LABOR PARTY)"
+      - position: 6
+        entry: "HAMILTON, Genevieve (LIBERAL)"
+      - position: 7
+        entry: "LINSELL, Graeme (ANIMAL JUSTICE PARTY)"
+      - position: 8
+        entry: "JACKSON, Phil (AUSTRALIAN GREENS)"
+  "Polwarth District":
+    draw_seed: "dc11945ba455defb008bc443b2c768f95e7251f454cbb44e77bf6b2716fe10be"
+    seed: "6c068a5c4fe3c67cb25fd4970d9c48b7e8c370b9af8e2421ed7042c137e45894"
+    order:
+      - position: 1
+        entry: "PITTS, Damien (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "RIORDAN, Richard (LIBERAL)"
+      - position: 3
+        entry: "GARDNER, Courtney (AUSTRALIAN GREENS)"
+      - position: 4
+        entry: "JOHNSTON, Douglas (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "MURPHY, Brendan (VICTORIAN SOCIALISTS)"
+  "Prahran District":
+    draw_seed: "4b4f8fedf859d6b4d825e5ce2804f41fc07b9841572746cfc8c21be49cb6a813"
+    seed: "6f428e748043da380057d2cb28e920a47dd65fbd0fe921ee27c2c8a4951474ef"
+    order:
+      - position: 1
+        entry: "ALLEN, Katie (LIBERAL)"
+      - position: 2
+        entry: "KOFMANSKY, Leon (LABOUR DLP)"
+      - position: 3
+        entry: "PATTERSON, Wendy (AUSSIE BATTLER PARTY)"
+      - position: 4
+        entry: "PHARAOH, Neil (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "BILIC, Dennis (SUSTAINABLE AUSTRALIA)"
+      - position: 6
+        entry: "TOMLIN, Tom (FIONA PATTEN'S REASON PARTY)"
+      - position: 7
+        entry: "HIBBINS, Sam (AUSTRALIAN GREENS)"
+      - position: 8
+        entry: "LONG, Jennifer (ANIMAL JUSTICE PARTY)"
+      - position: 9
+        entry: "MENADUE, Alan"
+  "Preston District":
+    draw_seed: "44269064876d9311dcf7ab3ea6df2a8d71674ea41059ac8169eb580da17b09bf"
+    seed: "648a071a72d750add0ba2fe9b3f82c0ff347466f636bac378ed0e89a671a2102"
+    order:
+      - position: 1
+        entry: "PRICE, Stephanie (VICTORIAN SOCIALISTS)"
+      - position: 2
+        entry: "LILIO, Guido (LIBERAL)"
+      - position: 3
+        entry: "SCOTT, Robin (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "RICHINGS, Nadine (ANIMAL JUSTICE PARTY)"
+      - position: 5
+        entry: "NEWTON, Susanne (AUSTRALIAN GREENS)"
+      - position: 6
+        entry: "GRECO, Gaetano"
+      - position: 7
+        entry: "GLOVER, Margee (FIONA PATTEN'S REASON PARTY)"
+  "Richmond District":
+    draw_seed: "1720ac71bc3de8787d92deeaf3d3f251dfdf0c399df2908cdaab06b7387d71cb"
+    seed: "334d30bcb9db177e3ae87d900604d07dcd2d45432a4071775ed52fe9ecf7b692"
+    order:
+      - position: 1
+        entry: "RYAN, Judy (FIONA PATTEN'S REASON PARTY)"
+      - position: 2
+        entry: "MANNING, Emma"
+      - position: 3
+        entry: "WYNNE, Richard (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "KEALY, Craig (ANIMAL JUSTICE PARTY)"
+      - position: 5
+        entry: "MALTZAHN, Kathleen (AUSTRALIAN GREENS)"
+      - position: 6
+        entry: "WHITEHEAD, Adrian"
+      - position: 7
+        entry: "LANDES, Herschel"
+      - position: 8
+        entry: "TRAN, Kevin Quoc"
+  "Ringwood District":
+    draw_seed: "8ef2f188269a785dd1c8585dedc5b4e3a5822c72fe4f692033b92499e8f4e1f8"
+    seed: "54903f67c91a1eb01de63f1eef15128ff7b45467da1eab954d936ba61ab51ad2"
+    order:
+      - position: 1
+        entry: "HUMPHREYS, Robert (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "HALSE, Dustin (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "RYALL, Dee (LIBERAL)"
+  "Ripon District":
+    draw_seed: "336beb940fb9b9ffca99cae5567bc66b734ac6b2497e196bde529174d739c34e"
+    seed: "3fa56a002b9e6aaeb3c818e69124ede859fbb03ab7c66054084280d49bd692cb"
+    order:
+      - position: 1
+        entry: "HILLS, Anna (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "STALEY, Louise (LIBERAL)"
+      - position: 3
+        entry: "GIBBS, Sandra (DERRYN HINCH'S JUSTICE PARTY)"
+      - position: 4
+        entry: "MAYER, Maria"
+      - position: 5
+        entry: "MULCAHY, Peter (LABOUR DLP)"
+      - position: 6
+        entry: "FAVA, Peter (SHOOTERS, FISHERS & FARMERS VIC)"
+      - position: 7
+        entry: "JENNINGS, Bronwyn (VICTORIAN SOCIALISTS)"
+      - position: 8
+        entry: "DE SANTIS, Sarah (AUSTRALIAN LABOR PARTY)"
+      - position: 9
+        entry: "TRUSCOTT, Jeff"
+      - position: 10
+        entry: "SIMIC, Serge (AUSTRALIAN GREENS)"
+  "Rowville District":
+    draw_seed: "f4e203d3f0572622f47db79da2941abc1b3f7f7847521c9ee2386463f3bec64d"
+    seed: "3e50667abe78f37fee5203eba89e74501cd32fd80a1b7d55d7a3096b5be17ec1"
+    order:
+      - position: 1
+        entry: "SHAHBAZ, Muhammad (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "WELLS, Kim (LIBERAL)"
+      - position: 3
+        entry: "SHARMA, Natasha (AUSTRALIAN GREENS)"
+      - position: 4
+        entry: "COSSARI, Joe"
+  "Sandringham District":
+    draw_seed: "6d924981239879e16b08a9d0941ef35700c523572abcb8c916863aaed2b04600"
+    seed: "fc386dc5e5ad17c46a68b80f0b2ee6aef5587eb91bc1ce0ff143255549d88fd4"
+    order:
+      - position: 1
+        entry: "PHILLIPS, Dominic (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "FREEMAN, Liz (LABOUR DLP)"
+      - position: 3
+        entry: "REDFORD, Snezana (ANIMAL JUSTICE PARTY)"
+      - position: 4
+        entry: "HORVATH, Anita (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "KING, Creighton (SUSTAINABLE AUSTRALIA)"
+      - position: 6
+        entry: "ROWSWELL, Brad (LIBERAL)"
+      - position: 7
+        entry: "MARTIN, Clarke"
+  "Shepparton District":
+    draw_seed: "f6de6fa9bdea5b3a25ca61fccaa60faa9d6d5760f580fa71ca513fd57091d017"
+    seed: "68f4141f87b901aa341c7412fbad03e21f021d281db2f08ad237caaf328a3eee"
+    order:
+      - position: 1
+        entry: "HEATH, Bill (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "FREEMAN, Nickee (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "SHEED, Suzanna"
+      - position: 4
+        entry: "SCHWARZ, Peter (THE NATIONALS)"
+      - position: 5
+        entry: "HAMMER, Cheryl (LIBERAL)"
+      - position: 6
+        entry: "WILLATON, Murray (SHOOTERS, FISHERS & FARMERS VIC)"
+  "South Barwon District":
+    draw_seed: "f62cd47b12d069666c466fa51701f530dda950d863c19d16a91adcec57c07309"
+    seed: "22fc6a89bf8b078a2478dc8bfd042c940d442ced2c282607002ad444d13b0b5b"
+    order:
+      - position: 1
+        entry: "OSECKAS, Peter (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "KATOS, Andrew (LIBERAL)"
+      - position: 3
+        entry: "COLE, Damien"
+      - position: 4
+        entry: "CHEESEMAN, Darren (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "BALL, David (VICTORIAN SOCIALISTS)"
+      - position: 6
+        entry: "SMEDLEY, Marian (AUSTRALIAN GREENS)"
+      - position: 7
+        entry: "CAMPBELL, Stephen (LABOUR DLP)"
+      - position: 8
+        entry: "RIPA, Robert (SHOOTERS, FISHERS & FARMERS VIC)"
+  "South-Eastern Metropolitan Region, groups":
+    draw_seed: "1f4fbe566bdb3184067592f26939441162c7e9702f3e010969596e740de7d91e"
+    seed: "411f356c6e840269439ca1b5358925a27f4dd7170970cf140315a8d56178669a"
+    order:
+      - position: 1
+        entry: "AUSTRALIAN GREENS"
+      - position: 2
+        entry: "VICTORIAN SOCIALISTS"
+      - position: 3
+        entry: "LIBERAL DEMOCRATS"
+      - position: 4
+        entry: "AUSTRALIAN LIBERTY ALLIANCE"
+      - position: 5
+        entry: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+      - position: 6
+        entry: "FIONA PATTEN'S REASON PARTY"
+      - position: 7
+        entry: "AUSTRALIAN COUNTRY PARTY"
+      - position: 8
+        entry: "LABOUR DLP"
+      - position: 9
+        entry: "SUSTAINABLE AUSTRALIA"
+      - position: 10
+        entry: "SHOOTERS, FISHERS & FARMERS VIC"
+      - position: 11
+        entry: "HUDSON 4 NV"
+      - position: 12
+        entry: "Unnamed group (CHAWLA, Tarang; LEE, Nicole)"
+      - position: 13
+        entry: "ANIMAL JUSTICE PARTY"
+      - position: 14
+        entry: "AUSTRALIAN LABOR PARTY"
+      - position: 15
+        entry: "HEALTH AUSTRALIA PARTY"
+      - position: 16
+        entry: "LIBERAL"
+      - position: 17
+        entry: "DERRYN HINCH'S JUSTICE PARTY"
+      - position: 18
+        entry: "AUSSIE BATTLER PARTY"
+      - position: 19
+        entry: "TRANSPORT MATTERS"
+  "South-Eastern Metropolitan Region, ungrouped candidates":
+    draw_seed: "5bbb4cbacfb396b6c717879daa500722107fa4c106250ebc74c5e8577a6b6bc1"
+    seed: "feb717c588d053dac9893f5ccf3ba539b6a3390511777bd7d370f5e0324b7a64"
+    order:
+      - position: 1
+        entry: "SINGH, Bobby"
+      - position: 2
+        entry: "MACK, Peter"
+      - position: 3
+        entry: "HINE, Stewart"
+  "South-West Coast District":
+    draw_seed: "8d552778ed135f0084cb9e44fe19db8bfeba5b11e5c19c9d3f935d9fe2a2d765"
+    seed: "477dff411191de3afb05370d976d6707d27a39c42d9728e89717970371877254"
+    order:
+      - position: 1
+        entry: "McCLUSKEY, Michael"
+      - position: 2
+        entry: "PURTILL, Joseph (LABOUR DLP)"
+      - position: 3
+        entry: "BRITNELL, Roma (LIBERAL)"
+      - position: 4
+        entry: "RIGGS, Terry (VICTORIAN SOCIALISTS)"
+      - position: 5
+        entry: "CAMPBELL, Thomas (AUSTRALIAN GREENS)"
+      - position: 6
+        entry: "GASTON, Kylie (AUSTRALIAN LABOR PARTY)"
+      - position: 7
+        entry: "NEOH, Michael"
+      - position: 8
+        entry: "DOUKAS, Jim (AUSTRALIAN COUNTRY PARTY)"
+      - position: 9
+        entry: "PURCELL, James"
+  "Southern Metropolitan Region, groups":
+    draw_seed: "ab01b2c78220fd1638cf28d83792c129ee6eda54badc14777cfaea42d97e055b"
+    seed: "fc54c41dc490322b06853e492325efd08da30c7873094b9cba4d9cd513536a51"
+    order:
+      - position: 1
+        entry: "SHOOTERS, FISHERS & FARMERS VIC"
+      - position: 2
+        entry: "LIBERAL DEMOCRATS"
+      - position: 3
+        entry: "AUSTRALIAN LABOR PARTY"
+      - position: 4
+        entry: "SUSTAINABLE AUSTRALIA"
+      - position: 5
+        entry: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+      - position: 6
+        entry: "AUSSIE BATTLER PARTY"
+      - position: 7
+        entry: "ANIMAL JUSTICE PARTY"
+      - position: 8
+        entry: "HEALTH AUSTRALIA PARTY"
+      - position: 9
+        entry: "AUSTRALIAN COUNTRY PARTY"
+      - position: 10
+        entry: "DERRYN HINCH'S JUSTICE PARTY"
+      - position: 11
+        entry: "LIBERAL"
+      - position: 12
+        entry: "LABOUR DLP"
+      - position: 13
+        entry: "FIONA PATTEN'S REASON PARTY"
+      - position: 14
+        entry: "AUSTRALIAN GREENS"
+      - position: 15
+        entry: "AUSTRALIAN LIBERTY ALLIANCE"
+      - position: 16
+        entry: "TRANSPORT MATTERS"
+      - position: 17
+        entry: "VICTORIAN SOCIALISTS"
+      - position: 18
+        entry: "HUDSON 4 NV"
+  "St Albans District":
+    draw_seed: "38beeff74aeb352345e7282eee1d3b1dcda46a8f1077565030dcbcfc556c28b1"
+    seed: "21e470b95dd7345012298189836e7df1e95f8968a41b5efdbf2ecfe591f40a5d"
+    order:
+      - position: 1
+        entry: "MAGRI, Cylene (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "SULEYMAN, Natalie (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "LUU, Trung (LIBERAL)"
+      - position: 4
+        entry: "ISA, Jenny"
+  "Sunbury District":
+    draw_seed: "8252366286d6c9ec1388e98a49ebc944725d8b39daee19cc28257eca3cc5fe5a"
+    seed: "6455de5b3ead67677d8fa323f48864a139d7e3631537d24d52ca8fed3dc17393"
+    order:
+      - position: 1
+        entry: "KEABLE, Ryan (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "MARR, Cassandra (LIBERAL)"
+      - position: 3
+        entry: "BULL, Josh (AUSTRALIAN LABOR PARTY)"
+  "Sydenham District":
+    draw_seed: "325c6bec6e2ffc1b325a0a5cb8deb6c1a90d50dcbfcff4296ceb56b7fd41c06b"
+    seed: "f96de5b1eae2948107b63bc1ca3846e54886b00361e69a3d5809d917e6fbbb40"
+    order:
+      - position: 1
+        entry: "HUTCHINS, Natalie (AUSTRALIAN LABOR PARTY)"
+      - position: 2
+        entry: "HARE, Clinton (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "KERR, Maria (LIBERAL)"
+      - position: 4
+        entry: "SINGH, Ramanjit"
+  "Tarneit District":
+    draw_seed: "21596fe4964c7d8063c5866704919d89ea874a7122b279ae2226bfd99f341694"
+    seed: "97bb7b93b2707552307e32d82c798a5d466ef0c5969d82e5a20fae3da5dab24d"
+    order:
+      - position: 1
+        entry: "SHEFFIELD-BROTHERTON, Beck (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "CONNOLLY, Sarah (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "BATTH, Harkamal Singh"
+      - position: 4
+        entry: "SYED, Zulfi"
+      - position: 5
+        entry: "SATI, Arnav"
+      - position: 6
+        entry: "AN, Aaron"
+      - position: 7
+        entry: "GOODFELLOW, Glenn (LIBERAL)"
+  "Thomastown District":
+    draw_seed: "bb5eec630e1158c9aa2451ad0c0967d363748f8770612613013068c078dac02b"
+    seed: "36ff003cf1a282a20c3b87b399d3a7b674f08a0580e8bde6638d8927ae265e3e"
+    order:
+      - position: 1
+        entry: "SINGH, Gurdawar (LIBERAL)"
+      - position: 2
+        entry: "STAVRESKI, Nikola"
+      - position: 3
+        entry: "SABA, Ibrahim"
+      - position: 4
+        entry: "THIRKETTLE-WATTS, David (FIONA PATTEN'S REASON PARTY)"
+      - position: 5
+        entry: "NAGORKA-TSINDOS, Tess (ANIMAL JUSTICE PARTY)"
+      - position: 6
+        entry: "DESIATO, Alahna"
+      - position: 7
+        entry: "HALFPENNY, Bronwyn (AUSTRALIAN LABOR PARTY)"
+      - position: 8
+        entry: "SMITH, Cynthia (AUSTRALIAN GREENS)"
+      - position: 9
+        entry: "LARKIN, Kath (VICTORIAN SOCIALISTS)"
+  "Warrandyte District":
+    draw_seed: "000510f435d1ab4f89732c33080450f73a5b0f80583a3b8a82739578dde06308"
+    seed: "ae3a25ea6ccd2c2c92a0161457d6b083f69aad65e3496a0f4b7444771714455a"
+    order:
+      - position: 1
+        entry: "SMITH, Ryan (LIBERAL)"
+      - position: 2
+        entry: "RAMCHARAN, Ben (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "McGILL, Lachlan (ANIMAL JUSTICE PARTY)"
+      - position: 4
+        entry: "MCGRATH, Elizabeth (AUSTRALIAN LABOR PARTY)"
+  "Wendouree District":
+    draw_seed: "fd84893e90addcc4c38f8bb57108332d87ae90eb3feec0711ea84b759bb58487"
+    seed: "a47f6e422667e9f22ee45ed825a5b069fee1992e4d6585000850e28acf4a2224"
+    order:
+      - position: 1
+        entry: "JOHNSON, Amy (LIBERAL)"
+      - position: 2
+        entry: "ADDISON, Juliana (AUSTRALIAN LABOR PARTY)"
+      - position: 3
+        entry: "HILLS, Bryn (ANIMAL JUSTICE PARTY)"
+      - position: 4
+        entry: "SMITH, Alison May"
+      - position: 5
+        entry: "SMITH, Jeremy (VICTORIAN SOCIALISTS)"
+      - position: 6
+        entry: "BARNES, Alice (AUSTRALIAN GREENS)"
+  "Werribee District":
+    draw_seed: "4c307e82cb8e8456acb2fd58b88253090d36586d27c6a3cddde840b42c368580"
+    seed: "65e986052c19b36d57cfd0e871b0f3fa124cc10f287f4cccd4ea87419a763e9f"
+    order:
+      - position: 1
+        entry: "SHARMA, Pratibha"
+      - position: 2
+        entry: "GARRA, Joe"
+      - position: 3
+        entry: "BREAKWELL, Kathryn (LABOUR DLP)"
+      - position: 4
+        entry: "CARLING-JENKINS, Rachel"
+      - position: 5
+        entry: "LY, Thanh Nga"
+      - position: 6
+        entry: "MURPHY, Gayle (LIBERAL)"
+      - position: 7
+        entry: "DESSI, Jay (AUSTRALIAN GREENS)"
+      - position: 8
+        entry: "PALLAS, Tim (AUSTRALIAN LABOR PARTY)"
+  "Western Metropolitan Region, groups":
+    draw_seed: "0121eef0331ffd4c212c85e67c574adf2e7a52b1ef7ff2a60d2401d611acba70"
+    seed: "d62e73ae0b2003ff8ef7df7eb7e1f912dd83429743b8b8e2dd53c46931e00f90"
+    order:
+      - position: 1
+        entry: "VICTORIAN SOCIALISTS"
+      - position: 2
+        entry: "HUDSON 4 NV"
+      - position: 3
+        entry: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+      - position: 4
+        entry: "AUSTRALIAN LABOR PARTY"
+      - position: 5
+        entry: "ANIMAL JUSTICE PARTY"
+      - position: 6
+        entry: "FIONA PATTEN'S REASON PARTY"
+      - position: 7
+        entry: "LIBERAL"
+      - position: 8
+        entry: "AUSTRALIAN COUNTRY PARTY"
+      - position: 9
+        entry: "LIBERAL DEMOCRATS"
+      - position: 10
+        entry: "AUSTRALIAN GREENS"
+      - position: 11
+        entry: "AUSTRALIAN LIBERTY ALLIANCE"
+      - position: 12
+        entry: "HEALTH AUSTRALIA PARTY"
+      - position: 13
+        entry: "SHOOTERS, FISHERS & FARMERS VIC"
+      - position: 14
+        entry: "LABOUR DLP"
+      - position: 15
+        entry: "DERRYN HINCH'S JUSTICE PARTY"
+      - position: 16
+        entry: "TRANSPORT MATTERS"
+      - position: 17
+        entry: "AUSSIE BATTLER PARTY"
+      - position: 18
+        entry: "SUSTAINABLE AUSTRALIA"
+  "Western Metropolitan Region, ungrouped candidates":
+    draw_seed: "53076ea2be87dd8656977548af2a4d0189b850fd4e33db95d4bf6bc79696b415"
+    seed: "49a78979d95fd9801956aa2e0985f4f92a1e65eb18b739158ead0f1c5e4b9528"
+    order:
+      - position: 1
+        entry: "MAJDLIK, Kathy"
+      - position: 2
+        entry: "GRIMA, Diana"
+  "Western Victoria Region, groups":
+    draw_seed: "54e4ff89956910c97c2c887064c136d09871f58ec7a07cbdcd928c037275bd1b"
+    seed: "68a0d6cd84fec1fd913be97f4d8a58ca2c50024eaf21562e3e86ff737fe67292"
+    order:
+      - position: 1
+        entry: "FIONA PATTEN'S REASON PARTY"
+      - position: 2
+        entry: "VICTORIAN SOCIALISTS"
+      - position: 3
+        entry: "HUDSON 4 NV"
+      - position: 4
+        entry: "DERRYN HINCH'S JUSTICE PARTY"
+      - position: 5
+        entry: "SHOOTERS, FISHERS & FARMERS VIC"
+      - position: 6
+        entry: "AUSTRALIAN GREENS"
+      - position: 7
+        entry: "AUSTRALIAN LIBERTY ALLIANCE"
+      - position: 8
+        entry: "VOLUNTARY EUTHANASIA PARTY (VICTORIA)"
+      - position: 9
+        entry: "SUSTAINABLE AUSTRALIA"
+      - position: 10
+        entry: "LABOUR DLP"
+      - position: 11
+        entry: "LIBERAL DEMOCRATS"
+      - position: 12
+        entry: "LIBERAL/THE NATIONALS"
+      - position: 13
+        entry: "ANIMAL JUSTICE PARTY"
+      - position: 14
+        entry: "TRANSPORT MATTERS"
+      - position: 15
+        entry: "AUSTRALIAN COUNTRY PARTY"
+      - position: 16
+        entry: "AUSSIE BATTLER PARTY"
+      - position: 17
+        entry: "AUSTRALIAN LABOR PARTY"
+      - position: 18
+        entry: "HEALTH AUSTRALIA PARTY"
+  "Western Victoria Region, ungrouped candidates":
+    draw_seed: "2b44fb824e823433fb92f339c7abd6adeae3831692c7ae740650151d0a455159"
+    seed: "0f94554427e312504805812af091d43aad2b0920b9ea3b33eef54312224fae48"
+    order:
+      - position: 1
+        entry: "PONGRACIC, Karl Jozef"
+  "Williamstown District":
+    draw_seed: "26941f40a2291208251094d81e2a832612c983a35730a7707878407977ff3f7a"
+    seed: "047a387208c05178c4d79167685922357c15cdf05ccde0dd2323cb1ed6c81cfc"
+    order:
+      - position: 1
+        entry: "SAINT-JAMES, Virginia (ANIMAL JUSTICE PARTY)"
+      - position: 2
+        entry: "LONG, Sam (AUSTRALIAN GREENS)"
+      - position: 3
+        entry: "HORNE, Melissa (AUSTRALIAN LABOR PARTY)"
+      - position: 4
+        entry: "HEMPHILL, Peter"
+      - position: 5
+        entry: "JOSHI, Pallavee (LIBERAL)"
+      - position: 6
+        entry: "BENTLEY, Lisa"
+  "Yan Yean District":
+    draw_seed: "3f49ab63012b3a5b7bba2f298b48198f3b1ec2551495b0b236d23bf883ce90d2"
+    seed: "e6218db011ec20c11c3cd6bb0cd0ef73801c7f462185e052b9aa0d13acc678a2"
+    order:
+      - position: 1
+        entry: "ALBARRI, Yassin Akram"
+      - position: 2
+        entry: "BABLIS, Arthur (LABOUR DLP)"
+      - position: 3
+        entry: "KLEIN, Meralyn (LIBERAL)"
+      - position: 4
+        entry: "BROWN, Siobhann (AUSTRALIAN LIBERTY ALLIANCE)"
+      - position: 5
+        entry: "SNELLING, David (SHOOTERS, FISHERS & FARMERS VIC)"
+      - position: 6
+        entry: "McKINNON, Hugh (AUSTRALIAN GREENS)"
+      - position: 7
+        entry: "GREEN, Danielle (AUSTRALIAN LABOR PARTY)"
+      - position: 8
+        entry: "BANSAL, Munish"
+  "Yuroke District":
+    draw_seed: "6bb6805623b382a1db4e4327a2ee2d564e0755532c1a54aa299869842826d67f"
+    seed: "c161877eb1f20cd509ab99e4121c0ea3f34f30150865560a2e464f626ac249d6"
+    order:
+      - position: 1
+        entry: "SAMPSON, Louise (AUSTRALIAN GREENS)"
+      - position: 2
+        entry: "DOOK, Emma (VICTORIAN SOCIALISTS)"
+      - position: 3
+        entry: "OVEREND, Jim (LIBERAL)"
+      - position: 4
+        entry: "SPENCE, Ros (AUSTRALIAN LABOR PARTY)"
+      - position: 5
+        entry: "ZOGHEIB, Golda"

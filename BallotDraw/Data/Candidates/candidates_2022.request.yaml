@@ -5,9 +5,8 @@ election: 2022 Victorian State Election
 prepared_from: VEC 2022 results pages (first preference tables), checked against the VEC's 2022 district results spreadsheet; groups from each region's votes received spreadsheet
 
 seed:
-  nist: 2022-11-11 16:00
-  ethereum: 2022-11-11 16:00
-  bitcoin: 762664
+  manual: 2022-11-11 16:00
+  manual_form: 10 balls drawn from a barrel of 40, numbered 1 to 40, in the order drawn
 
 draws:
   Albert Park District:

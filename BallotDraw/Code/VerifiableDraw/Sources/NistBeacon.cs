@@ -159,9 +159,18 @@ namespace VerifiableDraw.Sources
     // show what NIST published.
     public record NistWindowResult(DateTimeOffset Time, TimeSpan Window, NistPulse Pulse, NistPulse Previous,
                                    List<(NistPulse Pulse, string Reason)> Skipped, NistPulse AfterWindow,
-                                   Dictionary<string, X509Certificate2> Certificates, string LeftOutReason)
+                                   Dictionary<string, X509Certificate2> Certificates, string LeftOutReason,
+                                   Dictionary<string, List<X509Certificate2>> Issuers = null)
     {
         public string Value => Pulse?.OutputValue.ToLowerInvariant();
+    }
+
+    // Whether NIST's certificate is trusted at a time: null Problem if it is,
+    // with the certificates that issued it, from the one that signed it up to
+    // and including the root certificate authority.
+    public record CertificateTrust(string Problem, List<X509Certificate2> Issuers)
+    {
+        public static CertificateTrust Refused(string problem) => new(problem, null);
     }
 
     // A pulse that passed every check, with what was used to check it.
@@ -185,7 +194,8 @@ namespace VerifiableDraw.Sources
     //   - its output value is correct for its contents and signature
     //   - it links to the pulse before it (the chain is unbroken)
     //   - its certificate is the one it names, is NIST's, and was issued by
-    //     a certificate authority this computer trusts
+    //     a certificate authority this computer trusts (when drawing), or by
+    //     the issuers recorded in the evidence (when verifying)
     //   - NIST's signature on it is valid
     public class NistBeacon
     {
@@ -193,16 +203,18 @@ namespace VerifiableDraw.Sources
 
         readonly HttpClient http;
         readonly string baseUrl;
-        readonly Func<X509Certificate2, DateTimeOffset, string> trustCheck;
+        readonly Func<X509Certificate2, DateTimeOffset, CertificateTrust> trustCheck;
 
-        // trustCheck returns null if the certificate is trusted at the given
-        // time, or the reason it isn't. Tests replace it; normally leave it out.
+        // trustCheck says whether the certificate is trusted at the given
+        // time, and gives its issuers. Normally leave it out: the draw then
+        // uses this computer's trusted certificate authorities. verify uses
+        // the issuers in the evidence; tests use their own.
         public NistBeacon(HttpClient http, string baseUrl = DefaultBaseUrl,
-                          Func<X509Certificate2, DateTimeOffset, string> trustCheck = null)
+                          Func<X509Certificate2, DateTimeOffset, CertificateTrust> trustCheck = null)
         {
             this.http = http;
             this.baseUrl = baseUrl.TrimEnd('/');
-            this.trustCheck = trustCheck ?? CertificateTrustProblem;
+            this.trustCheck = trustCheck ?? TrustOnThisComputer;
         }
 
         public async Task<NistBeaconResult> GetPulseAtOrAfterAsync(DateTimeOffset time)
@@ -210,7 +222,8 @@ namespace VerifiableDraw.Sources
             var (pulse, previous) = await FirstAtOrAfterAsync(time)
                 ?? throw new SeedSourceException($"NIST hasn't published a pulse at or after {Utc(time)} yet.");
             var certificates = new Dictionary<string, X509Certificate2>(StringComparer.OrdinalIgnoreCase);
-            string problem = await ProblemAsync(pulse, certificates);
+            var issuers = new Dictionary<string, List<X509Certificate2>>(StringComparer.OrdinalIgnoreCase);
+            string problem = await ProblemAsync(pulse, certificates, issuers);
             if (problem != null)
                 throw new SeedSourceException(problem);
             return new NistBeaconResult(time, pulse, previous, certificates[pulse.CertificateId], Notes(pulse));
@@ -230,6 +243,7 @@ namespace VerifiableDraw.Sources
         {
             var end = time + window;
             var certificates = new Dictionary<string, X509Certificate2>(StringComparer.OrdinalIgnoreCase);
+            var issuers = new Dictionary<string, List<X509Certificate2>>(StringComparer.OrdinalIgnoreCase);
             var skipped = new List<(NistPulse Pulse, string Reason)>();
             // Pulses are published at their time stamps. Allow a minute for that.
             bool windowOver = now > end + TimeSpan.FromMinutes(1);
@@ -241,7 +255,7 @@ namespace VerifiableDraw.Sources
                     throw new NistNotYetException($"NIST hasn't published a pulse at or after {Utc(time)} yet. "
                         + $"Try again after {Utc(end + TimeSpan.FromMinutes(1))}, when the window ends.");
                 return new NistWindowResult(time, window, null, null, skipped, null, certificates,
-                    $"NIST published no pulse from {Utc(time)} to {Utc(end)}.");
+                    $"NIST published no pulse from {Utc(time)} to {Utc(end)}.", issuers);
             }
             var (pulse, previous) = first.Value;
             while (true)
@@ -251,11 +265,12 @@ namespace VerifiableDraw.Sources
                         skipped.Count == 0
                             ? $"NIST published no pulse from {Utc(time)} to {Utc(end)}: the first after {Utc(time)} is at {Utc(pulse.TimeStamp)}."
                             : $"NIST published no valid pulse from {Utc(time)} to {Utc(end)}: "
-                              + $"{skipped.Count} pulse{(skipped.Count == 1 ? " was" : "s were")} invalid, and the next is at {Utc(pulse.TimeStamp)}.");
+                              + $"{skipped.Count} pulse{(skipped.Count == 1 ? " was" : "s were")} invalid, and the next is at {Utc(pulse.TimeStamp)}.",
+                        issuers);
 
-                string problem = await ProblemAsync(pulse, certificates);
+                string problem = await ProblemAsync(pulse, certificates, issuers);
                 if (problem == null)
-                    return new NistWindowResult(time, window, pulse, previous, skipped, null, certificates, null);
+                    return new NistWindowResult(time, window, pulse, previous, skipped, null, certificates, null, issuers);
                 skipped.Add((pulse, problem));
 
                 string json = await GetAsync($"{baseUrl}/pulse/time/next/{pulse.TimeStamp.ToUnixTimeMilliseconds()}");
@@ -266,7 +281,7 @@ namespace VerifiableDraw.Sources
                             + $"hasn't published the next one yet. Try again after {Utc(end + TimeSpan.FromMinutes(1))}, when the window ends.");
                     return new NistWindowResult(time, window, null, previous, skipped, null, certificates,
                         $"NIST published no valid pulse from {Utc(time)} to {Utc(end)}: "
-                        + $"{skipped.Count} pulse{(skipped.Count == 1 ? " was" : "s were")} invalid, and nothing after.");
+                        + $"{skipped.Count} pulse{(skipped.Count == 1 ? " was" : "s were")} invalid, and nothing after.", issuers);
                 }
                 var next = NistPulse.Parse(json);
                 CheckLink(pulse, next);
@@ -310,7 +325,8 @@ namespace VerifiableDraw.Sources
 
         // What's wrong with the pulse itself, or null if it's valid. Problems
         // with NIST's server or certificate stop everything instead.
-        async Task<string> ProblemAsync(NistPulse pulse, Dictionary<string, X509Certificate2> certificates)
+        async Task<string> ProblemAsync(NistPulse pulse, Dictionary<string, X509Certificate2> certificates,
+                                        Dictionary<string, List<X509Certificate2>> issuers)
         {
             if (!pulse.OutputValueIsCorrect())
                 return $"{pulse.Uri} has an output value that doesn't match its contents.";
@@ -330,9 +346,10 @@ namespace VerifiableDraw.Sources
                     throw new SeedSourceException("The certificate NIST returned isn't the one the pulse names.");
                 certificates[pulse.CertificateId] = certificate;
             }
-            string trustProblem = trustCheck(certificate, pulse.TimeStamp);
-            if (trustProblem != null)
-                throw new SeedSourceException($"NIST's certificate isn't trusted: {trustProblem}");
+            var trust = trustCheck(certificate, pulse.TimeStamp);
+            if (trust.Problem != null)
+                throw new SeedSourceException($"NIST's certificate isn't trusted: {trust.Problem}");
+            issuers[pulse.CertificateId] = trust.Issuers;
             if (!pulse.SignatureIsValid(certificate))
                 return $"NIST's signature on {pulse.Uri} isn't valid. "
                     + "(NIST has said that pulses 1925734 to 1996050 on chain 2 name the wrong certificate, so those can't be checked.)";
@@ -367,20 +384,66 @@ namespace VerifiableDraw.Sources
             }
         }
 
-        // The certificate must be NIST's beacon certificate, and must chain to
-        // a certificate authority this computer trusts, as at the pulse's time.
-        public static string CertificateTrustProblem(X509Certificate2 certificate, DateTimeOffset at)
+        // For a draw: the certificate must be NIST's beacon certificate, and
+        // must chain to a certificate authority this computer trusts, as at
+        // the pulse's time. Gives the certificates that issued it, up to and
+        // including the root, which the draw records in its evidence.
+        public static CertificateTrust TrustOnThisComputer(X509Certificate2 certificate, DateTimeOffset at)
+        {
+            string notNist = NotNistProblem(certificate);
+            if (notNist != null)
+                return CertificateTrust.Refused(notNist);
+            using var chain = new X509Chain();
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.ChainPolicy.VerificationTime = at.UtcDateTime;
+            if (!chain.Build(certificate))
+                return CertificateTrust.Refused("it doesn't chain to a trusted certificate authority ("
+                    + string.Join(", ", chain.ChainStatus.Select(s => s.Status)) + ").");
+            return new CertificateTrust(null, chain.ChainElements.Skip(1)
+                .Select(e => X509CertificateLoader.LoadCertificate(e.Certificate.RawData)).ToList());
+        }
+
+        // For verify: the certificate must be NIST's beacon certificate, and
+        // the issuers recorded in the evidence must be its whole chain, as at
+        // the pulse's time: each signed by the next, ending in a root that
+        // signed itself. Nothing on this computer is used, so the answer is
+        // the same on every computer, and stays the same after a root
+        // certificate authority is retired. Whether that root was trusted
+        // when the draw was run is checked by the draw, not here.
+        public static CertificateTrust TrustInEvidence(X509Certificate2 certificate, List<X509Certificate2> issuers,
+                                                       DateTimeOffset at)
+        {
+            string notNist = NotNistProblem(certificate);
+            if (notNist != null)
+                return CertificateTrust.Refused(notNist);
+            if (issuers == null || issuers.Count == 0)
+                return CertificateTrust.Refused("the evidence doesn't give the certificates that issued it.");
+            var root = issuers[^1];
+            if (!root.SubjectName.RawData.AsSpan().SequenceEqual(root.IssuerName.RawData))
+                return CertificateTrust.Refused($"the last certificate in its chain, \"{root.Subject}\", isn't a root: "
+                    + "it didn't sign itself.");
+            using var chain = new X509Chain();
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.ChainPolicy.VerificationTime = at.UtcDateTime;
+            chain.ChainPolicy.DisableCertificateDownloads = true;
+            chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
+            chain.ChainPolicy.CustomTrustStore.Add(root);
+            chain.ChainPolicy.ExtraStore.AddRange(issuers.Take(issuers.Count - 1).ToArray());
+            if (!chain.Build(certificate))
+                return CertificateTrust.Refused("the certificates in the evidence don't make a valid chain from it to the root ("
+                    + string.Join(", ", chain.ChainStatus.Select(s => s.Status)) + ").");
+            var built = chain.ChainElements.Skip(1).Select(e => e.Certificate.Thumbprint).ToList();
+            if (!built.SequenceEqual(issuers.Select(c => c.Thumbprint)))
+                return CertificateTrust.Refused("the certificates in the evidence aren't exactly its chain, in order.");
+            return new CertificateTrust(null, issuers);
+        }
+
+        static string NotNistProblem(X509Certificate2 certificate)
         {
             var subject = certificate.SubjectName.Name ?? "";
             if (!subject.Contains("O=National Institute of Standards and Technology", StringComparison.Ordinal)
                 || certificate.GetNameInfo(X509NameType.SimpleName, false) != "engine.beacon.nist.gov")
                 return $"it belongs to \"{subject}\", not to NIST's beacon (engine.beacon.nist.gov).";
-            using var chain = new X509Chain();
-            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
-            chain.ChainPolicy.VerificationTime = at.UtcDateTime;
-            if (!chain.Build(certificate))
-                return "it doesn't chain to a trusted certificate authority ("
-                    + string.Join(", ", chain.ChainStatus.Select(s => s.Status)) + ").";
             return null;
         }
 

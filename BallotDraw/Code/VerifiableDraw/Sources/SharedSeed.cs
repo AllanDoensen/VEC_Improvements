@@ -191,7 +191,8 @@ namespace VerifiableDraw.Sources
 
         // Writes the seed and the evidence for every source into the draw
         // result, under seed. Everything a person needs to check each value
-        // without the source's website is here: NIST's pulses and certificates,
+        // without the source's website is here: NIST's pulses and certificates
+        // with their whole chains,
         // Bitcoin's block headers, drand's round and Ethereum's blocks. A manual
         // draw has no evidence here: its numbers are checked against the VEC's
         // record of the draw.
@@ -269,6 +270,15 @@ namespace VerifiableDraw.Sources
                     line($"{i}  pem: |");
                     foreach (var pemLine in certificate.ExportCertificatePem().Split('\n'))
                         line($"{i}    {pemLine.TrimEnd('\r')}");
+                    // The certificates that issued it, up to and including the
+                    // root, so that verify can check the whole chain without
+                    // this computer's trusted certificate authorities.
+                    if (n.Issuers == null || !n.Issuers.TryGetValue(id, out var issuers) || issuers == null || issuers.Count == 0)
+                        throw new InvalidOperationException($"No issuers recorded for NIST's certificate {id}.");
+                    line($"{i}  issuers: |");
+                    foreach (var issuer in issuers)
+                        foreach (var pemLine in issuer.ExportCertificatePem().Split('\n'))
+                            line($"{i}    {pemLine.TrimEnd('\r')}");
                 }
             }
         }
